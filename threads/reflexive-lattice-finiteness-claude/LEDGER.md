@@ -1,7 +1,7 @@
 # Thread: Lattice property and finite reflexive type (claude, parallel)
 
 Status: closed
-Active mode: full-resolution campaign
+Active mode: none
 Last updated: 2026-09-25T12:23:57+09:00 by claude
 Claim catalog: [CLAIMS.md](CLAIMS.md)
 Active state: none

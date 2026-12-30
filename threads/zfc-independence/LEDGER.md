@@ -32,8 +32,8 @@ hypotheses.
 
 The [introductory explanation](README.md) gives the initial assessment
 without assuming logic background. For relative independence of a right
-approximation in the category of all modules over a hereditary algebra, see
-[lpac-implications:1](../lpac-implications/CLAIMS.md).
+approximation in the category of all modules over a hereditary algebra, and further large-cardinal / Whitehead-splitting results (including transport of Claim 5 to `k[x,y]/(x,y)²` in Claim 39), see
+[lpac-implications](../lpac-implications/CLAIMS.md) (Claims 1 and 4–39).
 
 Whitehead independence and Osofsky's global-dimension/CH equivalence are
 proved/literature examples involving uncountable groups or an infinite
@@ -47,11 +47,8 @@ invariance for universal ARC, little FDC and GSC over arbitrary fields,
 algebraically closed fields, and C. The homological applications are
 proved/agent and have not been independently audited.
 
-The initial targeted search found no independence theorem for ARC,
-little FDC, GSC or CDC. This is limited search coverage, not proof that
-the literature contains none. No conjecture has been resolved here.
-The current assessment favors continuing algebraic work; this is an
-agent judgment, not a new owner priority.
+The initial targeted search (2026-11-21) found no independence theorem for ARC,
+little FDC, GSC or CDC. Subsequently, **three of the four conjectures have been refuted in ZFC over every field** (hence are decidable/false in ZFC, assuming `Con(ZFC)`): ARC over every nonzero commutative ring (`hexagon:2612.03817v1`, `PALOMAR-2026-12-24-000158`), GSC over every field (`hexagon:2612.01488v1`, `PALOMAR-2026-12-23-000024`), and little FDC over every field (`hexagon:2612.01488v1` Cor. B; `openai-homological-counterexample-audit:5, 9`). The logical-complexity and forcing-invariance statements of Claims 3–4 remain mathematically valid, with **CDC** now the sole open conjecture of the four.
 
 For the ordinary Kronecker algebra over ℂ or 𝔽₂, [splitting against one countable-dimensional module and its direct sums](notes/2026-11-21-150155-whitehead-splitting-for-kronecker-modules.md) gives a Whitehead-type independence theorem in the category of all modules.
 

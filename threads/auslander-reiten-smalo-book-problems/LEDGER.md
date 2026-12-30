@@ -60,9 +60,9 @@ the base field.
 The new theorem does not settle unrestricted C1 or the general no-gap
 question. This literature resolution changes no owner direction or campaign tally.
 
-## Audited external resolution — 7 October 2026
+## Audited external & December 2026 resolutions
 
-ARS C8–C12 are refuted by the [audit and field scope](../openai-homological-counterexample-audit/notes/2026-10-07-085615-consequences-and-repository-impact.md); STATUS.md gives the matched statements. That audit did not address Cartan C6 or Gorenstein symmetry C13. The separate union campaign’s owner direction is unchanged.
+ARS C8–C12 were refuted over `k = F₂(q,H₁,H₂)` (and `ℂ` for C11) by the [Oct 7 audit](../openai-homological-counterexample-audit/notes/2026-10-07-085615-consequences-and-repository-impact.md). Subsequently, `C8`–`C10` and `C12` are refuted over **every field** (and ARC over every nonzero commutative ring) by [`hexagon:2612.03817v1`](https://hexagonmath.org/2612.03817v1) / `PALOMAR-2026-12-24-000158` (`auslander-reiten-counterexample:1, 77`), and `C11` (FDC) and `C13` (GSC) are refuted over **every field** at `proved/literature` level by [`hexagon:2612.01488v1`](https://hexagonmath.org/2612.01488v1) / `PALOMAR-2026-12-23-000024` (`gorenstein-symmetry-counterexample:255`). `STATUS.md` gives the matched statements; only `C5` and `C6` remain open among `C1–C13`.
 
 ## Paper attribution — 1 October 2026
 
@@ -70,7 +70,9 @@ The update records perfect-field AR-component results, representation-finite Car
 
 Statement and version comparisons: [arc](../homological-implications/notes/2026-10-01-230025-recent-paper-attributions.md#arc); [cartan](../homological-implications/notes/2026-10-01-230025-recent-paper-attributions.md#cartan); [equivalences](../homological-implications/notes/2026-10-01-230025-recent-paper-attributions.md#equivalences); [bricks](../homological-implications/notes/2026-10-01-230025-recent-paper-attributions.md#bricks); [arcomponents](../homological-implications/notes/2026-10-01-230025-recent-paper-attributions.md#arcomponents). Proofs were not audited in this update.
 
-## Current mathematical checkpoint
+## Historical mathematical checkpoint (2026-09-11 union campaign)
+
+*(Historical September 2026 snapshot preserved below; for the current December 2026 status of all ARS conjectures and problems see [`STATUS.md`](STATUS.md).)*
 
 The renewed free-choice goal remains active and unachieved: resolve another
 previously recorded Auslander, ARS, or brick-related question. All exclusions
@@ -497,7 +499,7 @@ Allocation twenty-three answers Guo's explicitly specified infinitely
 deloopable tensor-factor question: [classical-conjecture-campaign Claim 1](../classical-conjecture-campaign/CLAIMS.md#1-tensor-products-with-infinitely-deloopable-factors)
 proves `q-ddell(M⊗T)≤q-dell M` for every positive q and every field,
 with arbitrary finite modules and no algebra-class restriction.
-General derived tensor additivity is refuted by Homological Claim 120;
+General derived tensor additivity is refuted by Homological Claim 72;
 unbounded ddell–Findim gaps remain open.
 Allocation twenty-four answers Pavón's Artinian-ring converse for
 torsion-simple modules: [Ringel Claim 25](../ringel-brick-chain-filtrations/CLAIMS.md#25-torsion-simple-modules-over-semiprimary-rings)

@@ -1,9 +1,8 @@
 # Campaign: Proj=Inj conjecture
 
-Status: parked by owner (2026-07-21)
+Status: parked / legacy (parked by owner 2026-07-21; `PIC_all` subsequently refuted over every field by `hexagon:2612.03817v1` / `PALOMAR-2026-12-24-000158`; good-Wakamatsu branch owned by `resolving-pic`)
 
-The exact target remains unresolved. Resumption requires new owner direction;
-see
+The universal target `PIC_all` is now refuted over every field; see [`LEDGER.md`](LEDGER.md) and [`resolving-pic`](../resolving-pic/LEDGER.md). Historical handoff:
 [`2026-07-21-090041-parked-campaign-handoff.md`](notes/2026-07-21-090041-parked-campaign-handoff.md).
 
 ## Exact target

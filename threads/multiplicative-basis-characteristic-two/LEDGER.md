@@ -1,8 +1,8 @@
 # Thread: Characteristic-two multiplicative bases and forms
 
-Status: completed full-resolution proof-simplification campaign; manuscript integrated
-Active mode: none; required target resolved at `proved/agent`
-Last updated: 2026-09-01T19:41:56+09:00 by Codex
+Status: complete / legacy (`proved/agent`; integrated into the older superseded draft `paper/multiplicative-bases-away-from-two/`, superseded for publication and formalization by [`hexagon:2610.00505v1`](https://hexagonmath.org/2610.00505v1) and `PALOMAR-2026-10-23-000004`)
+Active mode: none (legacy)
+Last updated: 2026-12-30 (supersession sync; last research work 2026-09-01)
 Campaign mandate: [CAMPAIGN.md](CAMPAIGN.md)
 Shared transport guards:
 PROJECT-FOUNDATIONS.md

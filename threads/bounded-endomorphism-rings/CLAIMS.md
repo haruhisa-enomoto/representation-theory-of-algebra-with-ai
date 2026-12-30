@@ -35,12 +35,13 @@ Dependencies: 1
 
 ### 3. Radical endomorphisms of prescribed nilpotency index
 
-Status: proved/agent
+Status: proved/literature over arbitrary fields (`hexagon:2612.04906v1`, `brauer-thrall-ii-simpler-proof:17`); proved/agent for general Artin algebras
 
 Statement: Let A be a representation-infinite Artin algebra. For every n ≥ 1 there are infinitely many pairwise nonisomorphic finite indecomposable left A-modules whose endomorphism rings contain radical elements of nilpotency index exactly n.
 
 Evidence:
 
+- [`brauer-thrall-ii-simpler-proof:17`](../brauer-thrall-ii-simpler-proof/CLAIMS.md) (`hexagon:2612.04906v1`, `proved/literature` for finite-dimensional algebras over arbitrary fields).
 - [Artin proof](../brauer-thrall-ii-simpler-proof/notes/2026-12-16-031309-brauer-thrall-for-artin-algebras.md) and [individual nilpotence](../brauer-thrall-ii-simpler-proof/notes/2026-12-16-012729-prescribed-individual-nilpotence.md).
 - [Split-algebra proof](notes/2026-08-01-235400-p10-k-split-resolution.md)
 - [Tang's perfect-field deduction and source check](notes/2026-12-03-101712-tang-endomorphism-loewy-length.md#individual-endomorphisms-and-ext)
@@ -49,7 +50,7 @@ Dependencies: brauer-thrall-ii-simpler-proof:12.
 
 ### 4. Endomorphism Loewy-length criterion for all Artin algebras
 
-Status: proved/agent
+Status: proved/literature over arbitrary fields (`hexagon:2612.04906v1`, `brauer-thrall-ii-simpler-proof:17`); proved/agent for general Artin algebras
 
 Statement: An Artin algebra A has finite representation type if and only if some integer H ≥ 1 satisfies rad(End_A(M))^H = 0 for every nonzero finitely generated indecomposable left A-module M. Equivalently the Loewy lengths of these rings as regular modules are uniformly bounded. This includes Atlas FDA23-003 over every field.
 

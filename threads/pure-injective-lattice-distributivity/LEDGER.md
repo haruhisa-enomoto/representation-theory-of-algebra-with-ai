@@ -4,7 +4,7 @@ Status: dormant (owner status audit 2026-12-30; original conjecture resolved, fo
 Active mode: none (dormant)
 Last updated: 2026-10-01T23:03:15+09:00 by /root (paper attribution only)
 Claim catalog: [CLAIMS.md](CLAIMS.md)
-Active state: [ACTIVE.md](ACTIVE.md)
+Active state: none (dormant; historical handoff in [`ACTIVE.md`](ACTIVE.md))
 Strand mandate: [CAMPAIGN.md](CAMPAIGN.md)
 
 ## Paper attribution — 1 October 2026
@@ -17,8 +17,8 @@ Statement and version comparisons: [purity](../homological-implications/notes/20
 
 The owner authorized a full-resolution campaign to prove any conjecture by an
 idea similar or analogous to arXiv:2608.03856v1, allowed free pivots, and asked
-that substantial targets be separated into threads. This thread is a watch
-strand of [`terminal-ideas-campaign`](../terminal-ideas-campaign/LEDGER.md).
+that substantial targets be separated into threads. This thread was the completing
+strand of the now-resolved [`terminal-ideas-campaign`](../terminal-ideas-campaign/LEDGER.md).
 
 On 2026-08-05, after the conjecture was proved and audited, the owner judged
 one theorem too small for a paper and authorized a theory-development program

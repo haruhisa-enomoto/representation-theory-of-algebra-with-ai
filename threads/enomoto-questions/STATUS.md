@@ -9,13 +9,13 @@ The [finite-AR proof audit](../op-invariance/notes/2026-09-12-224139-finite-ar-r
 
 | Item | Question | Current answer | Evidence |
 |---|---|---|---|
-| [ENO-001](QUESTIONS.md#eno-001) | Boundedness | Negative, including finite global dimension over ℂ | [Symmetric example](../openai-homological-counterexample-audit/notes/2026-10-07-085615-consequences-and-repository-impact.md) · [Finite-global-dimension example](#eno-001) |
-| [ENO-002](QUESTIONS.md#eno-002) | Proj=Inj | Negative; audited counterexample consequence | [Audit](../openai-homological-counterexample-audit/notes/2026-10-07-085615-consequences-and-repository-impact.md) |
-| [ENO-003](QUESTIONS.md#eno-003) | Maximal self-orthogonality | Negative; audited counterexample consequence | [Audit](../openai-homological-counterexample-audit/notes/2026-10-07-085615-consequences-and-repository-impact.md) |
+| [ENO-001](QUESTIONS.md#eno-001) | Boundedness | Negative over every field (unrestricted and finite-pd, plus finite global dimension over ℂ) | [`hexagon:2612.03817v1`](https://hexagonmath.org/2612.03817v1) · `PALOMAR-2026-12-24-000158` · [Finite-pd every field](../boundedness-counterexample/CLAIMS.md#84-finite-pd-boundedness-fails-over-every-field) · [Finite-gldim example](#eno-001) |
+| [ENO-002](QUESTIONS.md#eno-002) | Proj=Inj | Negative over every field | [`hexagon:2612.03817v1`](https://hexagonmath.org/2612.03817v1) · `PALOMAR-2026-12-24-000158` · [Oct 7 audit](../openai-homological-counterexample-audit/notes/2026-10-07-085615-consequences-and-repository-impact.md) |
+| [ENO-003](QUESTIONS.md#eno-003) | Maximal self-orthogonality | Negative over every field | [`hexagon:2612.03817v1`](https://hexagonmath.org/2612.03817v1) · `PALOMAR-2026-12-24-000158` · [Oct 7 audit](../openai-homological-counterexample-audit/notes/2026-10-07-085615-consequences-and-repository-impact.md) |
 | [ENO-004](QUESTIONS.md#eno-004) | Finiteness of Ext-injectives | Negative in general; affirmative in the functorially finite case; both proved/agent | [Counterexample](notes/2026-12-03-114042-infinitely-many-orthogonal-self-orthogonal-modules-and-eno004.md); [positive cases](notes/2026-10-08-230244-eno004-resolving-realization-and-finiteness.md) |
-| [ENO-005](QUESTIONS.md#eno-005) | Equality in the preceding setting | Negative; audited counterexample consequence | [Audit](../openai-homological-counterexample-audit/notes/2026-10-07-085615-consequences-and-repository-impact.md) |
-| [ENO-006](QUESTIONS.md#eno-006) | Self-orthogonality over Gorenstein algebras | Negative; proved/agent | [Evidence](../homological-implications/CLAIMS.md#78-a-simple-counterexample-to-iwanagagorenstein-self-orthogonality) |
-| [ENO-007](QUESTIONS.md#eno-007) | Wakamatsu tilting over Gorenstein algebras | Negative; audited counterexample consequence | [Audit](../openai-homological-counterexample-audit/notes/2026-10-07-085615-consequences-and-repository-impact.md) |
+| [ENO-005](QUESTIONS.md#eno-005) | Equality in the preceding setting | Negative over every field | [`hexagon:2612.03817v1`](https://hexagonmath.org/2612.03817v1) · `PALOMAR-2026-12-24-000158` · [Oct 7 audit](../openai-homological-counterexample-audit/notes/2026-10-07-085615-consequences-and-repository-impact.md) |
+| [ENO-006](QUESTIONS.md#eno-006) | Self-orthogonality over Gorenstein algebras | Negative; proved/agent | [Evidence](../homological-implications/CLAIMS.md#78-regular-quantum-endomorphism-algebras-satisfy-arc-but-can-fail-igso) |
+| [ENO-007](QUESTIONS.md#eno-007) | Wakamatsu tilting over Gorenstein algebras | Negative over every field | [`hexagon:2612.03817v1`](https://hexagonmath.org/2612.03817v1) · `PALOMAR-2026-12-24-000158` · [Oct 7 audit](../openai-homological-counterexample-audit/notes/2026-10-07-085615-consequences-and-repository-impact.md) |
 | [ENO-008](QUESTIONS.md#eno-008) | Covariant finiteness | Negative; proved/agent | [Evidence](../homological-implications/CLAIMS.md#71-projectively-wakamatsu-tilting-need-not-be-ar-tilting) |
 | [ENO-009](QUESTIONS.md#eno-009) | A partial order on Wakamatsu tilting modules | Affirmative criterion, with a finite forbidden configuration test in finite type and a periodic Kupisch rule | [Claim 47](notes/2026-12-23-130504-when-the-ext-relation-orders-wakamatsu-tilting-modules.md) |
 | [ENO-010](QUESTIONS.md#eno-010) | Mutation | Negative for two-summand exchange and for every fixed bound | [Claim 48](notes/2026-12-23-130504-one-wakamatsu-tilting-arrow-can-change-every-summand.md) |
@@ -53,9 +53,9 @@ The [finite-AR proof audit](../op-invariance/notes/2026-09-12-224139-finite-ar-r
 | [ENO-042](QUESTIONS.md#eno-042) | Dynkin preprojective algebras | Affirmative or constructive; proved/agent | [Evidence](notes/2026-09-12-213900-hearts-ice-and-grothendieck-monoids.md#eno-042) |
 | [ENO-043](QUESTIONS.md#eno-043) | A Lie-theoretic interpretation | Affirmative or constructive; proved/agent | [Evidence](notes/2026-09-12-213900-hearts-ice-and-grothendieck-monoids.md#eno-043) |
 | [ENO-044](QUESTIONS.md#eno-044) | Infinitely many Ext-projectives | Affirmative or constructive; proved/agent | [Evidence](../brick-conjectures/CLAIMS.md#9-wide-and-torsion-subcategories-generated-by-the-infinite-rigid-semibrick) |
-| [ENO-045](QUESTIONS.md#eno-045) | Finiteness of Ext-projectives | Negative; proved/agent | [Tubular counterexample](../auslander-questions/notes/2026-11-26-050423-infinite-functorially-finite-rigid-tubular-product-family.md) |
-| [ENO-046](QUESTIONS.md#eno-046) | Finiteness of Ext-injectives | Negative; proved/agent | [Tubular counterexample](../auslander-questions/notes/2026-11-26-050423-infinite-functorially-finite-rigid-tubular-product-family.md) |
-| [ENO-047](QUESTIONS.md#eno-047) | Equality of the two numbers | Open in general. Affirmative over algebraically closed fields in all characteristics, and in the symmetric resolving case (proved/agent) | [Counting theorem](../resolving-pic/notes/2026-12-27-160559-when-relative-projectives-have-a-generator.md) · [Symmetric case](notes/2026-12-03-123909-contravariantly-finite-resolving-subcategories-over-symmetric-algebras.md) |
+| [ENO-045](QUESTIONS.md#eno-045) | Finiteness of Ext-projectives | Negative over every field; proved/agent | [Tubular counterexample](../auslander-questions/notes/2026-11-26-050423-infinite-functorially-finite-rigid-tubular-product-family.md) · [All fields](../self-orthogonal-pathologies/CLAIMS.md#115-an-infinite-functorially-finite-rigid-subcategory-over-every-field) |
+| [ENO-046](QUESTIONS.md#eno-046) | Finiteness of Ext-injectives | Negative over every field; proved/agent | [Tubular counterexample](../auslander-questions/notes/2026-11-26-050423-infinite-functorially-finite-rigid-tubular-product-family.md) · [All fields](../self-orthogonal-pathologies/CLAIMS.md#115-an-infinite-functorially-finite-rigid-subcategory-over-every-field) |
+| [ENO-047](QUESTIONS.md#eno-047) | Equality of the two numbers | Open in general. Affirmative for split pairs and over algebraically closed fields in all characteristics (audited, Lean-submitted `hun1emyo1gtm`), and in the symmetric resolving case (`proved/agent`) | [Counting theorem](../resolving-pic/notes/2026-12-27-160559-when-relative-projectives-have-a-generator.md) · [Split/alg-closed](../resolving-pic/CLAIMS.md) · [Symmetric case](notes/2026-12-03-123909-contravariantly-finite-resolving-subcategories-over-symmetric-algebras.md) |
 | [ENO-048](QUESTIONS.md#eno-048) | Further classifications | Open-ended; classifications recorded | [Primary record](../image-closed/CLAIMS.md); [mapping](notes/2026-09-12-222509-sibling-remap-and-representation-finite-ar-scope.md) |
 | [ENO-049](QUESTIONS.md#eno-049) | Images and extensions | Affirmative, proved/agent by indecomposable and brick incidence | [General classification](notes/2026-12-23-120251-neighborhoods-of-bricks-and-inclusion-of-wide-and-ie-classes.md) · [string case](notes/2026-12-23-120251-the-wide-lattice-of-a-string-algebra-from-walks-and-colors.md) |
 | [ENO-050](QUESTIONS.md#eno-050) | Classifying higher exact structures | Affirmative with corrected n=1 classification, proved/agent | [Evidence](#eno-050) |
@@ -71,11 +71,7 @@ The [finite-AR proof audit](../op-invariance/notes/2026-09-12-224139-finite-ar-r
 
 ## ENO-001
 
-Over ℂ every prescribed excess occurs even in finite global dimension, with a faithful projective summand. [Finite-pd literature witness](../fd-atlas-problem-resolution/notes/2026-12-06-105454-four-hexagon-preprints.md#00528-happels-finite-projective-dimension-summand-bound)
-
-Negative over k=F₂(q,H₁,H₂) and its extensions. The symmetric pair gives a self-orthogonal basic A⊕M with more summand types than A.
-[Consequence proof](../openai-homological-counterexample-audit/notes/2026-10-07-085615-consequences-and-repository-impact.md); new consequence evidence is proved/agent
-on the audited literature witness. Earlier migration comments below are historical.
+Negative over **every field** for both unrestricted Boundedness (`hexagon:2612.03817v1` Theorem C / `PALOMAR-2026-12-24-000158`: symmetric trivial extension `S_k` with `basic(S_k ⊕ M_k)` having `|S_k|+1` summands) and finite-pd Boundedness ([boundedness-counterexample:84](../boundedness-counterexample/CLAIMS.md#84-finite-pd-boundedness-fails-over-every-field), `proved/agent`). Over ℂ every prescribed excess occurs even in finite global dimension, with a faithful projective summand ([Finite-pd literature witness](../fd-atlas-problem-resolution/notes/2026-12-06-105454-four-hexagon-preprints.md#00528-happels-finite-projective-dimension-summand-bound)), and an infinite self-orthogonal subcategory exists in finite global dimension in characteristic zero ([boundedness-counterexample:106](../boundedness-counterexample/CLAIMS.md), `proved/agent`). Earlier witness over `k = F₂(q,H₁,H₂)` in the Oct 7 audit.
 
 No complete answer is asserted in the attachment or established by this migration. Existing related work retains its current scope and owner direction.
 
@@ -86,8 +82,7 @@ No complete answer is asserted in the attachment or established by this migratio
 
 ## ENO-002
 
-Negative over k=F₂(q,H₁,H₂) and its extensions. The basic projective-injective Wakamatsu module W has |W|<|Γ|; the exact-category formulation also fails for E=(A⊕M)^perp.
-[Consequence proof](../openai-homological-counterexample-audit/notes/2026-10-07-085615-consequences-and-repository-impact.md); new consequence evidence is proved/agent
+Negative over **every field**: by `hexagon:2612.03817v1` Theorem C / `PALOMAR-2026-12-24-000158`, over every field `k` the symmetric trivial extension `S_k` has a nonprojective 1-dimensional self-orthogonal module `M_k`, so `basic(S_k ⊕ M_k)` is Wakamatsu tilting with `> |S_k|` summands, `E = (S_k ⊕ M_k)^⊥` fails exact-category PIC, and `Γ_k = End(S_k ⊕ M_k)^op` has undersized projective-injective Wakamatsu tilting module `W`. Earlier witness over `k = F₂(q,H₁,H₂)` in the [Oct 7 audit](../openai-homological-counterexample-audit/notes/2026-10-07-085615-consequences-and-repository-impact.md).
 on the audited literature witness. Earlier migration comments below are historical.
 
 No complete answer is asserted in the attachment or established by this migration. Existing related work retains its current scope and owner direction.
@@ -209,9 +204,7 @@ the Ext-progenerator and enough-injectives hypotheses.
 
 ## ENO-005
 
-Negative over k=F₂(q,H₁,H₂) and its extensions. E=(A⊕M)^perp has Ext-progenerator A⊕M and Ext-injective cogenerator A, with unequal summand counts.
-[Consequence proof](../openai-homological-counterexample-audit/notes/2026-10-07-085615-consequences-and-repository-impact.md); new consequence evidence is proved/agent
-on the audited literature witness. Earlier migration comments below are historical.
+Negative over **every field**: over every field `k`, `E = (S_k ⊕ M_k)^⊥` from `hexagon:2612.03817v1` Theorem C / `PALOMAR-2026-12-24-000158` has Ext-progenerator `S_k ⊕ M_k` and Ext-injective cogenerator `S_k`, with unequal summand counts (earlier witness over `k = F₂(q,H₁,H₂)` in the [Oct 7 audit](../openai-homological-counterexample-audit/notes/2026-10-07-085615-consequences-and-repository-impact.md)).
 
 This is the ENO-002 equality assertion with the existence of I made explicit; it is not an independent resolution target.
 
@@ -222,20 +215,16 @@ This is the ENO-002 equality assertion with the existence of I made explicit; it
 
 ## ENO-006
 
-Repository correction: the attachment says unresolved. Existing homological Claim 153 gives a ten-dimensional 2-Iwanaga–Gorenstein algebra and a self-orthogonal simple of infinite projective dimension. Use the opposite algebra for the left-module formulation.
+Repository correction: the attachment says unresolved. Existing homological Claim 78 (formerly 153) gives a ten-dimensional 2-Iwanaga–Gorenstein algebra and a self-orthogonal simple of infinite projective dimension. Use the opposite algebra for the left-module formulation.
 
-[Evidence or related record](../homological-implications/CLAIMS.md#78-a-simple-counterexample-to-iwanagagorenstein-self-orthogonality). [Migration audit](notes/2026-09-12-213900-correspondence-migration-audit.md).
+[Evidence or related record](../homological-implications/CLAIMS.md#78-regular-quantum-endomorphism-algebras-satisfy-arc-but-can-fail-igso). [Migration audit](notes/2026-09-12-213900-correspondence-migration-audit.md).
 
 
 <a id="eno-007"></a>
 
 ## ENO-007
 
-Negative over k=F₂(q,H₁,H₂) and its extensions. A⊕M is Wakamatsu tilting over a symmetric algebra, but its nonprojective summand M has infinite projective dimension.
-[Consequence proof](../openai-homological-counterexample-audit/notes/2026-10-07-085615-consequences-and-repository-impact.md); new consequence evidence is proved/agent
-on the audited literature witness. Earlier migration comments below are historical.
-
-No complete answer is asserted in the attachment or established by this migration. Existing related work retains its current scope and owner direction.
+Negative over **every field**: over every field `k`, `S_k ⊕ M_k` from `hexagon:2612.03817v1` Theorem C / `PALOMAR-2026-12-24-000158` is Wakamatsu tilting over the symmetric algebra `S_k`, with nonprojective summand `M_k` of infinite projective dimension (earlier witness over `k = F₂(q,H₁,H₂)` in the [Oct 7 audit](../openai-homological-counterexample-audit/notes/2026-10-07-085615-consequences-and-repository-impact.md)).
 
 [Evidence or related record](../homological-implications/CLAIMS.md#22-iwanaga--gorenstein-self-orthogonality-chain). [Migration audit](notes/2026-09-12-213900-correspondence-migration-audit.md).
 
@@ -244,7 +233,7 @@ No complete answer is asserted in the attachment or established by this migratio
 
 ## ENO-008
 
-The attachment’s C-example is the r=2 case of existing homological Claim 72 (all fields), after renaming variables. Its direct spectral argument was checked.
+The attachment’s C-example is the r=2 case of existing homological Claim 71 (formerly 72; all fields), after renaming variables. Its direct spectral argument was checked.
 
 [Evidence or related record](../homological-implications/CLAIMS.md#71-projectively-wakamatsu-tilting-need-not-be-ar-tilting). [Migration audit](notes/2026-09-12-213900-correspondence-migration-audit.md).
 
@@ -371,7 +360,7 @@ For arbitrary torsion classes ordinary projectives can be zero, even in a nonzer
 
 ## ENO-023
 
-Affirmative, proved/agent, for finite-dimensional algebras over arbitrary fields. A torsion class T is functorially finite if and only if the brick labels of its lower and upper covers generate mod A as a wide subcategory. Labels, wide subcategories and membership of a brick in a wide subcategory are all expressed in the poset tors A, so every poset isomorphism tors A → tors B preserves functorial finiteness ([claim 34](CLAIMS.md#34-functorially-finite-torsion-classes-are-those-whose-cover-labels-generate-mod-a-as-a-wide-subcategory)). This wide-generation proof was independently audited and has no owner check. The separate [every-field proof of Asai](../asai-bicompact/notes/2026-12-14-110529-asai-bicompactness-over-every-field.md) gives the characterization by compactness and cocompactness at `proved/agent` level, without independent audit or owner check.
+Affirmative, proved/agent, for finite-dimensional algebras over arbitrary fields. A torsion class T is functorially finite if and only if the brick labels of its lower and upper covers generate mod A as a wide subcategory. Labels, wide subcategories and membership of a brick in a wide subcategory are all expressed in the poset tors A, so every poset isomorphism tors A → tors B preserves functorial finiteness ([claim 34](CLAIMS.md#34-functorially-finite-torsion-classes-are-those-whose-cover-labels-generate-mod-a-as-a-wide-subcategory)). This wide-generation proof was independently audited and has no owner check. Independently, [asai-bicompact:1](../asai-bicompact/CLAIMS.md) proves Asai's bicompactness characterization (functorially finite ⇔ bicompact) for **all Artin algebras** (`proved/agent`, with the Artin-algebra proof formally verified in Lean 4 and audited in `asai-bicompact-formalization`, Palomar submission `ga1w29npc4wu` verifying; not owner-checked).
 
 [Proof](notes/2026-11-10-205457-eno023-wide-generation-characterization.md). [Independent audit](notes/2026-11-10-210032-eno023-wide-generation-audit.md). [Earlier conditional reduction](notes/2026-11-10-202446-eno023-bicompact-reduction.md). [Migration audit](notes/2026-09-12-213900-correspondence-migration-audit.md).
 
@@ -380,7 +369,7 @@ Affirmative, proved/agent, for finite-dimensional algebras over arbitrary fields
 
 ## ENO-024
 
-Brick Claim 32 already answers the reconstruction question using different algebras. The attachment supplies a checked five-dimensional cyclic Nakayama witness.
+Brick Claim 29 (formerly 32) already answers the reconstruction question using different algebras. The attachment supplies a checked five-dimensional cyclic Nakayama witness.
 
 [Evidence or related record](../brick-conjectures/CLAIMS.md#29-torsion-posets-do-not-determine-faithfulness-or-classical-tilting). [Migration audit](notes/2026-09-12-213900-correspondence-migration-audit.md).
 
@@ -398,7 +387,7 @@ All subcategories in the finite-type witness are functorially finite. This does 
 
 ## ENO-026
 
-The four-dimensional radical-square-zero comparison is a new supplied witness to the related obstruction in brick Claim 32. The conclusion concerns classical partial tilting of projective dimension at most one.
+The four-dimensional radical-square-zero comparison is a new supplied witness to the related obstruction in brick Claim 29 (formerly 32). The conclusion concerns classical partial tilting of projective dimension at most one.
 
 [Evidence or related record](../brick-conjectures/CLAIMS.md#29-torsion-posets-do-not-determine-faithfulness-or-classical-tilting). [Migration audit](notes/2026-09-12-213900-correspondence-migration-audit.md).
 
@@ -456,7 +445,7 @@ The identity-arrow sl₂ construction is the same 21-dimensional algebra as curr
 
 ## ENO-032
 
-No complete answer is asserted in the attachment or established by this migration. Existing related work retains its current scope and owner direction.
+Open in general (rank ≥ 3). Equivalence with E-finiteness / absence of generic bricks is published in [`hexagon:2611.01059v1`](https://hexagonmath.org/2611.01059v1) (`PALOMAR-2026-11-26-000013`), and rank `≤ 2` is proved over every field in [`brick-semibrick-bicompact:1`](../brick-semibrick-bicompact/CLAIMS.md) (`proved/agent`, audited).
 
 [Evidence or related record](../brick-semibrick-bicompact/LEDGER.md). [Migration audit](notes/2026-09-12-213900-correspondence-migration-audit.md).
 
@@ -581,7 +570,7 @@ Already answered by current brick Claim 9, and independently recorded as affirma
 
 ## ENO-045
 
-Negative over ℂ and over the algebraic numbers (proved/agent). A functorially finite rigid subcategory over a 256-dimensional algebra has infinitely many indecomposables, all of them relatively projective and relatively injective. [AUS-036 counterexample](../auslander-questions/notes/2026-11-26-050423-infinite-functorially-finite-rigid-tubular-product-family.md).
+Negative over **every field** (`proved/agent`): a tubular tensor square gives a functorially finite rigid subcategory with infinitely many indecomposables, all of them relatively projective and relatively injective ([AUS-036 counterexample](../auslander-questions/notes/2026-11-26-050423-infinite-functorially-finite-rigid-tubular-product-family.md); all-field extension [self-orthogonal-pathologies:115](../self-orthogonal-pathologies/CLAIMS.md#115-an-infinite-functorially-finite-rigid-subcategory-over-every-field)).
 
 ce-ke-t-structures:7 settles functorially finite CE categories over finite-dimensional algebras: all Ext-projectives belong to the additive hull of a finite full Ext-progenerator. Dual KE subcases also apply. [Migrated mapping](notes/2026-09-12-222509-sibling-remap-and-representation-finite-ar-scope.md).
 
@@ -592,7 +581,7 @@ ce-ke-t-structures:7 settles functorially finite CE categories over finite-dimen
 
 ## ENO-046
 
-Negative over ℂ and over the algebraic numbers (proved/agent). A functorially finite rigid subcategory over a 256-dimensional algebra has infinitely many indecomposables, all of them relatively projective and relatively injective. [AUS-036 counterexample](../auslander-questions/notes/2026-11-26-050423-infinite-functorially-finite-rigid-tubular-product-family.md).
+Negative over **every field** (`proved/agent`): a tubular tensor square gives a functorially finite rigid subcategory with infinitely many indecomposables, all of them relatively projective and relatively injective ([AUS-036 counterexample](../auslander-questions/notes/2026-11-26-050423-infinite-functorially-finite-rigid-tubular-product-family.md); all-field extension [self-orthogonal-pathologies:115](../self-orthogonal-pathologies/CLAIMS.md#115-an-infinite-functorially-finite-rigid-subcategory-over-every-field)).
 
 ce-ke-t-structures:5,7 gives finite full Ext-injective cogenerators in the functorially finite CE case, and dual KE results. This is additional positive coverage with explicit extra closure. [Migrated mapping](notes/2026-09-12-222509-sibling-remap-and-representation-finite-ar-scope.md).
 
@@ -603,12 +592,10 @@ ce-ke-t-structures:5,7 gives finite full Ext-injective cogenerators in the funct
 
 ## ENO-047
 
-Open in general. Affirmative over every algebraically closed field,
-including infinite counts. Over an Artin algebra finiteness of either
+Open in general (nonsplit fields and arbitrary Artin bases). Affirmative for **split pairs** (`End(P)` and `End(I)` split over any field in any characteristic) and unconditionally over **every algebraically closed field in every characteristic**, including infinite counts (`resolving-pic:148, 154`, `proved/agent`, independently audited; Lean 4 formalization submitted to Palomar as `hun1emyo1gtm`). Over an Artin algebra finiteness of either
 count gives both exact generators. Over a field two infinite counts
 are both countably infinite. See [the reduction](../resolving-pic/notes/2026-12-27-160559-when-relative-projectives-have-a-generator.md) and
 [resolving-pic:154](../resolving-pic/CLAIMS.md#154-intrinsic-counting-by-the-exact-grothendieck-group).
-The deduction is proved/agent without independent audit or owner check.
 
 The earlier symmetric case at proved/agent level
 ([Claim 39](CLAIMS.md#39-contravariantly-finite-resolving-subcategories-over-symmetric-algebras-are-closed-under-cosyzygies),

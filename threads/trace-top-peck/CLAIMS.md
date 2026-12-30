@@ -259,7 +259,7 @@ Dependencies: none
 
 ### 24. Duality correction
 
-Status: open (ranked successor question; owner Priority 7 historically)
+Status: resolved cross-thread (`proved/agent` in `op-invariance:31` for all rep-finite Artin algebras and `op-invariance:38` for finite-size equidistribution over arbitrary fields; historically owner Priority 7)
 
 Statement: **Duality correction.** Vector-space duality pairs quotient-closed subcategories of `A` with submodule-closed subcategories of `A^op`; the unranked identification is settled background. The ranked equality became Conjecture OP in the successor `op-invariance` thread and must not be restarted here. This row retains only the historical wording correction and ORT benchmark.
 

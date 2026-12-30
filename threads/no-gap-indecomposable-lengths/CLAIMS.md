@@ -3,8 +3,8 @@
 Length means composition length. The primary catalog locations for the
 representation-finite result and its mechanism are
 [multiplicative-basis-conceptual-proof:14](../multiplicative-basis-conceptual-proof/CLAIMS.md#14-finite-type-composition-vector-shortening-for-every-artin-algebra)
-(finite-type no-gap for every Artin algebra), :47 (Artin graded companion and directed interval), and
-:73 (accessibility over perfect fields away from two). Their extended scopes
+(finite-type no-gap for every Artin algebra), :13 (Artin graded companion and directed interval), and
+:12 (accessibility over perfect fields away from two). Their extended scopes
 are proved/agent, not independently audited; the field proof is stored here,
 and the Artin extension in the conceptual-proof thread.
 The entries below retain other independently useful parts of the thread.

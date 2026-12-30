@@ -33,11 +33,9 @@ counterexample over any field of the agent's choice. The exact target,
 unrestricted finite-construction scope and independent-audit deferral remain
 unchanged.
 
-## Outcome on 2026-12-12
+## Outcome on 2026-12-12 (updated after publication & Lean formalization)
 
-[Claim 255](notes/2026-12-12-164804-a-finite-dimensional-counterexample-to-gorenstein-symmetry-over-every-field.md) gives a theoretical counterexample over each field
-at `proved/agent` level. The construction has not been independently
-audited or owner-checked.
+[Claim 255](CLAIMS.md#255-gorenstein-symmetry-fails-over-every-field) refutes Gorenstein symmetry over **every field** (`proved/literature`, published as [`hexagon:2612.01488v1`](https://hexagonmath.org/2612.01488v1) Theorem A alongside Tang v2 audit [`hexagon:2612.01633v2`](https://hexagonmath.org/2612.01633v2); Lean 4 formalization of Theorem A registered as [`PALOMAR-2026-12-23-000024`](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-23-000024&version=1)). The uniform-ℤ-algebra refinement remains `proved/agent`.
 
 ## Exact target
 

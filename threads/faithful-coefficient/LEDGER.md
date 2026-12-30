@@ -1,8 +1,8 @@
 # Thread: faithful-coefficient
 
-Status: dormant (owner status audit 2026-12-30; last work 2026-07-14; graded equality subsumed by `op-invariance:31`)
+Status: dormant / legacy (last work 2026-07-14; primary FL1 and faithful-coefficient equalities subsumed by `op-invariance:31` for all rep-finite Artin algebras and `op-invariance:38` for finite-size annihilator-preserving equidistribution over arbitrary fields, including torsionless-finite algebras)
 Active mode: none (dormant)
-Last updated: 2026-12-15T22:24:32+09:00 by Codex /root
+Last updated: 2026-12-30 (legacy & `op-invariance:38` sync)
 Claim catalog: CLAIMS.md
 Active state: none
 

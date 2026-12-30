@@ -2,7 +2,7 @@
 
 Date: 2026-10-11T15:51:08+09:00
 Agent: OpenAI coding agent
-Status: exact goal cleared by the owner on 2026-10-11; target unresolved
+Status: exact goal cleared by the owner on 2026-10-11; ENO-004 subsequently resolved negatively by [Claim 38](CLAIMS.md#38-infinite-relative-injectives-and-an-all-degree-self-orthogonal-example) (2026-12-03, `proved/agent`).
 
 ## Authorization and target
 

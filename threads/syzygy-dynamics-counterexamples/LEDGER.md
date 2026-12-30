@@ -1,6 +1,6 @@
 # Thread: syzygy-dynamics counterexamples
 
-Status: dormant (owner status audit 2026-12-30; last work 2026-09-01)
+Status: dormant / legacy (Xi-transfer campaign exhausted 2026-09-01; first allocation Extension externally refuted in char 0 & `𝔽₂`)
 Active mode: none (dormant)
 Last updated: 2026-11-30T21:40:34+09:00 by Codex (Extension Conjecture audit)
 Claim catalog: none
@@ -70,7 +70,7 @@ continuing by unrelated methods.
 
 ## Released first allocation
 
-The first allocation now has an external counterexample. Its marked projective occurs for the last time in degree eight of the minimal resolution. [extension-conjecture-proof:100](../extension-conjecture-proof/CLAIMS.md#100-a-loop-with-last-self-extension-in-degree-eight)
+The first allocation (Extension Conjecture) now has external counterexamples in characteristic zero ([extension-conjecture-proof:100](../extension-conjecture-proof/CLAIMS.md#100-a-loop-with-last-self-extension-in-degree-eight), `proved/literature`, last marked projective in degree 8) and over `𝔽₂` at finite global dimension ([fd-atlas-problem-resolution:86](../fd-atlas-problem-resolution/CLAIMS.md#86-a-loop-at-finite-global-dimension), `proved/literature`). Several other screened September 1 targets (Stable Brick/E-finiteness, AR component finiteness, Finitistic Auslander, Periodicity, Tachikawa/ARC) have also since been resolved in their owning threads.
 
 The audited Xi--Zhang result belongs to `homological-implications`; this thread
 owns the new construction campaign and any future transfer analysis. The

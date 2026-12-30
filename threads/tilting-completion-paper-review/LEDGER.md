@@ -71,20 +71,13 @@ an almost-complete tilting module has only finitely many complements: zero
 complements is finite, and the paper deliberately uses the weaker term
 "almost-tilting" for a pretilting module not assumed to be partial-tilting.
 
-The neighboring nodes remain logically unresolved by the claimed examples:
+The neighboring nodes were not logically resolved by Chang–Tang's v1 examples themselves (though all of them have since been refuted separately in other threads):
 
-- `SτC_all` remains open; the paper records that its full-rank module is not
-  tau-rigid and hence is not tau-tilting.
-- The ordinary Wakamatsu Tilting Conjecture `WTC_all` remains open; the paper
-  explicitly distinguishes its counterexample to `SWC` from a Wakamatsu
-  tilting module of finite projective dimension.
-- `FDA23-048` and `FDA23-049`, the summand bounds `|T| <= n(A)`, are not
-  refuted because the constructed modules have equality.
-- `FDA23-057` is not decided because the module is not asserted to be the
-  dual regular module.
-- The full-rank presilting input strengthens the module-level relevance of
-  `gorenstein-symmetry-proof:11`, but the quasi-hereditary examples have
-  finite global dimension and do not decide Gorenstein symmetry.
+- `SτC_all`: the paper records that its full-rank module is not tau-rigid and hence is not tau-tilting (universal `SτC` was subsequently refuted over every field via `homological-implications:74` applied to SNC witnesses; see `self-orthogonal-tau-tilting`).
+- `WTC_all`: the paper explicitly distinguishes its counterexample to `SWC` from a Wakamatsu tilting module of finite projective dimension (`WTC_all` was subsequently refuted over every field via `hexagon:2612.03817v1` / `PALOMAR-2026-12-24-000158` and the Oct 7 audit).
+- `FDA23-048` and `FDA23-049` (summand bounds `|T| <= n(A)`) are not refuted by Chang–Tang's modules, which have equality (subsequently refuted over every field in `hexagon:2612.03817v1` and `boundedness-counterexample:84`).
+- `FDA23-057` is not decided by Chang–Tang's modules (subsequently refuted over every field via `hexagon:2612.01488v1` / `PALOMAR-2026-12-23-000024`).
+- The quasi-hereditary examples have finite global dimension and do not decide Gorenstein symmetry (subsequently refuted over every field via `hexagon:2612.01488v1` / `PALOMAR-2026-12-23-000024`).
 
 ## Durable claims
 
@@ -97,7 +90,7 @@ The neighboring nodes remain logically unresolved by the claimed examples:
 
 ## Current opportunities
 
-- If arXiv posts a later version, diff its mathematical source against v1 and
-  audit only the changed dependency cone before inheriting this verdict.
+- `arXiv:2608.20722v2` is posted; diff its mathematical source against v1 and
+  audit only the changed dependency cone before transferring the v1 verdict.
 - Preserve the finite-dimensional/all-Artin and fixed/universal scope guards
   when using the new equivalence in another implication argument.

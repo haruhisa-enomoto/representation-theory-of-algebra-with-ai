@@ -1,6 +1,6 @@
 # Campaign: refute Yamagata's uniform dominant-dimension conjecture
 
-Status: active; resumed by owner on 2026-09-25
+Status: resolved (target refuted externally over `F₂(q,H₁,H₂)` on 2026-10-07, and over every field by `hexagon:2612.03817v1` / `PALOMAR-2026-12-24-000158`)
 
 The owner explicitly requested an active goal and an attack on Yamagata's
 conjecture. The existing thread is resumed; no new thread is needed.

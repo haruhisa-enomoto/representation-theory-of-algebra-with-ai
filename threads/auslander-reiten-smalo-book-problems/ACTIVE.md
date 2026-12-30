@@ -1,9 +1,9 @@
-# Active union campaign: Auslander + ARS + brick-related
+# Active union campaign: Auslander + ARS + brick-related (archived 2026-09-11 snapshot)
 
+Status: archived / historical snapshot (frozen 2026-09-11; see [`STATUS.md`](STATUS.md) and [`LEDGER.md`](LEDGER.md) for the December 2026 state of the ARS catalog).
 Date: 2026-09-11T10:08:05+09:00
 Agent: /root
 Last updated: 2026-09-11T20:22:15.340901+09:00 by /root
-Status: renewed three-source free-resolution goal active
 
 ## Current mathematical checkpoint
 

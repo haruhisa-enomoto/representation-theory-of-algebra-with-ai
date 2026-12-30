@@ -72,7 +72,7 @@ exact categories over a fixed artinian base with finite projective
 generator and injective cogenerator. Exact FDC, SNC, BC and PIC retain
 their ordinary universal strengths, while exact GSC has strength WTC
 (the latter is literature). Ordinary universal TC1=>TC2 is now established
-separately by 181 and 27; this comparison does not identify ordinary GSC
+separately by 90 and 27; this comparison does not identify ordinary GSC
 with WTC. The other comparison proofs have
 constructing-agent status and no certified novelty.
 

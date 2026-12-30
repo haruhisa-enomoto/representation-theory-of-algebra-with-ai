@@ -1,6 +1,6 @@
 # Campaign: paper-inspired homological counterexamples
 
-Status: approved
+Status: parked (paused by owner 2026-08-11; commutative local targets remain open)
 Date: 2026-08-11T17:48:17+09:00
 Approved: 2026-08-11T17:55:45+09:00
 Agent: codex

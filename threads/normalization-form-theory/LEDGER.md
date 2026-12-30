@@ -1,8 +1,8 @@
 # Thread: Conceptual normalization and form theory
 
-Status: frozen completed exploratory baseline at proved/agent
-Active mode: none; superseding simplification campaign moved to a clean thread
-Last updated: 2026-08-26T09:03:44+09:00 by codex
+Status: complete / legacy (frozen exploratory baseline; Claim 74's one-fold `k r³` proof route is `disputed` and replaced downstream; entire lineage superseded by [`hexagon:2610.00505v1`](https://hexagonmath.org/2610.00505v1) and `PALOMAR-2026-10-23-000004`)
+Active mode: none (legacy)
+Last updated: 2026-12-30 (disputed Claim 74 & supersession sync; frozen 2026-08-26)
 Claim catalog: [CLAIMS.md](CLAIMS.md)
 Active state: none
 

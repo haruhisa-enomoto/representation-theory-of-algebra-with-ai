@@ -5,7 +5,7 @@ Active mode: pivoting resolution campaign on FDA23-061. FDA23-068 was released u
 Last updated: 2026-12-23T16:53:39+09:00 by Codex
 Claim catalog: [`CLAIMS.md`](CLAIMS.md)
 Question catalog: `QUESTIONS.md` (`FDA23-001`--`FDA23-070`)
-Status audit: `STATUS.md`; FDA23-017 updated 2026-09-08T22:44:44+09:00
+Status audit: [`STATUS.md`](STATUS.md) (53 of 70 resolved)
 Related implication thread: [`homological-implications`](../homological-implications/LEDGER.md)
 Active state: [campaign with three-turn pivot reviews](PIVOT-CAMPAIGN.md); [released fixed-quiver attack](FIXED-QUIVER-CAMPAIGN.md); [completed reconstruction campaign](GLOBAL-DIMENSION-CAMPAIGN.md); [completed Hom-order campaign](RESOLUTION-CAMPAIGN.md); [separate shared union campaign](../auslander-reiten-smalo-book-problems/UNION-CAMPAIGN.md)
 

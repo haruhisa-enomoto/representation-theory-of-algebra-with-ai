@@ -1,7 +1,7 @@
 # Thread: Böhmler--Marczinzik construction counterexample campaign
 
 Status: parked
-Active mode: full-resolution campaign
+Active mode: none (parked by owner 2026-08-11)
 Last updated: 2026-08-11T22:56:25+09:00 by codex
 Claim catalog: inline
 Active state: paused by owner; resume at Loewy-length-four, type-two deformations

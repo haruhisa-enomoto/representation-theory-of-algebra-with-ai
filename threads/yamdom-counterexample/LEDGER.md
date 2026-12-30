@@ -1,14 +1,14 @@
 # Thread: counterexample to Yamagata's uniform dominant-dimension conjecture
 
-Status: resolved (stated target externally refuted 2026-09-25)
+Status: resolved (target `YamDom_k` refuted over every field by `hexagon:2612.03817v1` / `PALOMAR-2026-12-24-000158`; earlier external refutation 2026-10-07)
 Active mode: none
-Last updated: 2026-10-07T08:56:15+09:00 by /root (OpenAI counterexample audit)
+Last updated: 2026-12-30 (all-field refutation sync)
 Claim catalog: CLAIMS.md
-Active state: ACTIVE.md
+Active state: none ([`ACTIVE.md`](ACTIVE.md) archived)
 
-## Audited external resolution — 7 October 2026
+## All-field & audited external resolutions
 
-The stated YamDom_K target is refuted: the audited endomorphism algebra has a nonselfinjective connected block of infinite dominant dimension, at a fixed finite simple count over k=F₂(q,H₁,H₂). See the [audit and field scope](../openai-homological-counterexample-audit/notes/2026-10-07-085615-consequences-and-repository-impact.md). This factual result supersedes the need for a larger finite record; it does not change owner-controlled thread or goal status.
+`YamDom_k` is now refuted over **every field `k` (including all finite fields)** by [`hexagon:2612.03817v1`](https://hexagonmath.org/2612.03817v1) Theorem C and its Lean 4 formalization [`PALOMAR-2026-12-24-000158`](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-24-000158&version=1) (`Γ_k` has a connected non-self-injective block of infinite dominant dimension at a fixed finite simple count over every field `k`). Earlier (2026-10-07), the [OpenAI audit](../openai-homological-counterexample-audit/notes/2026-10-07-085615-consequences-and-repository-impact.md) refuted `YamDom_k` over `k = F₂(q,H₁,H₂)`, and `homological-implications:94` (`proved/agent`) gives unbounded *finite* dominant dimension at 9 simples over every field.
 
 ## Owner direction
 
@@ -90,7 +90,7 @@ precise final frontier is
 
 ## Current theory map
 
-The September 25 campaign remains unresolved. [Claim 5](CLAIMS.md) now
+At the September 25 handoff (prior to the October 7 external refutation and December 2026 all-field refutation above), the campaign's finite records stood as follows. [Claim 5](CLAIMS.md) now
 exceeds the former two-simple-core target: a 24-dimensional symmetric
 algebra over every field has a two-dimensional module with phi=5 and an
 exact six-periodic resolution. Its endomorphism construction has three

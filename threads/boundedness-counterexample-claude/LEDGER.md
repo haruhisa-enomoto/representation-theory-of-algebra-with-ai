@@ -1,8 +1,8 @@
 # Thread: boundedness counterexample, independent claude campaign
 
-Status: parked
-Active mode: none; full-resolution campaign paused by owner
-Last updated: 2026-10-07T08:56:15+09:00 by /root (OpenAI counterexample audit)
+Status: parked / legacy (parked by owner 2026-07-24; superseded — unrestricted and finite-pd Boundedness both refuted over every field)
+Active mode: none; superseded by all-field refutations
+Last updated: 2026-12-30 (all-field refutation sync; prior work 2026-10-07)
 Claim catalog: CLAIMS.md
 Active state: none
 
@@ -12,9 +12,9 @@ are in the
 Former claim numbers are mapped in the
 [catalog curation note](notes/2026-10-07-081214-claim-catalog-curation.md).
 
-## Audited external resolution — 7 October 2026
+## Audited external & December 2026 resolutions
 
-Unrestricted Boundedness now has the independently audited external counterexample recorded in the [audit and field scope](../openai-homological-counterexample-audit/notes/2026-10-07-085615-consequences-and-repository-impact.md). The campaign remains parked; its finite-field and other restricted results retain their exact scopes.
+Both **unrestricted Boundedness** (`hexagon:2612.03817v1` Theorem C / `PALOMAR-2026-12-24-000158`, `basic(S_k ⊕ M_k)` over every field and every nonzero commutative ring; earlier `F₂(q,H₁,H₂)` witness in the [Oct 7 audit](../openai-homological-counterexample-audit/notes/2026-10-07-085615-consequences-and-repository-impact.md)) and **finite-pd Boundedness** ([`boundedness-counterexample:84`](../boundedness-counterexample/CLAIMS.md#84-finite-pd-boundedness-fails-over-every-field), `proved/agent`, 2026-12-02) are now refuted over **every field (including all finite fields)**. This thread is retained as a legacy historical record for its finite-stratum exclusions in `CLAIMS.md`.
 
 ## Owner direction
 

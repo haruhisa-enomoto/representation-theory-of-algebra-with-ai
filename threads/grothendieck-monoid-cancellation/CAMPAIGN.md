@@ -1,6 +1,6 @@
 # Campaign: cancellation for torsion(-free) Grothendieck monoids
 
-Status: approved
+Status: resolved (positively at `proved/agent`, audited 2026-11-21, Claim 16; field monoid equivalences published in `hexagon:2611.01059v1`, `PALOMAR-2026-11-26-000013`)
 
 ## Exact target
 

@@ -17,7 +17,7 @@ cut-and-deform descent; the unrestricted theorem remains open.
 Following the owner's class-specific resumption, the representation-finite
 biserial no-gap problem is **proved/agent** by the stronger brick-accessibility
 theorem: every nonsimple brick has a brick submodule or quotient of dimension
-one less, over every algebraically closed field (Claim 52). The
+one less, over every algebraically closed field (Claim 52; formalized in Lean 4 in `brick-accessibility-formalization`, public release `haruhisa-enomoto/brick-accessibility-special-biserial`). The
 [new proof](notes/2026-10-17-231924-biserial-brick-accessibility-via-gentle-endpoints.md)
 uses faithful gentle quotients (Claim 55), endpoint Hom/Ext identities and
 the local-cut criterion. An owner-requested
@@ -27,11 +27,10 @@ This audited finite-type theorem is retained as an input to the new extension.
 
 
 Brick-finiteness network proofs are owned by
-[brick-semibrick-bicompact](../brick-semibrick-bicompact/LEDGER.md); Asai and
+[brick-semibrick-bicompact](../brick-semibrick-bicompact/LEDGER.md) (resolution campaign paused by owner 2026-12-29); Asai and
 bicompact-heart proofs by [asai-bicompact](../asai-bicompact/LEDGER.md).
-Its [November 10 mandate](../brick-semibrick-bicompact/NETWORK-CAMPAIGN-2026-11-10.md)
-permits full-scope proofs or refutations of recorded network targets and
-implications. The fixed-algebra equivalence now covers E-finiteness, endolength
+The core E-finite equivalences are published in [`hexagon:2611.01059v1`](https://hexagonmath.org/2611.01059v1) (`e-finite-paper`) and Lean-verified as [`PALOMAR-2026-11-26-000013`](https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-26-000013&version=1) (`e-finite-characterizations-formalization`).
+The fixed-algebra equivalence now covers E-finiteness, endolength
 brick-discreteness, generic bricks/grains, finite semibricks, wide/τ-perpendicular
 subcategories, Property (H) / equal-class orthogonal bricks / numerical
 disjointness, dimension-vector Grothendieck-monoid identification (`DimMon` for
@@ -470,7 +469,7 @@ for **every Artin algebra**. The [categorical proof](../asai-bicompact/notes/202
 uses filtrations by images and HRS tilting in both directions.
 The [earlier proof over fields](../asai-bicompact/notes/2026-12-14-110529-asai-bicompactness-over-every-field.md)
 uses module Grassmannians and [Asai's numerical criterion](SOURCES.md#asai).
-Both are `proved/agent`, with no independent audit or owner check.
+The Artin-algebra proof (Theorems A–D) is formally verified in Lean 4 and audited in `asai-bicompact-formalization` (public release `f1676b5`, Palomar submission `ga1w29npc4wu` verifying; `proved/agent`, not owner-checked); the earlier field-specific geometric proof remains unaudited `proved/agent`.
 See [asai-bicompact:1](../asai-bicompact/CLAIMS.md#1-bicompactness-heart-length-and-canonical-thick-generation)
 and [uniform finite detection](../asai-bicompact/CLAIMS.md#4-uniform-finite-detection-over-the-starting-field).
 The earlier [all-tame case](../brick-semibrick-bicompact/notes/2026-09-09-032455-asai-for-all-tame-algebras.md)
@@ -509,7 +508,7 @@ this overview does not constitute an independent or owner proof check.
 
 ## Related results and open questions
 
-**Sentieri's infinite-rank question (open; union investigation active).** Is an
+**Sentieri's infinite-rank question (open).** Is an
 abelian length category WD and WCD if and only if it is locally
 brick-finite? Here WD means every torsion class has a wide generator,
 WCD is the torsion-free dual, and local brick-finiteness means only

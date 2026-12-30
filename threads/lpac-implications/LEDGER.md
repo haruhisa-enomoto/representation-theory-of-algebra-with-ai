@@ -49,7 +49,7 @@ Hirata’s notebook provides the starting arguments. It is available in the loca
 
 **All ground fields (proved/agent).** [brick-semibrick-bicompact:103](../brick-semibrick-bicompact/notes/2026-12-22-041845-maximum-semibricks-in-every-infinite-dimension-over-arbitrary-fields.md#orders-and-generation-inside-one-fiber) extends single generation and the descending ordinal class chain in Claims 32 and 34 to every brick-infinite finite-dimensional algebra over any field. Both statements already hold in one fiber below the relative lower cover of the torsion class obtained by adjoining one infinite brick. For τ-tilting finite algebras single generation holds in ZFC, including representation-infinite examples.
 
-Over an algebraically closed field [the same equivalence](notes/2026-11-21-152123-stable-families-and-single-generation-of-torsion-classes.md) holds whenever infinitely many nonisomorphic bricks have one dimension, including all τ-tilting infinite two-simple algebras. The second brick Brauer–Thrall conjecture would extend it to all τ-tilting infinite algebras.
+*(Historical Nov 21 intermediate step, now superseded by the general all-field resolution above:)* Over an algebraically closed field [the same equivalence](notes/2026-11-21-152123-stable-families-and-single-generation-of-torsion-classes.md) holds whenever infinitely many nonisomorphic bricks have one dimension, including all τ-tilting infinite two-simple algebras.
 
 [Ordered Hom vanishing](notes/2026-11-21-154402-single-generation-ordered-hom-vanishing-and-nodes.md) gives a direct reduction at nodes and the equivalence for every τ-tilting infinite algebra with radical square zero. Failure of single generation transfers from corners and τ-tilting reductions.
 

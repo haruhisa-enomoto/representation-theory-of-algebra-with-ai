@@ -1,12 +1,10 @@
 # Campaign strand: pure injective lattice distributivity
 
-Status: conjecture resolved (proved/agent); thread reopened as a
-theory-development program (2026-08-05)
+Status: conjecture resolved (proved/agent); theory-development follow-up dormant (idle since 2026-08-07)
 
 The owner authorized the full-resolution umbrella campaign to pivot among any
 conjectures and asked that substantial targets be separated into threads. The
-active campaign contract is
-[`terminal-ideas-campaign/CAMPAIGN.md`](../terminal-ideas-campaign/CAMPAIGN.md).
+parent campaign contract [`terminal-ideas-campaign/CAMPAIGN.md`](../terminal-ideas-campaign/CAMPAIGN.md) is completed.
 
 ## Theory-development program (2026-08-05)
 

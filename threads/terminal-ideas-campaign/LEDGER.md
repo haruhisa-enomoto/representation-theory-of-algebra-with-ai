@@ -4,7 +4,7 @@ Status: resolved (proved/agent)
 Active mode: completed full-resolution campaign
 Last updated: 2026-10-01T23:03:15+09:00 by /root (paper attribution only)
 Claim catalog: inline
-Active state: [ACTIVE.md](ACTIVE.md)
+Active state: none (completion handoff in [`ACTIVE.md`](ACTIVE.md))
 Campaign contract: [CAMPAIGN.md](CAMPAIGN.md)
 
 ## Paper attribution — 1 October 2026

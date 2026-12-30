@@ -1,11 +1,10 @@
 # Campaign: bounded-poset Coxeter converse
 
-Status: handed off
+Status: dormant (handed off; parent `terminal-ideas-campaign` completed)
 
 The owner clarified on 2026-08-05 that the full-resolution campaign is free
 to pivot among conjectures. This file preserves the exact mandate of this
-strand; the active campaign contract is
-[`terminal-ideas-campaign/CAMPAIGN.md`](../terminal-ideas-campaign/CAMPAIGN.md).
+strand; the parent campaign [`terminal-ideas-campaign/CAMPAIGN.md`](../terminal-ideas-campaign/CAMPAIGN.md) is completed.
 
 ## Exact target
 

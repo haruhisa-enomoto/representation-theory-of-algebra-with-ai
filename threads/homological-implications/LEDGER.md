@@ -23,8 +23,7 @@ counterparts. On 2026-10-07 the thread was split
 ## Gorenstein symmetry
 
 GSC fails for ordinary finite-dimensional algebras over every field by
-[gorenstein-symmetry-counterexample:255](../gorenstein-symmetry-counterexample/CLAIMS.md#255-gorenstein-symmetry-fails-over-every-field). This is a theoretical existence proof at `proved/agent` level
-without independent audit or owner check.
+[gorenstein-symmetry-counterexample:255](../gorenstein-symmetry-counterexample/CLAIMS.md#255-gorenstein-symmetry-fails-over-every-field) (`proved/literature`, published as [`hexagon:2612.01488v1`](https://hexagonmath.org/2612.01488v1) Theorem A alongside Tang v2 [`hexagon:2612.01633v2`](https://hexagonmath.org/2612.01633v2); Lean 4 formalization of Theorem A registered as [`PALOMAR-2026-12-23-000024`](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-23-000024&version=1); the uniform-ℤ-algebra refinement remains `proved/agent`). Corollary B of `hexagon:2612.01488v1` also refutes little finitistic dimension (`FDC`) over every field at `proved/literature` level.
 
 ## Extension and the two no-loop assertions
 
@@ -53,16 +52,17 @@ square-zero-extension proof passes an agent audit; it retains a separate
 The square-zero tau-tilting and other agent-derived transfers retain their
 prior evidence grades.
 
-## ARC and Tachikawa over every field
+## ARC, Tachikawa, Boundedness, and Resolving PIC — December 2026 updates
 
 The [integral augmentation](../auslander-reiten-counterexample/CLAIMS.md#1-an-integral-scalar-arc-witness-over-every-field)
-gives ARC and symmetric TC2 counterexamples over every field, including 𝔽₂
-(`proved/agent`, without independent audit or owner check). The external
+gives ARC and symmetric TC2 counterexamples over every nontrivial commutative ring and every field, including 𝔽₂ (published as [`hexagon:2612.03817v1`](https://hexagonmath.org/2612.03817v1), alongside topological char-0 [`hexagon:2612.03868v1`](https://hexagonmath.org/2612.03868v1); Theorems A and C formally verified in Lean 4 and registered as [`PALOMAR-2026-12-24-000158`](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-24-000158&version=1), including `Γ_k` refuting TC1, NC, GNC, AGC, YamDom, and GBC over every field). The external
 audit above has its own field scope. The universal equivalences in
 [claim 27](CLAIMS.md#27-self-injective-transport-and-universal-nakayama-equivalences)
 and [claim 90](CLAIMS.md#90-marczinziks-three-fold-witness-proves-universal-tc1-implies-arc)
 precede the refutation and give TC1 counterexamples over the same fields.
 The constructions may change the algebra.
+
+Finite-pd Boundedness is also refuted over every field by [boundedness-counterexample:84](../boundedness-counterexample/CLAIMS.md#84-finite-pd-boundedness-fails-over-every-field) (`proved/agent`), with an infinite self-orthogonal subcategory in finite global dimension in characteristic zero ([boundedness-counterexample:106](../boundedness-counterexample/CLAIMS.md#106-an-infinite-self-orthogonal-subcategory-at-finite-global-dimension)) and exact excess `d` over `ℂ` (`boundedness-counterexample:113`, `proved/literature`). In contrast to unrestricted PIC (refuted over every field), contravariantly finite resolving PIC (`|P| = |I|`) is proved for split pairs and over every algebraically closed field in every characteristic ([resolving-pic:148, 154](../resolving-pic/CLAIMS.md), `proved/agent`, independently audited; Lean 4 formalization submitted to Palomar as `hun1emyo1gtm`).
 
 ## Owner direction
 

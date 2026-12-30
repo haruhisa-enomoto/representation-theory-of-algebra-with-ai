@@ -1,6 +1,6 @@
 # Campaign: syzygy-dynamics counterexamples
 
-Status: approved
+Status: dormant / legacy (return condition reached 2026-09-01 after direct Xi-transfer screens were exhausted; first allocation Extension subsequently refuted)
 Date: 2026-09-01T13:40:48+09:00
 Approved: 2026-09-01T13:40:48+09:00
 Scope revised: 2026-09-01T19:17:32+09:00

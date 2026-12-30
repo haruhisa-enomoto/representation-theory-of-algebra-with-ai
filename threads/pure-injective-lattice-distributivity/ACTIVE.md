@@ -1,5 +1,6 @@
-# Active state: pure injective lattice distributivity
+# Active state: pure injective lattice distributivity (dormant handoff)
 
+Status: dormant (idle since 2026-08-07; original conjecture resolved; see [`LEDGER.md`](LEDGER.md)).
 Last updated: 2026-08-06T21:29:07+09:00 by codex
 
 ## Resolved base theorem

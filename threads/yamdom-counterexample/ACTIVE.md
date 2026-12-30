@@ -1,12 +1,13 @@
 Date: 2026-10-07T08:56:15+09:00
 Agent: /root
 
-# Active Yamagata counterexample campaign
+# Active Yamagata counterexample campaign (archived)
+
+Status: archived — target `YamDom_k` refuted over every field (`hexagon:2612.03817v1`, `PALOMAR-2026-12-24-000158`); retained as historical handoff.
 
 ## Target and standing answer
 
-The owner resumed the full refutation campaign on September 25. An
-unbudgeted goal is active. Find one field and a fixed number of simple
+The owner resumed the full refutation campaign on September 25 (now resolved; no goal is active). Find one field and a fixed number of simple
 modules with provably unbounded dominant dimension; see `CAMPAIGN.md`.
 The former two-simple-core record hunt does not restrict the mandate.
 The stated Yamagata target is now refuted by the [audited external infinite-dominant-dimension witness](../openai-homological-counterexample-audit/notes/2026-10-07-085615-consequences-and-repository-impact.md). The construction routes below are retained as the prior campaign handoff. The current reliable bounds include d_k(2)>=4

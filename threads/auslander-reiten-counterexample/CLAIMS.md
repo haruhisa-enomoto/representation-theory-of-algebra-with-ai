@@ -42,11 +42,11 @@ A line means a one-dimensional component at an idempotent. A finite contraction 
 
 ### 1. An integral scalar ARC witness over every field
 
-Status: proved/agent
+Status: proved/literature + Lean-verified (`PALOMAR-2026-12-24-000158`) for the integral ARC and symmetric Tachikawa assertions (`hexagon:2612.03817v1` Theorems A & C); `proved/agent` for the final nonnegative-grading nonexistence assertion
 
 Statement: One finite free augmented ℤ-algebra Δ has, over every nonzero commutative ring T, an augmentation line M with infinite projective dimension, RHom(M,Δ_T)=0 and RHom(M,M)≃T over Δ_T. The same line inflated to the symmetric trivial extension has infinite projective dimension and RHom(M,M)≃T. Over fields these are one-dimensional simple ARC witnesses of Types II and I respectively, with M injective over Δ_T. No field fibre of Δ has a nonnegative grading with degree-zero part of finite global dimension.
 
-Evidence: [Two polynomial rings, the integral construction, grading and symmetric transfer](notes/2026-12-12-101932-two-polynomial-extension-rings-give-a-type-ii-witness-over-every-field.md). [The integral polynomial input](notes/2026-12-08-105133-mixed-complexes-inside-an-ordinary-algebra-and-the-path-fibration-of-the-sphere.md).
+Evidence: [`hexagon:2612.03817v1`](https://hexagonmath.org/2612.03817v1) (Theorems A & C); `integral-arc-formalization` (`PALOMAR-2026-12-24-000158`); [Two polynomial rings, the integral construction, grading and symmetric transfer](notes/2026-12-12-101932-two-polynomial-extension-rings-give-a-type-ii-witness-over-every-field.md); [The integral polynomial input](notes/2026-12-08-105133-mixed-complexes-inside-an-ordinary-algebra-and-the-path-fibration-of-the-sphere.md).
 
 Dependencies: 16.
 

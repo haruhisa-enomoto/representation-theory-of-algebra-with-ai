@@ -1,8 +1,8 @@
 # Thread: Self-contained multiplicative bases away from two
 
-Status: resolved (`proved/agent`; superseded by conceptual-proof paper [`hexagon:2610.00505v1`](https://hexagonmath.org/2610.00505v1))
-Active mode: none
-Last updated: 2026-09-07T11:33:03+09:00 by Codex
+Status: resolved / legacy (`proved/agent`; older manuscript `paper/multiplicative-bases-away-from-two/` and its parked formalization superseded by [`multiplicative-basis-conceptual-proof`](../multiplicative-basis-conceptual-proof/LEDGER.md), published as [`hexagon:2610.00505v1`](https://hexagonmath.org/2610.00505v1) and Lean-formalized as `PALOMAR-2026-10-23-000004`; Sep 5–7 manuscript-integration, formal-check, and `REP-INF-REDUCTION-CAMPAIGN.md` items below are retired historical state)
+Active mode: none (legacy)
+Last updated: 2026-12-30 (supersession sync; last research work 2026-09-07)
 Completed multiplicative-basis mandate: [CAMPAIGN.md](CAMPAIGN.md)
 Completed mesh--ray mandate: [MESH-RAY-CAMPAIGN.md](MESH-RAY-CAMPAIGN.md)
 Roadmap: [ROADMAP.md](ROADMAP.md)

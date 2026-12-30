@@ -1,8 +1,8 @@
 # Thread: review of arXiv:2607.28011
 
-Status: complete (v1 audit resolved negatively 2026-08-08)
-Active mode: none (campaign resolved; awaiting owner disposition)
-Last updated: 2026-10-01T23:03:15+09:00 by /root (paper attribution only)
+Status: complete (v1 audit resolved negatively 2026-08-08; arXiv:2607.28011v2 withdrawn; GSC subsequently refuted over every field, Dec 2026)
+Active mode: none
+Last updated: 2026-12-30 (post-refutation sync)
 Claim catalog: inline
 Active state: none
 Campaign contract: [`CAMPAIGN.md`](CAMPAIGN.md)
@@ -38,7 +38,7 @@ The author formally withdrew the article in arXiv:2607.28011v2 on
 [public withdrawal record](https://arxiv.org/abs/2607.28011v2) was checked
 on 2026-09-08; the [classical-conjecture status note](../homological-implications/notes/2026-09-08-164107-classical-homological-conjectures-status-and-focus.md)
 records this publication-status correction. The mathematical audit below
-continues to concern v1. GSC remains open.
+continues to concern v1. *(Note: GSC itself has since been refuted over every field in [`hexagon:2612.01488v1`](https://hexagonmath.org/2612.01488v1) / `PALOMAR-2026-12-23-000024`; see [`gorenstein-symmetry-counterexample`](../gorenstein-symmetry-counterexample/LEDGER.md).)*
 
 The v1 proof is invalid. Its Corollary 2.5 claims that a simple module in
 `^perp(X^perp)` must be a direct summand of one member of `X`. The claim is
@@ -62,8 +62,9 @@ therefore do not follow. Full proof and locators:
 
 The final Beligiannis closure premise is valid in substance via Proposition
 3.8(i), despite v1 citing part (iii). It does not repair the false
-filtration argument. GSC remains open; this audit refutes the claimed proof,
-not the conjecture.
+filtration argument. (This audit refuted only v1's claimed proof; GSC itself
+was subsequently refuted over every field in December 2026 via
+`hexagon:2612.01488v1` / `PALOMAR-2026-12-23-000024`.)
 
 The most natural attempted repair also stops at a known open boundary.  A
 uniform finite bound on the Gorenstein-injective dimensions of all
@@ -86,5 +87,4 @@ follows in v1 from the one-sided regular-module hypothesis.  See
 
 ## Current opportunities
 
-No in-scope audit step remains for v1, and v2 is a withdrawal notice. Any
-future replacement proof must bypass the false Corollary 2.5 argument.
+None (v2 is a withdrawal notice, and GSC has since been refuted over every field in `hexagon:2612.01488v1` / `PALOMAR-2026-12-23-000024`).

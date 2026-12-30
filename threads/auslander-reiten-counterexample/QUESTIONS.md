@@ -1,6 +1,6 @@
 # Conceptual questions about ARC
 
-The [status index](STATUS.md) gives the answers and proof links. This is the ordinary question catalog initiated by Antigravity on December 9, 2026. The [ledger](LEDGER.md) records the pause.
+The [status index](STATUS.md) gives the answers and proof links. This is the ordinary question catalog initiated by Antigravity on December 9, 2026. The [ledger](LEDGER.md) records the December 26 resumption of conceptual char-0 / infinite-order-unit investigations.
 
 ## What counts as an answer
 

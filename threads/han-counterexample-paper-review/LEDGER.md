@@ -82,9 +82,9 @@ Full proof audit, dependent-source locators, and conjecture relations:
 
 ## Current opportunities
 
-- Maintain the v1 source audit and feed verified structural consequences into
-  the active
-  [`phantom-counterexample`](../phantom-counterexample/LEDGER.md) campaign.
+- Maintain the v1 source audit as a verified structural reference (formerly
+  supplying KLS input to the now-dormant
+  [`phantom-counterexample`](../phantom-counterexample/LEDGER.md) campaign).
   The explicit tau-Han/plus-global-dimension calculation is parked by owner
   direction.
 - Check any revision of arXiv:2608.00177 against the v1 enhancement and

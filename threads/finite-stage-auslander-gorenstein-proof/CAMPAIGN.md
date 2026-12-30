@@ -1,5 +1,7 @@
 # Auslander--Gorenstein proof campaign
 
+Status: resolved (target refuted over every field by `hexagon:2612.03817v1` / `PALOMAR-2026-12-24-000158`).
+
 Owner authorization: 2026-09-25, selecting the positive Auslander--Gorenstein
 target and asking to reuse or create a thread, set a goal, and attack.
 Owner clarification: later on 2026-09-25, any convenient field or field

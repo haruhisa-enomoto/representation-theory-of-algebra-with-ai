@@ -138,8 +138,8 @@ first nonzero Ext image has zero complement by a short consequence of
 Huang--Qin's exact sequence, strong grade, the existing triangle identity
 and finite length. This is a standard-consequence argument, not a new
 catalog claim. No substantive unresolved question survived the bounded
-comparison. The owning theory-development program remains active;
-no manuscript or further search is started.
+comparison. This thread is now dormant (`paper/higher-double-ext/main.tex`
+retains the manuscript; no further search is active).
 
 ## Current opportunities
 

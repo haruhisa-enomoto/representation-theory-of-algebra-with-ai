@@ -19,7 +19,7 @@ A-modules M with dim_k M = κ, End_A(M)/J(End_A(M)) ≅ k, and
 J(End_A(M))^n_A = 0. These modules are indecomposable; when κ>=|k|,
 2^κ is the largest possible number of isomorphism classes in dimension κ.
 The same assertion holds for right modules. This proves
-FDA23-002 at the algebraically closed field scope.
+FDA23-002 at the algebraically closed field scope (published as [`arXiv:2611.06325v1`](https://arxiv.org/abs/2611.06325v1) / [`hexagon:2610.00179v2`](https://hexagonmath.org/2610.00179v2) and Lean-formalized as [`PALOMAR-2026-11-06-000009`](https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-06-000009&version=1); for arbitrary fields see Claim 15 / `hexagon:2612.04906v1`).
 
 Evidence:
 

@@ -1,6 +1,6 @@
 # Campaign: phantom-based counterexamples
 
-Status: approved
+Status: dormant (last work 2026-10-07; Boundedness, Extension, Yamagata, Periodicity, and split-basic Keller targets subsequently resolved in other threads)
 
 ## Exact target
 

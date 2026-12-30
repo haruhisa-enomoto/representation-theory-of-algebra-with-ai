@@ -684,7 +684,7 @@ even for commutative local finite-dimensional self-injective algebras. The
 Jorgensen--Sega example recorded by Diveris has `fed(A)=0` while failing AC;
 hence it satisfies finite-FED, GARC, ARC, FDC, and GSC but fails AC and UAC.
 Thus none of those fixed properties implies AC or UAC. This refuted
-“Auslander conjecture” is not the still-open Auslander--Reiten conjecture.
+“Auslander conjecture” is distinct from the Auslander--Reiten conjecture (which was subsequently refuted over every nonzero commutative ring in `hexagon:2612.03817v1` / `PALOMAR-2026-12-24-000158`).
 
 Evidence:
 - [Source and proof record](notes/2026-07-21-040114-expanded-map-and-source-audit.md)
@@ -1090,7 +1090,7 @@ SWC_L(A)=RankWT_R(A^op)=>SFC_L(A)=>SτC_L(A).
 For self-injective A, SFC_L(A)<=>TC2_L(A).
 SτC is proved for local, syzygy-finite Gorenstein, representation-finite
 and minimal representation-infinite Artin algebras; its universal form is
-open. The source's delooping criterion uses End_A(T)^op and is
+refuted over every field (via Claim 74 applied to the SNC witnesses in `openai-homological-counterexample-audit` and `auslander-reiten-counterexample:1`; see `self-orthogonal-tau-tilting`). The source's delooping criterion uses End_A(T)^op and is
 module-specific, not fixed DLC(A)=>SτC(A).
 
 Evidence:

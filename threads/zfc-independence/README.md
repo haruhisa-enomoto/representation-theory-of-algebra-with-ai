@@ -98,4 +98,10 @@ attacks. A useful role for logic is to clarify precisely what would count
 as a counterexample and which methods could establish unprovability.
 
 The [thread ledger](LEDGER.md) links the technical arguments and source
-checks. No conjecture has been settled or shown independent here.
+checks. **Update (December 2026):** three of the four conjectures above —
+Auslander–Reiten (`hexagon:2612.03817v1`, `PALOMAR-2026-12-24-000158`),
+Gorenstein symmetry (`hexagon:2612.01488v1`, `PALOMAR-2026-12-23-000024`),
+and little finitistic dimension (`hexagon:2612.01488v1` Cor. B) — have since
+been refuted in ZFC over every field (hence are false in ZFC, not
+independent). Among the four, only the Cartan determinant conjecture remains
+open.

@@ -70,11 +70,11 @@ Evidence:
 
 Dependencies: bh-campaign:8
 
-### 7. ORT: hereditary Dynkin profile = Poincare polynomial of the Weyl group (bijection Cw <-> w, |ind Cw| = l(w))
+### 7. ORT: hereditary Dynkin profile = Poincare polynomial of the Weyl group (bijection Cw <-> w, |ind Cw| = N - l(w))
 
-Status: unverified (literature source cited; exact source audit pending)
+Status: proved/literature (exact source audit in `result-audit/notes/2026-07-11-1415-q4-hereditary-schubert-audit.md` and `op-conjecture-paper`)
 
-Statement: ORT: hereditary Dynkin profile = Poincare polynomial of the Weyl group (bijection C_w <-> w, \|ind C_w\| = l(w)), orientation-independent, palindromic + unimodal (classical), so U and BH (with equality) hold there. S there is NOT literature - only computationally verified (rows 4-5)
+Statement: ORT: hereditary Dynkin profile = Poincare polynomial of the Weyl group (bijection C_w <-> w, \|ind C_w\| = N - l(w), which still yields the palindromic Poincare polynomial P_W(q)), orientation-independent, palindromic + unimodal (classical), so U and BH (with equality) hold there. S there is NOT literature - only computationally verified (rows 4-5)
 
 Evidence:
 - references/items/papers/oppermann-reiten-thomas-quotient-closed-subcategories-of-quiver-representations/source/

@@ -132,7 +132,7 @@ so SPC is not a target; Claim 36 remains a valid constructional
 obstruction. Klász--Kleinau--Marczinzik--Marquardt, arXiv:2608.03856v1,
 prove the right AR-map characterization of Auslander--Gorenstein algebras,
 closing that route. The Krah--Kalck object already answers Liu--Zhou's
-Rank Question (Claim 10).
+Rank Question (Claim 10). Furthermore, **Boundedness** (unrestricted over every field via `hexagon:2612.03817v1` / `PALOMAR-2026-12-24-000158`, and finite-pd over every field via `boundedness-counterexample:84`), **Extension** (char 0 `extension-conjecture-proof:100` and `𝔽₂` `fd-atlas-problem-resolution:86`), **Yamagata** (all fields via `PALOMAR-2026-12-24-000158` and finite-domdim `homological-implications:94`), **Periodicity** (`arXiv:2609.09732v1`), **GSC/FDC/ARC/TC1/TC2/WTC/PIC/SτC**, and **split-basic Keller singular-Hochschild** (`keller-singular-hochschild-proof:6`, Xi–Zhang `arXiv:2609.35363v1`) are all resolved in their owning threads.
 
 The input Han counterexample is owned by
 [`han-counterexample-paper-review`](../han-counterexample-paper-review/LEDGER.md).
@@ -149,30 +149,13 @@ to current entries.
 
 ## Current opportunities
 
+*(Note: Boundedness, Extension, Yamagata, Periodicity, and split-basic Keller singular-Hochschild have all since been resolved in other threads; only the isolated constructional questions below remain open if this dormant thread is ever resumed.)*
+
 - Specific dg realization: realize Claim 57's dg model `du=t^n`, `dv=0` at an ordinary
   simple of a finite-dimensional algebra, keeping the negative cells. This
   differs from the Pagoda model's `dv=[t,u]`.
-- Boundedness by regrading: design with negative odd weight-zero self-Homs
-  from the outset (Claim 56).
 - Liu--Shen model: seek a nonzero presilting object through mixed shifts or
-  iterated cones of the projected simples. A new Extension candidate there
-  must avoid the relation-count gate and the four-parameter family of
-  Claim 53.
-- Target selection without a KLS-materiality filter: rank sourced named
-  conjectures by finite failure certificate, weakest open hypotheses,
-  separation from known counterexamples, construction freedom, and
-  feasibility of proof or exact QPA verification. Prefer a small
-  certifiable algebra.
-- Use the whole finite-dimensional-algebra toolkit: one-point extensions,
-  matrix and trivial extensions, skew and orbit constructions, endomorphism
-  rings, idempotent gluing, deformations, and exact quiver search. KLS
-  folding and invisible components are optional.
-- Earlier Extension constructions outside the drift-corner architecture: Claim 20 needs an
-  attachment that couples an early relation block; Claim 21 is a finite-`H^0`
-  starting point that central slicing cannot finish. The drift-corner
-  architecture is conjecturally dead (conservation statement in the
-  [routing note](notes/2026-08-05-134014-three-vertex-routing-and-sink-absorption.md));
-  either prove that or leave it.
+  iterated cones of the projected simples (Claim 53).
 - Numerical GARC and Auslander's Condition stay live outside Claim 28.
   Audit any candidate against Liu--Schulz, Double Nakayama, and tensor or
   moving-support variants (Claim 30).

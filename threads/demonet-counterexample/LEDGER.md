@@ -1,6 +1,6 @@
 # Demonet counterexample constructions
 
-Status: active directed investigation; no counterexample known here.
+Status: dormant (last work 2026-12-07; parent campaign `brick-semibrick-bicompact` paused by owner 2026-12-29; no counterexample known here).
 [Claims](CLAIMS.md) · Coordination · [Parent implication network](../brick-semibrick-bicompact/LEDGER.md)
 
 ## Scope and owner direction

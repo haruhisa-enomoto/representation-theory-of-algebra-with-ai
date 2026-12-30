@@ -1,8 +1,8 @@
 # Thread: counterexample to the Auslander--Reiten-map characterization
 
-Status: parked
-Active mode: none (target resolved by literature; awaiting owner disposition)
-Last updated: 2026-10-01T23:03:15+09:00 by /root (paper attribution only)
+Status: resolved / closed (target ruled out over every field by audited `arXiv:2608.03856v1`; historically parked by owner 2026-07-21)
+Active mode: none (target resolved negatively by literature)
+Last updated: 2026-12-30 (status sync)
 Claim catalog: inline
 Active state: none
 

@@ -1,14 +1,16 @@
 # Thread: Proj=Inj conjecture
 
-Status: parked
-Active mode: none; full-resolution campaign paused by owner
-Last updated: 2026-10-07T08:56:15+09:00 by /root (OpenAI counterexample audit)
+Status: parked / legacy (universal `PIC_all` refuted over every field by `hexagon:2612.03817v1` / `PALOMAR-2026-12-24-000158`; good-Wakamatsu / resolving PIC branch owned by `resolving-pic`)
+Active mode: none; superseded by all-field refutation and `resolving-pic`
+Last updated: 2026-12-30 (all-field refutation & resolving-pic sync)
 Claim catalog: CLAIMS.md
 Question-list overview (ENO-002 and ENO-005): [Enomoto questions](../enomoto-questions/LEDGER.md)
 
-## Audited external resolution — 7 October 2026
+## All-field & audited external resolutions
 
-Proj=Inj is refuted by the projective-injective Wakamatsu module W over Γ, with |W|<|Γ|, and by the exact category G^perp over the symmetric example; see the [audit and field scope](../openai-homological-counterexample-audit/notes/2026-10-07-085615-consequences-and-repository-impact.md). For right modules take Γ^op. The campaign remains parked.
+**Unrestricted `PIC_all` is refuted over every field** (including all finite fields): by [`hexagon:2612.03817v1`](https://hexagonmath.org/2612.03817v1) Theorem C / [`PALOMAR-2026-12-24-000158`](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-24-000158&version=1) (`auslander-reiten-counterexample:1`), over every field `k` the symmetric trivial extension `S_k` has a nonprojective 1-dimensional self-orthogonal module `M_k`, so `basic(S_k^op ⊕ M_k)` is a Wakamatsu tilting right module with `|basic(S_k^op ⊕ M_k)| > |S_k^op|` (dualizing via `proj-inj:1` gives negative defect; `(S_k^op ⊕ M_k)^⊥` refutes exact-category `PIC`; `Γ_k^op` has undersized projective-injective Wakamatsu module `W`). Earlier witness over `k = F₂(q,H₁,H₂)` in the [Oct 7 audit](../openai-homological-counterexample-audit/notes/2026-10-07-085615-consequences-and-repository-impact.md).
+
+**Positive resolution of the good-Wakamatsu / resolving branch:** Over every **algebraically closed field** and for every **split pair** in every characteristic, good Wakamatsu tilting modules (equivalently contravariantly finite resolving subcategories) satisfy `|T| = |A|` ([`resolving-pic:148, 154`](../resolving-pic/CLAIMS.md), `proved/agent`, independently audited; Lean 4 formalization submitted to Palomar as `hun1emyo1gtm` in `resolving-pic-formalization`). Only general nonsplit / Artin-algebra good-Wakamatsu PIC remains open, owned by [`resolving-pic`](../resolving-pic/LEDGER.md).
 
 ## Owner direction
 
@@ -163,13 +165,9 @@ Exact statements and evidence are in [`CLAIMS.md`](CLAIMS.md):
   basic connected self-injective radical-cube-zero algebra is projective, so
   boundedness and PIC hold (`proved/literature`).
 
-## Parked handoff
+## Parked handoff (historical 2026-07-21 snapshot — superseded)
 
-No universal proof or certified counterexample is established. The central
-remaining barriers are the second Tachikawa conjecture on the self-injective
-slice, the stable-equivalence Auslander--Reiten simple-count conjecture on the
-good-Wakamatsu stable-category route, and the absence of automatic goodness or
-finite higher-kernel structure for arbitrary Wakamatsu modules.
+*(Historical note: prior to the Oct–Dec 2026 resolutions above, no universal proof or counterexample was established. `PIC_all` and self-injective `TC2` are now refuted over every field, while the good-Wakamatsu / resolving branch is proved for split pairs and over every algebraically closed field in [`resolving-pic`](../resolving-pic/LEDGER.md). The durable candidate filter below applies only to the remaining nonsplit/Artin good-Wakamatsu problem.)*
 
 The durable candidate filter at parking is:
 

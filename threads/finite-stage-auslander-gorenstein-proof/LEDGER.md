@@ -1,15 +1,15 @@
 # Thread: proof of the Auslander--Gorenstein conjecture
 
-Status: resolved (F₂ universal target refuted by finite-field ARC 2026-12-08)
+Status: resolved (target refuted over every field by `hexagon:2612.03817v1` / `PALOMAR-2026-12-24-000158`)
 Active mode: none
-Last updated: 2026-12-08T07:10:20+09:00 by OpenAI Codex
+Last updated: 2026-12-30 (all-field refutation sync)
 Claim catalog: [CLAIMS.md](CLAIMS.md)
 Active state: none
 Campaign mandate: [CAMPAIGN.md](CAMPAIGN.md)
 
-## Finite-field consequence — 8 December 2026
+## All-field consequence — December 2026
 
-The ARC thread gives a [one-dimensional simple counterexample over every finite field](../auslander-reiten-counterexample/notes/2026-12-08-071020-a-one-dimensional-auslander-reiten-counterexample-over-every-finite-field.md) (auslander-reiten-counterexample:1, proved/agent; the field construction has an [independent agent audit](../auslander-reiten-counterexample/notes/2026-12-08-093449-independent-proof-of-the-finite-window-step-for-the-arc-counterexample.md)). The fixed-base implication gives a non-self-injective F₂-algebra of infinite dominant dimension. Its minimal injective coresolution has only projective terms, hence satisfies the Auslander condition. A finite such coresolution splits from its last term backwards, so this regular module has infinite injective dimension.
+[`hexagon:2612.03817v1`](https://hexagonmath.org/2612.03817v1) Theorem C and its Lean 4 formalization [`PALOMAR-2026-12-24-000158`](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-24-000158&version=1) (`IntegralARC.Challenge.symmetricTachikawaRefutation`) construct over **every field `k` (including every finite field)** a non-self-injective finite-dimensional `k`-algebra `Γ_k` of infinite dominant dimension. Its minimal injective coresolution has only projective terms (`pd I^i = 0 ≤ i`), hence satisfies the Auslander condition, while a finite such coresolution would split from its last term backwards, so `id(Γ_k) = ∞`. This refutes the universal Auslander–Gorenstein target over every field (earlier Dec 8 `proved/agent` `F₂` witness in [`auslander-reiten-counterexample:1`](../auslander-reiten-counterexample/CLAIMS.md) and Oct 7 `F₂(q,H₁,H₂)` witness below).
 
 ## Audited external resolution — 7 October 2026
 

@@ -12,11 +12,13 @@ The owner parked this thread because its standardness-only mandate was
 misaligned with the intended goal and its accumulated speculative claims risk
 contaminating a fresh development. No further research is authorized here.
 
-The replacement target belongs to the dormant
-[`normalization-form-theory`](../normalization-form-theory/LEDGER.md) thread.
-Its [campaign contract](../normalization-form-theory/CAMPAIGN.md) is prepared,
-but the owner has explicitly directed that neither the surrounding
-theory-development program nor the campaign start yet.
+The replacement work subsequently ran through
+[`normalization-form-theory`](../normalization-form-theory/LEDGER.md) and
+[`normalization-form-refactor`](../normalization-form-refactor/LEDGER.md), and
+was resolved, published, and Lean-formalized in
+[`multiplicative-basis-conceptual-proof`](../multiplicative-basis-conceptual-proof/LEDGER.md)
+([`hexagon:2610.00505v1`](https://hexagonmath.org/2610.00505v1), `PALOMAR-2026-10-23-000004`).
+This historical thread remains parked.
 
 ## Historical scope
 

@@ -54,7 +54,7 @@ from this session because another agent is attacking it.
 29-dimensional algebra over `Q` that is right weakly Gorenstein
 and is not left weakly Gorenstein. The campaign's mathematical target
 has been achieved; the proof has not been independently audited or
-owner-checked. The durable thread remains active under its owner direction.
+owner-checked. The campaign is resolved (`Active mode: none`).
 
 The algebra is the one-point coextension of the fourteen-dimensional
 Jorgensen--Sega Frobenius algebra by their fourteen-dimensional module

@@ -1,6 +1,6 @@
 # Thread: tau-Hochschild Happel and Han conjectures
 
-Status: open
+Status: dormant (inactive after owner pivot; universal `tauHC`/`tauHan` remain open)
 Active mode: none; inactive after the owner's union-campaign pivot
 Last updated: 2026-11-30T21:40:34+09:00 by Codex (Extension Conjecture audit)
 Claim catalog: CLAIMS.md

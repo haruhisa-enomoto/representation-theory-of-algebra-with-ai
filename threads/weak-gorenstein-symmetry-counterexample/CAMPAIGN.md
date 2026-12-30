@@ -1,6 +1,6 @@
 # Campaign: weak Gorenstein symmetry counterexample
 
-Status: approved; renewed by owner on 2026-09-25
+Status: resolved (2026-09-25, `proved/agent`; renewed by owner on 2026-09-25)
 
 ## September 25 mandate
 

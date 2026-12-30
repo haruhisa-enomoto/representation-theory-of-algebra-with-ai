@@ -1,7 +1,7 @@
 # Maximal self-orthogonal completion of the interval module
 
 Date: 2026-12-03
-Status: active
+Status: dormant / inactive (sub-question left open when the parent thread resolved; no active run)
 
 Owner direction (2026-12-03, concerning the fixed characteristic-zero 424-level pair): “Settle whether M can be a summand of a finite maximal self-orthogonal or not”.
 

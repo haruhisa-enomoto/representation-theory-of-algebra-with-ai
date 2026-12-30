@@ -1,8 +1,8 @@
 # Thread: Formalization-ready normalization and form theory
 
-Status: completed full-resolution pre-formalization simplification campaign
-Active mode: none; campaign target resolved at `proved/agent`
-Last updated: 2026-08-26T16:11:47+09:00 by codex
+Status: resolved / legacy (`proved/agent`, independently audited; superseded for publication and formalization by [`hexagon:2610.00505v1`](https://hexagonmath.org/2610.00505v1) and `PALOMAR-2026-10-23-000004`)
+Active mode: none (legacy)
+Last updated: 2026-12-30 (supersession sync; last research work 2026-08-26)
 Claim catalog: [CLAIMS.md](CLAIMS.md)
 Campaign mandate: [CAMPAIGN.md](CAMPAIGN.md)
 
@@ -162,5 +162,4 @@ The independent regression audit passed at commit `11b896a0`; see
 [Independent regression audit of the AR-grade repair](notes/2026-08-26-161147-independent-regression-audit-ar-grade-repair.md).
 The full target of `CAMPAIGN.md` is therefore resolved at `proved/agent`.
 
-The next possible phases are later Lean formalization and paper writing.
-Neither phase is active or authorized by this completed campaign.
+Publication and Lean formalization were subsequently completed along the newer deformation route in [`multiplicative-basis-conceptual-proof`](../multiplicative-basis-conceptual-proof/LEDGER.md) (`hexagon:2610.00505v1`) and `multiplicative-basis-conceptual-formalization` (`PALOMAR-2026-10-23-000004`).

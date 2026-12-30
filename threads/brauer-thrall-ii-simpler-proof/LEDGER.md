@@ -1,7 +1,7 @@
 # Thread: a simpler proof of Brauer--Thrall II
 
-Status: active
-Active mode: directed investigation
+Status: resolved (Artin BTII proved/agent without BGRS in Claim 12 & Claim 19; arbitrary-field case proved/literature via `hexagon:2612.04906v1` in Claim 17)
+Active mode: none (target achieved; optional simplification/audit open)
 Last updated: 2026-12-23T14:32:31+09:00 by Codex
 Claim catalog: [CLAIMS.md](CLAIMS.md)
 Active state: none
@@ -97,21 +97,18 @@ For the stronger assertions about representatives defined over constants on the 
   fixed-endolength starting step.
 - The [idempotent deletion step](notes/2026-12-16-012548-deletion-and-the-first-family.md) cited by Tang lacks a reverse implication in the published proof. [Discrete subspace problems are finite](notes/2026-12-16-030842-discrete-subspace-problems-are-finite.md) now proves exactly the algebraically closed input of Tang's endolength paper without that transfer. It uses the [small rectangles and pair bounds](notes/2026-12-16-030717-local-rows-and-pair-bounds.md), a minimal-row count giving separation, and a root argument. Status proved/agent. The unrestricted ditalgebra statement remains disputed.
 - The separate tree approach starting with [two rows](notes/2026-12-16-014644-the-subspace-problem-with-at-most-two-rows.md) includes [trees of triangles](notes/2026-12-16-024841-trees-of-triangles.md) and [forests of positions](notes/2026-12-16-025423-cycles-of-objects-and-forests-of-positions.md). It is no longer necessary to settle the remaining cycle cases by that method.
-- The current multiplicative-basis manuscript is restricted to
+- The published multiplicative-basis paper ([`hexagon:2610.00505v1`](https://hexagonmath.org/2610.00505v1), `PALOMAR-2026-10-23-000004`) is restricted to
   representation-finite algebras.  An actual BTII proof would require
   representation-infinite mild-algebra structure not presently contained in
-  that manuscript.
+  that paper.
 
 The detailed source-backed summary is
 [`notes/2026-09-02-210603-classical-btii-proof-strategy.md`](notes/2026-09-02-210603-classical-btii-proof-strategy.md).
 
-[Claim 19](notes/2026-12-23-143231-an-explicit-uniform-bound-in-finite-type-over-an-artinian-base.md) gives explicit primitive recursive bounds for the finite-type test over arbitrary commutative Artinian bases. Descent uses a power of the categorical radical. [One endomorphism of a bounded presentation](notes/2026-12-23-143231-detecting-infinite-type-by-one-bounded-presentation.md) witnesses infinite type. [AUS-015](../auslander-questions/status/AUS-015.md) applies this to triangular matrix algebras.
+[Claim 19](CLAIMS.md#19-explicit-uniform-bounds-and-a-radical-test-over-every-artin-base) gives explicit primitive recursive bounds for the finite-type test over arbitrary commutative Artinian bases. Descent uses a power of the categorical radical. [One endomorphism of a bounded presentation](notes/2026-12-23-143231-detecting-infinite-type-by-one-bounded-presentation.md) witnesses infinite type. [AUS-015](../auslander-questions/status/AUS-015.md) applies this to triangular matrix algebras.
 
 ## Current opportunities
 
-- Remove the cancellative basis assumption or obtain the needed integer gradings directly for discrete algebras with nontrivial local radicals.
-- Audit the 2005 perfect-field endolength proof and its dependency cone before
-  treating bocs/ditalgebra reduction as an independent replacement route.
-- If the owner later authorizes manuscript work, distinguish a historical
-  application remark from the much larger task of incorporating a complete
-  BTII proof.
+*(Note: BGRS-free BTII is now proved for all Artin algebras in Claim 12 [`proved/agent`] and for all fields in Claim 17 [`proved/literature`, `hexagon:2612.04906v1`], with explicit Artin uniform bounds in Claim 19. Only optional simplification, independent audit, or formalization work remains.)*
+
+- Optionally audit or formalize the Artin-algebra proof (Claims 12 and 19) or test whether a direct cancellation-free grading argument further simplifies it.

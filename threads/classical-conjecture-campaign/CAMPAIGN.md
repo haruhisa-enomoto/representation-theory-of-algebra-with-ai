@@ -4,7 +4,7 @@ Note (2026-10-07): this file moved from `homological-implications/CLASSICAL-CAMP
 
 Date: 2026-09-08T16:58:31+09:00
 Agent: codex
-Status: stopped by owner; universal equivalence class remains open
+Status: stopped by owner 2026-09-13; historical archive (universal equivalence class C subsequently refuted over every nonzero commutative ring, `hexagon:2612.03817v1`, `PALOMAR-2026-12-24-000158`)
 Checkpoint: 2026-09-13T09:50:11+09:00
 Classical resolution count before the September 10 broadening: 1
 Broadened-pool resolutions: 6 (FAC, claim 135; Li Conjecture 3.16, claim 148; Enomoto Conjecture 4.8, claim 153; hereditary completions, claim 154; universal silting liftability, claim 156; Guo Conjecture 7.10, claim 157)

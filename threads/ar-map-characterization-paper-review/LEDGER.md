@@ -1,8 +1,8 @@
 # Thread: review of arXiv:2608.03856
 
 Status: complete (v1 proof audit passed 2026-08-05)
-Active mode: none (initial literature audit complete; awaiting owner disposition)
-Last updated: 2026-10-01T23:03:15+09:00 by /root (paper attribution only)
+Active mode: none
+Last updated: 2026-12-30 (status sync)
 Claim catalog: inline
 Active state: none
 
@@ -61,10 +61,12 @@ neither is a gap.
 This proves Marczinzik's conjecture in a stronger field scope than the
 algebraically closed formulation previously recorded in the repository. It
 rules out the counterexample target in
-[`ar-map-counterexample`](../ar-map-counterexample/LEDGER.md) and removes that
-route from the active
+[`ar-map-counterexample`](../ar-map-counterexample/LEDGER.md) and removed that
+route from the now-dormant
 [`phantom-counterexample`](../phantom-counterexample/LEDGER.md) campaign. It
-does not prove project `AGC` or module `ARC`, which are different assertions.
+does not prove project `AGC` or module `ARC`, which are different assertions
+(both subsequently refuted over every field in `hexagon:2612.03817v1` /
+`PALOMAR-2026-12-24-000158`).
 
 The audit did not independently recheck the older sources needed only for the
 paper's grade-bijection characterization, nor the separate incidence-lattice

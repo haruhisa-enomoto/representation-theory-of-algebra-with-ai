@@ -1,10 +1,10 @@
 # Thread: grothendieck-monoid-cancellation
 
-Status: dormant (owner status audit 2026-12-30; last work 2026-11-25)
+Status: resolved (campaign target proved/agent, audited 2026-11-21; field monoid equivalences published in [`hexagon:2611.01059v1`](https://hexagonmath.org/2611.01059v1) & Lean-verified as `PALOMAR-2026-11-26-000013`; dormant for normality follow-ups, last work 2026-11-25)
 Active mode: none (dormant)
-Last updated: 2026-11-25T13:28:24+09:00 by Claude Fable 5.2 (normality of dimension monoids: Claims 25–27)
+Last updated: 2026-12-30 (publication & Palomar sync; last math work 2026-11-25)
 Claim catalog: CLAIMS.md
-Active state: ACTIVE.md
+Active state: none (campaign resolved; historical handoff in [`ACTIVE.md`](ACTIVE.md))
 
 Question concordance: [ENO-052–054](../enomoto-questions/notes/2026-09-12-222509-sibling-remap-and-representation-finite-ar-scope.md).
 

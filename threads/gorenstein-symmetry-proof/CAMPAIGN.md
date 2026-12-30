@@ -4,7 +4,7 @@ Owner direction (2026-12-12, renewed campaign): "Settle GSC. You can assume any 
 
 Interpretation (agent): The finite dimension remains unrestricted. A proof for all finite-dimensional algebras over any one field, or a single counterexample over any field, suffices.
 
-Outcome (2026-12-12): The [finite-dimensional counterexample](../gorenstein-symmetry-counterexample/notes/2026-12-12-164804-a-finite-dimensional-counterexample-to-gorenstein-symmetry-over-every-field.md) resolves this campaign negatively over every field at `proved/agent` level. Independent audit is deferred and owner check is pending.
+Outcome (2026-12-12, updated after publication & Lean formalization): The [finite-dimensional counterexample](../gorenstein-symmetry-counterexample/CLAIMS.md#255-gorenstein-symmetry-fails-over-every-field) resolves this campaign negatively over every field (`proved/literature`, published as [`hexagon:2612.01488v1`](https://hexagonmath.org/2612.01488v1) Theorem A + Tang v2 audit [`hexagon:2612.01633v2`](https://hexagonmath.org/2612.01633v2); Lean 4 formalization of Theorem A registered as [`PALOMAR-2026-12-23-000024`](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-23-000024&version=1)).
 
 The [result through dimension two](notes/2026-12-12-082341-gorenstein-symmetry-through-dimension-two-and-the-next-tilting-test.md) leaves dimension three as the first open case.
 

@@ -6,9 +6,9 @@ Historical references to “ledger row `<ID>`” mean the claim with that stable
 
 ### 1. Imported counting inventory
 
-Status: Source-thread statuses: Coxeter/Catalan literature pointers pending exact local audit; Genocchi/Bell/median-Genocchi proved/agent conditional on PT-row-1; inherited censuses verified-computationally.
+Status: Source-thread statuses: Coxeter/Catalan literature pointers audited in `bh-campaign:7` / `op-conjecture-paper`; equioriented `A_n` Genocchi/Bell/median-Genocchi counts proved, published in `hexagon:2611.00207v1`, and Lean-verified in `PALOMAR-2026-11-14-000015`; `n!` minimal-middle theorem proved (`proved/agent`, Claim 14 / `type-a-pretorsion-combinatorics:11`); inherited censuses verified-computationally (with `|L_Q|=|L_S|` proved for all rep-finite Artin algebras in `op-invariance:31`).
 
-Statement: **Imported counting inventory.** For hereditary Dynkin algebras, `|L_Q|=|W|` with Coxeter Poincare rank polynomial and torsion-pair count `Cat(W)`; for linearly oriented `A_n`, `#PT=|G_{2n+4}|`, `|im phi|=B_{n+1}`, and `|L_I|=A005439(n+1)`.  The `n!` minimal-middle assertion remains a conjecture, now developed in ID 14.
+Statement: **Imported counting inventory.** For hereditary Dynkin algebras, `|L_Q|=|W|` with Coxeter Poincare rank polynomial and torsion-pair count `Cat(W)`; for linearly oriented `A_n`, `#PT=|G_{2n+4}|`, `|im phi|=B_{n+1}`, and `|L_I|=A005439(n+1)`. The `n!` minimal-middle count is proved in Claim 14 (`type-a-pretorsion-combinatorics:11`).
 
 Evidence:
 - Mandate note, inventory section; bh-campaign ID 7; pretorsion-partner IDs 7--9, 11, 22, 25--26, 28 (numbering of 2026-10-07); image-closed ID 1.

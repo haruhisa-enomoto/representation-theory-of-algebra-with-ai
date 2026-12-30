@@ -1,6 +1,6 @@
 # Parallel homological conjecture proof campaign record (claude)
 
-Status: ongoing Ω-finite proof task. Unrestricted Extension refuted externally. GBC parked
+Status: dormant / legacy proof umbrella (unrestricted & unrestricted Ω-finite Extension refuted; `GBC_all` refuted over every field; elementary Ω-finite Extension open)
 Date: 2026-08-07T21:01:42+09:00
 Last updated: 2026-11-30T21:58:50+09:00 by Codex
 Agent: claude
@@ -18,8 +18,8 @@ in this thread's [LEDGER.md](LEDGER.md).
 
 | Target | Result in this campaign | Decision |
 |---|---|---|
-| Gorenstein bimodule conjecture (`GBC_all`) | parked | Owner directed a pivot on 2026-08-07 after the routes reached symmetric Tachikawa II and relative Yamagata dominant-dimension obstructions |
-| Extension conjecture (`EC_all`) | refuted in characteristic zero | Owner reallocated it on 2026-09-02, then narrowed current work to the Ω-finite theorem by proof only, with no further computational strata |
+| Gorenstein bimodule conjecture (`GBC_all`) | parked (subsequently refuted over every field via `hexagon:2612.03817v1` / `PALOMAR-2026-12-24-000158`) | Owner directed a pivot on 2026-08-07 after the routes reached symmetric Tachikawa II and relative Yamagata dominant-dimension obstructions |
+| Extension conjecture (`EC_all`) | refuted in char 0 and (with finite pd) over `𝔽₂` (`fd-atlas-problem-resolution:86`) | Owner reallocated it on 2026-09-02, then narrowed work to Ω-finite Extension; unrestricted Ω-finite case is refuted over `𝔽₂`, leaving only the elementary Ω-finite case open (dormant) |
 
 ## Current candidate route
 

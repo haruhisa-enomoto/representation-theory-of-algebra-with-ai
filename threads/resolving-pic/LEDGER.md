@@ -1,10 +1,11 @@
 # Thread: Resolving projective–injective counting
 
 Status: campaign paused. Resolving PIC proved/agent (independently audited) for split pairs in every characteristic. General field and Artin cases open.
-Mode: full-resolution campaign for arbitrary fields and commutative Artin bases
+Mode: full-resolution campaign for arbitrary fields and commutative Artin bases (paused)
 Last updated: 2026-12-30T18:31:12+09:00 by Codex /root
 Claim catalog: [CLAIMS.md](CLAIMS.md)
 Active state: none
+Companion threads: `resolving-pic-paper` (char-0 algebraically closed manuscript `paper/resolving-pic/main.tex`) · `resolving-pic-formalization` (all-characteristic split & algebraically closed Lean 4 formalization, Palomar submission `hun1emyo1gtm`)
 
 ## Owner direction
 

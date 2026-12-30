@@ -333,10 +333,10 @@ finite-index kernels are smashing, infinite-index kernels are not. The
 sum-generated localizing image is also non-smashing and contains no
 nonzero ambient compact. No telescope counterexample is established.
 
-### Earlier question-list results
+### Earlier question-list results (historical September 2026 checkpoint)
 
-At the intended scopes, 34 items have complete answers and 23 have no complete
-answer in this record. The [finite-AR proof audit](../op-invariance/notes/2026-09-12-224139-finite-ar-reconstruction-and-enomoto-question-audit.md) corrects the prior
+At that September 2026 checkpoint, 34 items had complete answers and 23 had no complete
+answer in this record (since updated to 48 answered / 9 open in [STATUS.md](STATUS.md)). The [finite-AR proof audit](../op-invariance/notes/2026-09-12-224139-finite-ar-reconstruction-and-enomoto-question-audit.md) corrects the prior
 remapping: the OP factor-ladder theorem already settles ENO-016–017 for all
 representation-finite Artin algebras. Its normalized Hom data and the mesh
 matrix also recover syzygies and homological dimensions, settling ENO-012–015
@@ -393,14 +393,14 @@ wide-poset conjectures remain open.
 ## Cross-thread ownership
 
 - [Homological implications](../homological-implications/LEDGER.md) owns the
-  BC/PIC/MSOC and IG branches, the covariant-finiteness refutation (72), and
-  the IG self-orthogonality counterexample (153).
+  BC/PIC/MSOC and IG branches, the covariant-finiteness refutation (71), and
+  the IG self-orthogonality counterexample (78).
 - [Boundedness](../boundedness-counterexample/LEDGER.md) and
   [Proj=Inj](../proj-inj/LEDGER.md) retain their existing directions; the
   sender’s “paused” wording does not change either thread.
 - [Brick conjectures](../brick-conjectures/LEDGER.md) owns the earlier
-  faithfulness/tilting obstructions (32), infinite internal-projective
-  construction (4–5), finite wide-dual refutation (33), and its own Boolean
+  faithfulness/tilting obstructions (29), infinite internal-projective
+  construction (4–5), finite wide-dual refutation (30), and its own Boolean
   and rank-polynomial results. The attachment also has different small
   faithfulness witnesses, retained in the audit rather than duplicated as
   the same construction.

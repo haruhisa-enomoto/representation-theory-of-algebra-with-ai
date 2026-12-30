@@ -1,6 +1,6 @@
 # Homological conjecture proof campaign record
 
-Status: active proof umbrella. Unrestricted Extension refuted externally
+Status: dormant / legacy proof umbrella (unrestricted Extension refuted in char 0 and over `𝔽₂`; Periodicity, AGC, SτC, and GSC also refuted)
 Date: 2026-08-07T01:38:00+09:00
 Last updated: 2026-11-30T21:40:34+09:00 by Codex (Extension Conjecture audit)
 Agent: codex
@@ -37,7 +37,7 @@ this does not change the earlier assessment of the Periodicity argument.
 
 ## External settlement of unrestricted Extension
 
-The 387-dimensional characteristic-zero [counterexample](../extension-conjecture-proof/notes/2026-11-30-213851-tang-extension-counterexample-audit.md) refutes the universal target. A positive result in a separately permitted positive-characteristic field scope would require its own proof. The external settlement supplies no proof for the non-Keller umbrella.
+The 387-dimensional characteristic-zero [counterexample](../extension-conjecture-proof/notes/2026-11-30-213851-tang-extension-counterexample-audit.md) and the `𝔽₂` / char-2 finite-global-dimension simple-loop counterexample ([fd-atlas-problem-resolution:86](../fd-atlas-problem-resolution/CLAIMS.md#86-a-loop-at-finite-global-dimension), audited 2026-12-13) refute the universal target (leaving only elementary positive-characteristic Extension open). The external settlements supply no proof for the non-Keller umbrella.
 
 ## 2026-09-16 dissertation integration
 
@@ -76,7 +76,7 @@ its original claim coordinates.
 | Tau-Hochschild Happel conjecture (resumed after Keller) | Eventual vanishing would force a nonzero, two-sided-projective, singularly invertible bimodule syzygy whose complete minimal tail is `A`-orthogonal; Keller's comparison does not identify its endomorphism with a map back to `A` | Pivoted after the singular-identity route reduced exactly to this relative Strong-Nakayama-type obstruction |
 | Periodicity Conjecture (continued campaign) | The locally finite field theorem is correct but uses automatic finiteness of the twist group | Nonterminal after the owner flagged that the intended difficulty is the non-locally-finite case |
 | Gorenstein Symmetry (current proof-claim audit) | Li's false filtration-to-factor step can be replaced formally by a uniform Gorenstein-injective bound, but Holm--Matlis identifies the standard global source of that bound with opposite-side `BigFDC` | Closed as a repair route: the one-sided hypothesis supplies no such uniform estimate, so the replacement imports an open finitistic assertion |
-| Extension Conjecture | The forced recurrence is concentrated in a terminal quotient `Aa^j/Aa^(j+1)`; Artinian bridge duality is finite, while the bounded-loop simple-support category is necessarily nonregular of infinite Rouquier dimension | Active differential-level bridge target over algebraically closed characteristic zero |
+| Extension Conjecture | The forced recurrence is concentrated in a terminal quotient `Aa^j/Aa^(j+1)`; Artinian bridge duality is finite, while the bounded-loop simple-support category is necessarily nonregular of infinite Rouquier dimension | Superseded (unrestricted Extension refuted in char 0 and over `𝔽₂`; prior targets Periodicity, AGC, SτC, and GSC also refuted) |
 
 The derived self-intersection `B tensor_A^L B` is perfect exactly in the
 bounded-self-Ext case, but is a derived coring rather than a replacement dg

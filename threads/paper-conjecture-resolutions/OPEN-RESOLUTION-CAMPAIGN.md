@@ -2,7 +2,7 @@
 
 Note (2026-10-07): this file moved from `homological-implications/OPEN-RESOLUTION-CAMPAIGN.md`. Its claim numbers use the pre-split numbering; old claims 184--216 are now claims 40--72 here (see the [split note](../homological-implications/notes/2026-10-07-075440-thread-split.md)), and the notes are in `../homological-implications/notes/`.
 
-Status: twenty-eighth full-resolution campaign active; existing targets only; audits deferred
+Status: completed (twenty-eighth full-resolution campaign closed by Claim 72 / old Claim 216; dormant pending owner renewal)
 Date: 2026-09-27T10:53:15+09:00
 Last updated: 2026-12-15T21:03:48+09:00 by Codex
 Agent: /root

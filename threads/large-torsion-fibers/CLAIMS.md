@@ -52,7 +52,7 @@ Evidence:
 - `notes/2026-11-25-000722-fiber-cores-elementary-duality-and-e-finiteness.md`
 - `notes/2026-11-25-074130-mathematical-audit.md`
 - `notes/2026-11-25-074446-audit-corrections-and-euclidean-reduction.md`
-- [Asai over every field](../asai-bicompact/notes/2026-12-14-110529-asai-bicompactness-over-every-field.md). The implication from bicompactness to functorial finiteness has no independent audit or owner check.
+- [Artin-algebra proof of Asai](../asai-bicompact/notes/2026-12-14-121509-images-finite-length-and-asai-for-artin-algebras.md) (Lean-verified and audited in `asai-bicompact-formalization`, Palomar `ga1w29npc4wu` verifying; not owner-checked) and [earlier field proof](../asai-bicompact/notes/2026-12-14-110529-asai-bicompactness-over-every-field.md).
 
 Dependencies: `large-torsion-fibers:1`, `large-torsion-fibers:2`, `asai-bicompact:1`, `asai-bicompact:2`
 

@@ -9,8 +9,7 @@ Current research direction is in [LEDGER.md](LEDGER.md#owner-direction).
 
 Extension ⇒ strong no-loop ⇒ no-loop at each fixed algebra ([Claim 36](CLAIMS.md#36-extension-and-no-loop-branch)). The first converse fails for elementary algebras in characteristic zero ([Claim 93](CLAIMS.md#93-strong-no-loop-does-not-imply-extension)). The second fails over F₂. There even numerical GARC need not imply no-loop ([Claim 96](CLAIMS.md#96-no-loop-does-not-imply-strong-no-loop)). The finite-global-dimension witness [fd-atlas-problem-resolution:86](../fd-atlas-problem-resolution/CLAIMS.md#86-a-loop-at-finite-global-dimension) refutes all three unrestricted loop assertions.
 
-Ordinary Gorenstein symmetry is refuted over every field at `proved/agent`
-level by [gorenstein-symmetry-counterexample:255](../gorenstein-symmetry-counterexample/CLAIMS.md#255-gorenstein-symmetry-fails-over-every-field). Independent audit and owner check are pending.
+Ordinary Gorenstein symmetry is refuted over every field (`proved/literature`, published as [`hexagon:2612.01488v1`](https://hexagonmath.org/2612.01488v1) Theorem A + Tang v2 [`hexagon:2612.01633v2`](https://hexagonmath.org/2612.01633v2); Lean 4 formalization registered as `PALOMAR-2026-12-23-000024`) by [gorenstein-symmetry-counterexample:255](../gorenstein-symmetry-counterexample/CLAIMS.md#255-gorenstein-symmetry-fails-over-every-field); Corollary B also refutes little finitistic dimension (`FDC`) over every field at `proved/literature` level.
 
 Shaul refutes ordinary Gorenstein symmetry for two-sided noetherian rings and gives opposite answers to left and right injective generation for the same ring. That example is non-Artinian. [gorenstein-symmetry-counterexample:15](../gorenstein-symmetry-counterexample/CLAIMS.md#15-shauls-two-sided-noetherian-counterexample)
 
@@ -42,10 +41,7 @@ scope when their universal antecedents are false. The primary counterexample
 catalog is [openai-homological-counterexample-audit](../openai-homological-counterexample-audit/CLAIMS.md).
 
 The [integral ARC witness](../auslander-reiten-counterexample/CLAIMS.md#1-an-integral-scalar-arc-witness-over-every-field)
-refutes ARC over every field, including finite fields (`proved/agent`).
-Its symmetric trivial extension gives TC2 directly. The earlier universal
-equivalences in claims 27 and 90 carry the refutation to TC1 and the other
-classical Nakayama nodes over each fixed field.
+refutes ARC and symmetric TC2 over every nontrivial commutative ring and every field, including finite fields ([`hexagon:2612.03817v1`](https://hexagonmath.org/2612.03817v1), [`hexagon:2612.03868v1`](https://hexagonmath.org/2612.03868v1); Lean 4 formalization of Theorems A and C registered as `PALOMAR-2026-12-24-000158`). Theorem C's `Γ_k` (and the earlier universal equivalences in claims 27 and 90) carry the refutation to TC1 and the other classical Nakayama nodes over every field. Finite-pd Boundedness is refuted over every field by [boundedness-counterexample:84](../boundedness-counterexample/CLAIMS.md) (`proved/agent`; see also `:106, :113`). By contrast, contravariantly finite resolving PIC (`|P| = |I|`) holds for split pairs and over every algebraically closed field in every characteristic ([resolving-pic:148, 154](../resolving-pic/CLAIMS.md), `proved/agent`, audited; Lean formalization submitted `hun1emyo1gtm`).
 
 ## Fixed and universal panels
 Claims [87](CLAIMS.md#87-exact-category-nakayama--tachikawa-and-dimension-counterparts),
@@ -334,10 +330,10 @@ ARC_all <==82==> CC_tilt,all <==82==> WTC_(completable),all
 
 GARC_all [refuted] --6--> WTC_all
 WTC_all --3--> GNC_all, GSC_all <==62==> VGDer_all
-WTC_all --20--> Conjecture 4.11_all <==89==> exact IGWTC_all --180--> IGWTC_all
+WTC_all --20--> Conjecture 4.11_all <==89==> exact IGWTC_all --89--> IGWTC_all
 
 RankWT_all [refuted:67] --54--> SFC_all [refuted:67] --54--> SτC_all
-FDC_all --69--> SτC_all --139--> SNC_all    [also over each fixed artinian base]
+FDC_all --69--> SτC_all --74--> SNC_all    [also over each fixed artinian base]
 SτC_(square-zero annihilator),all <==74==> SNC_all
 
 CoGSym_all [refuted: 59] --52--> GSC_all
@@ -394,7 +390,7 @@ GSC_all,k <=> WTC_(cotilting),all,k                [83]
 C_all,k <=> DSO_all,k <=> IDPD_(self-orthogonal),all,k
                      <=> IDPD_(self-orthogonal,pd<=1),all,k  [84]
 
-S-tau_all,k --139--> SNC_all,k
+S-tau_all,k --74--> SNC_all,k
 S-tau_(square-zero annihilator),all,k <==74==> SNC_all,k
 SNC_all,k <==97==> ARC_all,k <==4==> GNC_all,k
 ```

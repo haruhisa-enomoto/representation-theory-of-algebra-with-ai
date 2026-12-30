@@ -1,7 +1,8 @@
 # Thread: relative-program
 
-Status: finite type and the finite-size AR question in arbitrary cardinality resolved at `proved/agent`. Theory behind equidistribution paused at owner request.
-Active mode: none. [Finite-size AR campaign](CAMPAIGN.md) resolved.
+Status: finite type and the finite-size AR question in arbitrary cardinality resolved (`proved/agent`); conceptual simplification directed investigation active/recorded through 2026-12-30 (Claims 149–200, `proved/agent`); Dec 16 general theory program paused.
+Active mode: directed investigation (2026-12-29 conceptual simplification); [Finite-size AR campaign](CAMPAIGN.md) resolved.
+Companion Lean formalization: `extriangulated-equidistribution-formalization` (active).
 Last updated: 2026-12-30T17:33:35+09:00 by Codex /root
 Claim catalog: CLAIMS.md
 Active state: none

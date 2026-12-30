@@ -1549,7 +1549,7 @@ Dependencies: 38, 60, 61, 62, 63, 71, 72
 
 ### 74. Every marked subset is representation-finite
 
-Status: proved/agent
+Status: disputed (proof route below failed due to the `k r³` kernel defect found in `normalization-form-refactor/notes/2026-08-26-155330-ar-grade-standard-fiber-and-open-deformation.md`; representation-finiteness of marked fibres is instead proved without a dimension-vector bijection in `normalization-form-refactor:30` and `multiplicative-basis-conceptual-proof:2` / `hexagon:2610.00505v1`)
 
 Statement: Let `P` be the ray category of a basic finite-dimensional
 representation-finite algebra in characteristic two.  If two subsets of

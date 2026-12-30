@@ -95,15 +95,4 @@ there. See the
 - Check any later arXiv version against the v1 orbit twist, complete-horseshoe
   strictification, and relative-filler argument before changing R1's evidence
   version.
-- No further correctness-audit step remains for v1. Thread closure or another
-  owner-priority change remains an owner disposition.
-- For a Periodicity transfer, seek a characteristic-zero ordinary algebra
-  whose actual bimodule-syzygy twist is infinite-order unipotent; a stable
-  natural transformation without an associative realization is insufficient.
-  Concretely, the stable-center unit must first deloop to an infinite-order
-  stably inner outer automorphism and then be identified with the actual
-  syzygy twist.
-- For an Extension transfer, do not use the intrinsically formal one-interval
-  Pagoda branch; any Heller-style higher-coherence freedom must lie in the
-  multi-interval coupling and still satisfy ordinary finite-dimensional
-  realization.
+- No further correctness-audit step remains for v1. *(Note: the general Periodicity and unrestricted Extension transfer prompts previously listed here are superseded — general Periodicity was refuted in `periodicity-conjecture-proof:7` / `arXiv:2609.09732v1`, and unrestricted Extension was refuted in char 0 [`extension-conjecture-proof:100`] and over `𝔽₂` [`fd-atlas-problem-resolution:86`]; only restricted cases such as symmetric Periodicity remain open.)*

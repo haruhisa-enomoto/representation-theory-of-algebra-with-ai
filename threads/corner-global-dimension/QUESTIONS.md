@@ -200,7 +200,7 @@ Priority: **Medium** — exact boundary layer where `c.gldim(R) ∈ {2, 3}` auto
 
 Every algebra with `(rad R)³ = 0` satisfies `c.gldim(R) ≤ 3` via its ADR algebra. Characterize which radical-cube-zero algebras satisfy `c.gldim(R) ≤ 2` versus `c.gldim(R) = 3` — especially for finite-global-dimension `rad³ = 0` algebras (compare [SOP-005](../self-orthogonal-pathologies/QUESTIONS.md#sop-005)) and for commutative local `m³ = 0` algebras.
 
-Context: Every `(rad R)² = 0` algebra is monomial (up to Morita equivalence in the split case) and has `c.gldim ≤ 2`. At `rad³ = 0`, `k[x, y]/(x², y²)` and `k[x, y, z]/(x, y, z)³` are non-`Ω²`-finite and have `c.gldim = 3`, whereas split `rad³ = 0` algebras of finite global dimension with `n(R) = 2` already have `gl.dim ≤ 2` ([SOP-004](../self-orthogonal-pathologies/QUESTIONS.md#sop-004)). [Current status](STATUS.md#cgd-017).
+Context: Every `(rad R)² = 0` algebra is monomial (up to Morita equivalence in the split case) and has `c.gldim ≤ 2`. At `rad³ = 0`, `k[x, y]/(x², y²)` and `k[x₁, x₂, x₃, x₄]/(x₁, x₂, x₃, x₄)³` are non-`Ω²`-finite and have `c.gldim = 3` (whereas `k[x, y, z]/(x, y, z)³` is `Ω²`-finite with `gen.dim = 3` and `c.gldim ∈ {2, 3}` open, [Claim 21](CLAIMS.md)), while split `rad³ = 0` algebras of finite global dimension with `n(R) = 2` already have `gl.dim ≤ 2` ([SOP-004](../self-orthogonal-pathologies/QUESTIONS.md#sop-004)). [Current status](STATUS.md#cgd-017).
 
 <a id="cgd-018"></a>
 
@@ -244,7 +244,7 @@ Priority: **High** — major homological-conjecture payoff for the `c.gldim ≤ 
 
 Every algebra with `c.gldim(R) ≤ 2` satisfies `findim(R) ≤ Findim(R) < ∞` on both sides and is CM-finite. Does `c.gldim(R) ≤ 2` also imply the **Auslander–Reiten Conjecture (ARC)**, **Tachikawa Conjectures (TC1/TC2)**, **Gorenstein Symmetry (GSC)**, or the **Wakamatsu Tilting Conjecture (WTC)**?
 
-Context: Monomial algebras and torsionless-finite algebras are known to satisfy strong homological properties (including ARC for monomial algebras), whereas ARC, GSC, and WTC are refuted in general (`threads/homological-implications/`). Testing whether `c.gldim(R) ≤ 2` — or equivalently lifting modules to an ambient `gl.dim ≤ 2` algebra — protects against all these counterexamples asks how far the `c.gldim ≤ 2` umbrella extends. [Current status](STATUS.md#cgd-021).
+Context: Monomial algebras and torsionless-finite algebras are known to satisfy strong homological properties (including ARC for monomial algebras), whereas ARC, GSC, and WTC are refuted over every field in general (`hexagon:2612.03817v1` / `PALOMAR-2026-12-24-000158`, `hexagon:2612.01488v1` / `PALOMAR-2026-12-23-000024`; `threads/homological-implications/`). Testing whether `c.gldim(R) ≤ 2` — or equivalently lifting modules to an ambient `gl.dim ≤ 2` algebra — protects against all these counterexamples asks how far the `c.gldim ≤ 2` umbrella extends. [Current status](STATUS.md#cgd-021).
 
 <a id="cgd-022"></a>
 
@@ -275,7 +275,7 @@ Priority: **Medium** — bridges `c.gldim` to `resolving-pic` and exact-category
 
 If `c.gldim(R) ≤ 2`, does every resolving subcategory `𝒳 ⊆ mod R` with enough relative injectives satisfy Resolving PIC (`# ind(Proj 𝒳) = # ind(Inj 𝒳) = n(R)`), or at least have finitely many indecomposable relative injectives?
 
-Context: Compare `threads/resolving-pic/LEDGER.md` and [SOP-020](../self-orthogonal-pathologies/QUESTIONS.md#sop-020), where `gl.dim R < ∞` already forces `# ind(Inj 𝒳) = n(R)` for resolving `𝒳` with enough injectives, while infinite global dimension remains open in general. Under `c.gldim(R) ≤ 2`, `Ω²(mod R) ⊆ add(Be)` strongly restricts syzygies inside `𝒳`. [Current status](STATUS.md#cgd-024).
+Context: Compare `threads/resolving-pic/LEDGER.md` and [SOP-020](../self-orthogonal-pathologies/QUESTIONS.md#sop-020), where `gl.dim R < ∞` already forces `# ind(Inj 𝒳) = n(R)` for resolving `𝒳` with enough injectives. For **contravariantly finite** resolving `𝒳`, Resolving PIC holds for all split pairs and over every algebraically closed field in every characteristic without any `c.gldim` hypothesis (`resolving-pic:148, 154`, audited, Lean-submitted `hun1emyo1gtm`); without contravariant finiteness, unrestricted infinite global dimension allows infinitely many relative injectives (`enomoto-questions:38`), while whether `c.gldim(R) ≤ 2` prevents this (and resolves nonsplit contravariantly finite PIC) remains open. [Current status](STATUS.md#cgd-024).
 
 <a id="cgd-025"></a>
 

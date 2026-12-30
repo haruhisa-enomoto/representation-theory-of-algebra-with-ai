@@ -98,5 +98,4 @@ route. The availability of untested modules did not justify an extension.
 The campaign therefore actually pivoted to FDA23-068. FDA23-023 remains
 unresolved; this is an agent allocation decision, not owner parking.
 
-No computation is running and no new resolution is counted. The Atlas
-count remains 13 of 70. The original full-resolution goal remains active.
+No computation is running and no new resolution is counted. *(Historical 2026-09-13 checkpoint: the Atlas count was then 13 of 70 and FDA23-023 was unresolved. As of December 2026, `STATUS.md` records 53 of 70 resolved, including `FDA23-023` in fixed-field Atlas scope.)*

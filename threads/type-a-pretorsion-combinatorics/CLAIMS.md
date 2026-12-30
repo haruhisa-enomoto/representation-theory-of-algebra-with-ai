@@ -6,9 +6,7 @@ remain in the linked notes and results.
 
 ### 1. Paired q-Gandhi enumerators
 
-Status: proved/agent, conditional on `pretorsion-partner:27` and
-`image-closed:49`; the Han--Zeng recurrence identifications are
-proved/literature
+Status: proved/literature + Lean-verified (`hexagon:2611.00207v1` Theorems 7.5, 8.5, B; `PALOMAR-2026-11-14-000015`) for the equioriented `q`-Gandhi pretorsion and image-closed enumerators; `proved/agent` for the bivariate/trivariate refinements outside the paper.
 
 Statement: Let `A=k(1->...->n)` over any field. For a pretorsion theory
 `(T_beta,F_alpha)`, let `b(T)=#{a:M[a,n] in T}` and let `e(T,F)` count the

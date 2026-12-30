@@ -2,7 +2,7 @@
 
 Date: 2026-10-27
 Agent: Codex
-Status: active full-resolution sprint for commutative Noetherian ARC through 09:00 JST on 2026-12-06.
+Status: dormant (full-resolution sprint for commutative Noetherian ARC ended 2026-12-06 09:00 JST; unresolved).
 
 ## Owner direction
 

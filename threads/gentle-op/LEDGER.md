@@ -1,8 +1,8 @@
 # Thread: gentle-op
 
-Status: dormant (owner status audit 2026-12-30; last work 2026-07-14; graded equality subsumed by `op-invariance:31`)
+Status: dormant / legacy (last work 2026-07-14; campaign target subsumed by `op-invariance:31` for rep-finite Artin algebras and `op-invariance:38` for finite-size equidistribution over all gentle algebras over fields)
 Active mode: none (dormant)
-Last updated: 2026-12-15T22:24:32+09:00 by Codex /root
+Last updated: 2026-12-30 (legacy & `op-invariance:38` sync)
 Claim catalog: CLAIMS.md
 Active state: none
 

@@ -82,5 +82,5 @@ are existing literature inputs, not discoveries of this investigation.
   of quotients; a new result must go beyond this formal observation.
 
 The companion [extension-generation thread](../auslander-extension-generation/LEDGER.md)
-studies triangulated categories and universal ghost maps. Existing parked
+studies functorial finiteness and Auslander coordinates for torsion classes (compare [`exact-structures`](../exact-structures/LEDGER.md) for joins/maximum exact structures outside weakly idempotent-complete categories). Existing parked
 exact-structure interpolation work is not resumed by this checkpoint.

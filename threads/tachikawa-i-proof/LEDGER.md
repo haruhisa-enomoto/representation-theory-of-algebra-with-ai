@@ -1,27 +1,17 @@
 # Thread: proof of Tachikawa I
 
-Status: parked by owner pivot; unrestricted target externally refuted
-Active mode: none; proof campaign parked
-Last updated: 2026-10-09T08:53:42+09:00 by /root (indexed rational presentation)
+Status: resolved / legacy (target TC1 refuted over every field by `hexagon:2612.03817v1` / `PALOMAR-2026-12-24-000158`; historically parked by owner pivot 2026-09-14)
+Active mode: none; proof campaign superseded by all-field refutation
+Last updated: 2026-12-30 (all-field refutation sync; prior work 2026-10-09)
 Claim catalog: CLAIMS.md
 Active state: none
 Implication map and inherited results: [homological-implications](../homological-implications/LEDGER.md)
 
 ## Current counterexample scope
 
-TC1 is refuted over every field containing an element of infinite
-multiplicative order, by the uniform ARC counterexample and the
-field-preserving three-fold transfer (homological-implications:90).
-The [broader-field consequence](../auslander-reiten-counterexample/notes/2026-10-09-081633-symmetric-tachikawa-over-infinite-order-fields.md)
-has proved/agent status; it includes every characteristic-zero field.
-An [explicit nine-vertex presentation over Q](../auslander-reiten-counterexample/notes/2026-10-09-085342-indexed-tachikawa-quivers-over-q.md)
-is now specified by finite rational-matrix formulas, using the endomorphism
-algebra of the symmetric Tachikawa II generator. Its large matrices have
-not been materialized; the construction has proved/agent status.
-The earlier audited result over F₂(q,H₁,H₂) and every extension
-retains its [separate source and audit provenance](../openai-homological-counterexample-audit/notes/2026-10-07-085615-consequences-and-repository-impact.md).
-The campaign remains parked. Finite fields and their algebraic
-extensions are not decided by these constructions.
+**All-field refutation (December 2026):** `TC1` is now refuted over **every field `k` (including all finite fields)** by [`hexagon:2612.03817v1`](https://hexagonmath.org/2612.03817v1) Theorem C and its Lean 4 formalization [`PALOMAR-2026-12-24-000158`](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-24-000158&version=1) (`IntegralARC.Challenge.symmetricTachikawaRefutation` in `integral-arc-formalization`): over every field `k`, `Γ_k = End_{S_k}(S_k ⊕ M_k)^op` is non-self-injective of infinite dominant dimension with `Ext^{>0}(D_k Γ_k, Γ_k) = 0`. This rules out a universal proof of `TC1` under any field hypothesis.
+
+*(Historical October 2026 intermediate steps retained below:)* Earlier constructions refuted `TC1` over fields with an infinite-order element (`proved/agent`, `auslander-reiten-counterexample` Oct 9 notes) and over `F₂(q,H₁,H₂)` and its extensions (`proved/literature`, [Oct 7 audit](../openai-homological-counterexample-audit/notes/2026-10-07-085615-consequences-and-repository-impact.md)). The 2026-09-14 owner pivot provenance is preserved below.
 
 ## Paper attribution — 1 October 2026
 

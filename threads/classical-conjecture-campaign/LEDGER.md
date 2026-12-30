@@ -1,6 +1,6 @@
 # Thread: classical conjecture campaign
 
-Status: dormant (campaign stopped by owner on 2026-09-13)
+Status: dormant / legacy archive (campaign stopped by owner on 2026-09-13; universal target C subsequently refuted over every nonzero commutative ring)
 Active mode: none
 Last updated: 2026-10-07T08:56:15+09:00 by /root (OpenAI counterexample audit)
 Claim catalog: CLAIMS.md
@@ -23,9 +23,9 @@ paths under `../homological-implications/notes/` and
 the [split note](../homological-implications/notes/2026-10-07-075440-thread-split.md).
 The campaign record is [CAMPAIGN.md](CAMPAIGN.md) (old numbering).
 
-## Audited external resolution — 7 October 2026
+## Audited external & December 2026 resolutions
 
-The universal target C is now refuted in the [audit and field scope](../openai-homological-counterexample-audit/notes/2026-10-07-085615-consequences-and-repository-impact.md). The stopped campaign remains dormant; its positive subclasses and transfer lemmas keep their recorded scope.
+The universal target C (`ARC ⇔ GNC ⇔ AGC ⇔ NC ⇔ TC2`, plus `TC1`) is now refuted over **every field and every nonzero commutative ring** ([`hexagon:2612.03817v1`](https://hexagonmath.org/2612.03817v1), [`PALOMAR-2026-12-24-000158`](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-24-000158&version=1), [`hexagon:2612.03868v1`](https://hexagonmath.org/2612.03868v1); earlier `F₂(q,H₁,H₂)` witness in the [Oct 7 audit](../openai-homological-counterexample-audit/notes/2026-10-07-085615-consequences-and-repository-impact.md)). The stopped campaign is retained as a historical reference archive; its 91 positive-subclass and transfer-lemma claims keep their recorded scopes.
 
 ## Owner direction
 

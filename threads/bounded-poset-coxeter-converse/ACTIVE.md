@@ -1,5 +1,6 @@
-# Active state: bounded-poset Coxeter converse
+# Active state: bounded-poset Coxeter converse (dormant handoff)
 
+Status: dormant (last work 2026-08-11; parent `terminal-ideas-campaign` completed; see [`LEDGER.md`](LEDGER.md)).
 Last updated: 2026-08-06T20:38:48+09:00 by codex
 
 ## Exact live subtarget

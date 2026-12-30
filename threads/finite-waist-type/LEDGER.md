@@ -1,6 +1,6 @@
 # Thread: Algebras of finite waist type
 
-Status: active
+Status: resolved (ARS P9 Artin criterion proved/agent, 2026-12-23; structural quiver classifications open)
 Active mode: none
 Last updated: 2026-12-23T11:54:52+09:00 by Codex
 Claim catalog: [`CLAIMS.md`](CLAIMS.md)

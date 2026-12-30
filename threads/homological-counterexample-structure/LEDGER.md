@@ -53,10 +53,9 @@ shows that contravariant and functorial finiteness coincide for resolving
 subcategories of mod A (Krause–Solberg). A finite injective cogenerator is
 automatic as well, by the recorded agent construction using Auslander–Reiten's
 filtration theorem and enough relative injectives. Equality of its number of
-indecomposable summand types with |A| holds over algebraically closed
-fields of characteristic zero by [resolving-pic:148](../resolving-pic/notes/2026-12-27-104752-resolving-projective-injective-counting-in-characteristic-zero.md)
-(proved/agent). Its equivalent good Wakamatsu formulation holds there.
-The general Artin case remains open. Gproj A always has
+indecomposable summand types with |A| holds for every **split pair** and over **every algebraically closed field in every characteristic** by [resolving-pic:148, 154](../resolving-pic/CLAIMS.md)
+(`proved/agent`, independently audited in [2026-12-27-154850](../resolving-pic/notes/2026-12-27-154850-independent-audit-of-resolving-pic-over-every-characteristic.md); Lean 4 formalization submitted to Palomar as `hun1emyo1gtm` in `resolving-pic-formalization`). Its equivalent good Wakamatsu formulation holds there.
+The general nonsplit field and Artin cases remain open. Gproj A always has
 injective cogenerator A, and is functorially finite for virtually Gorenstein
 algebras or when Gproj A has finite representation type.
 
@@ -122,7 +121,7 @@ counterexample, the Chen–Xi 2025 criterion additionally needs the stated
 regular Ext vanishing; the strongly Morita case is a separate corollary.
 The resolving category X_W is not automatically the whole perpendicular
 category. Neither structural PIC with functorial finiteness nor ordinary
-Gorenstein symmetry is refuted by the exact-category example alone.
+Gorenstein symmetry is refuted by the exact-category example alone (subsequently, ordinary GSC is refuted over every field in `hexagon:2612.01488v1` / `PALOMAR-2026-12-23-000024`, finite-pd Boundedness is refuted over every field in `boundedness-counterexample:84`, all-ring ARC & symmetric TC2 are proved in `hexagon:2612.03817v1` / `PALOMAR-2026-12-24-000158`, and functorially finite resolving PIC is proved for split pairs and over every algebraically closed field in `resolving-pic:148`).
 
 The initial collection is selective and does not claim exhaustive coverage
 or priority for the consequences. Historical assertions of openness in the

@@ -746,8 +746,7 @@ indecomposables in which all maps between distinct members factor through
 projectives has no contravariantly finite additive closure, with or
 without the projectives; so the infinite self-orthogonal subcategories of
 Claims 19 and 38 and of boundedness-counterexample:106 are not
-functorially finite. Whether a functorially finite subcategory with all
-positive self-extensions zero can have infinite type is open.
+functorially finite. By contrast, over any finite-dimensional algebra, an all-degree self-orthogonal subcategory admitting right or left approximations has finite type ([self-orthogonal-pathologies:114](../self-orthogonal-pathologies/CLAIMS.md#114-functorially-finite-all-degree-self-orthogonal-subcategories-have-finite-type), `proved/agent`).
 
 Evidence: [Propositions 4, 5 and 6 and Section 6](notes/2026-12-03-123909-contravariantly-finite-resolving-subcategories-over-symmetric-algebras.md).
 

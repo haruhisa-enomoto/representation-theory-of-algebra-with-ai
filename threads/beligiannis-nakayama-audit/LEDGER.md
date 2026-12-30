@@ -1,8 +1,8 @@
 # Thread: Beligiannis lemma and the Nakayama conjecture
 
-Status: complete (initial audit complete 2026-09-25; Lemma 6.19(3) remains open)
+Status: complete (audit complete; Lemma 6.19(3) subsequently refuted over every field)
 Active mode: none
-Last updated: 2026-09-25T22:41:15+09:00 by codex
+Last updated: 2026-12-30 (cross-thread refutation sync)
 Claim catalog: none
 Active state: none
 
@@ -78,9 +78,7 @@ Its verdict separates two issues:
   follows from [7]” cites Auslander--Reiten, but that paper supplies only the
   bounds `id P_n(DA) <= n+1`; it does not supply the Co-Gorenstein conclusion
   and explicitly leaves a relevant converse open.
-- The underlying general assertion is `open` on the checked evidence.
-  Kvamme--Marczinzik restate it as their Conjecture 1, and Barrios--Mata still
-  treat it as a conjecture in arXiv:1911.02325v2.
+- The underlying general assertion (Kvamme--Marczinzik Conjecture 1) is now **refuted over every field**: since `B19_3(A) => NC(A)` holds at each fixed Artin algebra (`proved/literature` above), every finite-dimensional nonselfinjective algebra of infinite dominant dimension refutes Lemma 6.19(3) — witnessed over `k = 𝔽₂(q, H₁, H₂)` (`proved/literature`, [Oct 7 audit](../openai-homological-counterexample-audit/notes/2026-10-07-085615-consequences-and-repository-impact.md)) and over **every field `k`** via [`hexagon:2612.03817v1`](https://hexagonmath.org/2612.03817v1) Theorem C / `PALOMAR-2026-12-24-000158` (`auslander-reiten-counterexample:1` + `homological-implications:90`).
 
 The exact successful partial argument is the following. If
 `U = add{P_n(DA) | n >= 0}`, extension closure at every syzygy level implies
@@ -101,7 +99,7 @@ step, but it is not a consequence established in the cited paper.
 |---|---|
 | Exact printed statement, hypotheses, and right-module convention of Beligiannis Lemma 6.19(3) | `proved/literature`; published page 4591 visually checked |
 | Validity of the printed proof of Lemma 6.19(3) | `disputed`; the cited Auslander--Reiten results stop at Ext-orthogonality to the terms `P_n(DA)` |
-| Status of the mathematical assertion in Lemma 6.19(3) | `open`; restated as Kvamme--Marczinzik Conjecture 1, with no general repair or counterexample found in the targeted search |
+| Status of the mathematical assertion in Lemma 6.19(3) | `refuted` over every field (via fixed-algebra `B19_3(A) => NC(A)` applied to `NC` counterexamples over `𝔽₂(q, H₁, H₂)` [`proved/literature`, Oct 7 audit] and every field [`hexagon:2612.03817v1` Thm C / `PALOMAR-2026-12-24-000158`]) |
 | Exact deduction from the lemma to `NC`, including fixed/universal scope | `proved/literature`; fixed-algebra conditional, hence also universal |
 | Report that a counterexample to the lemma would give a counterexample to `GNC` | `proved/literature`; fixed-algebra contrapositive of Kvamme--Marczinzik Proposition 21, with no opposite-algebra passage |
 | Kvamme--Marczinzik's gap report | `proved/literature`; arXiv:1805.00274v2, Conjecture 1 and its footnote |
@@ -110,13 +108,7 @@ step, but it is not a consequence established in the cited paper.
 
 ## Current opportunities
 
-- Seek an argument converting the established orthogonality to
-  `add{P_n(DA)}` into orthogonality to every projective without assuming GNC.
-- Search for a fixed algebra satisfying all extension-closure hypotheses but
-  having an infinite syzygy `M` with `Ext^{>0}(M,A) != 0`; any such example
-  would also refute GNC for that algebra.
-- Determine whether useful additional hypotheses weaker than GNC force the
-  required projective coverage or same-module Ext-vanishing.
+None for the unrestricted assertion (refuted over every field via `B19_3(A) => NC(A)`). Only restricted-class questions (identifying hypotheses under which `add{P_n(DA)}` controls all projectives) remain meaningful.
 
 ## Durable guard
 
@@ -128,7 +120,7 @@ Co-Gorenstein conclusion is already equivalent to AGC. The unsupported
 CoGorConv=>AGC edge has been removed from homological-implications:52.
 
 The implication to `NC` is established only conditionally on Lemma 6.19(3).
-The lemma's printed proof is disputed and its general assertion remains open;
-do not report either as a proof of `NC`. The ChatGPT narrative and its broader
-displayed chain remain inbound correspondence except where separately source
-checked.
+The lemma's printed proof is disputed and its general assertion is now refuted
+over every field via `NC` counterexamples; do not cite Lemma 6.19(3) as a valid
+lemma. The ChatGPT narrative and its broader displayed chain remain inbound
+correspondence except where separately source checked.

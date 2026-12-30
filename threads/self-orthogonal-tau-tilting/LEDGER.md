@@ -1,14 +1,14 @@
 # Thread: proof of the self-orthogonal tau-tilting conjecture
 
-Status: inactive after proof-campaign pivot; universal target refuted (proved/agent transfer)
+Status: resolved / legacy (universal `SτC` refuted over every field via `auslander-reiten-counterexample:1` + `homological-implications:74`, `proved/agent`; historically inactive after pivot)
 Active mode: none
-Last updated: 2026-10-07T08:56:15+09:00 by /root (OpenAI counterexample audit)
+Last updated: 2026-12-30 (all-field refutation sync)
 Claim catalog: CLAIMS.md
 Active state: none
 
-## Audited external resolution — 7 October 2026
+## All-field & audited external resolutions
 
-The unrestricted conjecture is refuted at proved/agent level: apply the existing square-zero SNC transfer (homological-implications:74) to the audited simple SNC witness over k=F₂(q,H₁,H₂). See the [audit and field scope](../openai-homological-counterexample-audit/notes/2026-10-07-085615-consequences-and-repository-impact.md). This transfer is not among the newly compiled OpenAI Lean targets. The previous campaign pivot remains in force.
+The unrestricted conjecture `SτC` is now refuted over **every field `k` (including all finite fields)** at `proved/agent` level: apply the square-zero SNC transfer (`homological-implications:74`, fixed-field version independently audited) to the all-field simple SNC witness `Δ_k` of [`hexagon:2612.03817v1`](https://hexagonmath.org/2612.03817v1) / `PALOMAR-2026-12-24-000158` (`auslander-reiten-counterexample:1`). Earlier (2026-10-07), the same transfer applied to the audited `k = F₂(q,H₁,H₂)` SNC witness ([Oct 7 audit](../openai-homological-counterexample-audit/notes/2026-10-07-085615-consequences-and-repository-impact.md)). The previous campaign pivot remains in force.
 
 ## Paper attribution — 1 October 2026
 
@@ -330,57 +330,4 @@ See [`CLAIMS.md`](CLAIMS.md).
 
 ## Current opportunities
 
-- Exclude the claim-2 obstruction: force the grade-two module
-  `N=Tor_2^A(R,T)` to vanish, or force its `T`-acyclic transpose `L_0` to
-  become projective.  Either conclusion closes the conjecture without
-  assuming FDC.
-- Determine whether the simultaneous tilting and self-orthogonality over
-  `A` impose enough cotilting or cogeneration over `R` to turn
-  `Hom_R(N,T)=Ext_R^1(N,T)=0` into `N=0`.
-- Seek a direct proof that the special quotient `R=A/Ann_A(T)` is right
-  Co-Gorenstein, or at least that its particular module `L_0` is
-  Gorenstein-projective; either conclusion would close the conjecture.
-- Determine whether the bimodule origin of
-  `Tor_2^A(A/I,T)` prevents the unbounded finitistic-dimension ladder over
-  `R^op`; this is stronger than applying FDC as a black box.
-- Analyze the radical filtration of `I=Ann_A(T)` beyond claim 6: determine
-  whether the nonzero quotient `N -> Tor_1^R(I/I^2,T)` can coexist with
-  the left grade-two conditions on both `N` and `I/I^2` and with every
-  nonzero graded layer having a shifted nonzero tilting-derived image.
-- Exploit the claim-8 dichotomy only through all-degree structure.  Claim 10
-  realizes the `I^2!=0` multiplication and all bounded shadow constraints to
-  arbitrary finite Ext depth, so focus on why a single Artin algebra cannot
-  sustain the resulting syzygy pattern indefinitely.  In the `I^2=0`
-  branch, test whether claim 9's exact `add(I)`/`add(K)` configurations impose
-  an all-degree finiteness or periodicity contradiction beyond
-  Ringel--Zhang's finite-type theorem.
-- Attempt to propagate the positive-degree part of
-  `RHom_A(I,R)=RHom_A(I,T)=0` to a nonzero graded layer.  Claim 6 propagates
-  the `Hom` and right-derived parts through every layer, so positive Ext
-  is the precise remaining higher-nilpotence obstruction.
-- Seek a direct bridge from `Ext_A^{>0}(T,T)=0` to
-  `Ext_A^2(T,D(A/I))=0` through the exact category `fac(T)`.
-- Test whether the explicit `Y=D(L_0)` from claim 4 must retain its
-  `R`-side Ext vanishing after restriction to `A`; the only required
-  contradiction is `Ext_A^3(T,Y)=0`.
-- Test whether the module-specific delooping level of `DT` over
-  `End_A(T)^op` must be finite, without assuming a global delooping
-  conjecture.
-- Determine whether the **relative derived** delooping level of `DT` in
-  `sub(DT)` is finite.  Claim 11 shows this is sufficient, but
-  `1`-cotiltingness alone does not supply the needed projective-syzygy
-  resolution; any ambient-to-relative transport must be proved explicitly.
-- Analyze whether the explicit derived-equivalent witness families
-  `L_j` and `L_j tensor_R T` satisfy constraints beyond ordinary
-  preservation of FDC failure; derived equivalence alone supplies no
-  independent contradiction.
-- Test whether the special category `fac_A(T) intersect sub_A(T)` is
-  forced to be representation-finite, or whether its relative syzygies
-  inherit a stronger restriction from self-orthogonality.  Claim 7 and
-  Xu--Zhang's relative-delooping theorem would then close the conjecture.
-- Use finite computations only to discriminate mechanisms and minimal
-  obstructions; a bounded Ext calculation is not a proof of
-  self-orthogonality.
-- Do not seek a fixed finite replacement for self-orthogonality, even after
-  imposing the multiplicative higher-nilpotent lift: claim 10 realizes all
-  of that data to arbitrary finite depth.
+None for universal `SτC` or universal finiteness of `ddell_fac(T)(DR)` (both refuted over every field by the transfer above). Claims 1–11 survive only as fixed-algebra or restricted-class criteria.

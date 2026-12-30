@@ -219,7 +219,7 @@ Context: General `ENO-002` fails in infinite global dimension ([enomoto-question
 
 ### SOP-022: Oversized finite-pd Wakamatsu tilting modules
 
-Priority: **Low** — WTC itself is already refuted (by undersized `pd = 0` projective-injective witnesses over infinite-order fields); this asks for the opposite (oversized) direction, or a finite-field WTC counterexample.
+Priority: **Low** — WTC itself is already refuted over every field (including finite fields, by undersized `pd = 0` projective-injective witnesses via `hexagon:2612.03817v1` / `PALOMAR-2026-12-24-000158`); this asks for the opposite (oversized finite-pd) direction.
 
 Over a finite-dimensional algebra of infinite global dimension, can an oversized (`|T| > n(A)`) self-orthogonal module of finite projective dimension be Wakamatsu tilting?
 

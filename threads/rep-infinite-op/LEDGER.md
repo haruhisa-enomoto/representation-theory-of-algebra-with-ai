@@ -1,8 +1,8 @@
 # Thread: rep-infinite-op
 
-Status: dormant (owner status audit 2026-12-30; last work 2026-07-29)
+Status: resolved (cofinite corank-two target refuted over every field, `proved/agent`, 2026-07-29; dormant for broader cofinite theory)
 Active mode: none
-Last updated: 2026-07-29T23:47:32+09:00 by Codex
+Last updated: 2026-12-30 (cross-thread sync with `op-invariance:38`)
 Claim catalog: [`CLAIMS.md`](CLAIMS.md)
 Campaign: [`CAMPAIGN.md`](CAMPAIGN.md)
 
@@ -14,10 +14,9 @@ for every basic finite-dimensional representation-infinite algebra, over any
 one suitable field regime.  Resolve it by proof or certified counterexample
 before broad theory construction.
 
-That campaign is resolved by a counterexample over every field.  No broader
-theory-development program has yet been authorized.
+That campaign is resolved by a counterexample over every field (`qbar_2 = 5 != 6 = sbar_2` on `k(1 -a-> 2 -b,c-> 3)/(ac)`, Claim 2). This **cofinite** failure contrasts sharply with the positive **finite-size** equidistribution theorems subsequently proved in [`op-invariance:38`](../op-invariance/CLAIMS.md) (annihilator-preserving finite-size bijection in arbitrary representation type over every field, `proved/agent`, audited 2026-12-27) and [`relative-program:145`](../relative-program/CLAIMS.md) (AR–Serre extriangulated categories, `proved/agent`, 2026-12-29). No broader cofinite theory-development program has yet been authorized.
 
-Do not treat the parked universal representation-finite OP campaign as
+*(Historical note: the representation-finite OP campaign referenced below has since been resolved at `proved/agent` in `op-invariance:31`.)* Do not treat the parked universal representation-finite OP campaign as
 resumed.  In particular, its separately parked covering and Coxeter routes
 remain outside this campaign.
 

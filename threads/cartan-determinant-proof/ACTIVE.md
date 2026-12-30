@@ -9,7 +9,7 @@ Updated: 2026-08-23T18:34:34+09:00 by Codex
 - Manuscript: `paper/cartan-determinant-representation-finite/main.tex`
 - Revision base: `ce00055c3b440c5dda6a9f6fb573a21fff914bb0`
 - Current manuscript object: `ae61f6dbd7e7b9483c71035a5d7de45478318b67`
-- Phase: owner-ready bounded literature and source revision
+- Phase: published as [`arXiv:2608.23132v1`](https://arxiv.org/abs/2608.23132v1) (2026-08-24); historical pre-submission checkpoint preserved below
 - Title: *The Cartan Determinant Conjecture for Representation-Finite
   Algebras*
 - Scope: a short specialist paper over algebraically closed fields, with the

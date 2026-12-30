@@ -1,5 +1,6 @@
 # Why the Auslander–Reiten conjecture fails
 
+Status: active — all-field ARC refuted and Lean-verified; conceptual proof under investigation.
 Publications: [`hexagon:2612.03817v1`](https://hexagonmath.org/2612.03817v1) (integral ARC, Palomar `PALOMAR-2026-12-24-000158`) and [`hexagon:2612.03868v1`](https://hexagonmath.org/2612.03868v1) (topological ARC).
 
 **ARC fails over every field, including 𝔽₂.** One [finite free augmented ℤ-algebra](CLAIMS.md#1-an-integral-scalar-arc-witness-over-every-field)
@@ -8,11 +9,7 @@ dimension is infinite, yet RHom(M,M)≃k and RHom(M,A)=0. These identities
 and infinite projective dimension persist over every nonzero commutative
 base. The algebra itself need not be commutative.
 
-The [integral proof](notes/2026-12-12-101932-two-polynomial-extension-rings-give-a-type-ii-witness-over-every-field.md)
-is `proved/agent`, without independent audit or owner check. The
-[December 8 audit](notes/2026-12-08-093449-independent-proof-of-the-finite-window-step-for-the-arc-counterexample.md)
-covers the earlier field construction. Lean formalization
-is separate and incomplete.
+The 8-vertex projective-line integral construction of [`hexagon:2612.03817v1`](https://hexagonmath.org/2612.03817v1) (Theorems A and C: ARC over every nonzero commutative ring and symmetric Tachikawa/Nakayama consequences over every field) is **formally verified in Lean 4** in `integral-arc-formalization` and registered on Palomar as [`PALOMAR-2026-12-24-000158`](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-24-000158&version=1) (Lean + `con-ron` + `NanoDa` verified). The earlier 6-vertex commutator-leaf Lean formalization is dormant/legacy (superseded 2026-12-17). The [December 8 audit](notes/2026-12-08-093449-independent-proof-of-the-finite-window-step-for-the-arc-counterexample.md) covers the earlier field construction, and the conceptual char-0 / infinite-order-unit notes of December 16–26 remain `proved/agent`.
 
 In characteristic zero start with [the proof from a graded
 self-injective algebra](notes/2026-12-26-175142-two-periodic-complexes-and-the-auslander-reiten-conjecture.md).

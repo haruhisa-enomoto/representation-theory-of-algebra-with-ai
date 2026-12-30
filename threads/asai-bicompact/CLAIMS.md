@@ -22,7 +22,7 @@ special cases. Earlier notes also use the numbering at `2a41f62a4`.
 
 ### 1. Bicompactness, heart length and canonical thick generation
 
-Status: proved/agent. Neither general proof has had an independent audit or owner check.
+Status: proved/agent; Artin-algebra proof (Theorems A–D) formally verified in Lean 4 and audited in `asai-bicompact-formalization` (`f1676b5`, Palomar submission `ga1w29npc4wu` verifying; not owner-checked); earlier field-specific proof unaudited.
 
 Statement: For any Artin algebra, bicompactness, functorial finiteness of either half and finite
 length of H are equivalent. Equivalently H has finitely many simple isoclasses and each nonzero

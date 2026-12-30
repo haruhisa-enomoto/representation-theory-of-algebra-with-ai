@@ -154,9 +154,10 @@ twenty-eighth renewal). In particular:
   does not count as a counterexample. In particular, `A=K` is not to be
   treated as a counterexample to the Marczinzik--Owens local-commutative
   cluster-tilting conjecture. Internal working conjectures never qualify.
-- The owner's joint paper arXiv:2608.18024v1 is excluded as a campaign target
-  because its conjectures were already considered in full in the authors' own
-  research thread without a useful next step. Its downloaded source remains
+- The owner's joint paper arXiv:2608.18024v1/v2 is excluded as a campaign target
+  (its Conjecture 1.2 for representation-finite Artin algebras and finite-size
+  equidistribution over fields have since been proved at `proved/agent` level in
+  `op-invariance:31, 38` and `relative-program`). Its downloaded source remains
   available only for reference and background.
 - When active, maintain a single historical exclusion registry for
   conjectures, questions, and problems explicitly stated in genuine
@@ -190,8 +191,8 @@ without claiming success.
 
 The next target must pass both the internal settled-conjecture registry and a
 forward-citation audit before allocation, and must be outside every entry of
-the exclusion registry. Existing open campaigns such as Cartan determinant,
-Gorenstein symmetry, stable-simple rank, Yamagata, and self-orthogonal
+the exclusion registry. Existing open campaigns such as Cartan determinant and
+stable-simple rank (Gorenstein symmetry, Yamagata, and universal self-orthogonal tau-tilting having since been refuted)
 tau-tilting retain their own owner direction and are not silently duplicated
 here. Parked targets may be resumed when the owner has allowed it, but a new
 attack still begins from their current canonical boundary rather than

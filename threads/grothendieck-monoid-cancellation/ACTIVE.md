@@ -1,6 +1,6 @@
 # Active state: grothendieck-monoid-cancellation
 
-Mode: full-resolution campaign
+Mode: closed (campaign resolved positively 2026-11-21; thread dormant for normality follow-ups)
 Target: cancellativity, or a certified counterexample, for Grothendieck monoids of torsion(-free) classes over representation-finite algebras
 Last updated: 2026-11-25T10:51:41+09:00 by Claude Fable 5.2
 
@@ -29,8 +29,7 @@ Three proof routes are now recorded:
    audited by Codex):** additionally proves `TDH` (claim 16(1)) as a standalone
    torsion-pair theorem.
 
-Returning to the owner per `CAMPAIGN.md` ("Return on exact resolution").
-Thread status remains `active` until owner review.
+*(Historical 2026-11-25 handoff; thread is now dormant with the field equivalences published in `hexagon:2611.01059v1` / `PALOMAR-2026-11-26-000013`.)*
 
 ## Route registry
 

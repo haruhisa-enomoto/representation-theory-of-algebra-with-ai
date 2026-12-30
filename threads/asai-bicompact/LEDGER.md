@@ -1,6 +1,6 @@
 # Thread: Asai and bicompact torsion pairs
 
-Status: proved/agent for Artin algebras on 2026-12-14. No independent audit or owner check of either general proof.
+Status: resolved for Artin algebras (`proved/agent`, 2026-12-14); Artin-algebra proof (Theorems A–D) formally verified in Lean 4 and audited in `asai-bicompact-formalization` (public release `f1676b5`, Palomar submission `ga1w29npc4wu` verifying; not owner-checked). Earlier field-specific geometric proof remains unaudited `proved/agent`.
 
 [Artin algebra proof](notes/2026-12-14-121509-images-finite-length-and-asai-for-artin-algebras.md) · [Earlier proof over fields](notes/2026-12-14-110529-asai-bicompactness-over-every-field.md) · [Claim catalog](CLAIMS.md) · [Mandate and earlier directions](CAMPAIGN-2026-11-18.md) · [Network status](../brick-conjectures/STATUS.md)
 

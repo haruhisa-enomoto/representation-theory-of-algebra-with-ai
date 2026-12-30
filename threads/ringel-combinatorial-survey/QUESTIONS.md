@@ -7,7 +7,7 @@ The locators below use its internal pages 1–22, not the proceedings pages
 [source note](notes/2026-11-06-101149-source-and-question-inventory.md).
 
 These are historical questions posed in the survey. The
-[literature status review](STATUS.md), updated 2026-12-06, distinguishes dated
+[literature status review](STATUS.md), updated 2026-12-30 (including the Dec 23 resolutions of Problems 1, 3, 4, 16 and Problem 2 fixed-field counterexamples), distinguishes dated
 open-problem attestations, partial answers, and unresolved searches. Inclusion
 does not certify that a problem remains open. The numbered entries preserve
 Problems 1–16; questions embedded in the surrounding discussion follow separately.
