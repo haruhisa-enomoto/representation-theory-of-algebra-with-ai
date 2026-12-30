@@ -2,14 +2,12 @@
 
 Date: 2026-09-12T20:10:04+09:00
 Agent: /root
-Status: prior pool allocations retained; the separate AUS-036 mandate was resolved negatively on November 26; AUS-010 and substantive AUS-005 externally resolved
+Status: prior allocations retained. The [status table](STATUS.md) records the current answers, including the [every-field extension of AUS-036](status/AUS-036.md).
 
 ## Owner mandate
 
 On October 5 the owner selected AUS-010 for a directed attack within this
-pool. This is the preceding allocation; the October 12 AUS-036 direction
-in [LEDGER.md](LEDGER.md#owner-direction) is current. Neither the source
-audit below nor this synchronization changes that allocation.
+pool. This preceded the October 12 [AUS-036 direction](LEDGER.md#owner-direction). The November 26 counterexample fulfilled the subsequent mandate.
 
 The owner now restricts this goal to the existing numbered Auslander
 pool, AUS-001–AUS-078. Do not create or normalize additional questions
@@ -107,7 +105,7 @@ their evidence level. Update affected canonical state at a durable
 checkpoint. Mathematical difficulty warrants a pivot when expected value
 falls; it does not warrant relabelling partial work as a resolution.
 
-## Current checkpoint
+## November 8 checkpoint
 
 The [November 8 audit](notes/2026-11-08-095246-tang-corner-audit-and-consequences.md) accepts Tang's
 hexagon:2611.00137v2: AUS-010 is refuted over every field, and its L=3
@@ -115,7 +113,7 @@ corner also refutes the substantive AUS-005 radical-layer bound.
 Claims 66–68 record the external theorem and agent consequences,
 including the exact, unbounded ordinary Oppermann gap. Earlier Claims
 63–64 remain valid. These are external-source consequences, not a new
-independent campaign construction or a resolution of current AUS-036.
+independent campaign construction or a resolution of the then-active AUS-036.
 
 ## Preceding AUS-014 checkpoint
 
@@ -179,7 +177,7 @@ publication priority and owner checking are uncertified.
 
 AUS-035 retains its representation-finite result and simple-detection
 reduction in [Claim 60](CLAIMS.md#60-relative-projective-exhaustion-and-detection-of-simples);
-its general case and AUS-036 remain unresolved. The known algebraically
+its general case and AUS-036 were unresolved at that checkpoint. Both have since been refuted. The known algebraically
 closed classification of AUS-015 was a
 [selection correction](notes/2026-09-12-183312-triangular-finite-type-is-classified-over-algebraically-closed-fields.md),
 not the result credited to this goal.
@@ -198,8 +196,7 @@ no owner check or exhaustive priority claim is recorded.
 The literature input is Holm–Hu’s field generator. The new graded
 truncation and integral specialization arguments bridge to the
 mixed-characteristic ring asked about by Auslander. The note records
-source versions and citation-provider limitations. AUS-036 and the
-other unresolved pool entries retain their existing status. This resolution
+source versions and citation-provider limitations. This did not change the status of AUS-036 at that checkpoint. This resolution
 completes the preceding goal, not the renewed goal above.
 
 ## Strengthening obtained during the renewed goal
@@ -251,7 +248,7 @@ claim. The DOI citation query completed both providers and 238 distinct
 titles were screened; the note records the limits of subsequent reading.
 The broader source request to classify all minimal-extension pairs
 is not claimed resolved. The AUS-041/AUS-042 accounting correction
-remains valid, and AUS-036 retains its unresolved status.
+remains valid. AUS-036 was still unresolved at that checkpoint.
 
 ## Preceding goal's AUS-072 resolution
 
@@ -332,7 +329,7 @@ in force, and AUS-036 and the independent union retain their status.
 ## Resolution of the fresh goal after AUS-074
 
 AUS-075, the original Auslander–Rim uniqueness question, is refuted
-by [Claim 58](CLAIMS.md#58-auslander-rim-trace-uniqueness-and-the-frobenius-condition).
+by [Claim 58](CLAIMS.md#58-auslanderrim-trace-uniqueness-and-the-frobenius-condition).
 The [analytic proof](notes/2026-09-12-172754-nonunique-auslander-rim-traces-and-the-frobenius-criterion.md) gives a three-dimensional local
 counterexample over every field and characterizes uniqueness for all
 finite-dimensional commutative algebras by the Frobenius condition.

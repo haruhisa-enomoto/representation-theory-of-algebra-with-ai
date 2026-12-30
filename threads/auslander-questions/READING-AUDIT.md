@@ -16,7 +16,7 @@ Original-source locators were read in their surrounding paragraphs. Visually loa
 
 - AUS-F053's stable-equivalence questions about representation dimension and Loewy length are excluded from new allocation. Dugas Corollary 4.5, PDF p. 9 ([DU](SOURCES.md#du-stable-equivalence-is-a-different-relation)), proves representation-dimension invariance for Artin algebras. Auslander–Reiten themselves refute Loewy-length invariance in *Stable equivalence of dualizing R-varieties V*, Example 5.11 and Theorem 5.12, printed p. 195 (PDF p. 29): over algebraically closed k of odd characteristic p, their stably equivalent group algebras have Loewy lengths 3 and p. The latter page was visually checked in `references/derived/pages/stable-equivalence-of-dualizing-R-varieties-V_p29.png`. These are literature selection corrections, not new resolutions.
 
-- AUS-015 is classified in the finite-dimensional algebraically closed setting by Leszczyński–Skowroński (2000), printed p. 264 and Theorem 4 on p. 266. The [source check](notes/2026-09-12-183312-triangular-finite-type-is-classified-over-algebraically-closed-fields.md) includes the necessity of standardness. This is a literature selection correction; the general Artin scope remains uncertified.
+- AUS-015 is classified in the finite-dimensional algebraically closed setting by Leszczyński–Skowroński (2000), printed p. 264 and Theorem 4 on p. 266. The [source check](notes/2026-09-12-183312-triangular-finite-type-is-classified-over-algebraically-closed-fields.md) includes the necessity of standardness. The later [bounded Artin criterion](status/AUS-015.md) answers the general question at proved/agent level.
 - AUS-F011's remark after Proposition 4.10 is now [AUS-077](status/AUS-077.md). [Claim 61](CLAIMS.md#61-a-periodic-projective-resolution-over-the-green-ring) explicitly continues the Green-ring resolution for every algebraically closed field and every group in the source's class. The positive-degree tail is two-periodic with rank-one projective terms; local minimality and the arbitrary-field boundary are specified in the proof. Both source citation providers completed. Publication priority remains uncertified.
 
 - AUS-047: the printed question omits an explicit indecomposability requirement on U. Its literal reading fails for the A3 fork; nearby results impose that requirement. Preserve the transcription and the [substantive open boundary](status/AUS-047.md); this wording correction is not a campaign resolution.
@@ -27,9 +27,11 @@ Original-source locators were read in their surrounding paragraphs. Visually loa
 - Earlier and later copies of the same work are grouped, not counted twice. Retyped page numbers refer to the specified copy.
 - AUS-005 contains a semisimple-normalization defect. Its meaningful normalized version is retained separately from the literal counterexample.
 - AUS-008 uses full dense additive functors reflecting isomorphisms, as defined in the 1971 monograph. Stable equivalence is a different relation. Claim 1 applies to the original definition.
-- AUS-026 uses general cotilting in the source's sense, without finite injective dimension. Importing the classical cotilting rank theorem would change its premise.
+- AUS-026 uses general cotilting in the source's sense, without finite injective dimension. The [resolving count](status/AUS-026.md) applies directly to split pairs.
 - AUS-028 is [already answered affirmatively by Enomoto's 2023 Bongartz-completion theorem](notes/2026-09-08-073918-finite-ext-injectives-from-bongartz-completion.md) under Artin duality. Contravariant finiteness provides the finite cogeneration required by its dual statement; finite injective dimension is unnecessary. It is excluded from new allocation.
+- [AUS-030](status/AUS-030.md) has a necessary and sufficient tilting condition by Huard–Smith. The source requests a characterization, without specifying an algorithm.
 - AUS-032 takes a supremum over relative exact structures for a fixed algebra. Claim 2 now refutes that uniform assertion for the Kronecker algebra. The printed proof of equivalence with ordinary FDC only supplies a fixed-structure comparison; the homological map is corrected accordingly.
+- The source conventions for AUS-036–037 include summand closure. Finiteness fails over every field. Equality when finite holds for split pairs.
 - AUS-040 is settled by **Happel–Liu plus** Reiten–Skowroński–Smalø. Reading the latter's short-chain corollary in isolation would leave an unnecessary extra hypothesis. Conversely, a later informal citation alone would hide this extra step.
 - AUS-043 uses ordinary Hom(M,τM), assumes M nonprojective and compares with arbitrary indecomposables N. The source already refutes the stable-Hom version. Claim 3 now refutes it using nonprojective tau-rigid bricks of projective dimension one; the original nonprojective and ordinary-Hom hypotheses are preserved.
 - AUS-049 does not require the composite of the irreducible path to be nonzero. The preceding theorem does.
@@ -48,8 +50,8 @@ The source definition and question were checked against the retyped pages
 and the original scan. The preceding general request to characterize all
 pairs admitting minimal extensions is now [AUS-078](status/AUS-078.md).
 [Claim 62](CLAIMS.md#62-a-determinantal-criterion-for-minimal-extension-classes)
-answers it by an effective determinantal criterion over algebraically
-closed fields. It computes the whole space of minimal classes, with
+gives an Artin duality criterion, finite enumeration over finite rings
+and an effective determinantal criterion over algebraically closed fields with effective coefficients. It computes the whole space of minimal classes, with
 zero included; it does not classify all algebras or indecomposables.
 
 The composition-factor inheritance lead from AUS-F037 is now

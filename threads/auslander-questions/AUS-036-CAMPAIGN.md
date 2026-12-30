@@ -2,7 +2,7 @@
 
 Date: 2026-09-12T08:49:02+09:00
 Agent: /root
-Status: resolved negatively over ℂ and over the algebraic numbers (proved/agent)
+Status: resolved negatively over every field (proved/agent)
 
 ## November 26 mandate
 
@@ -13,6 +13,8 @@ Interpretation (agent): Prove that for every finite-dimensional algebra over a s
 ## Resolution
 
 The [tubular product counterexample](notes/2026-11-26-050423-infinite-functorially-finite-rigid-tubular-product-family.md) fulfills the November 26 mandate. Both approximations hold at every finite module over a fixed 256-dimensional algebra. All first extensions within the infinite subcategory vanish. It supplies infinite relative projective and injective families simultaneously. Independent audit and owner checking are pending. No numerical data were used.
+
+The [subsequent extension](../self-orthogonal-pathologies/notes/2026-12-05-013741-one-and-two-sided-rigid-approximations-over-arbitrary-fields.md) covers every field. See the [dossier](status/AUS-036.md) for the characteristic-two construction and the commutative consequence.
 
 ## Earlier campaign
 

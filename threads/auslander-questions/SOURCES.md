@@ -364,7 +364,7 @@ Peigen Cao, *Modules determined by their Newton polytopes*, [arXiv:2501.07310v2]
 
 The [focused literature audit](notes/2026-09-07-114529-tau-rigid-composition-literature-audit.md) compares these papers with AIR's g-vector theorem, Martins's algebra-wide composition-factor work, Reid's higher analogue, and the FG/YU results above. It records exact scope and the incomplete forward-citation coverage. No prior nonprojective refutation of AUS-043 was located there; publication priority is not certified.
 
-## Further leads, not certified full resolutions
+## Additional sources and leads
 
 - Chrysostomos Psaroudakis, *Homological theory of recollements of abelian categories*, Journal of Algebra (2014), DOI [10.1016/j.jalgebra.2013.09.020](https://doi.org/10.1016/j.jalgebra.2013.09.020), for abelian-category formulations of representation dimension.
 - Teresa Conde, *The quasihereditary structure of the Auslander–Dlab–Ringel algebra*, [arXiv:1506.07923](https://arxiv.org/abs/1506.07923), and Kevin Coulembier, *Ringel duality and Auslander–Dlab–Ringel algebras*, [arXiv:1710.08019](https://arxiv.org/abs/1710.08019), for AUS-058. Axiomatic classes containing ADR algebras are not automatically intrinsic characterizations of precisely the ADR algebras.
@@ -429,7 +429,7 @@ Maurice Auslander and Idun Reiten, *k-Gorenstein algebras and syzygy modules*, J
 
 Kiyoshi Igusa, Sverre O. Smalø and Gordana Todorov, *Finite projectivity and contravariant finiteness*, Proceedings of the American Mathematical Society 109 (1990), 937–941, Proposition 2.3 and proof, pp. 939–941. The original AUS-034 paragraph already cites this non-contravariant-finiteness example; it does not itself settle the later relative almost-split question. Its quiver differs from the loop algebra used here. The diagram on p. 939 was visually checked. Prepared text: `references/derived/text/igusa-smalo-todorov-contravariant-1990.txt`.
 
-François Huard and David Smith, *Approximations of injective modules and finitistic dimension*, [arXiv:1504.08282v1](https://arxiv.org/abs/1504.08282v1), local `arxiv-source.tex`, lines 177–187, theorem `thm:HS`, characterizes contravariant finiteness of P^∞ by its Ext-injectives forming a finite tilting module. This is a neighboring theorem, not an unconditional existence theorem for relative almost split sequences. The focused search and the original paper's same-day citation report did not locate an exact earlier answer to AUS-034; publication priority is not certified.
+François Huard and David Smith, *Approximations of injective modules and finitistic dimension*, [arXiv:1504.08282v1](https://arxiv.org/abs/1504.08282v1), local `arxiv-source.tex`, lines 177–187, theorem `thm:HS`, characterizes contravariant finiteness of P^∞ by its Ext-injectives forming a finite tilting module. This answers [AUS-030](status/AUS-030.md) for all Artin algebras by applying the right-module statement to the opposite algebra. It does not imply unconditional existence of relative almost split sequences in AUS-034. The focused search and the original paper's same-day citation report did not locate an exact earlier answer to AUS-034; publication priority is not certified.
 
 ## ARP1, DE and AIT: the left perpendicular to projective dimension one
 

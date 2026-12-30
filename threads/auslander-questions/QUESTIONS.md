@@ -1,11 +1,9 @@
 # Maurice Auslander: questions and problems
 
-Date: 2026-09-12T20:04:55+09:00
+Date: 2026-12-30T20:06:29+09:00
 Agent: /root
 
-Status summaries for AUS-018/019/020/022/023/025/033/035 reconciled on 2026-10-12;
-see [the catch-up](notes/2026-10-12-164854-three-catalog-status-and-remaining-questions.md).
-The original statements below are unchanged.
+[Review of all 78 entries](notes/2026-12-30-200629-field-scope-and-approximation-criteria-in-the-auslander-catalog.md) against the repository on 2026-12-30. The [October comparison](notes/2026-10-12-164854-three-catalog-status-and-remaining-questions.md) records the earlier evidence. The original statements below are unchanged.
 
 This catalog assumes familiarity with modules, Ext, almost split sequences and finite-dimensional algebras. Unless stated otherwise, A is an Artin algebra, modules are finitely generated left modules, τ=DTr, and [M] records composition multiplicities. Perpendicular categories use all positive Ext degrees. A finite-type subcategory has finitely many indecomposable isomorphism classes. Original ring and field hypotheses take precedence over these defaults.
 
@@ -51,7 +49,7 @@ If J=rad A has nilpotency index n, does repdim(A) ≤ 1+repdim(A/J^(n−1)) hold
 
 Source: [AUS-F093](CORPUS.md#aus-f093), Representation dimension of Artin algebras, PDF p. 58, first remark; convention on PDF p. 55.
 
-[Status dossier](status/AUS-005.md): Refuted, including corrected normalization; proved/agent consequence of audited Tang theorem.
+[Status dossier](status/AUS-005.md): Refuted over every field, including the corrected normalization (proved/agent).
 
 ## AUS-006: Representation dimension versus global dimension
 
@@ -91,7 +89,7 @@ How are repdim(A) and repdim(End_A M) related? In particular, is repdim(End_A M)
 
 Source: [AUS-F093](CORPUS.md#aus-f093), Representation dimension of Artin algebras, PDF p. 69, question (a).
 
-[Status dossier](status/AUS-010.md): Refuted over every field by the audited Tang theorem.
+[Status dossier](status/AUS-010.md): Both inequalities refuted over every field (proved/literature). General comparison remains open-ended.
 
 ## AUS-011: Representation dimensions of triangular matrix rings
 
@@ -99,7 +97,7 @@ Determine which values of repdim(T₂(A)) occur relative to repdim(A), where T�
 
 Source: [AUS-F093](CORPUS.md#aus-f093), Representation dimension of Artin algebras, PDF p. 69, question (b).
 
-[Status dossier](status/AUS-011.md): Open-ended; partial bounds.
+[Status dossier](status/AUS-011.md): Partial bounds, including repdim T₂(D/(πⁿ)) ≤ 3 for a discrete valuation ring D and n≥2 (proved/agent).
 
 ## AUS-012: Triangular matrices over Z/pⁿ
 
@@ -107,7 +105,7 @@ For a prime p and n≥4, is repdim(T₂(Z/pⁿZ)) equal to 3 or 4?
 
 Source: [AUS-F093](CORPUS.md#aus-f093), Representation dimension of Artin algebras, PDF pp. 69–70, question (b).
 
-[Status dossier](status/AUS-012.md): Resolved: proved/agent; value three for every p and n≥4.
+[Status dossier](status/AUS-012.md): Value three for every prime p and n≥4 (proved/agent).
 
 ## AUS-013: Representation dimension of Auslander algebras
 
@@ -115,7 +113,7 @@ If A is representation-finite and M is the sum of one copy of each indecomposabl
 
 Source: [AUS-F093](CORPUS.md#aus-f093), Representation dimension of Artin algebras, PDF p. 70, question (c).
 
-[Status dossier](status/AUS-013.md): Open-ended; current classification not certified.
+[Status dossier](status/AUS-013.md): Bounded test for the finite-type case (proved/agent). General value undetermined.
 
 ## AUS-014: Auslander algebra versus triangular matrix algebra
 
@@ -123,7 +121,7 @@ For representation-finite A and an additive generator M of mod A, is repdim(End_
 
 Source: [AUS-F093](CORPUS.md#aus-f093), Representation dimension of Artin algebras, PDF p. 70, question (c).
 
-[Status dossier](status/AUS-014.md): Literal semisimple exception; nonsemisimple comparison unresolved.
+[Status dossier](status/AUS-014.md): Literal semisimple exception (proved/agent). Nonsemisimple comparison open beyond finite type.
 
 ## AUS-015: Finite representation type of T₂(A)
 
@@ -131,7 +129,7 @@ Characterize representation-finite Artin algebras A for which T₂(A) is represe
 
 Source: [AUS-F093](CORPUS.md#aus-f093), Representation dimension of Artin algebras, PDF p. 70, question (d); AUS-F039, PDF pp. 1–2 and §3.
 
-[Status dossier](status/AUS-015.md): Resolved by a bounded Artin criterion. A covering classification was already available over algebraically closed fields.
+[Status dossier](status/AUS-015.md): Bounded criterion for all Artin algebras (proved/agent). Covering classification over algebraically closed fields (proved/literature).
 
 ## AUS-016: A radical-square-zero obstruction for T₂
 
@@ -155,7 +153,7 @@ If an Artin algebra A is k-Gorenstein for every k (pd I^i≤i in the minimal inj
 
 Source: [AUS-F036](CORPUS.md#aus-f036), K Gorenstein algebras and syzygy modules, PDF p. 2 and p. 25.
 
-[Status dossier](status/AUS-018.md): Refuted; audited external witness.
+[Status dossier](status/AUS-018.md): Refuted over every field (proved/agent).
 
 ## AUS-019: Generalized Nakayama conjecture
 
@@ -163,7 +161,7 @@ Does every indecomposable injective module occur as a summand of a term of the m
 
 Source: [AUS-F038](CORPUS.md#aus-f038), On a generalized version of the Nakayama conjecture, PDF pp. 1–2.
 
-[Status dossier](status/AUS-019.md): Refuted; audited external witness.
+[Status dossier](status/AUS-019.md): Refuted over every field (proved/agent).
 
 ## AUS-020: Auslander–Reiten conjecture
 
@@ -171,7 +169,7 @@ If a finite A-module M satisfies Ext^i_A(M,M⊕A)=0 for every i>0, must M be pro
 
 Source: [AUS-F038](CORPUS.md#aus-f038), On a generalized version of the Nakayama conjecture, PDF p. 2; also AUS-F034, PDF p. 35 and AUS-F012, PDF pp. 11–12.
 
-[Status dossier](status/AUS-020.md): Refuted over every field (`proved/agent`), with a separately audited external witness over F₂(q,H₁,H₂) and its extensions.
+[Status dossier](status/AUS-020.md): Refuted over every field (proved/agent), with a separately audited external witness over F₂(q,H₁,H₂) and its extensions.
 
 ## AUS-021: Gorenstein symmetry
 
@@ -179,7 +177,7 @@ For an Artin algebra A, does finite injective dimension of the left regular modu
 
 Source: [AUS-F034](CORPUS.md#aus-f034), Applications of contravariantly finite subcategories, PDF p. 40.
 
-[Status dossier](status/AUS-021.md) · Refuted over every field by [Gorenstein symmetry, claim 255](../gorenstein-symmetry-counterexample/CLAIMS.md#255-gorenstein-symmetry-fails-over-every-field) (proved/literature).
+[Status dossier](status/AUS-021.md): [Refuted over every field](../gorenstein-symmetry-counterexample/CLAIMS.md#255-gorenstein-symmetry-fails-over-every-field) (proved/literature).
 
 ## AUS-022: Little finitistic dimension
 
@@ -187,7 +185,7 @@ For every Artin algebra A, is the supremum of pd_A M over finitely generated mod
 
 Source: [AUS-F034](CORPUS.md#aus-f034), Applications of contravariantly finite subcategories, PDF pp. 19–20 and 40; AUS-F069, §6.
 
-[Status dossier](status/AUS-022.md): Refuted; audited complex witness and every-field agent extension.
+[Status dossier](status/AUS-022.md): Refuted over every field (proved/literature).
 
 ## AUS-023: Nakayama conjecture
 
@@ -195,7 +193,7 @@ If every term of the minimal injective resolution of the regular module of an Ar
 
 Source: [AUS-F038](CORPUS.md#aus-f038), On a generalized version of the Nakayama conjecture, PDF p. 1; AUS-F012, PDF p. 11.
 
-[Status dossier](status/AUS-023.md): Refuted; audited external witness.
+[Status dossier](status/AUS-023.md): Refuted over every field (proved/agent).
 
 ## AUS-024: Auslander’s bounded Ext-vanishing conjecture
 
@@ -203,7 +201,7 @@ For each finite module M over an Artin algebra A, does an integer b_M exist such
 
 Source: Later attribution: JS, Jorgensen–Şega, arXiv math/0306001v2, source lines 129–167.
 
-[Status dossier](status/AUS-024.md): Resolved: refuted/literature.
+[Status dossier](status/AUS-024.md): Refuted over every field (proved/agent). Commutative counterexamples over fields not algebraic over a finite field (proved/literature).
 
 ## AUS-025: Rank bound for self-orthogonal modules
 
@@ -211,7 +209,7 @@ Must the number ν(T) of nonisomorphic indecomposable summands of a self-orthogo
 
 Source: [AUS-F034](CORPUS.md#aus-f034), Applications of contravariantly finite subcategories, PDF p. 35.
 
-[Status dossier](status/AUS-025.md): Refuted, including finite injective dimension (proved/agent).
+[Status dossier](status/AUS-025.md): Refuted even with finite injective dimension over every field (proved/agent), also over ℂ by literature.
 
 ## AUS-026: Rank of general cotilting modules
 
@@ -219,7 +217,7 @@ For a self-orthogonal T with C=^⊥T contravariantly finite and add T=C∩C^⊥,
 
 Source: [AUS-F034](CORPUS.md#aus-f034), Applications of contravariantly finite subcategories, PDF pp. 34–35.
 
-[Status dossier](status/AUS-026.md): Open branch; finite-type cases known.
+[Status dossier](status/AUS-026.md): Affirmative for split pairs, in particular over every algebraically closed field (proved/agent). Open for general Artin algebras.
 
 ## AUS-027: Perpendiculars of summands of general cotilting modules
 
@@ -235,7 +233,7 @@ If T is self-orthogonal and ^⊥T is contravariantly finite, does ^⊥T have onl
 
 Source: [AUS-F034](CORPUS.md#aus-f034), Applications of contravariantly finite subcategories, PDF p. 35.
 
-[Status dossier](status/AUS-028.md): Resolved: proved/literature.
+[Status dossier](status/AUS-028.md): Affirmative for all Artin algebras (proved/literature). Exact count for split pairs (proved/agent).
 
 ## AUS-029: Full rank and finite injective dimension imply cotilting
 
@@ -243,7 +241,7 @@ If T is self-orthogonal, id T<∞, and ν(T)=ν(A), must T be a cotilting module
 
 Source: [AUS-F034](CORPUS.md#aus-f034), Applications of contravariantly finite subcategories, PDF p. 40.
 
-[Status dossier](status/AUS-029.md): Resolved: refuted/literature.
+[Status dossier](status/AUS-029.md): Refuted over every field (proved/agent), also over ℂ by dualizing Chang–Tang (proved/literature).
 
 ## AUS-030: Contravariant finiteness of modules of finite projective dimension
 
@@ -251,7 +249,7 @@ Characterize Artin algebras A for which P^∞(A), the category of finite modules
 
 Source: [AUS-F034](CORPUS.md#aus-f034), Applications of contravariantly finite subcategories, PDF pp. 2 and 19; AUS-F035, PDF p. 32.
 
-[Status dossier](status/AUS-030.md): Open-ended; proper classes and failures known.
+[Status dossier](status/AUS-030.md): Characterized by a tilting criterion for all Artin algebras (proved/literature).
 
 ## AUS-031: The left perpendicular to modules of projective dimension at most one
 
@@ -259,7 +257,7 @@ Describe the finite modules X such that Ext¹_A(X,Y)=0 for every finite module Y
 
 Source: [AUS-F034](CORPUS.md#aus-f034), Applications of contravariantly finite subcategories, PDF p. 22 (printed p. 132), after Corollary 4.3 and before Proposition 4.4.
 
-[Status dossier](status/AUS-031.md): Answered in algorithmic form over algebraically closed and finite fields.
+[Status dossier](status/AUS-031.md): Bounded criterion for all Artin algebras, effective over computable algebraically closed fields and finite rings (proved/agent).
 
 ## AUS-032: Relative finitistic dimension
 
@@ -275,7 +273,7 @@ If A is k-Gorenstein for all k, is P^∞(A) contravariantly finite?
 
 Source: [AUS-F036](CORPUS.md#aus-f036), K Gorenstein algebras and syzygy modules, PDF p. 25, final paragraph.
 
-[Status dossier](status/AUS-033.md): Refuted; agent consequence of audited witness.
+[Status dossier](status/AUS-033.md): Refuted over every field (proved/agent).
 
 ## AUS-034: Almost split sequences in P^∞
 
@@ -291,7 +289,7 @@ Let Y be covariantly finite and coresolving in mod A. In the sequence 0→A→T�
 
 Source: [AUS-F035](CORPUS.md#aus-f035), Homologically finite subcategories, PDF p. 36, paragraph before Proposition 4.9.
 
-[Status dossier](status/AUS-035.md): Refuted; the injective category of the audited GNC witness violates exhaustion.
+[Status dossier](status/AUS-035.md): Refuted over every field with Y the injectives (proved/agent).
 
 ## AUS-036: Finiteness of relative projectives and injectives
 
@@ -299,7 +297,7 @@ If C⊆mod A is extension-closed and functorially finite, are there only finitel
 
 Source: [AUS-F062](CORPUS.md#aus-f062), Almost split sequences in subcategories, PDF p. 10, problem (a).
 
-Both finiteness assertions are refuted over ℂ and over the algebraic numbers (proved/agent). [Status dossier](status/AUS-036.md).
+[Status dossier](status/AUS-036.md): Both finiteness assertions refuted over every field (proved/agent).
 
 ## AUS-037: Equality of the numbers of relative projectives and injectives
 
@@ -307,7 +305,7 @@ For an extension-closed functorially finite C⊆mod A, if its sets of indecompos
 
 Source: [AUS-F062](CORPUS.md#aus-f062), Almost split sequences in subcategories, PDF p. 10, problem (a), final clause.
 
-[Status dossier](status/AUS-037.md): Open branch; finite-type case known.
+[Status dossier](status/AUS-037.md): Affirmative for split pairs, hence over every algebraically closed field (proved/agent). Open in general.
 
 ## AUS-038: Constructing relative Auslander–Reiten translation
 
@@ -315,7 +313,7 @@ For extension-closed functorially finite C⊆mod A, construct the left endpoint 
 
 Source: [AUS-F062](CORPUS.md#aus-f062), Almost split sequences in subcategories, PDF p. 10, problem (b).
 
-[Status dossier](status/AUS-038.md): Answered in full by Kleiner (1997), proved/literature.
+[Status dossier](status/AUS-038.md): Both directions answered by [Kleiner](notes/2026-12-23-122416-kleiners-construction-of-relative-ar-translation.md) (1997), proved/literature.
 
 ## AUS-039: A converse for images of adjoint functors
 
@@ -339,7 +337,7 @@ If neither indecomposable M nor indecomposable N is the start X of a short chain
 
 Source: [AUS-F037](CORPUS.md#aus-f037), Modules determined by their composition factors, PDF p. 16.
 
-[Status dossier](status/AUS-041.md): Refuted by agent proof, even for nonprojective noninjective witnesses.
+[Status dossier](status/AUS-041.md): Refuted over every field even for nonprojective noninjective witnesses (proved/agent).
 
 ## AUS-042: Hom-length functions determined by composition factors
 
@@ -347,7 +345,7 @@ Suppose M,N are indecomposable and both functions X↦length_R Hom_A(M,X) and X�
 
 Source: [AUS-F037](CORPUS.md#aus-f037), Modules determined by their composition factors, PDF p. 16, last paragraph.
 
-[Status dossier](status/AUS-042.md): Refuted by agent proof, even for nonprojective noninjective witnesses.
+[Status dossier](status/AUS-042.md): Refuted over every field even for nonprojective noninjective witnesses (proved/agent).
 
 ## AUS-043: A nonprojective tau-rigid module and its composition factors
 
@@ -387,7 +385,7 @@ Assume α(A)≤2, where α counts all indecomposable middle summands in almost s
 
 Source: [AUS-F056](CORPUS.md#aus-f056), Uniserial functors, PDF p. 32.
 
-[Status dossier](status/AUS-047.md): Literal wording refuted (proved/agent); the substantive indecomposable-summand interpretation remains unresolved.
+[Status dossier](status/AUS-047.md): Literal wording refuted (proved/agent). Indecomposable-summand case open beyond known classes.
 
 ## AUS-048: Stable equivalence and the number of nonprojective simples
 
@@ -395,7 +393,7 @@ Do stably equivalent Artin algebras have the same number of isomorphism classes 
 
 Source: [AUS-F056](CORPUS.md#aus-f056), Uniserial functors, PDF p. 37; also AUS-F047 and ARS C5.
 
-[Status dossier](status/AUS-048.md): Open at existing catalog scope.
+[Status dossier](status/AUS-048.md): Open in general. Positive under grading or Loewy length hypotheses for k-linear equivalences over algebraically closed fields (proved/agent).
 
 ## AUS-049: Irreducible paths from projectives
 
@@ -419,7 +417,7 @@ If there is no irreducible map from a preprojective indecomposable to an indecom
 
 Source: [AUS-F066](CORPUS.md#aus-f066), Preprojective modules over Artin algebras, PDF pp. 60–61, converse question after Theorem 10.8.
 
-[Status dossier](status/AUS-051.md): Converse refuted over C (proved/agent); the grouped classification request remains unresolved.
+[Status dossier](status/AUS-051.md): Converse refuted over ℂ (proved/agent). Classification remains open.
 
 ## AUS-052: Equal lengths of preprojective and preinjective partitions
 
@@ -587,7 +585,7 @@ Do the local module properties discussed in §4 of the source pass from an indec
 
 Source: [AUS-F037](CORPUS.md#aus-f037), Modules determined by their composition factors, §4, printed p. 296, PDF p. 17; preceding properties on pp. 295–296.
 
-[Status dossier](status/AUS-072.md): Refuted for all nine properties by an agent corollary; one proper Kronecker quotient suffices.
+[Status dossier](status/AUS-072.md): All nine assertions refuted by one proper Kronecker quotient (proved/agent).
 
 ## AUS-073: Realizing the valued end-loop diagram
 
@@ -595,7 +593,7 @@ Can the valued chain with ranks 1,2,…,2, first edge (2,1), all later edges (1,
 
 Source: [AUS-F032](CORPUS.md#aus-f032), Almost split sequences for rational double points, printed pp. 89–90, PDF pp. 3–4, last diagram on p. 90.
 
-[Status dossier](status/AUS-073.md): Resolved affirmatively by an agent corollary; real cyclic quotient singularities realize every chain length.
+[Status dossier](status/AUS-073.md): Every chain length realized by real cyclic quotients (proved/agent).
 
 ## AUS-074: Traces of radical endomorphisms without a domain hypothesis
 
@@ -611,7 +609,7 @@ For a commutative R-algebra S, put C=Ann_{S⊗_R S}(ker μ), where μ(a⊗b)=ab.
 
 Source: [AUS-F059](CORPUS.md#aus-f059), *Ramification index and multiplicity*, Section 4, printed p. 580, PDF p. 15, remark after Proposition 4.1; definition on p. 579.
 
-[Status dossier](status/AUS-075.md): Refuted: proved/agent.
+[Status dossier](status/AUS-075.md): Refuted in general. Uniqueness over a field is equivalent to the Frobenius condition for finite-dimensional algebras (proved/agent).
 
 ## AUS-076: Projective summands of ideals beyond semiperfect and hereditary rings
 
@@ -619,7 +617,7 @@ Does there exist a semilocal ring A such that every left ideal J not contained i
 
 Source: [AUS-F079](CORPUS.md#aus-f079), *Comments on the functor Ext*, §2, Note after Proposition 2.5, printed p. 157 (PDF p. 7); standing assumptions on p. 154.
 
-[Status dossier](status/AUS-076.md): Resolved affirmatively: proved/agent.
+[Status dossier](status/AUS-076.md): Affirmative with connected semilocal examples of left global dimension two (proved/agent).
 
 ## AUS-077: Continuing the Auslander–Carlson Green-ring resolution
 
@@ -635,4 +633,4 @@ For indecomposable finite modules A and V over an Artin algebra Λ, when does Ex
 
 Source: [AUS-F042](CORPUS.md#aus-f042), *Representation theory of Artin algebras IV*, printed p. 452, retyped PDF p. 5. This is the general question immediately preceding AUS-071.
 
-[Status dossier](status/AUS-078.md): Answered in effective form over algebraically closed fields: proved/agent.
+[Status dossier](status/AUS-078.md): Artin duality criterion, with effective tests over finite rings and computable algebraically closed fields (proved/agent).

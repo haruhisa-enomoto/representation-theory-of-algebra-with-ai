@@ -1352,9 +1352,11 @@ Theorem 2.16.5 with its Cartan-image assertion, checked in the note.
 
 Status: proved/agent
 
-Statement: Let Λ be finite-dimensional over an algebraically closed k
-and A,V indecomposable finite left modules, with A noninjective.
-Put B=Tr DA and choose a basis f₁,…,f_h of H=Hom_Λ(B,V).
+Statement: For indecomposable finite left modules A,V over an Artin algebra Λ
+with A noninjective, put B=Tr DA and H=Hom_Λ(B,V). If N is the span over
+the Artin base of the nonsurjective maps in H, the classes in Ext¹(V,A)
+vanishing on every proper submodule of V form D(H/N).
+Over an algebraically closed field k choose a basis f₁,…,f_h of H.
 Let I⊂k[x₁,…,x_h] be the ideal of maximal row-size minors of
 Σx_i f_i, with I=0 if dim B<dim V. Under Auslander–Reiten
 duality, the subspace of Ext¹(V,A) killed by restriction to every
@@ -1366,6 +1368,7 @@ For injective A the space is zero.
 
 Evidence:
 
+- [Artin duality and finite rings](notes/2026-12-30-200629-field-scope-and-approximation-criteria-in-the-auslander-catalog.md#the-scope-of-the-test-for-aus-078)
 - [Proof, top criteria and source audit](notes/2026-09-12-185521-a-determinantal-criterion-for-minimal-extension-classes.md)
 - [Twelve exact boundary checks](../../results/auslander-questions/minimal-extension-determinants.md)
 
@@ -1608,11 +1611,11 @@ Dependencies: tubular mutations, semistability and the domestic perpendicular to
 
 Status: proved/agent
 
-Statement: Over ℂ and over the algebraic numbers, let A be the canonical algebra with four arms of length two and parameters 1,−1. The 256-dimensional algebra A⊗A has a full additive summand-closed functorially finite subcategory R with infinitely many indecomposables and Ext¹(R,R)=0. R is extension-closed and both its relative projective and relative injective families equal R. This refutes both assertions of AUS-036. By Claim 76 a counterexample also exists over a commutative split local algebra with radical cube zero and three-dimensional radical square over each of these fields.
+Statement: Over ℂ and the algebraic numbers let A be the canonical algebra of type (2,2,2,2) with parameters 1,−1. The 256-dimensional algebra A⊗A admits a full additive summand-closed functorially finite subcategory R with infinitely many indecomposable types and Ext¹(R,R)=0. Every object is both relatively projective and relatively injective. Over every field such an R also exists over a commutative split local algebra with radical J satisfying J³=0 and dim J²=3, refuting both assertions of AUS-036.
 
-Evidence: [The algebra, exceptional products and simultaneous approximations for all finite modules](notes/2026-11-26-050423-infinite-functorially-finite-rigid-tubular-product-family.md)
+Evidence: [Field scope and the commutative consequence](notes/2026-12-30-200629-field-scope-and-approximation-criteria-in-the-auslander-catalog.md#self-orthogonality-and-relative-counts) · [The algebra, exceptional products and simultaneous approximations for all finite modules](notes/2026-11-26-050423-infinite-functorially-finite-rigid-tubular-product-family.md)
 
-Dependencies: tubular semistability, telescopic equivalences, the canonical tilting bundle and the rank-preserving domestic perpendicular in the sources located in the proof. Claim 73 supplies the field-transport argument. No independent audit or owner check.
+Dependencies: Claim 73 for the original tubular construction used in self-orthogonal-pathologies:115. The commutative consequence uses Claim 76 and the subsequent [extension to every field](../self-orthogonal-pathologies/notes/2026-12-05-013741-one-and-two-sided-rigid-approximations-over-arbitrary-fields.md). No independent audit or owner check.
 
 ### 81. Exact-subcategory universality, the degree-two Ext wall, and matrix thresholds for word-reversal commutative local algebras
 

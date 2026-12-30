@@ -1,8 +1,8 @@
 # Thread: Maurice Auslander questions and conjectures
 
 Status: active
-Active mode: AUS-036 full-resolution mandate fulfilled by a counterexample over ℂ and over the algebraic numbers
-Last updated: 2026-12-27T16:07:03+09:00 by Codex /root
+Active mode: AUS-036 mandate fulfilled. Both finiteness assertions fail over every field.
+Last updated: 2026-12-30T20:06:29+09:00 by Codex /root
 Claim catalog: [CLAIMS.md](CLAIMS.md)
 Question catalog: [QUESTIONS.md](QUESTIONS.md), AUS-001–AUS-078
 Status audit: [STATUS.md](STATUS.md)
@@ -11,9 +11,15 @@ Active state: [Auslander pool campaign](POOL-CAMPAIGN.md); [separate union campa
 Shared conventions: PROJECT-FOUNDATIONS.md
 Enomoto question-list crosswalk: [Enomoto questions](../enomoto-questions/LEDGER.md)
 
+## Catalog review
+
+The [review of all 78 entries](notes/2026-12-30-200629-field-scope-and-approximation-criteria-in-the-auslander-catalog.md) records the field restrictions and source matches. The [status table](STATUS.md) links to each dossier. [AUS-030](status/AUS-030.md) has a tilting criterion over every Artin algebra by Huard–Smith. For [AUS-048](status/AUS-048.md), a grading on one side or radical fourth power zero suffices under the stated field and linearity hypotheses. General stable counting remains open.
+
 ## Relative counts
 
-[AUS-037](status/AUS-037.md) holds over every algebraically closed field for summand-closed subcategories. The [finite counts give exact generators](../resolving-pic/notes/2026-12-27-160559-when-relative-projectives-have-a-generator.md), so resolving-pic:154 applies. The general Artin case remains open.
+[AUS-026](status/AUS-026.md) holds when A and End_A(T) are split over the base field, hence over every algebraically closed field in any characteristic. The relative injectives of the contravariantly finite resolving category ^⊥T are add T, so [resolving-pic:148](../resolving-pic/CLAIMS.md#148-resolving-projectiveinjective-counting-over-split-pairs) gives ν(T)=ν(A) without any bound on injective dimension.
+
+[AUS-028](status/AUS-028.md) has exactly ν(A) Ext-injective types for split pairs, counted on the completion of T. For [AUS-037](status/AUS-037.md) the source conventions include summand closure. [Finiteness of either count](../resolving-pic/notes/2026-12-27-160559-when-relative-projectives-have-a-generator.md) supplies both exact generators. Resolving-pic:154 gives equality when their endomorphism algebras are split, in particular over every algebraically closed field. The Artin case remains open.
 
 ## Finite Cohen–Macaulay type
 
@@ -47,24 +53,11 @@ Enomoto question-list crosswalk: [Enomoto questions](../enomoto-questions/LEDGER
 
 [AUS-021](status/AUS-021.md) is refuted over every field by [Gorenstein symmetry, claim 255](../gorenstein-symmetry-counterexample/CLAIMS.md#255-gorenstein-symmetry-fails-over-every-field) (proved/literature).
 
-## Status reconciliation — 12 October 2026
+## Homological counterexamples
 
-The owner-requested [Auslander / ARS / Atlas catch-up](notes/2026-10-12-164854-three-catalog-status-and-remaining-questions.md)
-records the surviving questions and corrects stale Auslander status entries.
-AUS-018/019/020/023 and unrestricted AUS-025 are refuted by the existing
-counterexample package; AUS-022 also has a separate every-field agent extension.
-AUS-033 is refuted because the infinite-dominant-dimension witness has
-infinite finitistic dimension and hence no contravariantly finite P^∞.
-AUS-035 is refuted by taking its coresolving category to be inj Γ for the
-same witness. Those last two deductions are proved/agent consequences,
-not new constructions. AUS-026 and AUS-037 remain unresolved. The finite-id branch of [AUS-025](status/AUS-025.md) was subsequently refuted by the finite-global-dimension interval algebra. AUS-036 was subsequently refuted. The corner inequality was subsequently refuted
-by the November 8 audit below. The [all-field ARC and Tachikawa results](status/AUS-020.md)
-have separate constructing-agent evidence. No allocation or
-owner direction is changed.
+Over every field, [one algebra of infinite dominant dimension](notes/2026-12-30-200629-field-scope-and-approximation-criteria-in-the-auslander-catalog.md#one-algebra-of-infinite-dominant-dimension) refutes AUS-018, 019, 023, 033 and 035. The [integral augmentation](status/AUS-020.md) also gives a [fixed simple with unbounded last Ext degree](status/AUS-024.md). These are proved/agent. [AUS-022](status/AUS-022.md) now has proved/literature evidence over every field by taking the opposite of the Gorenstein symmetry example.
 
-## Audited external resolution — 7 October 2026
-
-AUS-022 (little finitistic dimension) is refuted by the [audit and field scope](../openai-homological-counterexample-audit/notes/2026-10-07-085615-consequences-and-repository-impact.md), including a complex counterexample. The existing pool allocation and other unanswered source questions retain their scope.
+The every-field agent examples for [AUS-025](status/AUS-025.md) and [AUS-029](status/AUS-029.md) have finite global dimension. Their separate literature witnesses over ℂ and the [October comparison](notes/2026-10-12-164854-three-catalog-status-and-remaining-questions.md) retain their original scope.
 
 ## Paper attribution — 1 October 2026
 
@@ -90,7 +83,7 @@ campaign is active, initially attacking substantive AUS-014 and excluding
 already settled questions. Other owner-directed allocations retain their scope.
 
 On October 12 the owner explicitly requested a positive attack on AUS-036.
-This is the current directed target within the existing pool; no new
+This was the directed target within the existing pool; no new
 standalone full-resolution campaign is asserted. The general assertion
 remains the target, and a conditional criterion does not complete it.
 The existing algebraically closed field scope is sufficient for allocation;
@@ -196,7 +189,7 @@ On 2026-09-07 the owner requested all Maurice-Auslander-authored and coauthored 
 
 ## Present state
 
-**AUS-036 is refuted over ℂ and over the algebraic numbers.** For the 16-dimensional canonical algebra A of weight type (2,2,2,2) with weighted points ∞,0,1,−1, mod(A⊗A) has an infinite functorially finite rigid subcategory R. Successively chosen rectangles of slopes give both approximations for every finite module, including arbitrary modules over the tensor product. All short exact sequences in R split, so R has infinitely many indecomposable relative projectives and infinitely many indecomposable relative injectives. The proof is `proved/agent`, pending independent audit and owner checking. [Claim 80 proof](notes/2026-11-26-050423-infinite-functorially-finite-rigid-tubular-product-family.md)
+**[AUS-036](status/AUS-036.md) is refuted over every field.** The [original construction](notes/2026-11-26-050423-infinite-functorially-finite-rigid-tubular-product-family.md) over ℂ and the algebraic numbers extends by [self-orthogonal-pathologies:115](../self-orthogonal-pathologies/notes/2026-12-05-013741-one-and-two-sided-rigid-approximations-over-arbitrary-fields.md) with t=2. The tubular tensor square has dimension 256 outside characteristic two and 625 in characteristic two. Both approximations hold and all internal extensions split, so both relative counts are infinite (proved/agent, no independent audit or owner check).
 
 For Iyama’s finite-type question, the same tensor square has no 2-cluster tilting subcategory over ℂ. Its symmetric trivial extension admits an infinite 2-precluster tilting subcategory over ℂ and the algebraic numbers. The existence of a completion over the latter field remains open. [fd-atlas-problem-resolution:78–80](../fd-atlas-problem-resolution/LEDGER.md#iyamas-finite-type-question)
 
@@ -212,7 +205,7 @@ or owner-checked. Publication priority is uncertified. Tang also proves these in
 
 The [prescribed-slope construction](notes/2026-11-26-045856-tubular-approximations-at-an-irrational-slope.md) gives a countably infinite functorially finite subcategory of a tubular algebra with separately exceptional indecomposables, and a countably infinite functorially finite subcategory of the three-arrow Kronecker algebra. Over ℂ the [endofinite theorem](notes/2026-11-26-044156-countable-approximation-categories-exclude-every-generic.md) implies that Def R for the counterexample contains no generic module and that its coherent functor category has undefined Krull–Gabriel dimension. Claim 65 shows that a finite list of coherent tests forcing Ext¹(R,−)=0 cannot exist for this R.
 
-Over each field, the full AUS-036 question reduces to commutative split local algebras with radical cube zero and three-dimensional radical square. The radical can be a sum of two square-zero ideals. The tubular counterexample therefore gives a commutative split local counterexample over ℂ and over the algebraic numbers. For split local algebras with radical cube zero, rigidity alone gives finite type if the multiplication map (J/J²)⊗(J/J²)→J² has image or kernel of dimension at most two. This covers all such algebras with at most two generators. A separate two-simple construction retains self-injectivity and Loewy length four. [Commutative reduction](notes/2026-11-26-033857-commutative-local-algebras-retain-rigid-approximation-categories.md) · [Quadratic products](notes/2026-11-26-031955-finiteness-for-radical-square-pencils-over-every-field.md) · [Quadratic relations](notes/2026-11-26-035143-quadratic-relations-bound-rigid-families.md) · [Self-injective reduction](notes/2026-11-26-024934-two-simple-algebras-retain-rigid-approximation-categories.md)
+Over each field, the full AUS-036 question reduces to commutative split local algebras with radical cube zero and three-dimensional radical square. The radical can be a sum of two square-zero ideals. The tubular counterexample therefore gives a commutative split local counterexample over every field. For split local algebras with radical cube zero, rigidity alone gives finite type if the multiplication map (J/J²)⊗(J/J²)→J² has image or kernel of dimension at most two. This covers all such algebras with at most two generators. A separate two-simple construction retains self-injectivity and Loewy length four. [Commutative reduction](notes/2026-11-26-033857-commutative-local-algebras-retain-rigid-approximation-categories.md) · [Quadratic products](notes/2026-11-26-031955-finiteness-for-radical-square-pencils-over-every-field.md) · [Quadratic relations](notes/2026-11-26-035143-quadratic-relations-bound-rigid-families.md) · [Self-injective reduction](notes/2026-11-26-024934-two-simple-algebras-retain-rigid-approximation-categories.md)
 
 [Claim 81](CLAIMS.md#81-exact-subcategory-universality-the-degree-two-ext-wall-and-matrix-thresholds-for-word-reversal-commutative-local-algebras) establishes the broader categorical scope and boundaries of the word-reversal commutative split local reduction (`J³=0`, `dim J²=3`): although any such `C` is τ-tilting finite (`brick(C)={k}`, `tors=wide=ice=ce=ke={0,mod C}`), has `Findim(C)=0`, and satisfies `ARC(C)` unconditionally by Huneke–Şega–Vraciu, multiplication by `q∈J²` gives an exact retraction `E(Mod Δ)→Mod Δ` with cube-zero kernel ideal `I` of finite-module dimension `(2r+1)(dim M)(dim N)`, `W=E(mod Δ)` is functorially finite and constructible with `Def(W)=E(Mod Δ)` and Ziegler homeomorphism `Zg(Δ)→Zg(Def W)`, and `U↦add E(U)` is a lattice isomorphism `ext(mod Δ)→[0,W]⊆ext(mod C)` preserving approximations, conflations, relative projectives/injectives, progenerators/cogenerators, intrinsic simples, Grothendieck monoids, and `(JHP)`. Thus `AUS-037` (`ENO-047`), `ENO-004`, and the infinite-type counting converse (`|simp|=|P|⇒JHP`) reduce equivalently to such commutative split local algebras, while fixed-algebra subcategory `Proj=Inj` (`ENO-002`) fails inside `mod C` despite `ARC(C)` and `FDC(C)` holding. Conversely, for `b≥5` (automatic for `Δ=M_l(Λ)`, `l≥3`), `dim Ext^k_C(E(M),E(N))` grows exponentially in `k≥2` for all nonzero `M,N`, blocking 2-rigidity and self-orthogonality; `M₂` admits no word-reversal discriminator, `M₃` is the sharp threshold via `ts−s²−t²=0`, and `M₄(R_fp)` embeds `Mod(R_fp)` as a constructible Ziegler-clopen subcategory for any finitely presented two-generated `R_fp` (disjoint from `mod C` for `R_fp=A₁(k)` in characteristic zero). [Proof](notes/2026-11-26-091814-word-reversal-commutative-local-universality-and-degree-two-wall.md)
 
@@ -263,6 +256,7 @@ The new outputs are `data/auslander-questions/aus014-transfer/generator-obstruct
 and `data/auslander-questions/aus014-transfer/source-citations.json`;
 the citation lookup is incomplete.
 
+[The span of nonsurjections](notes/2026-12-30-200629-field-scope-and-approximation-criteria-in-the-auslander-catalog.md#the-scope-of-the-test-for-aus-078) gives an Artin criterion for [AUS-078](status/AUS-078.md) and finite enumeration over finite rings.
 [Claim 62](CLAIMS.md#62-a-determinantal-criterion-for-minimal-extension-classes)
 answers the distinct general minimal-extension question AUS-078
 in effective form for finite-dimensional algebras over algebraically
@@ -286,8 +280,7 @@ ring is nonprojective over the split ring.
 This is proved/agent and completes the preceding free-choice goal.
 Arbitrary nonsplitting fields, owner checking and publication priority
 are not certified. Both citation providers completed the source query.
-AUS-015 is excluded in the current field scope by its checked
-[literature classification](notes/2026-09-12-183312-triangular-finite-type-is-classified-over-algebraically-closed-fields.md).
+[AUS-015](status/AUS-015.md) has both the earlier field classification and the Artin criterion above.
 
 [Claim 60](CLAIMS.md#60-relative-projective-exhaustion-and-detection-of-simples)
 proves AUS-035 for representation-finite algebras over an algebraically
@@ -295,8 +288,7 @@ closed field and reduces the finite-Ext-projective case to detection
 of simple modules over End_A(T). The [proof note](notes/2026-09-12-180931-relative-projective-exhaustion-and-simple-detection.md)
 records the generalized Nakayama special case and the then-remaining
 representation-infinite obstruction. Its positive theorem and detection
-criterion remain valid; the October 12 consequence above now refutes
-general AUS-035. The preceding pool goal was completed by AUS-077.
+criterion remain valid. [AUS-035](status/AUS-035.md) fails in general. The preceding pool goal was completed by AUS-077.
 
 [Claim 59](CLAIMS.md#59-semilocal-rings-with-projective-summands-outside-the-radical) answers AUS-076 affirmatively.
 There are connected semilocal rings, finite over their noetherian
@@ -308,7 +300,7 @@ on the functor Ext*. Evidence is proved/agent; publication priority
 and owner checking remain uncertified. Wiedemann's existing order
 decomposition counterexample was excluded during selection.
 
-[Claim 58](CLAIMS.md#58-auslander-rim-trace-uniqueness-and-the-frobenius-condition)
+[Claim 58](CLAIMS.md#58-auslanderrim-trace-uniqueness-and-the-frobenius-condition)
 refutes AUS-075: the proposed Auslander–Rim trace need not be unique,
 even for a three-dimensional commutative local algebra over a field.
 The [proof](notes/2026-09-12-172754-nonunique-auslander-rim-traces-and-the-frobenius-criterion.md) classifies all such traces on free square-zero
@@ -483,11 +475,11 @@ and AUS-047 are unresolved, with no added allocation or resolution.
 
 All 98 PDFs in the 21 identified Maurice-related author directories were copied into the ignored reference workspace, with original files untouched. They comprise 84 distinct authored papers, two books, nine duplicate-work copies, two proceedings contents files and one Hartshorne misfile. Ten files for other Auslanders were excluded. The inventory is complete for those author folders, not a complete bibliography or an exhaustive search of anthology contents.
 
-The current catalog contains 70 entries and individual source/status dossiers. It separates checked resolutions, partial results, established open nodes in the existing pool, open-ended classification requests, and historical questions whose current status is not yet certified. The [reading audit](READING-AUDIT.md) preserves further passages needing definition or diagram transcription and explains the limits of text and citation coverage. The ARS terminal list remains owned by the ARS thread.
+The current catalog contains 78 entries and individual source/status dossiers. It separates checked resolutions, partial results, established open nodes in the existing pool, open-ended classification requests, and historical questions whose current status is not yet certified. The [reading audit](READING-AUDIT.md) preserves further passages needing definition or diagram transcription and explains the limits of text and citation coverage. The ARS terminal list remains owned by the ARS thread.
 
 Checked broad resolutions include finiteness and large values of representation dimension, quotient counterexamples, uniform triangular-matrix iteration, bounded Ext-vanishing counterexamples, full-rank cotilting counterexamples, composition-factor uniqueness outside short chains, the four-in-the-middle bounds and Brauer purity. [Claim 1](CLAIMS.md) also gives an elementary cardinality classification for Auslander's original representation equivalence, yielding a representation-dimension counterexample over C. It is proved/agent with no publication-novelty claim.
 
-The remaining homological candidates include finiteness and equality of counts of relative projectives/injectives in functorially finite categories, and the general order-theoretic AR-relation converse. The exhaustion question AUS-035 is now refuted. The cotilting-summand question AUS-027 is now literature-refuted. Their [crosswalk](RELATIONS.md) preserves existing ownership and scope.
+Open cases include [general cotilting rank](status/AUS-026.md) and [finite relative count equality](status/AUS-037.md) in full Artin generality, and [the lattice converse](status/AUS-059.md) beyond the known classes. The [crosswalk](RELATIONS.md) records the related threads.
 
 [Claim 2](CLAIMS.md#2-uniform-relative-finitistic-dimension-is-infinite-for-the-kronecker-algebra) refutes AUS-032's uniform relative finitistic-dimension assertion for the Kronecker algebra over every field. This already follows from Dlab–Ringel (2008), so it is a literature-covered correction rather than a numbered campaign resolution. Homological Claim 35 now retains the universal equivalence of ordinary FDC with finiteness for each individual relative structure; it drops the unsupported uniform equivalence.
 
@@ -521,7 +513,7 @@ AUS-027 is [already refuted by Happel–Unger (1994)](notes/2026-09-07-214014-ha
 
 AUS-050 is [already solved by Skowroński–Smalø (1995)](notes/2026-09-07-222824-preprojective-preinjective-question-already-solved.md) for arbitrary Artin algebras. This literature correction adds no allocation or resolution.
 
-[Claim 12](CLAIMS.md#12-finite-ext-injective-cogenerators-in-self-orthogonal-perpendiculars) records the affirmative answer to AUS-028 in full Artin scope. It follows from Enomoto's 2023 Bongartz-completion theorem after duality. The [source match and explicit construction](notes/2026-09-08-073918-finite-ext-injectives-from-bongartz-completion.md) identify the Ext-injectives as add(E⊕T), where E→D(A_A) is a minimal right ^⊥T-approximation; approximation of this single cogenerator already suffices. No finite injective dimension is needed. This is a literature correction, with the union unchanged at 34 allocations and 27 resolutions. AUS-026 and AUS-037 remain unresolved in their general recorded scopes; AUS-035 is now refuted by the October 12 consequence above. The already answered direct-proof question for representation-finite Iwanaga–Gorenstein algebras is also excluded; its answer is retained in homological Claim 23.
+[Claim 12](CLAIMS.md#12-finite-ext-injective-cogenerators-in-self-orthogonal-perpendiculars) records the affirmative answer to AUS-028 in full Artin scope. It follows from Enomoto's 2023 Bongartz-completion theorem after duality. The [source match and explicit construction](notes/2026-09-08-073918-finite-ext-injectives-from-bongartz-completion.md) identify the Ext-injectives as add(E⊕T), where E→D(A_A) is a minimal right ^⊥T-approximation; approximation of this single cogenerator already suffices. No finite injective dimension is needed. This is a literature correction, with the union unchanged at 34 allocations and 27 resolutions. AUS-026 and AUS-037 remain open for general Artin algebras. [AUS-035](status/AUS-035.md) fails over every field. The already answered direct-proof question for representation-finite Iwanaga–Gorenstein algebras is also excluded; its answer is retained in homological Claim 23.
 
 [Claim 13](CLAIMS.md#13-uniserial-stable-representables-have-uniserial-first-syzygies) answers AUS-070 affirmatively for every Artin algebra: a uniserial stable representable Hom(−,C) forces the first minimal syzygy ΩC to be uniserial, including when ΩC is projective. The [proof](notes/2026-09-08-152242-uniserial-stable-representables-have-uniserial-syzygies.md) closes the exception in Auslander–Reiten's Proposition 1.3(a)(iii), using their simple-module criterion and ordinary representability of D Ext¹ in projective dimension one. It also gives the dual cosyzygy statement. This is allocation 37 and resolution 29, with 16 positive and 13 negative results. Evidence is proved/agent; publication novelty is uncertified.
 
@@ -539,10 +531,6 @@ For the earlier 20-dimensional candidate, the [framing classification and extens
 
 ## Current opportunities
 
-- AUS-010 and substantive AUS-005 are refuted by the audited Tang family
-  and its radical-layer consequence. They are no longer unresolved targets.
-  Their quantitative examples and the ordinary Oppermann gap remain reusable.
-
 - The owner-requested [Tang-method target search](notes/2026-11-08-100649-tang-method-target-scout.md)
   led to the completed AUS-006 refutation above. Its proposed tests for
   substantive AUS-014 (also informing AUS-013) and a three-versus-four branch
@@ -551,8 +539,6 @@ For the earlier 20-dimensional candidate, the [framing classification and extens
   rules out the five-subspace detector family and its dual over every field;
   it does not bound the representation dimension of Γ_n. The Auslander source's forward-citation
   identity remains uncertified.
-
-- [AUS-049](status/AUS-049.md) is affirmative for all Artin algebras by the component theorem above.
 
 - AUS-014 has a [semisimple wording exception](notes/2026-09-10-011724-semisimple-exception-to-the-auslander-triangular-comparison.md): A=k gives values one and two. The nonsemisimple comparison remains unresolved; the exception adds no campaign resolution.
 
