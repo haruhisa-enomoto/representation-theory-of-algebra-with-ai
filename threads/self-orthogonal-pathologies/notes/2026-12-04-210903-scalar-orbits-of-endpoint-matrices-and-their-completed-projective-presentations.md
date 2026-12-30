@@ -1,0 +1,46 @@
+# Scalar endpoint orbits and completed projective presentations
+
+Date: 2026-12-04T21:09:03+09:00
+Agent: Codex (positive_lens, constructing agent)
+Status: proved/agent, without independent audit or owner check
+
+Work over an algebraically closed field with a full coefficient algebra E=End_H(N), whose left action on N is understood. The balancing condition will be imposed in the last part. An endpoint matrix, with its scalar multiplicities dualized as needed, gives a two-term complex P=(E^b→E^a) of free left E-modules in degrees −1 and 0. The matrix entries act by right multiplication in the arrow of free modules. On applying Hom_E(−,N) this gives the coefficient evaluation f_N in the Kronecker representation. Write M_P=H⁰(P), K_P=Hom_E(M_P,N), and D_P=H¹Hom_E(P,N). K_P and D_P are left H-modules.
+
+## A count by cokernels
+
+Suppose a finite family of indecomposable endpoint matrices is pairwise rigid for rank-exact extensions on N. Then the number of its distinct isomorphism types is at most
+
+    the number of indecomposable types among its E-cokernels M_P, plus 2 n(E).
+
+Here and below rank-exact on all old vertices is equivalent to exactness of kernels after Hom_E(−,N) on the maps of free presentations. At each vertex of a block triangular evaluation the middle rank is at least the sum of the two end ranks, so one may equally test additivity of the total rank.
+
+For any direct sum f of the family, the tangent to its orbit under E-linear base changes consists of u f+f v, where u,v are arbitrary E-linear endomorphisms of the target and source. All such perturbations give rank-exact Kronecker extensions: after evaluation on N, the map from the kernel of f_N to its cokernel induced by the perturbation is zero. The same holds for any pair of summands and follows directly for the sum. Scalar splitting therefore places these perturbations in the tangent to its scalar base-change orbit. The reverse tangent inclusion is automatic. The stabilizer of a presentation under either base-change group is the group of units in its corresponding linear algebra of chain endomorphisms; it is open in the vector space of that algebra and thus smooth. Each orbit has its displayed tangent dimension. Both groups are connected because they are products of unit groups open in their irreducible underlying affine spaces. The scalar orbit at f is locally closed in the irreducible E-linear orbit, of the same dimension, hence is open dense in it. This applies to every direct sum of our family, with arbitrary finite multiplicities.
+
+As a morphism of projectives, f decomposes into the minimal projective presentations of the indecomposable summands of M_P, together with some contractible disks Q→Q and some source stalks Q→0 for indecomposable projectives Q. Indeed choose a projective cover of its cokernel, split off the redundant target projectives as disks, then choose a projective cover of the resulting first syzygy and split off the redundant source projectives as stalks. The resulting data determine its E-linear orbit. If there were a nontrivial integral linear relation among these multiplicity vectors for our distinct endpoint indecomposables, separate its positive and negative parts. The two direct sums have E-linearly isomorphic presentations, hence the same free ranks. Their scalar orbits are both open dense in the one E-linear orbit, so they meet. Scalar Kronecker isomorphism and Krull–Schmidt then give the same multiplicities on both sides. Therefore the multiplicity vectors are linearly independent, which proves the bound.
+
+All the cokernels in the bound are pairwise rigid for the exact structure on mod E of short exact sequences that stay exact after Hom_E(−,N). Given such an extension 0→M′→L→M→0 for two given presentations P′,P, lift the free cover of M to L and lift its relation map into M′ through the free cover of M′. This is the two-term horseshoe presentation with off-diagonal coefficient u. Its cokernel is L with the indicated end maps, and the diagonal free terms are split. Since Hom_E(−,N) is exact on this extension, the kernels at the endpoints add and the matrix sequence is rank-exact. A scalar splitting induces a splitting of the E-cokernels. Relative Ext¹ is biadditive, giving the same conclusion for their summands. The dual transposed presentations give the analogous statement on the opposite algebra.
+
+## Exactness after completing the presentations
+
+Now suppose the endpoint modules cP form an all-positive self-orthogonal family in the balanced ambient endpoint algebra. Replace notation by its transposed orientation as above. For every ordered pair P,P′ one has a canonical isomorphism
+
+    Hom_{Kᵇ(proj E)}(P,P′[1]) ≅ Hom_H(K_{P′},D_P),
+
+and Ext_H^{>0}(K_{P′},D_P)=0. In fact the map sends an E-linear off-diagonal entry to postcomposition [α]↦(g↦[gα]) on maps g:P′→N. In the original endpoint sequence, whose direction is reversed by the multiplicity-space duals, Ext¹_Q identifies with the space of all off-diagonal coefficients modulo the scalar tangent boundaries. The rank formula says that its map to Hom_H(K_{P′},D_P) is an isomorphism, and that all higher Ext_H vanish. The E-linear tangent boundaries are already precisely the scalar ones, by the pairwise version of the preceding argument. Their quotient is Hom_{Kᵇ(proj E)}(P,P′[1]), as claimed. These identities persist for all E-linear direct summands of the presentations by naturality and biadditivity.
+
+Assume H has finite global dimension and H=End_E(N). Take a projective H-resolution of K_P. The category add N identifies contravariantly with H-projectives by Hom_E(−,N). Lift the projective resolution of K_P accordingly to a complex N_P⁰→N_P¹→⋯→N_Pᵈ in add N, in degrees 0 through d. Its projective cover at degree zero determines a map P→N_P⁰, corresponding to the selected generators of Hom_E(M_P,N). The composite into N_P¹ is zero: the H-projective syzygy maps to zero on Hom_E(P,N), equivalently the corresponding N-composite vanishes after precomposition with the presentation. Thus this map defines a chain map P→N_P^• by zero in the other degrees. Let T_P denote its cone shifted by −1, represented, up to harmless signs, by
+
+    P⁻¹→P⁰→N_P⁰→N_P¹→⋯→N_Pᵈ
+
+with the first two terms placed in degrees −1 and 0. The complex Hom_E(T_P,N) has its sole cohomology D_P in degree one, because at earlier degrees the added part resolves K_P. For Q another presentation, the total Hom complex Hom_E(T_P,N_Q^•) is naturally the derived H-Hom from K_Q to Hom_E(T_P,N). This is the ordinary Hom of a bounded H-projective resolution, termwise using Hom_E(T_P,N′)=Hom_H(Hom_E(N′,N),Hom_E(T_P,N)) for N′∈add N. Hence
+
+    Hom_K(T_P,N_Q^•[q]) ≅ Ext_H^{q−1}(K_Q,D_P).
+
+Also Hom_K(T_P,Q[q])=Hom_K(P,Q[q]) for q≥1, by the two nonpositive degrees of Q and the positive location of the newly attached terms. In degree zero Hom_K(P,Q) maps onto Hom_K(T_P,Q); only additional null-homotopies arise. Apply Hom_K(T_P,−) to T_Q→Q→N_Q^•. Its degree-one map from Hom_K(P,Q[1]) to Hom_H(K_Q,D_P) is the preceding isomorphism. Together with higher vanishing this proves that the T_P form a mutually presilting family in Kᵇ(add(E⊕N)).
+
+Completing minimal presentations preserves all distinct indecomposable nonprojective cokernels. Indeed Hom_K(T_P,T_Q)=Hom_K(T_P,Q), since degrees zero and minus one into N_Q^• are zero. The latter Hom space is a quotient of Hom_K(P,Q) by maps factoring through the degree-zero evaluation P→N_P⁰ and a stalk in add N. To see this, any degree-negative homotopy from the larger complex to Q in degree zero has only one additional component N_P⁰→Q⁰. It gives precisely those extra boundaries. Thus an indecomposable minimal P can vanish after completion only if it is a direct summand of a stalk in add N in the homotopy category. This forces P itself to be a stalk and its cokernel projective. The surviving indecomposables remain distinct: the ideal of maps factoring through such stalks lies in the Jacobson radical on each surviving indecomposable, and mutually inverse maps modulo this ideal are already isomorphisms there. Minimal H-resolutions give the additive completions on direct sums, with nonminimal alternatives adding contractible summands.
+
+Consequently a uniform bound for presilting families of those completed complexes bounds all endpoint self-orthogonal families, with additive error at most 3n(E). In particular finiteness of psilt(End_E(E⊕N)) would suffice. The complexes have projective representatives of at most gl.dim H+3 terms over this last endomorphism algebra, with opposites taken according to the Hom convention. For the explicit triple-mark examples this auxiliary algebra need not be torsionless-finite even when E is: submodules of powers of N, including the scalar Kronecker part, may contribute infinitely many restricted Yoneda images. The required bound for this longer complex window remains open.
+
+
+The ambient extension sequence and exact category of endpoint matrices are constructed in [the intermediate-image formula](2026-12-04-184929-self-orthogonal-intermediate-images-and-faithfully-balanced-modules.md) and [the calculation of all relative extensions](2026-12-04-204039-all-relative-extensions-in-a-balanced-intermediate-image-category.md).

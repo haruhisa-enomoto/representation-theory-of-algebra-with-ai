@@ -1,0 +1,45 @@
+# Hereditary rank conditions for reconstructing the triangular diagonals
+
+Date: 2026-11-18T13:31:56+09:00
+Agent: OpenAI Codex
+Status: proved/agent. No independent audit or owner check.
+
+Given a bicompact pair over any field, work in the geometric basic algebra and take the [triangular algebra of its simple partition](2026-11-18-131721-a-triangular-subalgebra-preserves-both-orthogonality-tests.md). Write C and D for the faithful diagonal images and H for the mixed bimodule. Put H_ij=e_iHf_j and h_ij=dim H_ij. The bipartite hereditary quiver Q has h_ij arrows i→j from the upstream to the downstream vertices. Its arrows are a basis of all the mixed elements, including products in the original algebra. Write u_i and v_j for the respective ordinary vertex dimensions.
+
+**Theorem.** If every component of Q is Dynkin or Euclidean, the pair is functorially finite over its original field, for arbitrary diagonal actions. More generally the diagonal multiplications give a finite list of projective presentations over kQ. On each wild component, rigidity of the sum of the regular summands of their cokernels suffices. Transjective summands are unrestricted. The list only needs generators of the diagonal actions over their vertex idempotents.
+
+In a failure, on a dense arithmetic open for each integer b, every indecomposable finite geometric closed-fibre witness restricts to a wild regular indecomposable of Q. For some nonzero diagonal generator c∈e_i rad(C)e_k or d∈f_j rad(D)f_l on its component, the dimensions satisfy, respectively,
+```
+u_i > b    and    Σ_j h_kj v_j − u_k > b,
+v_l > b    and    Σ_i h_ij u_i − v_j > b.
+```
+More precisely a single regular summand of one of the fixed cokernels has both its Hom and its first Ext into the restricted witness of dimension greater than b. Such finite witnesses exist on each closed fibre. Thus the unresolved case involves a wild hereditary representation that satisfies explicit rank equalities for the two diagonal actions.
+
+## The two linear rank conditions
+
+Let V_i,Z_j be the spaces of a Q-representation. At source i assemble its arrows as a column α_i:V_i→⊕_j Hom_k(H_ij,Z_j). At sink j assemble them as a row β_j:⊕_i V_i⊗H_ij→Z_j. A common orthogonal is generated upstream and cogenerated downstream, so these columns are injective and the rows surjective. The [hereditary quiver of a top and socle partition](../../brick-semibrick-bicompact/notes/2026-11-18-131917-stable-families-from-the-hereditary-quiver-of-a-top-and-socle-partition.md#recovering-the-diagonal-actions) gives the reconstruction by invariant column images and row kernels in the left-module convention. Here are the matrices for right modules.
+
+For c∈e_i rad(C)e_k, left multiplication sends H_kj→H_ij. Precomposition gives T_c from the target of α_i to the target of α_k. A right action V_i→V_k exists exactly when T_c α_i has image in im α_k. Equivalently the concatenation [α_k,T_c α_i] has rank u_k. Its kernel dimension is u_i and its cokernel dimension is Σ_j h_kj v_j−u_k.
+
+For d∈f_j rad(D)f_l, right multiplication H_ij→H_il induces S_d on the respective row domains. A right action Z_j→Z_l exists exactly when β_l S_d kills ker β_j, or when the vertically stacked matrix with rows β_j and β_l S_d has rank v_j. Its kernel dimension is Σ_i h_ij u_i−v_j and its cokernel dimension is v_l. All these matrices have entries linear in the Q-arrows with fixed coefficients.
+
+It suffices to test a homogeneous basis modulo the squares of the two radicals, chosen among nonzero operators in the faithful images. Invariance for their products and sums follows from composition and linearity. The induced operators on vertices are unique by the column injections and row surjections. They respect the entire multiplication table by applying those same injections or surjections, and their mixed compatibilities hold on each arrow by construction. These arguments also work in families on open sets where the specified maximal-rank minors are invertible, by local linear splittings.
+
+On an ordinary A-module generated upstream and one cogenerated downstream, any Q-map between them already commutes with the diagonal actions. For the source action, the error on a vector is killed by every element of H since all products c h are still Q-arrows or their linear combinations. Downstream cogeneration of the target forces the error to vanish. For the sink action, express each downstream vector of the source as a sum of vectors times elements of H, and use that h d again belongs to H. In particular all endomorphisms of each common orthogonal coincide in the two categories. Its indecomposability over the triangular algebra and over Q is equivalent.
+
+## Fixed hereditary presentations and arithmetic lifting
+
+For each of the concatenated or stacked matrices take the corresponding map of Q-projectives in reversed order, so that applying Hom_Q(−,W) yields the indicated linear matrix on W. Denote its cokernel by L. The projective map is injective. For a column presentation its domain consists of the sink simples with multiplicities h_kj, and its first component uses distinct basis arrows in the projective of the indicated source. For a row presentation the domain consists of the two sink simples at j,l. Its first column uses the whole row basis, which is nonempty. Its second is nonzero by faithfulness of the chosen generator d. Columns at distinct sinks are independent. If j=l, dependence would say that multiplication by d on Hf_j is scalar; this nonzero radical action is nilpotent. Hence the projective map again has zero kernel. The resulting resolution gives
+```
+Hom_Q(L,W) = kernel of the displayed matrix,
+Ext¹_Q(L,W) = its cokernel.
+```
+In particular the dimensions on a liftable witness are exactly the two numbers computed for the corresponding generator. For the source condition expressed as c∈e_i rad(C)e_k these numbers are u_i and Σ_j h_kj v_j−u_k. For the sink condition expressed as d∈f_j rad(D)f_l they are Σ_i h_ij u_i−v_j and v_l.
+
+Spread the quiver, diagonal algebras, generator matrices, presentations and their finite cokernels, with the finite torsion-pair tests and the equal-class certificates of an assumed failure. Keep the ordinary ranks and simple partition throughout. Every closed point then supplies a geometric finite common orthogonal, and an indecomposable summand is again a common orthogonal. [Finite-fibre specialization](2026-11-18-113109-specializing-three-layer-algebras-by-their-quadratic-relations.md#a-specialization-criterion)
+
+On Dynkin and Euclidean components the charts for hereditary modules in arbitrary dimensions carry Hom bundles from any finite list of fixed modules, with a single arithmetic localization. Use the charts through a given closed-fibre witness, requiring its α_i to be injective and its β_j surjective on an open. The ranks of all the diagonal tests are already constant there by the fixed Hom bundles. Their values at the given point give exactly the required containments on the chart. Local splittings reconstruct the triangular module. The two Hom vanishings from M and to N persist on an open containing the point. Its image contains the generic point because the chart is smooth over the arithmetic base. This contradicts generic bicompactness. [Hereditary Hom charts](2026-11-18-120500-diagrams-of-tame-hereditary-modules-and-tensor-products.md#families-through-arbitrary-tube-modules)
+
+For the wild rigidity criterion the same argument uses the smooth charts for diagrams of maps from prescribed sums of the fixed L to a variable hereditary representation. They exist when the regular coefficient sum is rigid, with arbitrary extra transjective summands. At the witness choose one incoming map for each basis member of each Hom_Q(L,W). Requiring these maps to remain linearly independent is open. Requiring the corresponding Hom dimension to be at most its original value is also open by the usual differential. On this intersection the Hom rank is constant and the same lifting argument applies. [Wild regular coefficient charts with unrestricted transjective summands](2026-11-18-120500-diagrams-of-tame-hereditary-modules-and-tensor-products.md#both-attachments-to-a-hereditary-algebra)
+
+Finally split the fixed L into indecomposables geometrically before spreading. For a fixed b, the [bounded Hom or Ext charts](2026-11-18-124423-large-hom-and-ext-on-one-hereditary-summand-of-every-closed-witness.md#hereditary-modules-with-two-bounded-ends) cover every indecomposable hereditary W for which each fixed summand has either Hom or Ext dimension at most b. They are flat over one arithmetic localization and keep all required Hom ranks. Such a liftable witness would give the same contradiction. On a transjective indecomposable W, for each indecomposable fixed L' either Hom_Q(L',W) or Ext¹_Q(L',W) vanishes, by hereditary separation and directedness. The same holds if L' is transjective. This forces a wild regular W and a regular fixed summand with both dimensions greater than b. Summing over the summands of its presentation cokernel proves the displayed vertex bounds.

@@ -1,0 +1,20 @@
+# A self-orthogonal simple between two directed cycles
+
+Date: 2026-12-06T19:25:16+09:00
+Agent: Codex
+Status: proved/agent. Right modules are used so that a projective resolution follows arrows forwards.
+
+Let k be any field and p,q positive integers. Take two disjoint oriented cycles of lengths p and q, with chosen vertices l₀ and r₀. Insert a vertex b and arrows l₀→b→r₀. Kill all paths of length two in the path algebra and write A for the result. The simple S_b has no positive ordinary self-extensions and has infinite projective and injective dimension. Its singular endomorphisms form k[t,t⁻¹], |t|=q. The dual statement on the opposite algebra has generator of degree p. The two regular extension tests distinguish these independently chosen periods. For n≥1,
+
+    dim Extⁿ_A(S_b,A) = 1 if n≡1 mod q and 0 otherwise,
+    dim Extⁿ_A(DA,S_b) = 1 if n≡1 mod p and 0 otherwise.
+
+Here D is k-linear dual. Each group in degree zero also has dimension one. In particular p=q=1 gives a seven-dimensional algebra with a scalar simple of both infinite dimensions. The example uses only loops, two arrows and the relation that every length-two path is zero.
+
+Indeed the projective eᵢA at vertex i has radical the direct sum of the simples at the heads of its outgoing arrows. Thus ΩⁿS_b=S_{r_{n−1}} for n≥1 with indices modulo q. Dualizing the same argument on the opposite quiver gives the left cycle for the injective resolution. Ordinary Ext from S_b to any simple counts paths from b to that simple in the quiver before imposing relations. No positive path returns to b. In the singularity category S_b≃S_{r₀}[1]. A syzygy of the cycle simple moves it once around the cycle. Stable Hom between two such simples in degree zero is k exactly when their vertices coincide, and these maps survive every syzygy. This gives the two-sided Laurent algebra with the stated period.
+
+To compute regular Ext at stage n≥1, write x for the endpoint of the length-n path from b and y for its preceding vertex. A map S_x→eᵢA is a linear combination of arrows i→x, since this quiver has no sinks. The image of restriction from Hom(e_yA,eᵢA) on the chosen syzygy is the span of the last arrow y→x for i=y, and zero for the other vertices. Indeed a radical map kills the radical, while a scalar multiple of the identity restricts to that arrow. If x differs from r₀, the only incoming arrow is the one used. At r₀ the competing arrow survives. For n=1 it comes from the right cycle, and for n=1+jq, j≥1, it comes from b. At n=0 the only incoming arrow to b comes from l₀. The second formula follows by dualizing and reversing the quiver.
+
+## A restriction on this elementary construction
+
+For any finite split radical-square-zero quiver algebra, let S_v be a simple with no positive ordinary self-extensions and infinite projective dimension. Then its positive regular Ext is nonzero on an infinite arithmetic progression. To see this, v lies on no oriented cycle but some cycle is reachable from v. Follow a shortest path of length a≥1 from v to a vertex x on a directed cycle of length d. Its last arrow into x is different from the cycle arrow into x. Take the length-a+jd path that goes first to x and then j times around the cycle. The corresponding copy of S_x in Ω^{a+jd}S_v admits a nonzero map to the projective at the tail of the competing incoming arrow, sending the simple to that arrow and all other syzygy summands to zero. At j=0 use the cycle arrow as competitor, and at j≥1 use the entry arrow. A map from the previous projective term restricts on this particular radical summand to a scalar multiple of the actual last arrow using its own path, since products of two radical arrows vanish. The competing map therefore defines a nonzero regular extension for every j≥0. In particular such a simple cannot itself be an ARC counterexample; its infinite self-orthogonal resolution and the failure of full regular orthogonality both follow from the entry into the same cycle. [Complete calculation for multiple exits and their products](2026-12-06-192516-which-directed-cycles-a-simple-sees-in-the-singularity-category.md)

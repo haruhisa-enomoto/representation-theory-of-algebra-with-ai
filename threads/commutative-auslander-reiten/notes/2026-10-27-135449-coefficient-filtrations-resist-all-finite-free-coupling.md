@@ -1,0 +1,338 @@
+# Commuting actions and nonsplit coefficient coupling on Filt(L)
+
+Date: 2026-10-27 13:54:49 JST
+Agent: /root/dg_realization with constructions by /root and coefficient input by /root/canonical_engineering; promoted by /root
+
+Constructing provenance: `/root/canonical_engineering` established the
+endomorphism and graded-Ext input and its consequence for Filt(L).
+`/root` supplied the three-arrow normalization and its tensor-product
+Euler bound. `/root/dg_realization` constructed the direct-sum deformation
+argument, the explicit nonsplit coefficient equations, and the
+commutator-ideal argument closing those equations on all of Filt(L).
+Root also supplied the separate linear-independence proof for nonsplit
+actions on direct sums. These are constructing proofs, not independent
+audits; new conclusions have status `proved/agent`, not owner-checked.
+
+## Main result
+
+Let B be the recorded eight-dimensional Jørgensen–Şega coefficient ring,
+over a field containing an element alpha of infinite multiplicative
+order. Let
+
+    L=coker [[v,y],[alpha*x,z]],
+    C=Filt_B(L).
+
+Suppose R is any finite free central B-algebra and N is a nonzero object
+of C equipped with an R action extending its B action. Then
+
+    dim_k Ext_R^1(N,N) ≥ 9.                              (1)
+
+In particular, changing the commuting action, passing from direct sums
+of L to arbitrary finite iterated extensions of L, and replacing B tensor G
+by an arbitrary nonsplit finite free B-algebra cannot produce rigidity
+on this coefficient extension category. The self-Ext obstruction does
+not require R to be commutative or Frobenius. The intended commutative
+Frobenius B-algebras are included.
+
+More precisely, the construction below gives a vector space T, three
+endomorphisms C1,C2,C3, and a module structure W on T over G=R/m_B R.
+Set
+
+    E=End_G(T),  d=dim E,
+    Z={h in E : h*C_i=C_i*h for i=1,2,3},  z=dim Z.
+
+Then
+
+    dim Ext_R^1(N,N) ≥ 2d+z.                             (2)
+
+Here d≥4 and z≥1, which implies (1). If N=L^n, write W0 for the
+n-dimensional G-module obtained by reducing its action modulo the
+radical of End_B(L). In that case (2) becomes
+
+    dim Ext_R^1(L^n,L^n) ≥ 9 dim End_G(W0).               (3)
+
+No claim is made about coefficient modules outside Filt_B(L), or about
+extensions not finite free over B.
+
+## 1. Coefficient input and its precise scope
+
+The ring is
+
+    B=k[v,x,y,z]/(v²,z²,xy,vx+alpha*xz,vy+yz,vx+y²,vy−x²).
+
+It has Hilbert function (1,4,3). For alpha≠0,1, the module L has Hilbert
+function (2,6), its radical equals its socle, and m_B²L=0. Put
+T(L)=L/m_B L and S(L)=m_B L. The constructing endomorphism calculation
+gives
+
+    End_B(L)=k·id_L direct_sum J,
+    J=Hom_k(T(L),S(L)),  dim J=12,  J²=0.                (4)
+
+The degree-zero endomorphisms are scalars; every top-to-radical map is
+B-linear. Thus (4) is a commutative local algebra.
+
+For infinite-order alpha, the same agent's resolution argument gives
+
+    Ext_B^1(L,L)=k^9 in internal degree 0,
+    Ext_B^i(L,L)=k^8 in internal degree 1−i,  i≥2.
+
+Induction on extension length using the graded long exact sequences
+shows that every N in Filt_B(L) has a grading in degrees zero and one,
+with
+
+    dim T(N)=2n,  dim S(N)=6n,
+    m_B²N=0,  soc N=m_B N=S(N),                          (5)
+
+when its L-filtration length is n. Top and radical are exact functors
+on this extension category. These statements and their proofs are
+retained from
+
+    threads/commutative-auslander-reiten/notes/2026-10-27-135032-endomorphisms-and-self-extensions-of-the-nonreflexive-input.md.
+
+They have `/root/canonical_engineering` provenance and are not re-audited
+here. The target field F2(alpha) satisfies the hypotheses. The native
+QPA checks over Q at alpha=2 are separate finite calibrations, not a
+substitute for this parameter-uniform proof.
+
+## 2. A natural three-arrow normalization
+
+Use the ordered basis of m_B/m_B²
+
+    b0=z,  b1=x,  b2=y,  b3=v−z.
+
+For any N in (5), multiplication induces a natural map
+
+    Phi_N:T(N)^3 → S(N),
+    (a1,a2,a3) ↦ x*a1+y*a2+(v−z)*a3.                    (6)
+
+Root's argument proves that this is an isomorphism. On L, the kernel
+of the degree-one action map k^4 tensor T(L)→S(L) is spanned by
+
+    v tensor e1+alpha*x tensor e2,
+    y tensor e1+z tensor e2.
+
+The linear functional on k^4 taking both v,z to 1 and x,y to 0 sends
+these two relations to e1,e2. Therefore their span meets
+span(x,y,v−z) tensor T(L) trivially. Domain and codomain in (6) both
+have dimension six, proving the assertion on L. Exactness of top and
+radical in the extension category then proves it for every filtered
+extension N. The construction is natural in B-linear maps.
+
+Identify S=T^3 by (6). The first three B actions are the coordinate
+inclusions E_i:T→T^3. Write the remaining action as
+
+    z:T→T^3,  a↦(C1*a,C2*a,C3*a).                       (7)
+
+For L itself, its two relations give
+
+    C1=−alpha*E21,  C2=−E12,  C3=−E11,                  (8)
+
+in the basis e1,e2 of its top. Thus the algebra generated by the three
+matrices on L is all of M2(k).
+
+Let A_N be the finite-dimensional subalgebra of End_k(T) generated by
+the three matrices in (7). An L-filtration of N induces a filtration
+of T preserved by these matrices. On every successive two-dimensional
+quotient, they act by (8). The resulting map
+
+    A_N → M2(k)
+
+is surjective, and its kernel acts strictly down this finite filtration,
+so is nilpotent. Consequently
+
+    A_N/rad A_N ≅ M2(k).                                (9)
+
+In particular A_N has no nonzero commutative quotient. To see the last
+assertion directly, its commutator ideal maps onto M2(k), since M2(k)
+has no nonzero commutative quotient. An ideal whose image modulo the
+radical is the whole finite-dimensional algebra contains an invertible
+element and hence is the whole algebra.
+
+## 3. The coefficient-dependent action equations
+
+Put G=R/m_B R. Choose a unital B-module identification R≅B tensor G.
+Modulo m_B², its multiplication has the form
+
+    a *_R b = ab + sum_(j=0)^3 b_j*mu_j(a,b).            (10)
+
+Each mu_j:G tensor G→G is a normalized Hochschild 2-cocycle: this is
+the linear part of associativity over B. Terms with coefficients in
+m_B² can be omitted because they annihilate every module in (5).
+
+Choose any k-linear splitting N=T direct_sum S. It need not be G-linear.
+Because R acts B-linearly, it preserves S and induces actions on T and S.
+Naturality of (6) identifies the S action with three copies of the T
+action. Positive B coefficients kill both T and S, so these diagonal
+actions factor through an ordinary G representation W on T. In block
+form a chosen lift of a∈G acts as
+
+               [ W_a      0  ]
+    rho_a  =   [ Theta_a W_a^3],
+
+where Theta_a:T→T^3 records the possibly nonsplit action between the two
+layers. Commuting with (7) shows that each C_i lies in E=End_G(T).
+
+Write mu_j(W)(a,b)=W_(mu_j(a,b)). In the normalized bar complex computing
+Ext_G(T,T), let
+
+    d f(a,b)=W_a*f(b)−f(ab)+f(a)*W_b.
+
+The off-diagonal part of the actual R-module equation is exactly
+
+    d Theta_i = mu_i(W)+C_i*mu_0(W),   i=1,2,3.          (11)
+
+This equation includes every first-order coefficient direction at once.
+It is exact for the given action, not a hypothetical first-order lift.
+All products of two off-diagonal maps vanish. Terms of higher B degree
+also vanish by (5).
+
+There is a precise centrality statement that will be essential. For
+every h∈E, each cochain mu_j(W) commutes pointwise with h: its values
+are images under W of elements of G, and h is G-linear. Thus the class
+
+    u=[mu_0(W)] in Ext_G^2(T,T)
+
+commutes with every degree-zero endomorphism in E. No centrality claim
+about arbitrary higher Ext elements is being assumed.
+
+## 4. The apparent transgression is forced to vanish
+
+Taking cohomology in (11) gives
+
+    [mu_i(W)]+C_i*u=0.                                 (12)
+
+Commute this equation with any h∈E. The pointwise centrality just
+proved gives
+
+    [h,C_i]*u=0.                                       (13)
+
+Let I be the ideal of A_N generated by all [h,C_i], with h∈A_N and
+i=1,2,3. Since the C_i generate A_N, its quotient by I is commutative.
+By (9), I=A_N. Since u commutes with A_N, equation (13) says that
+every element of I annihilates u: for a,b∈A_N,
+
+    a*[h,C_i]*b*u = a*[h,C_i]*u*b = 0.
+
+Taking the identity element of I proves
+
+    u=0.                                              (14)
+
+This is the new commutator-ideal step. It closes the nonsplit coefficient
+escape on this extension category. The conclusion does not hold merely
+because four original coefficient-action vectors are k-linearly
+independent; the matrix-algebra quotient (9) supplies the missing argument
+for arbitrary iterated extensions.
+
+Choose a normalized cochain h0:G→End_k(T) with
+
+    d h0=mu_0(W).
+
+For any triple D=(D1,D2,D3) in E^3, change (7) to C_i+t*D_i and change
+the off-diagonal G action to
+
+    Theta_i+t*D_i*h0.
+
+The altered equation (11) holds because d(D_i*h0)=D_i*mu_0(W).
+The corrections commute with the diagonal G actions, and all products
+between two top-to-radical maps are zero. Thus these changes define an
+actual polynomial R-module family on the fixed vector space, and in
+particular an R self-extension after reducing modulo t². The three
+normalized B arrows and the diagonal G actions are kept fixed.
+
+## 5. Counting the self-extension classes
+
+There are 3d possible triples D. If the resulting R self-extension
+splits, choose a splitting correction F∈End_k(N). The unchanged three
+B arrows force its degree-minus-one block S→T to vanish, since their
+images span S. The degree-zero block then has the form
+
+    F_0=diag(h,h,h,h)
+
+on T direct_sum T^3. The degree-zero part of the R splitting equation
+requires h∈E. Its contribution to the changed fourth B arrow is
+
+    D_i=[h,C_i].
+
+The top-to-radical block of F does not contribute to this B equation.
+Therefore every split class lies among the triples in the image of
+
+    E → E^3,  h↦([h,C1],[h,C2],[h,C3]).
+
+This map has kernel Z, so its image has dimension d−z. Choose a linear
+complement to that image in E^3, and use the fixed h0 above to form
+the corresponding extensions. Restriction to B and the degree-zero
+splitting equations show that their classes are linearly independent
+over R. Hence their dimension is at least
+
+    3d−(d−z)=2d+z,
+
+proving (2). One does not need to claim that an arbitrary choice of
+cochain corrections sends every gauge triple to a split R extension;
+the complement and the necessary splitting condition give the required
+injection.
+
+Since A_N⊂E and A_N has quotient M2(k), d≥4. The identity belongs to
+Z, so z≥1, proving (1).
+
+## 6. Direct sums and the original nine directions
+
+For N=L^n, equation (4) gives End_B(N)=M_n(k direct_sum J). Reducing
+the R action modulo M_n(J) gives W0, a G-module of dimension n. Its
+top T is two copies of W0, and the C_i act through the M2(k) factor
+in (8). If c=dim End_G(W0), then
+
+    d=4c,  z=c.
+
+The general estimate is therefore exactly 9c, proving (3).
+
+There is also a direct explanation for the original tensor-product
+case. On L, all maps m_B/m_B²→Hom_k(k²,k⁶) define coefficient-action
+cocycles. They form a 48-dimensional space. The degree-zero changes
+of basis have dimension 2²+6² and scalar kernel, so their image has
+dimension 39. The quotient has dimension nine. Every G action on L^n
+has scalar-multiplicity and top-to-radical parts, and these latter maps
+multiply to zero. The nine B directions, multiplied by any element of
+End_G(W0), therefore extend while the G action is unchanged. Restriction
+to B detects their independent classes. The nonsplit calculation above
+shows that adjusting the G action still preserves the same lower bound
+when coefficient-dependent ring products are present.
+
+## Consequences and remaining scope
+
+For a Frobenius B-algebra R, every module in Filt(L) already has vanishing
+positive regular-target Ext by the existing coefficient adjunction and
+extension closure. Its B-top dimension 2n also shows it is not B-free,
+hence not R-projective. The present theorem proves that none of these
+otherwise eligible modules is rigid, even after arbitrary nonsplit finite
+free coefficient coupling.
+
+A further construction must change the coefficient module outside this
+extension category, or change the extension framework. Adding a more
+complicated G, increasing n, taking universal self-extensions of L, and
+varying cubic/quartic canonical coefficients inside a finite free
+B-algebra do not escape the proved obstruction.
+
+The commutator step has a direct reusable formulation: for a Loewy-two
+coefficient module with a natural identification S=T^3, three normalized
+coefficient inclusions and one remaining triple C_i, the same proof works
+whenever the algebra generated by C_i has no nonzero commutative quotient.
+The Filt(L) hypothesis supplies that condition here through (9).
+
+## Evidence and work record
+
+The original coefficient ring, nonreflexive module and regular-target
+vanishing are from Jørgensen–Şega, arXiv:math/0410257v2, already recorded
+in `threads/commutative-auslander-reiten/notes/2026-10-27-133330-nonfree-coefficient-modules-and-frobenius-reduction.md`.
+Its local source is
+`references/items/arxiv/math-0410257v2/source/arxiv-source.tex`:
+lines 297–320 for B, 426–445 for the transpose differentials, and
+483–544 for L and the all-degree regular-target assertion.
+
+The new End/Ext/Filt inputs are fully supported in
+[the coefficient-input proof](2026-10-27-135032-endomorphisms-and-self-extensions-of-the-nonreflexive-input.md), with their separate native certificate and
+replay record. This note adds proofs only, not a new finite computation.
+The initially considered complete nine-loop category model is unnecessary
+for this argument; no realization theorem or undeveloped equivalence is
+used.
+
+No new computation or data artifact is used by this proof.

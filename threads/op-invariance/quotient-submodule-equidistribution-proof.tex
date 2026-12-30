@@ -1,0 +1,1565 @@
+\documentclass[a4paper,reqno,10pt]{amsart}
+\usepackage{a4wide,amssymb,amsmath,amscd,amsthm,booktabs,enumitem,microtype}
+\usepackage{xcolor}
+\definecolor{links}{RGB}{0,74,124}
+\usepackage[colorlinks=true,linkcolor=links,citecolor=links,urlcolor=links,
+  pdftitle={Quotient-submodule equidistribution for representation-finite Artin algebras},
+  pdfauthor={Codex (GPT-6)}]{hyperref}
+\setlist[enumerate,1]{label={\upshape(\arabic*)}}
+\setlist[enumerate,2]{label={\upshape(\alph*)}}
+\newtheorem*{main}{Theorem A}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{setting}[theorem]{Setting}
+\newtheorem{construction}[theorem]{Construction}
+\newtheorem{example}[theorem]{Example}
+\numberwithin{equation}{section}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\rad}{rad}
+\DeclareMathOperator{\ann}{ann}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\len}{length}
+\DeclareMathOperator{\ind}{\mathsf{ind}}
+\DeclareMathOperator{\add}{\mathsf{add}}
+\DeclareMathOperator{\Mod}{\mathsf{mod}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Qf}{\mathcal Q}
+\newcommand{\Sf}{\mathcal S}
+\newcommand{\RQ}{R_{\mathrm{quot}}}
+\newcommand{\RS}{R_{\mathrm{sub}}}
+\newcommand{\ff}{\mathcal F}
+\newcommand{\bb}{\mathcal B}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\al}{\alpha}
+\newcommand{\inv}{^{-1}}
+\newcommand{\st}{\mathbin{\star}}
+\newcommand{\la}{\Lambda}
+\newcommand{\G}{\Gamma}
+\newcommand{\Ct}{\mathcal C}
+\newcommand{\rt}{\mathrm{R}}
+\newcommand{\lt}{\mathrm{L}}
+\newcommand{\step}[2]{\par\noindent\textbf{Step #1. #2.}\ }
+\title[Quotient--submodule equidistribution]{Quotient--submodule equidistribution for\\ representation-finite Artin algebras}
+\author[Codex]{Codex (GPT-6)}
+\date{December 15, 2026}
+\begin{document}
+\maketitle
+
+\noindent\textbf{Proof note.}
+This argument has not been independently checked.
+We assume familiarity with almost split sequences and the
+Auslander--Reiten translation for Artin algebras.
+We include the facts about Coxeter groups used in the proof.
+
+\section{The two counting polynomials}\label{sec:main}
+
+A duality interchanges quotient-closed and submodule-closed subcategories
+over opposite algebras. For a fixed algebra $\la$, Enomoto
+\cite[Conjecture~1.2]{E} asks whether there are equally many of the two
+kinds of subcategories of each size. Here the size of a subcategory is
+the number of isomorphism classes of indecomposable modules belonging to it.
+
+Let $\la$ be a representation-finite Artin algebra, and let $\Mod\la$ be
+the category of finitely generated right $\la$-modules. We denote by
+$\Qf(\la)$ and $\Sf(\la)$ the sets of quotient-closed and submodule-closed
+full additive subcategories of $\Mod\la$, respectively. We assume that
+subcategories are closed under isomorphisms. In particular, we consider
+quotients or submodules of arbitrary finite direct sums.
+Either condition implies closure under direct summands.
+For a subcategory $\Ct$, put
+\[
+ n(\Ct)=|\ind\Ct|,\qquad
+ \ann\Ct=\bigcap_{X\in\Ct}\ann_\la X.
+\]
+We prove the following result.
+
+\begin{main}
+For every representation-finite Artin algebra $\la$ and every two-sided
+ideal $I$ of $\la$, we have
+\[
+ \sum_{\substack{\Ct\in\Qf(\la)\\ \ann\Ct=I}} q^{n(\Ct)}
+ =
+ \sum_{\substack{\Ct\in\Sf(\la)\\ \ann\Ct=I}} q^{n(\Ct)}.
+\]
+In particular, the following equality holds over any field.
+\begin{equation}\label{eq:main}
+ \RQ(\la;q):=\sum_{\Ct\in\Qf(\la)}q^{n(\Ct)}
+   =\sum_{\Ct\in\Sf(\la)}q^{n(\Ct)}=:\RS(\la;q).
+\end{equation}
+\end{main}
+
+For a Dynkin quiver, Oppermann, Reiten and Thomas \cite{ORT} parametrize
+quotient-closed subcategories by elements of the Weyl group.
+The length of the element counts the omitted indecomposables.
+For representation-directed algebras over an algebraically closed field,
+Enomoto \cite[Section~7 and Appendix~A]{E} uses a finite word obtained from
+the Auslander--Reiten quiver and a Bruhat interval in a Coxeter group.
+In the presence of oriented cycles, the indecomposable modules cannot
+be ordered with all irreducible maps pointing forwards.
+
+Let us explain the idea of the proof. We take a copy of each indecomposable
+module at each integer height. Irreducible maps increase the height by one,
+and the translation decreases it by two. Reading the translation orbits
+in increasing order of height, we obtain a doubly infinite word.
+Moving up one height permutes the letters. A subset of the indecomposables
+specifies the same choice of positions at each height. We show that
+quotient closure and submodule closure correspond to two conditions on
+the omitted positions which differ only in the direction of reading.
+
+In order to count periodic choices, we consider a finite set of group
+elements at a cut between consecutive heights. A periodic choice can
+give several fixed points on this set. We use the left descents of each
+fixed point to cancel all but the least one. We then expand the resulting
+alternating trace using Demazure products. We show that the summands
+in this expansion agree individually for the two directions.
+
+\par\noindent\textbf{Organization.}
+In Section~\ref{sec:ar}, we express quotient closure by nonnegativity of
+a matrix on the quiver with integer heights. In
+Sections~\ref{sec:word} and~\ref{sec:test}, we give the two conditions
+on subwords. The periodic counting problem is independent of the algebra.
+We state it in Section~\ref{sec:states} and prove the equality by comparing
+two expansions of a trace in Sections~\ref{sec:trace} and~\ref{sec:rev}.
+In Section~\ref{sec:end}, we prove Theorem~A and give an example.
+
+\par\noindent\textbf{Conventions and notation.}
+We denote by $V=\ind\la$ a set of representatives of the indecomposable
+modules. For $E\subseteq V$, we denote by $\add E$ the full subcategory
+of all direct summands of finite direct sums of objects of $E$.
+We always put $D=V\setminus E$. We may assume that $\la\ne 0$.
+We denote by $e_x$ the unit column at $x$.
+Inequalities of vectors or matrices are entrywise.
+
+\section{Quotient closure on the quiver with integer heights}\label{sec:ar}
+
+We first recall how to decide whether $\add E$ is quotient-closed from
+the valued Auslander--Reiten quiver. We will use the same criterion for
+a quiver with heights in $\Z/m\Z$. This enables us to pass from a trace
+of modules to a nonnegative column on the quiver with heights in $\Z$.
+
+\subsection{The two valuations and the factor category}
+
+Let $\G$ be the Auslander--Reiten quiver of $\la$. For an indecomposable
+nonprojective module $X$, consider the almost split sequence
+\[
+ 0\longrightarrow\tau X\longrightarrow\theta X
+    \longrightarrow X\longrightarrow 0.
+\]
+For an indecomposable projective module $X$, put $\theta X=\rad X$ and
+$\tau X=0$. Dually, we define $\theta^-Y$ and $\tau^-Y$ by using the
+almost split sequence starting at $Y$, with $\theta^-Y=Y/\operatorname{soc}Y$
+and $\tau^-Y=0$ if $Y$ is injective. Put
+\[
+ d(Y,X)=[\theta X:Y],\qquad d'(Y,X)=[\theta^-Y:X],
+\]
+where the brackets denote summand multiplicities. There is an arrow
+$Y\to X$ if $d(Y,X)>0$. We take both $d(Y,X)$ and $d'(Y,X)$ as its
+valuations.
+
+Let $k$ be the commutative artinian base ring and put
+$c_X=\len_k(\End(X)/\rad\End(X))$. Then we have
+\begin{equation}\label{eq:values}
+ c_Yd(Y,X)=c_Xd'(Y,X),\qquad c_{\tau X}=c_X\quad(\tau X\ne0).
+\end{equation}
+In fact, the two sides of the first equality are the $k$-length of the
+bimodule of irreducible maps from $Y$ to $X$. For the second equality
+we use the $k$-linear equivalence from the stable to the costable category.
+The endomorphisms of $X$ factoring through projectives belong to the
+radical if $X$ is nonprojective. Dually, the same holds for $\tau X$
+and injectives. Thus the residue division rings are isomorphic.
+If $\tau X\ne0$, then $d(Y,X)=d'(\tau X,Y)$ by the almost split sequence.
+By \eqref{eq:values}, we also have $d'(Y,X)=d(\tau X,Y)$.
+
+We need to distinguish a quotient of a finite sum of objects of $E$
+from a quotient of one object of $E$. Consider the ideal quotient
+$\Ct=(\Mod\la)/[\add E]$, where $[\add E]$ consists of the morphisms
+factoring through $\add E$.
+For $X\in D$, we denote by $\theta_D X$ the sum of the summands in $D$
+of $\theta X$, with their multiplicities. Put
+\[
+ \tau_D X=\begin{cases}
+ \tau X &\text{if $\tau X\in D$ and $\theta_D X\ne0$,}\\
+ 0 &\text{otherwise.}
+ \end{cases}
+\]
+We extend $\theta_D$ and $\tau_D$ linearly on $\Z D$. For $X\in D$ put
+\begin{equation}\label{eq:ladder}
+ v_0(X)=e_X,\quad v_1(X)=\theta_D e_X,\quad
+ v_j(X)=(\theta_D v_{j-1}(X)-\tau_D v_{j-2}(X))_+
+ \quad (j\ge2),
+\end{equation}
+where the positive part is taken in each coordinate.
+The following is the valued form of the criterion in \cite[Section~5]{E}.
+
+\begin{lemma}\label{lem:ladder}
+The subcategory $\add E$ is quotient-closed if and only if for each
+$X\in D$ there exist $j\ge0$ and a projective $P\in D$ such that
+$v_j(X)_P>0$.
+\end{lemma}
+
+\begin{proof}
+Let $J$ be the categorical radical of $\Ct$.
+By Iyama \cite[1.3(5) and 1.4(2),(3)]{I2}, $\Ct$ is a $\tau$-category
+with the restricted almost split data $\theta_D,\tau_D$, and $J$ is
+the image of the radical of $\Mod\la$. In particular, $J$ is nilpotent
+since $\la$ is representation-finite. By \cite[7.2(2)]{I1}, the projective
+cover of $J^j(-,X)$ is $\Ct(-,v_j(X))$, where we regard a nonnegative
+vector as a direct sum. Its top is $J^j(-,X)/J^{j+1}(-,X)$.
+Thus, for $P\in D$,
+\[
+ \Ct(P,X)\ne0\quad\Longleftrightarrow\quad
+ v_j(X)_P>0\text{ for some }j\ge0.
+\]
+Indeed, the simple functor corresponding to $Y\in D$ is nonzero at
+$P$ if and only if $P=Y$.
+
+Let $T_E(X)$ be the sum of the images of all maps from objects in $E$
+to $X$. Evaluation at $1$ induces an isomorphism
+\[
+ \Ct(\la,X)=\Hom_\la(\la,X)/[\add E](\la,X)\ \simeq\ X/T_E(X).
+\]
+Since $X$ has finite length, $T_E(X)=X$ holds if and only if there
+exists an epimorphism from an object of $\add E$ to $X$.
+Thus $\add E$ is quotient-closed if and only if $\Ct(\la,X)\ne0$ for
+every $X\in D$. Decomposing $\la$ into indecomposable projectives, we
+obtain the assertion.
+\end{proof}
+
+\subsection{Finite cyclic quivers}
+
+For a finite valued translation quiver $Q$, we use \eqref{eq:ladder} on
+the full vertex set of $Q$ with its own $\theta,\tau$. We recall the
+hypotheses of the realization theorem in \cite{I3}. The translation is
+a bijection from the nonprojective vertices to the noninjective vertices.
+For nonprojective $X$, we require $\theta X\ne0$ and
+$d(Y,X)=d'(\tau X,Y)$ for all $Y$. The quiver is called \emph{admissible}
+if there are positive integers $c_X$ with $c_Yd(Y,X)=c_Xd'(Y,X)$
+for all $Y,X$. A function $\lambda$ on the vertices with positive
+integer values is \emph{right additive} if its linear extension satisfies
+\[
+ \lambda(X)-\lambda(\theta X)+\lambda(\tau X)
+ \begin{cases}
+ =0 &\text{if $X$ is nonprojective,}\\
+ \ge0 &\text{if $X$ is projective.}
+ \end{cases}
+\]
+We call the left hand side the right defect. Dually, we define left
+additivity and the left defect using $\theta^-$ and $\tau^-$.
+
+We use the following two implications. In the first one, the positive
+part in \eqref{eq:ladder} can be removed. In the second one, we can
+apply Lemma~\ref{lem:ladder} to $Q$.
+
+\begin{proposition}[{\cite[Definition~4.1, Proposition~4.2 and Theorem~4.4]{I3}}]\label{prop:iyama}
+Let $Q$ be a finite admissible translation quiver. Suppose that for some
+$N>0$ we have $v_N(X)=0$ for all $X$ in $Q$.
+\begin{enumerate}
+\item If $Q$ has a right additive function, then
+$v_j(X)=\theta v_{j-1}(X)-\tau v_{j-2}(X)$ for all $j\ge2$.
+\item If this function is also left additive and its left defect is
+positive at every injective vertex, then $Q$ is the valued
+Auslander--Reiten quiver of a representation-finite Artin algebra.
+\end{enumerate}
+\end{proposition}
+
+Indeed, the assumption on $v_N$ is the criterion for $Q$ to be artinian
+in \cite[Proposition~4.2(1)]{I3}. For the first assertion we use
+(4-1) $\Rightarrow$ (2-1) in \cite[Theorem~4.4]{I3} and the strictness
+criterion in \cite[Proposition~4.2(2)]{I3}. For the second assertion we
+use (4-3) $\Rightarrow$ (1-3) in \cite[Theorem~4.4]{I3}. Finiteness
+of $Q$ implies representation-finiteness of the resulting algebra.
+
+\begin{construction}\label{con:lift}
+For $H=\Z$ or $\Z/m\Z$, with $m\ge1$, let $\G_H$ have vertices $(X,h)$
+for $X\in V$ and $h\in H$. We define its arrows and translation by
+\[
+ (Y,h-1)\longrightarrow (X,h)\quad\text{for }Y\to X,\qquad
+ \tau(X,h)=(\tau X,h-2)\quad\text{for }\tau X\ne0.
+\]
+We use the valuations and the projective and injective vertices of
+$\G$ at every height. We use $E,D$ also for their inverse images under
+$(X,h)\mapsto X$.
+\end{construction}
+
+For example, if $Y\to X$ and $X$ is nonprojective, the two arrows
+\[
+ (\tau X,h-2)\longrightarrow (Y,h-1)\longrightarrow (X,h)
+\]
+have transposed valuations. Thus $\G_H$ is an admissible translation
+quiver. Every summand of $v_j((X,h))$ is at height $h-j$, and its
+multiplicity is the same as in $v_j(X)$. This follows by induction
+from \eqref{eq:ladder}, since the two terms before subtraction are
+at the same height. The condition $\theta_D X\ne0$ is also independent
+of the height.
+
+On $\G$ the full ladders are zero in all sufficiently high degrees by
+nilpotence of the radical and \cite[7.2(2)]{I1}. We fix $L\ge0$ such
+that they are zero for $j>L$. Composition length is right and left additive
+with defect one at each projective and injective, respectively.
+The same holds on $\G_{\Z/m\Z}$, with the function
+$(X,h)\mapsto\len_\la X$. By Proposition~\ref{prop:iyama}(2), we can
+take a representation-finite Artin algebra with this quiver for every $m$.
+By Lemma~\ref{lem:ladder}, $\add E$ is quotient-closed for $\la$ if and
+only if the modules corresponding to the inverse image of $E$ form a
+quotient-closed support in this realization.
+
+\subsection{The inverse matrix}
+
+We order the vertices of $\G_\Z$ by increasing height, using the same
+linear order on $V$ at each height. Every interval is finite. For upper
+triangular matrices we can thus multiply and invert matrices with diagonal
+one by working on each finite interval. Put
+\begin{equation}\label{eq:matrices}
+ K e_x=e_x-\theta e_x+\tau e_x,\qquad
+ M e_x=\begin{cases}K e_x& x\in D,\\ e_x& x\in E,\end{cases}
+ \qquad H=K\inv,\quad N=M\inv.
+\end{equation}
+The letter $H$ will denote the inverse matrix from now on.
+Here and below we omit a missing translation term.
+
+By Proposition~\ref{prop:iyama}(1) applied to $\G$, the recursion
+for its full ladders holds without taking positive parts.
+On $\G_\Z$ we thus have
+\begin{equation}\label{eq:H}
+ H e_x=\sum_{j=0}^L v_j(x)\ge0
+ \qquad\text{with $v_j$ taken on the full quiver.}
+\end{equation}
+In fact, applying $K$ to the sum in \eqref{eq:H}, we obtain $e_x$.
+In particular, $H(u,x)=0$ unless $0\le h(x)-h(u)\le L$, where $h(x)$
+denotes the height of $x$.
+
+We denote by $K_m,M_m$ the matrices defined by the same columns on
+$\G_{\Z/m\Z}$. Reduction of heights modulo $m$ in \eqref{eq:H} gives
+$H_m$ satisfying $K_mH_m=1$. This is independent of the lift of a
+column, since the data are invariant under translation of heights.
+In any realization of $\G_{\Z/m\Z}$ as above, we have
+\begin{equation}\label{eq:hom}
+ H_m(u,x)=\len_{\End(u)}\Hom(u,x),
+\end{equation}
+where $\End(u)$ acts by precomposition. Indeed, the following sequence
+is exact, also for a projective $x$ with $\tau x=0$.
+\[
+ 0\longrightarrow\Hom(u,\tau x)\longrightarrow\Hom(u,\theta x)
+ \longrightarrow\Hom(u,x)\longrightarrow
+ \Hom(u,x)/\rad(u,x)\longrightarrow0.
+\]
+The cokernel has length $\one_{u=x}$, where the indicator is
+one for $u=x$ and zero otherwise. Thus the matrix on the right hand
+side of \eqref{eq:hom} is a left inverse of $K_m$.
+
+The next proposition allows us to read quotient closure from a triangular
+matrix even if $\G$ has oriented cycles.
+
+\begin{proposition}\label{prop:mixed}
+The following are equivalent.
+\begin{enumerate}
+\item $\add E$ is quotient-closed in $\Mod\la$.
+\item $N\ge0$ on $\G_\Z$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+\noindent(1) $\Rightarrow$ (2).
+Take $m>L+2$ and a realization of $\G_{\Z/m\Z}$.
+For an indecomposable $y$ in this realization, consider the submodule
+$T=T_E(y)$. It is a quotient of a finite sum of objects of $E$, thus
+$T\in\add E$. Define a nonnegative vector $w$ on the cyclic quiver by
+\[
+ w_e=[T:e]\quad(e\in E),\qquad
+ w_d=\len_{\End(d)}\bigl(\Hom(d,y)/\Hom(d,T)\bigr)\quad(d\in D).
+\]
+Every morphism from $e\in E$ to $y$ factors through $T\hookrightarrow y$.
+By \eqref{eq:hom}, we have
+\begin{equation}\label{eq:w}
+ H_m e_y=\sum_{e\in E}w_e H_m e_e+\sum_{d\in D}w_d e_d
+        = H_m M_m w.
+\end{equation}
+It follows that $M_m w=e_y$ and $0\le w\le H_m e_y$, since
+$H_m(e,e)\ge1$.
+
+Take a lift $\widetilde y$ of $y$ at height $h$. By \eqref{eq:H},
+each vertex in $\supp w$ has a unique lift to the interval of heights
+$[h-L,h]$. Denote the resulting vector by $\widetilde w$.
+Then $M\widetilde w$ is supported in $[h-L-2,h]$.
+Since the heights in this interval are distinct in $\Z/m\Z$, the equality
+$M_m w=e_y$ implies $M\widetilde w=e_{\widetilde y}$.
+Thus $N e_{\widetilde y}=\widetilde w\ge0$.
+
+\noindent(2) $\Rightarrow$ (1).
+Take $y\in D$ at height $h$. By $HMN=H$, we have
+\begin{equation}\label{eq:bound}
+ H e_y=\sum_{e\in E}N(e,y)H e_e+\sum_{d\in D}N(d,y)e_d.
+\end{equation}
+Each sum is finite in each coordinate. Since $H,N\ge0$ and $H(e,e)=1$,
+we have $0\le N e_y\le H e_y$. Thus $N e_y$ has finite support.
+Take $d\in D$ with $N(d,y)>0$ of least height. Such a $d$ exists
+since $N(y,y)=1$.
+
+We claim that $d$ is projective. Otherwise the column $M e_d$ contributes
+$N(d,y)>0$ to the coordinate $\tau d$ of $M N e_y$. Negative contributions
+to this coordinate can come only from columns in $D$ of height $h(d)-1$.
+By the choice of $d$, there are no such contributions. Thus
+$(MN e_y)_{\tau d}>0$, which contradicts $MN e_y=e_y$ and $h(\tau d)<h$.
+
+It remains to show that $d$ occurs in the factor ladder of $y$.
+On $D$ we have $N_{D,D}=(K_{D,D})\inv$ by \eqref{eq:matrices}.
+Reading the equation $K_{D,D}N_{D,D}=1$ at the heights $h-j$, we obtain
+the recursion \eqref{eq:ladder} without the positive part, using the
+restriction of $\tau$ to pairs in $D$. If $x,\tau x\in D$ and
+$\theta_D x=0$, this recursion starting at $x$ gives $N(\tau x,x)=-1$,
+a contradiction. Thus the restriction is $\tau_D$.
+Since $N_{D,D}\ge0$, taking positive parts does not change the recursion.
+In particular, $v_{h-h(d)}(y)_d>0$. We obtain (1) by
+Lemma~\ref{lem:ladder} and Construction~\ref{con:lift}.
+\end{proof}
+
+\section{A word of translation orbits}\label{sec:word}
+
+We will express nonnegativity in Proposition~\ref{prop:mixed} in terms
+of reduced subwords. The simple reflections will correspond to the
+orbits of the partial translation on $\G_\Z$. We first recall the
+root criterion for reducedness, including the real parameters which
+occur for valued arrows.
+
+\subsection{Reflections and roots}
+
+Let $(W,S)$ be a Coxeter system, with $m_{st}$ the order of $st$,
+and denote by $\ell$ the length function. We allow $S$ to be infinite.
+On the real vector space with basis $(\al_s)_{s\in S}$, consider the
+symmetric form with
+\[
+ (\al_s,\al_s)=1,\qquad
+ (\al_s,\al_t)=-b_{st}/2\quad(s\ne t),\qquad
+ b_{st}=b_{ts}=
+ \begin{cases}
+ 2\cos(\pi/m_{st})&m_{st}<\infty,\\
+ \text{any }b\ge2&m_{st}=\infty.
+ \end{cases}
+\]
+Put $b_{ss}=0$. The reflection $s$ changes only the $s$-coordinate of
+a vector $z$, by the rule
+\begin{equation}\label{eq:refl}
+ (sz)_s=-z_s+\sum_{t\ne s} b_{st}z_t .
+\end{equation}
+These reflections define an action of $W$. Indeed, if $m_{st}<\infty$,
+the form on the span of $\al_s,\al_t$ is positive definite and the
+product of the two reflections has order $m_{st}$ there. Both reflections
+are the identity on its orthogonal complement.
+
+A root is a vector of the form $w\al_s$. We denote by $\beta>0$
+(resp.\ $\beta<0$) the condition that all coordinates of a root $\beta$
+are nonnegative (resp.\ nonpositive). Recall that $s$ is a right ascent
+of $w$ if $\ell(ws)>\ell(w)$, and a right descent otherwise.
+
+\begin{lemma}\label{lem:roots}
+The following hold for the parameters in \eqref{eq:refl}.
+\begin{enumerate}
+\item We have $w\al_s>0$ if $s$ is a right ascent of $w$ and
+$w\al_s<0$ otherwise. The action is faithful.
+\item For a positive root $\beta$, we have $s\beta<0$ if and only if
+$\beta=\al_s$. Moreover, the sum of the coordinates of $\beta$ is
+at least one, with equality if and only if $\beta$ is simple.
+\item If $s$ is a right descent of $w$, a reduced expression for $ws$
+can be obtained by deleting one letter from any reduced expression for
+$w$. A reduced expression for the product of any word is a subword of it.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) We have $\ell(ws)=\ell(w)\pm1$ by parity. We show the assertion
+for an ascent by induction on $\ell(w)$. The case $w=1$ is clear.
+Take a reduced expression for $w$ ending in $t$. Then $t\ne s$.
+Among the reduced expressions ending in $t$, take one for which the
+alternating suffix $u$ in $s,t$ has maximal length $j$, and put $w=v u$.
+The first letter of $u$ is a right ascent of $v$ by reducedness.
+The other letter is also a right ascent of $v$, since otherwise we
+could extend $u$. If $m_{st}<\infty$, then $j<m_{st}$ by the braid
+relation and the assumption on $s$.
+
+The two coordinates of $u\al_s$ in $\al_s,\al_t$ are, in some order,
+$a_j,a_{j+1}$, where
+\[
+ a_0=0,\qquad a_1=1,\qquad a_{i+1}=b_{st}a_i-a_{i-1}.
+\]
+For finite $m_{st}$, we have $a_i=\sin(i\pi/m_{st})/\sin(\pi/m_{st})$.
+For $b_{st}\ge2$ the $a_i$ are increasing. Thus $a_j,a_{j+1}\ge0$.
+By the induction hypothesis $v\al_s,v\al_t>0$, hence $w\al_s>0$.
+If $s$ is a descent, we apply the ascent case to $ws$ and use
+$w\al_s=-(ws)\al_s$. Every nonidentity element has a descent, thus the
+action is faithful.
+
+(2) By (1) and \eqref{eq:refl}, a change of sign is possible only for
+a root supported on $s$. Since each root has norm squared one, the
+positive root on this ray is $\al_s$. Moreover, for $\beta>0$ we have
+\[
+ 1=(\beta,\beta)\le\sum_t\beta_t^2\le\left(\sum_t\beta_t\right)^2.
+\]
+Equality in the second inequality implies that $\beta$ has only one
+nonzero coordinate.
+
+(3) Apply the letters of a reduced expression for $w$ to $\al_s$ from
+right to left. By (1) and (2), we can write $w=p t u$ with $u\al_s=\al_t$.
+Then $usu\inv=t$, thus $ws=pu$. The word $pu$ has the desired length.
+Applying this deletion at the first nonreduced prefix and repeating it,
+we obtain the second assertion.
+\end{proof}
+
+In particular, a word is reduced if and only if at each position the
+prefix before it takes its simple root to a positive root.
+
+\subsection{The letters and the two reading directions}
+
+We associate a simple reflection to each connected component of the graph
+formed only by the translation pairs of $\G_\Z$. We call such a component
+a translation orbit, and denote by $i(x)$ the orbit of $x$.
+
+\begin{construction}\label{con:word}
+For each height $h$, let $R_h$ be the word of the $i(x)$ with $h(x)=h$,
+in the order used in \eqref{eq:matrices}. The height shift by $1$ induces
+a permutation $\sigma$ of the letters. Thus $R_h=\sigma^h(R_0)$.
+We consider the word
+\begin{equation}\label{eq:infinite}
+ \cdots R_{-1}\mid R_0\mid R_1\cdots .
+\end{equation}
+Two orbits $i,j$ are adjacent if there is an arrow between them.
+\end{construction}
+
+Each orbit occurs once at each height of one parity in an interval.
+In fact, the orbits of $\tau$ on $V$ are paths or cycles. The former
+give finite chains on $\G_\Z$, and the latter give doubly infinite chains.
+In particular, adjacent orbits have opposite parities.
+
+Suppose that $i,j$ are adjacent. We claim that there is an arrow between
+any two occurrences of $i,j$ one height apart. Indeed, the possible lower
+heights of these pairs form an interval of consecutive integers.
+Starting with one arrow $y\to x$, we obtain the preceding arrow
+$\tau x\to y$ if the preceding pair exists, and the next arrow
+$x\to\tau^-y$ if the next pair exists. This proves the claim.
+Moreover, the valuations are transposed at each step by \eqref{eq:values}.
+
+Let $d_{ij},d_{ji}$ be the two valuations in the direction from $i$
+to $j$, using the transposed pair if only the reverse direction occurs.
+Put $c_i=c_X$ for $x=(X,h)$ with $i(x)=i$, which is independent of $x$
+by \eqref{eq:values}. For adjacent $i,j$ put
+\begin{equation}\label{eq:weight}
+ b_{ij}=\sqrt{d_{ij}d_{ji}}=\sqrt{c_i/c_j}\,d_{ij}.
+\end{equation}
+Put $b_{ij}=0$ otherwise. We take the Coxeter system with the following
+orders of products of distinct simple reflections.
+\[
+ \begin{array}{c|ccccc}
+ b_{ij}^2&0&1&2&3&\ge4\\ \hline
+ m_{ij}&2&3&4&6&\infty
+ \end{array}
+\]
+By construction, $\sigma$ preserves the Coxeter matrix.
+In \eqref{eq:matrices}, conjugating each matrix $U$ to $C U C\inv$,
+where $C_{x,x}=\sqrt{c_{i(x)}}$ and $C$ is diagonal, preserves all signs.
+The arrow coefficients of $K$ become $-b_{ij}$, and the coefficients
+of the translation pairs remain one.
+
+For a subset $T$ of the simple generators, let $W_T$ be the subgroup
+generated by $T$. We will use the following finiteness property of
+\eqref{eq:infinite}.
+
+\begin{lemma}\label{lem:finite}
+Let $S_0$ be the set of letters with finite $\sigma$-orbit.
+Then $S_0$ is finite and $W_{S_0}$ is finite.
+\end{lemma}
+
+\begin{proof}
+The letters in $S_0$ are precisely the doubly infinite chains.
+Indeed, a lift of a cycle of length $r$ is invariant under a height
+shift by $2r$, and a finite chain has a least height.
+There are only finitely many such lifts since a cycle gives $2r$
+chains. We may assume that $S_0\ne\varnothing$.
+
+For $j\in S_0$ let $l_j$ be the average of the composition lengths of
+the modules in $j$ over a common period of these chains.
+At every occurrence of $j$ we have the almost split sequence ending
+there. Each neighbor $i\in S_0$ occurs one height before it.
+Averaging the length equalities over the period, we obtain
+\begin{equation}\label{eq:average}
+ 2l_j\ge\sum_{i\in S_0}d_{ij}l_i,
+\end{equation}
+where $d_{ij}=0$ for nonadjacent orbits. The inequality is strict if
+$j$ has a neighbor outside $S_0$. In this case we may take a period
+containing such an arrow into $j$, since every occurrence of $j$
+has a translate two heights earlier or later.
+
+Each connected component of the graph on $S_0$ contains such a $j$.
+In fact, for any indecomposable $X$ on a cycle there exists a nonzero
+map from an indecomposable projective to $X$. Since the categorical
+radical is nilpotent, there is a path of irreducible maps from this
+projective to $X$. We lift the path backwards starting with a fixed
+occurrence of $X$. Its first vertex belongs to a finite chain.
+Consider the last arrow from a finite chain to a doubly infinite chain.
+
+Put $B=(b_{ij})_{i,j\in S_0}$ and $u_j=l_j/\sqrt{c_j}$.
+By \eqref{eq:weight} and \eqref{eq:average}, we have $(2I-B)u\ge0$,
+with a strict inequality in each connected component. For $z_i=u_i v_i$
+we have
+\[
+ z^t(2I-B)z
+ =\sum_{i<j} b_{ij}u_i u_j(v_i-v_j)^2+
+   \sum_i u_i((2I-B)u)_i v_i^2.
+\]
+Thus $2I-B$ is positive definite. In the basis $\sqrt{c_i}\al_i$ of
+the span of the corresponding simple roots, the reflections have integral
+matrices since $b_{ij}\sqrt{c_i/c_j}=d_{ji}$. There are only finitely
+many integral matrices preserving this positive definite form, since
+each column belongs to a bounded set. By Lemma~\ref{lem:roots}(1)
+applied to the Coxeter system on $S_0$, its image on this span is
+faithful. This group maps onto $W_{S_0}$, thus $W_{S_0}$ is finite.
+\end{proof}
+
+\section{Closure and reduced subwords}\label{sec:test}
+
+The entries of $N$ can be computed by a recurrence along the word
+\eqref{eq:infinite}. To explain the role of an omitted position, we give
+the following definitions for an arbitrary linearly ordered word with
+finite intervals. A subword is specified by a subset of positions,
+with its induced order.
+
+\begin{definition}\label{def:tests}
+Let $D$ be a subset of the positions and let $s_p$ denote the letter
+at $p$. We denote by $R(D\cap J)$ the word on the selected positions
+of an interval $J$ in increasing order. We say that $D$ satisfies the
+\emph{forward condition} if for all $a\le b$ the word
+\[
+ R(D\cap[a,b))\,s_b
+\]
+is reduced. We say that $D$ satisfies the \emph{backward condition} if
+for all $a\le b$ the word
+\[
+ s_a\,R(D\cap(a,b])
+\]
+is reduced.
+\end{definition}
+
+In other words, to check the forward condition on an interval we start
+at $1$ and read the letters in increasing order. At every position we
+require that the letter be a right ascent of the current element.
+We multiply on the right by the letter if the position belongs to $D$.
+In particular, the ascent condition is required also at a position
+outside $D$. Reading in decreasing order gives the backward condition,
+since a word and its reverse are reduced simultaneously.
+
+In this section we take $s_p=i(p)$, as in Construction~\ref{con:word}.
+We use the division into segments and the comparison at the first negative
+root of \cite[Sections~7.2, 7.3, A.4 and A.5]{E}. We give the arguments
+for the valued quiver with heights, since the positions belong to an
+infinite word and the valuations are arbitrary here.
+
+\subsection{Principal submatrices of the mesh matrix}
+
+We first consider finite subwords. The following lemma is also needed
+when the first position does not belong to $D$.
+
+\begin{lemma}\label{lem:principal}
+Let $U$ be a finite set of positions of \eqref{eq:infinite}.
+If the word on $U$ is reduced, then $(K_{U,U})\inv\ge0$.
+\end{lemma}
+
+\begin{proof}
+We may assume that $U\ne\varnothing$.
+We divide the proof into three steps.
+
+\step{1}{Splitting the letters}
+For each translation orbit, consider the maximal strings of vertices
+in $U$ consecutive along that orbit. We call them segments. We take a
+simple generator for each segment. Two segments are adjacent if some
+arrow joins them, and we take the weight of the original edge for
+this pair. We show that the word on $U$ with these new letters is reduced.
+
+First, join every pair of segments coming from adjacent original orbits.
+Then the assignment taking a segment to its original orbit induces a
+group homomorphism. In fact, two segments of the same orbit commute
+and have the same image, and the other defining relations hold by
+construction. Thus the word is reduced before we remove the extra edges.
+
+For each extra edge, all occurrences of one segment precede all
+occurrences of the other. Indeed the two segments occupy intervals
+of opposite parities. If they were interlaced, two occurrences would be
+one height apart, hence joined by an arrow. To remove one such edge
+$i,j$, divide the word into $u v$ with $i$ absent from $v$ and $j$
+absent from $u$. We compare the roots of Lemma~\ref{lem:roots} before
+and after the removal, using \eqref{eq:refl}.
+
+The roots for positions in $u$ are the same since $j$ is absent from $u$.
+For a position in $v$, let $\gamma$ be the image of its simple root by
+the prefix inside $v$. This is positive since $v$ is reduced. It is the
+same for both graphs, since $i$ is absent from $v$. The $j$-coordinate
+of $\gamma$ is constant under the letters of $u$. If it is zero, the
+two vectors $u\gamma$ are the same. If it is positive, the new $u\gamma$
+is positive by Lemma~\ref{lem:roots}(1). Thus removal of the edge preserves
+reducedness. Repeating this, we obtain the desired assertion.
+
+\step{2}{An additive function}
+In this step denote by $j(x)$ the segment containing $x\in U$.
+For $x\in U$, let $\beta_x$ be the image of $\al_{j(x)}$ under the
+prefix before $x$ in the word of segments. Put
+$f_x=\sum_i(\beta_x)_i$. Then $f_x>0$ by Step~1.
+
+Suppose that $p,x$ are consecutive occurrences of a segment $j$.
+When we append a letter $j(r)\ne j$ to a prefix, the image of $\al_j$
+increases by $b_{j(r),j}\beta_r$, by \eqref{eq:refl}. At $p$ the
+image changes sign. Thus
+\begin{equation}\label{eq:sumroot}
+ \beta_x+\beta_p=\sum_{\substack{r\in U\\ p<r<x}}b_{j(r),j}\beta_r.
+\end{equation}
+Here the coefficients refer to the graph of segments. We have
+$h(x)=h(p)+2$. The nonzero terms on the right hand side of
+\eqref{eq:sumroot} correspond precisely to the arrows $r\to x$ with
+$r\in U$, by parity and the arrow property in
+Construction~\ref{con:word}. In particular, such an arrow exists.
+If $x$ is the first occurrence of $j$, we have instead
+\[
+ \beta_x=\al_j+\sum_{\substack{r\in U\\r<x}}b_{j(r),j}\beta_r .
+\]
+The sum includes the terms for all arrows in $U$ ending at $x$,
+possibly with other nonnegative terms.
+
+Take the quiver on $U$ with the induced arrows and valuations.
+We take a translation pair precisely if both vertices of the original
+pair belong to $U$. These pairs are precisely the pairs $p,x$ in
+\eqref{eq:sumroot}. For each pair the arrows at its middle vertices
+are paired as in the original quiver, and we have proved that the
+middle is nonempty. Thus the resulting quiver is an admissible
+translation quiver. Its mesh matrix is $K_{U,U}$.
+
+Put $\lambda_x=\sqrt{c_{i(x)}} f_x$. By \eqref{eq:weight} and
+\eqref{eq:sumroot}, summing coordinates gives
+\[
+ \lambda_x+\lambda_p=\sum_{r\in U}d(r,x)\lambda_r
+\]
+at a repeated segment, and $\lambda_x>\sum_{r\in U}d(r,x)\lambda_r$
+at a first occurrence. The equalities define a rational linear subspace.
+Since all remaining inequalities are strict, we can take a rational
+point sufficiently close to $\lambda$ in this subspace. Clearing
+denominators, we obtain a positive integral right additive function.
+
+\step{3}{The inverse}
+Each step of \eqref{eq:ladder} on $U$ decreases the height by one.
+Since $U$ is finite, the ladders terminate at a common level.
+By Proposition~\ref{prop:iyama}(1), the recursion holds without taking
+positive parts. As in \eqref{eq:H}, the columns of $(K_{U,U})\inv$
+are sums of these nonnegative vectors.
+\end{proof}
+
+\subsection{The first negative root}
+
+We pass to the symmetric weights of \eqref{eq:weight}, using the same
+letters $K,M,N$ for the conjugate matrices. By $NM=1$, the columns
+of $N$ at $x\in E$ are $e_x$. For $x\in D$, we have
+\begin{equation}\label{eq:row}
+ N(a,x)=\one_{a=x}+\sum_{r\to x}b_{i(r),i(x)}N(a,r)-N(a,\tau x).
+\end{equation}
+
+\begin{proposition}\label{prop:tests}
+In the word \eqref{eq:infinite}, the following hold for the inverse
+image of $D=V\setminus E$.
+\begin{enumerate}
+\item $\add E$ is quotient-closed if and only if $D$ satisfies the
+backward condition.
+\item $\add E$ is submodule-closed if and only if $D$ satisfies the
+forward condition.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) By Proposition~\ref{prop:mixed}, it suffices to compare $N\ge0$
+and the backward condition.
+
+\step{1}{From the backward condition to nonnegativity}
+Suppose that the backward condition holds. For $a\le x$ with $x\in D$,
+put $U=\{a\}\cup(D\cap(a,x])$. Then
+\[
+ N(a,x)=\bigl((K_{U,U})\inv\bigr)(a,x).
+\]
+In fact, the initial value in row $a$ is one. All other positions
+outside $U$ in $[a,x]$ have value zero, and \eqref{eq:row} is the
+recursion for the inverse on $U$. Thus $N(a,x)\ge0$ by
+Lemma~\ref{lem:principal}. The columns at $x\in E$ are nonnegative as well.
+
+\step{2}{A failure of the backward condition}
+Conversely, suppose that $N\ge0$ and that the backward condition fails
+on some interval. Reading backwards in this interval, take the first
+failure $a$. The selected word after $a$ in this interval is reduced,
+but it is not reduced after prepending $i(a)$. If $w$ is its product,
+then $w\inv\al_{i(a)}<0$ by Lemma~\ref{lem:roots}(1).
+
+Start with $\al_{i(a)}$ and apply the reflections at the selected
+positions after $a$ in increasing order. Thus we compute
+$w\inv\al_{i(a)}$. Let $x$ be the first position where the root becomes
+negative. By Lemma~\ref{lem:roots}(2), the roots just before and just
+after $x$ are $\al_{i(x)}$ and $-\al_{i(x)}$, respectively.
+
+\step{3}{Comparison with the row recursion}
+For a position $p$ with $a<p\le x$, define a linear map $A_p$ which
+changes only coordinate $i(p)$ as follows.
+\[
+ (A_p z)_{i(p)}=
+ \begin{cases}
+ 0 &p\in E,\\
+ -z_{i(p)}+\displaystyle\sum_{r\to p} b_{i(r),i(p)} z_{i(r)}
+      &p\in D.
+ \end{cases}
+\]
+For any $a\le e\le x$, apply the maps $A_p$ with $e<p\le x$, in
+increasing order, to $\al_{i(e)}$. Then the final $i(x)$-coordinate is
+$N(e,x)$. Indeed, just before $p$ the old value at $i(p)$ is the value
+at its preceding occurrence $\tau p$, or zero if there is none since
+$e$. Each incoming arrow uses the most recent value at its own orbit,
+at height $h(p)-1$. Thus the coordinates obey \eqref{eq:row} with the
+initial value one at $e$.
+
+Let $z$ be the actual root just before $p$ in Step~2. We claim that
+$A_p z=i(p)z$ for $p\in D$. Suppose that a neighbor $j$ of $i(p)$
+with $z_j\ne0$ is absent from the sum defining $A_p$. Then $j$ has
+occurred since the initial position $a$, including $a$, since the
+$j$-coordinate changes only at occurrences of $j$. There is no
+occurrence of $j$ at height $h(p)-1$, by the arrow property.
+Since the heights of $j$ form an interval of the opposite parity,
+there is no occurrence of $j$ at or after $p$. Thus the nonzero
+$j$-coordinate persists until just before $x$, and $j\ne i(x)$.
+This contradicts the root $\al_{i(x)}$ there.
+
+At each $e\in E$ with $a<e<x$, let $g_e$ be the $i(e)$-coordinate of
+the root just before $e$ in Step~2. Then $g_e\ge0$.
+Applying $A_e$ to this root instead of the identity subtracts
+$g_e\al_{i(e)}$. Since the $A_p$ are linear, we can add these
+differences after applying to each the subsequent maps $A_p$.
+Taking the $i(x)$-coordinate after $x$, we obtain
+\[
+ N(a,x)=-1-\sum_{\substack{a<e<x\\e\in E}} g_e N(e,x)<0,
+\]
+which is a contradiction.
+
+\noindent(2) Apply (1) to $\la^{\mathrm{op}}$ using Artin duality.
+The arrows reverse, the valuations are transposed, and $\tau$ is replaced
+by $\tau^-$. Taking heights $-h$ and reversing the order within a height,
+we obtain the reverse word with the same weights \eqref{eq:weight}.
+Thus the backward condition for $\la^{\mathrm{op}}$ is the forward
+condition for $\la$.
+\end{proof}
+
+\section{Periodic choices and parabolic subgroups}\label{sec:states}
+
+By Proposition~\ref{prop:tests}, it suffices to count choices of positions
+which repeat from one height to the next. From now on, we consider a
+general Coxeter system $(W,S)$. We will use Lemma~\ref{lem:finite}
+only in the form of a finiteness assumption on a parabolic subgroup.
+
+\begin{setting}\label{set:periodic}
+Let $\sigma$ be a permutation of $S$ preserving its Coxeter matrix and
+let $R$ be a nonempty finite word. Put $R_i=\sigma^i(R)$ for $i\in\Z$.
+We assume that $S$ is the union of the letters occurring in the $R_i$.
+Put $S_0=\{s\in S\mid \sigma^j(s)=s\text{ for some }j>0\}$ and assume
+that $W_{S_0}$ is finite. For a choice $D$ of positions in $R$, we take
+the corresponding positions in every $R_i$. Denote by $\ff$ and $\bb$
+the families of choices satisfying the forward and backward conditions
+of Definition~\ref{def:tests} on the doubly infinite word, respectively.
+\end{setting}
+
+The following theorem does not require $R$ to be reduced.
+
+\begin{theorem}\label{thm:periodic}
+In Setting~\ref{set:periodic}, we have
+\begin{equation}\label{eq:periodic}
+ \sum_{D\in\ff} z^{|D|}=\sum_{D\in\bb} z^{|D|}.
+\end{equation}
+\end{theorem}
+
+Taking $R_0\cdots R_{m-1}$ and $\sigma^m$ in place of $R$ and $\sigma$
+gives the same assertion for choices repeating after $m$ blocks, since
+$S_0$ is the same for $\sigma$ and $\sigma^m$. We prove
+Theorem~\ref{thm:periodic} in Section~\ref{sec:rev}.
+
+\subsection{Suffixes and descents}
+
+Let $L(u)=\{t\in S\mid\ell(tu)<\ell(u)\}$ and
+$R_{\rm des}(u)=L(u\inv)$. We use the weak order given by
+\[
+ x\le u\quad\Longleftrightarrow\quad
+ u=vx,\qquad \ell(u)=\ell(v)+\ell(x)\quad\text{for some }v\in W.
+\]
+Thus an edge downwards has the form $u\to tu$ with $t\in L(u)$.
+We call $t$ the label of this edge. If $x\le u$, any reduced expression
+for $x$ occurs at the end of some reduced expression for $u$. Thus
+$R_{\rm des}(x)\subseteq R_{\rm des}(u)$.
+
+For this and the following two sections, take $b_{st}=2$ for
+$m_{st}=\infty$ in Lemma~\ref{lem:roots}. Thus $\sigma$ acts on the
+roots by permuting the basis. For $T\subseteq S$ consider the parabolic
+decomposition
+\begin{equation}\label{eq:para}
+ u=a x,\quad x\in W_T,\quad R_{\rm des}(a)\cap T=\varnothing,
+ \qquad \rho_T(u):=x.
+\end{equation}
+We say that $a$ is right minimal for $T$. By inversion we define
+left minimality. We recall the properties of \eqref{eq:para} that
+will be used in counting.
+
+By successively removing right descents in $T$, we obtain a decomposition
+as in \eqref{eq:para}. If $a$ is right minimal for $T$, then $a\beta>0$
+for every positive root $\beta$ supported in $T$. Thus
+$\ell(a y)=\ell(a)+\ell(y)$ for every $y\in W_T$, by applying
+Lemma~\ref{lem:roots} to a reduced expression for $y$. Such an expression
+uses only letters of $T$. Indeed, $y\inv\al_t$ has $t$-coordinate one for
+$t\notin T$, thus $L(y)\subseteq T$, and we can remove the letters
+successively. It follows that $a$ is the unique shortest element of
+$uW_T$. Moreover, $\rho_T(u)$ has a reduced expression inside any
+expression for $u$ as a subword, by Lemma~\ref{lem:roots}(3) and its
+left analogue applied successively to remove $a$.
+
+For $T'\subseteq T$ we have
+\begin{equation}\label{eq:nested}
+ \rho_{T'}\rho_T=\rho_{T'}.
+\end{equation}
+In fact, if $x=a'x'$ is the decomposition for $T'$, then
+$a'\al_s>0$ is supported in $T$ for each $s\in T'$.
+Thus $aa'$ is right minimal for $T'$.
+
+We need the effect of $\rho_T$ on the labels of the downward edges.
+
+\begin{lemma}\label{lem:edges}
+Let $u=a x$ be as in \eqref{eq:para} and $t\in L(u)$.
+\begin{enumerate}
+\item If $t\in L(a)$, then $\rho_T(tu)=x$.
+\item If $t\notin L(a)$, then $a\inv\al_t=\al_r$ for some $r\in L(x)$,
+and $\rho_T(tu)=r x$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) For each $r\in T$ we have $a\al_r>0$ and $a\al_r\ne\al_t$ since
+$a\inv\al_t<0$. Thus $t a$ is right minimal for $T$ by
+Lemma~\ref{lem:roots}(2).
+
+(2) Put $\gamma=a\inv\al_t$. We have $\gamma>0$ and $x\inv\gamma<0$.
+Since $x\inv$ does not change the coordinates outside $T$, we have
+$\supp\gamma\subseteq T$. Thus
+\[
+ \al_t=a\gamma=\sum_{r\in T}\gamma_r a\al_r,\qquad a\al_r>0.
+\]
+By linear independence only one term is nonzero, and its coefficient
+is one by the norm. Thus $\gamma=\al_r$ for some $r\in T$.
+We have $t a=a r$ and $x\inv\al_r<0$, which gives the assertion.
+\end{proof}
+
+In particular, $\rho_T$ preserves order and does not increase the difference
+of lengths of two comparable elements. On the edges which are not
+contracted, the assignment $t\mapsto r$ in Lemma~\ref{lem:edges}(2) is
+injective for each $u$.
+
+\subsection{Demazure products}
+
+We use a second operation which also preserves the weak order. For a
+letter $s$ put
+\[
+ u\st s=\begin{cases}
+ us&\ell(us)>\ell(u),\\
+ u&\ell(us)<\ell(u).
+ \end{cases}
+\]
+For a word we repeat the operation in reading order. The rule for
+$t\st u$ is defined dually on the left.
+
+Consider a downward edge $u\to t u$. If $s$ is a right ascent at both
+ends or a right descent at both ends, we obtain an edge with the same
+label after applying $-\st s$. The remaining case is
+$u\al_s<0$ and $t u\al_s>0$. Then $u\al_s=-\al_t$ by
+Lemma~\ref{lem:roots}(2), hence $t u=u s$. Thus the two images are equal.
+It follows that $-\st s$ also preserves order and does not increase
+length differences on comparable pairs. Note that
+\begin{equation}\label{eq:retain}
+ L(u)\subseteq L(u\st s)
+\end{equation}
+even if an edge is contracted. This follows since $u\st s$ is either
+$u$ itself or has $u$ as a reduced prefix.
+
+For completeness, the operations on the left and on the right commute.
+A descent on one side remains a descent after the operation on the
+other side, by \eqref{eq:retain} and its dual. If both sides are ascents,
+both are still ascents after the other multiplication unless $tu=us$,
+by Lemma~\ref{lem:roots}(2). In this case both orders give $tu=us$.
+Thus the right operation of any word on $u$ depends only on its product
+from $1$ under $\st$. In fact, we can first construct $u$ from $1$ by
+left operations and then commute them past all right operations. This
+defines the associative Demazure product $u\st v$ on $W$, since
+concatenation of words is associative. We also have
+$(u\st v)\inv=v\inv\st u\inv$ by inversion. For $u=a x$ as in
+\eqref{eq:para} and $v\in W_T$ we have
+\begin{equation}\label{eq:extract}
+ u\st v=a(x\st v),\qquad
+ \ell(a(x\st v))=\ell(a)+\ell(x\st v).
+\end{equation}
+Indeed, all ascent tests in the calculation of $u\st v$ agree with those
+from $x$. We will also use the left analogue of \eqref{eq:extract}.
+
+\subsection{Finitely many states at a cut}
+
+Consider the cut just before $R_i$. Put
+\[
+ P_i=\bigcup_{j<i}\supp R_j,\qquad
+ F_i=\bigcup_{j\ge i}\supp R_j,\qquad
+ J_i=P_i\cap F_i,
+\]
+where the support of a word is its set of letters. We have
+$P_i\subseteq P_{i+1}$ and $F_i\supseteq F_{i+1}$.
+All three sets are obtained from those at cut $0$ by $\sigma^i$.
+Only letters in $F_i$ will be tested after this cut.
+Thus we can replace the product $u$ of any finite subword before the
+cut by its suffix $\rho_{F_i}(u)$.
+
+\begin{definition}\label{def:state}
+We denote by $X_i$ the set of elements $\rho_{F_i}(u)$, where $u$ is
+the ordinary product of any finite subword of the blocks $R_j$ with
+$j<i$. We call its elements the states at cut $i$.
+\end{definition}
+
+\begin{lemma}\label{lem:finite-state}
+Each $X_i$ is a finite lower set in the weak order, contained in
+$W_{J_i}$. We have $X_i=\sigma^i(X_0)$.
+\end{lemma}
+
+\begin{proof}
+It suffices to consider $i=0$, since the last equality follows from
+the definition. A state has a reduced expression as a subword of the
+past, using only letters of $F_0$, thus only letters of $J_0$.
+Deleting a left descent from this expression gives another such subword.
+Its product belongs to $W_{F_0}$ and is its own projection.
+Thus $X_0$ is a lower set.
+
+There are finitely many $\sigma$-orbits, since they all meet $R$.
+Index each infinite orbit by $\Z$ so that $\sigma$ adds one. The
+indices on this orbit in $P_0$ are bounded above, and those in $F_0$
+are bounded below. Thus $J_0$ is finite. Moreover, each letter of
+$J_0\setminus S_0$ occurs only finitely often in the past.
+This bounds the total number of letters outside $S_0$ in the reduced
+expressions just obtained. Between such letters, each contiguous
+subword on $S_0$ is reduced and has bounded length since $W_{S_0}$ is
+finite. Thus there are only finitely many possibilities.
+\end{proof}
+
+Starting at $u\in X_i$, we read $R_i$ and project by $\rho_{F_{i+1}}$.
+Every ordinary subword choice results in an element of $X_{i+1}$.
+Indeed, a reduced expression for $u$ already occurs in the past.
+A Demazure product has the same property since it is an ordinary
+product of the letters at which the length increases.
+By \eqref{eq:nested} and \eqref{eq:extract}, the successive projections
+give the same result as a single projection at the final cut, and
+preserve all subsequent ascent tests.
+To obtain a map from $X_0$ to itself, we compose the projection after
+$R_0$ with $\sigma\inv$. For the reverse direction we interchange
+past and future and use $\sigma\inv$ as the shift of blocks.
+
+\section{An alternating trace for the forward condition}\label{sec:trace}
+
+For a fixed choice of positions, the ascent tests and the projection
+at the end of a block define a partial map on $X_0$.
+An ordinary trace would count all its fixed points. We want to count
+the choice only once, even if there are several fixed points. For this
+purpose we attach a subset of $L(u)$ to each state $u$.
+
+\subsection{The operators and their traces}
+
+For each $u\in W$ take the free $\Z[z]$-module with basis
+$\{\varepsilon_t\mid t\in L(u)\}$, and denote by $A(u)$ its exterior
+algebra. Its degree zero part is included. We use the graded module
+\[
+ \mathcal A_i=\bigoplus_{u\in X_i}A(u).
+\]
+It has finite rank by Lemma~\ref{lem:finite-state}. At intermediate
+positions we can use the direct sum over all $u\in W$.
+Given a partial injection $j\colon L(u)\dashrightarrow L(v)$, let
+$A(u)\to A(v)$ be the exterior algebra map induced by
+\[
+ \varepsilon_t\longmapsto
+ \begin{cases}
+ \varepsilon_{j(t)}&\text{if $j(t)$ is defined,}\\
+ 0&\text{otherwise.}
+ \end{cases}
+\]
+Such maps respect composition. A scalar multiplying an exterior algebra
+map will multiply the whole map, including its degree zero part.
+
+\begin{construction}\label{con:operators}
+We use the following maps on these direct sums.
+\begin{enumerate}
+\item For projection $u=a x\mapsto x=\rho_T(u)$, use the partial
+injection defined on $L(u)\setminus L(a)$ by
+$\al_t\mapsto a\inv\al_t=\al_r$, that is, $t\mapsto r$
+in Lemma~\ref{lem:edges}(2). For a permutation of generators preserving
+the Coxeter matrix, use the same permutation on descents.
+\item At a letter $s$, let $G_s$ on $A(u)$ be the exterior algebra
+map into $A(u\st s)$ induced by the inclusion \eqref{eq:retain},
+multiplied by $(-z)^{\ell(u\st s)-\ell(u)}$. Put $B_s=1-G_s$.
+\end{enumerate}
+\end{construction}
+
+For $I\subseteq L(u)$ denote the corresponding exterior monomial by
+$[u,I]$, using a fixed order on $S$. If a permutation or projection
+reorders the factors, we use the exterior sign. At a letter we have
+\begin{equation}\label{eq:B}
+ B_s[u,I]=
+ \begin{cases}
+ [u,I]+z[us,I]&\ell(us)>\ell(u),\\
+ 0&\ell(us)<\ell(u).
+ \end{cases}
+\end{equation}
+In fact, $G_s$ is the identity on the whole of $A(u)$ at a descent,
+even if the corresponding downward edge of $u$ is contracted under
+$-\st s$. We will use this distinction in the second expansion.
+
+Let $\mathcal B_0$ be the endomorphism of $\mathcal A_0$ obtained by
+applying the $B_s$ in the reading order of $R_0$, followed by projection
+to $F_1$ and the permutation $\sigma\inv$. We consider the polynomial
+\begin{equation}\label{eq:trace}
+ Z=\sum_{k\ge0}(-1)^k\Tr(\mathcal B_0|_{\mathcal A_0^k}).
+\end{equation}
+There are two expansions of the same operator $\mathcal B_0$.
+\begin{enumerate}
+\item By \eqref{eq:B}, prescribe at each position whether to skip or
+multiply, requiring an ascent in both cases.
+\item By $B_s=1-G_s$, prescribe at each position either the identity
+or $G_s$, with a minus sign for each $G_s$.
+\end{enumerate}
+Each summand in either expansion has an underlying partial map
+$f\colon X_0\dashrightarrow X_0$, total in the second expansion.
+An input for which a required ascent fails gives zero. At every other
+input $u$, the summand is a scalar times the map
+$A(u)\to A(f(u))$ induced by a partial injection of descents.
+
+If $f(u)=u$, denote the linear map on degree one before multiplication
+by the scalar by $T_u$. The contribution of $u$ to the alternating trace
+of this summand is its scalar times
+\begin{equation}\label{eq:cycle}
+ \sum_{k\ge0}(-1)^k\Tr(\textstyle\bigwedge^k T_u)
+ =\det(1-T_u)
+ =\begin{cases}
+ 1&\text{if the partial injection on $L(u)$ has no cycle,}\\
+ 0&\text{otherwise.}
+ \end{cases}
+\end{equation}
+Indeed, if there is no cycle, $T_u$ is nilpotent. Otherwise the sum of
+the basis vectors on a cycle is a nonzero fixed vector. A state with
+$f(u)\ne u$ contributes zero. Note that we apply the exterior trace
+identity to the map for a single fixed point of a single summand.
+
+\subsection{The least fixed point}
+
+Both expansions have the same cancellation for the fixed points other
+than the least one.
+
+\begin{lemma}\label{lem:cancel}
+Let $f$ be the partial map of a summand in either expansion.
+\begin{enumerate}
+\item The map $f$ has a fixed point if and only if all iterates from $1$
+are defined. In this case these iterates stabilize at a state $x$ below
+every fixed point of every positive power of $f$.
+\item If $u$ is a fixed point distinct from $x$, then the partial
+injection on $L(u)$ has a cycle.
+\item In the first expansion, the partial injection on $L(x)$ has no
+cycle.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) The domain of $f$ is a lower set, and $f$ preserves order and
+does not increase length differences of comparable elements.
+Indeed, these properties hold at a projection by Lemma~\ref{lem:edges}
+and at a Demazure multiplication by Section~\ref{sec:states}.
+In the first expansion, a required ascent at $u$ is also an ascent at
+each element below $u$. Thus the same properties hold at each prescribed
+multiplication or skip.
+
+If $u$ is fixed, the iterates from $1$ are defined and bounded above
+by $u$. Conversely, if all iterates are defined, they form an increasing
+sequence starting at $1$. Since $X_0$ is finite, they stabilize at a
+fixed point $x$. If $f^d(v)=v$ for some $d>0$, then $f^{md}(1)\le v$
+for all $m\ge0$, thus $x\le v$.
+
+(2) Take a saturated chain from $u$ down to $x$, with first edge
+$u\to tu$. Every point on the chain is in the domain of $f$.
+The length difference $\ell(u)-\ell(x)$ is the same after one full
+return. Since this difference cannot increase at any step, no edge
+of the chain is contracted at any step. Thus the label of the first
+edge is taken to the label of the new first edge by
+Construction~\ref{con:operators}. Indeed, for a Demazure multiplication
+the only possible discrepancy with the edge rule is a contraction.
+Repeating this argument, all iterates of the partial injection at $t$
+are defined. Since $L(u)$ is finite, the partial injection has a cycle.
+
+(3) Suppose that $t\in L(x)$ belongs to a cycle of length $d$.
+Consider the edge $x\to tx$, with $tx\in X_0$ by
+Lemma~\ref{lem:finite-state}. At each required ascent, both ends have
+an ascent, and the edge keeps its label whether we skip or multiply.
+At a projection its image is an edge precisely when the label is in
+the domain of the partial injection. Thus after $d$ returns we obtain
+the same edge, which implies $f^d(tx)=tx$. This contradicts (1)
+since $tx<x$.
+\end{proof}
+
+We can now evaluate \eqref{eq:trace} by the first expansion.
+For a choice $D$, the iterates from $1$ are defined precisely when the
+tests pass on every finite prefix starting at the beginning of $R_0$.
+Indeed, \eqref{eq:nested} and \eqref{eq:extract} show that projection
+does not change any subsequent test. By applying $\sigma^i$, the same
+holds at the beginning of $R_i$ for every $i\in\Z$.
+A test starting inside a block concerns a suffix of the tested word
+starting at the beginning of the block. A suffix of a reduced word is
+reduced. Thus all the iterates are defined if and only if $D\in\ff$.
+By Lemma~\ref{lem:cancel} and \eqref{eq:cycle}, precisely the least fixed
+point contributes in this case, with scalar $z^{|D|}$. We have proved
+\begin{equation}\label{eq:forward}
+ Z=\sum_{D\in\ff}z^{|D|}.
+\end{equation}
+
+\subsection{The expansion by Demazure products}
+
+Take a subset $U$ of the positions of $R_0$ in the second expansion.
+Let $v$ be the Demazure product of the letters at $U$ in increasing
+order. The map $f$ in this case is
+\[
+ u\longmapsto \sigma\inv\rho_{F_1}(u\st v).
+\]
+It is defined everywhere. Let $x$ be its least fixed point. Put
+\begin{equation}\label{eq:a}
+ x\st v=a\,\sigma(x),\qquad a\text{ right minimal for }F_1.
+\end{equation}
+All descents in $L(x)$ remain left descents up to the projection,
+by \eqref{eq:retain}. Thus by Construction~\ref{con:operators} the
+partial injection on $L(x)$ is
+\begin{equation}\label{eq:T}
+ t\longmapsto t'\quad\text{if}\quad
+ a\inv\al_t=\al_{\sigma(t')},
+ \qquad\text{undefined if }a\inv\al_t<0.
+\end{equation}
+By Lemma~\ref{lem:edges}, these cases exhaust $L(x)$.
+We denote the contribution of $U$ to $Z$ by $Z(U)$.
+Since $\ell(x\st v)-\ell(x)=\ell(a)$, by Lemma~\ref{lem:cancel}(2)
+and \eqref{eq:cycle} we obtain
+\begin{equation}\label{eq:term}
+ Z(U)=
+ \begin{cases}
+  (-1)^{|U|}(-z)^{\ell(a)}&\text{if \eqref{eq:T} has no cycle,}\\
+  0&\text{otherwise.}
+ \end{cases}
+\end{equation}
+In particular, a cycle at the least fixed point is allowed in this
+expansion. A step $G_s$ at a descent can contract an edge without
+removing its label from the exterior monomial.
+
+\section{Reversal of a periodic word}\label{sec:rev}
+
+We compare the summand \eqref{eq:term} for $U$ with the corresponding
+summand for the reverse reading of the same positions. We first
+compare the lengths. We then show that the two partial injections have
+cycles simultaneously.
+
+\subsection{The two factorizations}
+
+Fix $U$, $v$, $x$ and $a$ as in \eqref{eq:a}. For the backward reading
+we start at cut $1$ and end at cut $0$. The letter permutation for a
+return to cut $1$ is $\sigma$. Denote by $y$ the least state at cut $0$
+for the backward Demazure calculation, using the order of multiplication
+in the backward reading. Then the least state at cut $1$ is $\sigma(y)$,
+since shifting all blocks by one gives the same calculation with
+permuted letters. Equivalently, $y$ is the stabilized state obtained
+by reading sufficiently many blocks backwards from $1\in W$ and ending
+at cut $0$.
+
+The product of the reversed subword is $v\inv$ for the Demazure product.
+In the backward reading, the set of letters after reaching cut $0$ is
+$P_0$. Thus the analogue of \eqref{eq:a} and its inverse are
+\begin{equation}\label{eq:b}
+ \sigma(y)\st v\inv=b\inv y,\qquad
+ v\st \sigma(y)\inv=y\inv b,\qquad b\text{ left minimal for }P_0 .
+\end{equation}
+Before identifying the cuts, the partial injection in the backward
+direction takes a descent $r$ of $\sigma(y)$ to a descent $r'$ of $y$
+if $b\al_r=\al_{r'}$.
+
+Put $c=x\st y\inv$. We have $x,y,c\in W_{J_0}$ by
+Lemma~\ref{lem:finite-state} in the two directions.
+Since $\sigma(y)\in W_{F_1}$ and $x\in W_{P_0}$, we have
+\begin{equation}\label{eq:intertwine}
+ \begin{aligned}
+ x\st v\st \sigma(y)\inv
+ &=a\bigl(\sigma(x)\st\sigma(y)\inv\bigr)=a\,\sigma(c),\\
+ x\st v\st \sigma(y)\inv
+ &=(x\st y\inv)b=c b .
+ \end{aligned}
+\end{equation}
+Here we used \eqref{eq:extract} and its left analogue. The two ordinary
+products $a\,\sigma(c)$ and $c b$ are length additive. Thus
+\begin{equation}\label{eq:length}
+ \ell(a)=\ell(b).
+\end{equation}
+It remains to compare the two conditions on cycles in \eqref{eq:term}.
+
+\subsection{Transport of roots}
+
+For $w=a,b,c,x,y,v$ put $w_i=\sigma^i(w)$.
+By \eqref{eq:intertwine}, we have
+\begin{equation}\label{eq:shift}
+ a_i c_{i+1}=c_i b_i.
+\end{equation}
+We will use the least state property of $x$ to pass from a right
+descent of $c_i$ to a left descent of $y_i$.
+
+\begin{lemma}\label{lem:transport}
+If the partial injection \eqref{eq:T} has a cycle, then the backward
+partial injection has a cycle.
+\end{lemma}
+
+\begin{proof}
+We divide the proof into three steps.
+
+\step{1}{A family of positive roots}
+A cycle of length $d$ in \eqref{eq:T} gives $t_i\in L(x_i)$ for
+$i\in\Z$ such that
+\begin{equation}\label{eq:t}
+ a_i\inv\al_{t_i}=\al_{t_{i+1}},\qquad
+ t_{i+d}=\sigma^d(t_i).
+\end{equation}
+Indeed, at cut $i$ we apply $\sigma^i$ to the corresponding element of
+the cycle. Since $c_i=x_i\st y_i\inv$ has $x_i$ as a reduced prefix,
+$t_i\in L(c_i)$ by \eqref{eq:retain}. Put
+\[
+ \beta_i=-c_i\inv\al_{t_i}>0.
+\]
+We have $\supp\beta_i\subseteq J_i$ since $c_i\in W_{J_i}$ and
+$t_i\in J_i$. By \eqref{eq:shift} and \eqref{eq:t}, we have the following
+commutative diagram of roots.
+\[
+ \begin{CD}
+  \al_{t_{i+1}} @>{a_i}>> \al_{t_i}\\
+  @V{-c_{i+1}\inv}VV @VV{-c_i\inv}V\\
+  \beta_{i+1} @>{b_i}>> \beta_i .
+ \end{CD}
+\]
+In particular,
+\begin{equation}\label{eq:beta}
+ b_i\inv\beta_i=\beta_{i+1},\qquad
+ \beta_{i+d}=\sigma^d(\beta_i).
+\end{equation}
+
+\step{2}{A permutation of supports}
+Let $h(\beta)$ denote the sum of coordinates of $\beta$.
+For $r\in\supp\beta_i\subseteq P_i$, the root $b_i\inv\al_r$ is
+positive since $b_i$ is left minimal for $P_i$. By
+Lemma~\ref{lem:roots}(2), we have
+\[
+ h(\beta_{i+1})=\sum_{r\in\supp\beta_i}(\beta_i)_r h(b_i\inv\al_r)
+       \ \ge\ \sum_{r\in\supp\beta_i}(\beta_i)_r=h(\beta_i).
+\]
+Since $h(\beta_{i+d})=h(\beta_i)$, equality holds at each step.
+Thus $b_i\inv\al_r$ is simple for every $r\in\supp\beta_i$.
+These simple roots are distinct by linear independence.
+By \eqref{eq:beta}, we obtain a bijection from $\supp\beta_i$ to
+$\supp\beta_{i+1}$.
+
+Since $c_0\beta_0=-\al_{t_0}$, there exists $r_0\in\supp\beta_0$
+with $c_0\al_{r_0}<0$. By using the bijections in both directions,
+we obtain $r_i\in\supp\beta_i$ for all $i\in\Z$ such that
+\begin{equation}\label{eq:r}
+ b_i\inv\al_{r_i}=\al_{r_{i+1}},\qquad r_{i+d'}=\sigma^{d'}(r_i)
+ \quad\text{for some }d'>0.
+\end{equation}
+For the second equality, the composite over $d$ steps followed by
+$\sigma^{-d}$ is a permutation of the finite set $\supp\beta_0$.
+Take $d'$ to be $d$ times its order. The same equality then holds at
+all cuts by \eqref{eq:beta} and the $\sigma$-equivariance of the maps.
+
+We claim that $c_i\al_{r_i}<0$ for all $i$. In fact, by
+\eqref{eq:shift} and \eqref{eq:r} we have
+\[
+ c_i\al_{r_i}=a_i c_{i+1}\al_{r_{i+1}}.
+\]
+The root $c_{i+1}\al_{r_{i+1}}$ is supported in
+$J_{i+1}\subseteq F_{i+1}$. Since $a_i$ is right minimal for $F_{i+1}$,
+the two roots $c_i\al_{r_i}$ and $c_{i+1}\al_{r_{i+1}}$ have the same
+sign. The assertion follows from the choice of $r_0$.
+
+\step{3}{Left descents in the backward calculation}
+It suffices to show that $r_i\in L(y_i)$ for all $i$. Fix $i$.
+For $m>0$ put $u=v_{i-m}\st\cdots\st v_{i-1}$. If $m$ is sufficiently
+large, then $\rho_{F_i}(u)=x_i$. Indeed, successive projections do not
+change this final projection by \eqref{eq:nested} and \eqref{eq:extract}.
+After identifying the cuts, we obtain the $m$-th iterate from $1$,
+which is the least fixed point for all sufficiently large $m$.
+
+Put $u=p x_i$ with $p$ right minimal for $F_i$.
+We have
+\begin{equation}\label{eq:long}
+ p c_i=u\st y_i\inv
+      = y_{i-m}\inv b_{i-m}b_{i-m+1}\cdots b_{i-1}.
+\end{equation}
+The first equality follows from $y_i\inv\in W_{F_i}$ and
+\eqref{eq:extract}. For the second equality, we use
+$v_j\st y_{j+1}\inv=y_j\inv b_j$ from \eqref{eq:b} successively from
+the right. At cut $j$ the Demazure product $u'$ of the earlier blocks
+belongs to $W_{P_j}$, and so does $y_j\inv$. Since $b_j$ is left
+minimal for $P_j$, we have
+\[
+ u'\st (y_j\inv b_j)=(u'\st y_j\inv)b_j.
+\]
+This proves \eqref{eq:long}.
+
+Since $c_i\al_{r_i}<0$ is supported in $F_i$, we have
+$p c_i\al_{r_i}<0$. Applying \eqref{eq:long} to $\al_{r_i}$
+and using \eqref{eq:r} gives
+\[
+ y_{i-m}\inv\al_{r_{i-m}}=p c_i\al_{r_i}<0.
+\]
+We can take $m$ to be a sufficiently large multiple of $d'$. Then
+$r_{i-m}=\sigma^{-m}(r_i)$, thus $y_i\inv\al_{r_i}<0$. It follows
+that $r_i\in L(y_i)$, as desired. Now $b_i\al_{r_{i+1}}=\al_{r_i}$
+is precisely the backward rule from cut $i+1$ to cut $i$, and
+the periodicity in \eqref{eq:r} gives a cycle.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:periodic}]
+The reverse word satisfies Setting~\ref{set:periodic} with $\sigma\inv$
+in place of $\sigma$. By Lemma~\ref{lem:transport} applied to both
+words, the two partial injections have cycles simultaneously. By
+\eqref{eq:length} and \eqref{eq:term}, the contributions of $U$ and
+of its reverse are equal. Summing over all subsets $U$ and using
+\eqref{eq:forward} in the two directions gives \eqref{eq:periodic}.
+\end{proof}
+
+\section{Counting the subcategories}\label{sec:end}
+
+We return to the algebra $\la$. The choices in the block $R_0$ of
+Construction~\ref{con:word} are precisely the subsets of $V$, and the
+extension of such a choice to all the blocks is its inverse image on
+$\G_\Z$.
+
+\begin{proof}[Proof of Theorem~A]
+By Lemma~\ref{lem:finite}, we can apply Theorem~\ref{thm:periodic}
+to the word of Construction~\ref{con:word}. By
+Proposition~\ref{prop:tests}, the omitted sets for quotient closure
+belong precisely to $\bb$, and those for submodule closure belong
+precisely to $\ff$. Put $n=|V|$. Since the size of $\add E$ is
+$n-|D|$, we have
+\[
+ \RQ(\la;q)
+   =q^n\sum_{D\in\bb}(q\inv)^{|D|}
+   =q^n\sum_{D\in\ff}(q\inv)^{|D|}
+   =\RS(\la;q).
+\]
+This proves \eqref{eq:main} for every representation-finite Artin algebra.
+
+For a two-sided ideal $I$ of $\la$, the algebra $\la/I$ is also
+representation-finite. We regard $\Mod(\la/I)$ as a full subcategory of
+$\Mod\la$. It is closed under quotients and submodules, and the isomorphism
+classes of indecomposables in it are precisely the members of $V$
+annihilated by $I$. Thus
+\[
+ \sum_{\substack{\Ct\in\Qf(\la)\\ \ann\Ct\supseteq I}}q^{n(\Ct)}
+ =\RQ(\la/I;q)=\RS(\la/I;q)
+ =\sum_{\substack{\Ct\in\Sf(\la)\\ \ann\Ct\supseteq I}}q^{n(\Ct)}.
+\]
+There are only finitely many two-sided ideals. Indeed, $I$ is the
+intersection of the annihilators of the members of $V$ annihilated by
+$I$, since the regular $\la/I$-module belongs to $\Mod(\la/I)$.
+By descending induction on the ideals, subtracting the contributions
+for $J\supsetneq I$ gives the assertion.
+\end{proof}
+
+In particular, for $I=0$ we obtain equality at each size for faithful
+subcategories. We also obtain a formula for the common polynomial
+by using the second expansion of the trace. For each subset $U$ of the
+positions in $R_0$, let $a_U$ denote the element $a$ in \eqref{eq:a},
+and let $\mathcal U$ consist of those $U$ for which \eqref{eq:T} has
+no cycle. By \eqref{eq:term} we have
+\begin{equation}\label{eq:sum}
+ \RQ(\la;q)=\RS(\la;q)=
+ \sum_{U\in\mathcal U}(-1)^{|U|-\ell(a_U)}q^{n-\ell(a_U)}.
+\end{equation}
+Here $\ell(a_U)\le |U|$ since it is the number of ascents in computing
+$x\st v$ at the selected positions of $U$.
+
+The following example illustrates the condition on cycles in \eqref{eq:sum}.
+
+\begin{example}\label{ex:dual}
+Take $\la=k[t]/(t^2)$ over a field $k$. The indecomposables are
+the simple $S$ and the projective $P$, and the only almost split
+sequence is
+\[
+ 0\longrightarrow S\longrightarrow P\longrightarrow S\longrightarrow 0.
+\]
+We have $\tau S=S$ and $\tau P=0$. At integer heights the arrows are
+$(S,h-1)\to(P,h)$ and $(P,h-1)\to(S,h)$, and the translation is
+$(S,h)\mapsto(S,h-2)$.
+
+Let $s_0,s_1$ be the orbits of $(S,h)$ for $h$ even and odd respectively,
+and let $p_h$ be the orbit consisting of $(P,h)$.
+We take $R_h=s_{h\bmod 2}\,p_h$. The letters $s_0,s_1$ commute,
+and $p_h$ has a single neighbor $s_{(h-1)\bmod 2}$, with weight one.
+In particular, $J_0=\{s_0,s_1\}$. The four terms before applying the
+condition on cycles are given in the following table, with the last
+column including the cancellation.
+\[
+ \begin{array}{cccc}
+ \toprule
+ \text{Subword on }U & x & a_U & q^2 Z(U)|_{z=q^{-1}}\\
+ \midrule
+ \varnothing &1&1&q^2\\
+ s_0&s_0s_1&1&0\\
+ p_0&1&p_0&q\\
+ s_0p_0&s_1&s_1p_0&1\\
+ \bottomrule
+ \end{array}
+\]
+In fact, for the subword $s_0$, the successive returns from $1$ are
+$s_1,s_0s_1,s_0s_1,\ldots$. The permutation $\sigma\inv$ interchanges
+the two left descents at $s_0s_1$. Thus the contribution is zero.
+For $p_0$ the projection is $1$. For $s_0p_0$ the first return is
+$s_1$, and we have
+\[
+ s_1s_0p_0=(s_1p_0)s_0.
+\]
+The factor $s_1p_0$ is right minimal for $F_1$, and $s_1\in L(s_1p_0)$.
+Thus the partial injection is undefined on the only left descent of
+$x=s_1$. We obtain $\RQ(\la;q)=\RS(\la;q)=1+q+q^2$.
+\end{example}
+
+\begin{thebibliography}{ORT}
+\bibitem[E]{E}
+H.~Enomoto,
+\emph{An equidistribution conjecture for quotient-closed and
+submodule-closed subcategories},
+\href{https://arxiv.org/abs/2608.18024v2}{arXiv:2608.18024v2} (2026).
+
+\bibitem[I1]{I1}
+O.~Iyama,
+\emph{\href{https://doi.org/10.1007/s10468-005-0968-5}{$\tau$-categories I: Ladders}},
+Algebr. Represent. Theory \textbf{8} (2005), 297--321.
+
+\bibitem[I2]{I2}
+O.~Iyama,
+\emph{\href{https://doi.org/10.1007/s10468-005-0969-4}{$\tau$-categories II: Nakayama pairs and rejective subcategories}},
+Algebr. Represent. Theory \textbf{8} (2005), 449--477.
+
+\bibitem[I3]{I3}
+O.~Iyama,
+\emph{\href{https://doi.org/10.1090/S0002-9947-04-03482-8}{The relationship between homological properties and representation
+theoretic realization of Artin algebras}},
+Trans. Amer. Math. Soc. \textbf{357} (2005), 709--734.
+
+\bibitem[ORT]{ORT}
+S.~Oppermann, I.~Reiten and H.~Thomas,
+\emph{Quotient closed subcategories of quiver representations},
+Compos. Math. \textbf{151} (2015), 568--602.
+\end{thebibliography}
+\end{document}

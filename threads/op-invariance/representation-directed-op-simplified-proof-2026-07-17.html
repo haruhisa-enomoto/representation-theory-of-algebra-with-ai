@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Representation-directed OP — simplified proof</title>
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['\\(', '\\)']],
+    displayMath: [['\\[', '\\]']],
+    macros: {
+      Hom: '\\operatorname{Hom}',
+      End: '\\operatorname{End}',
+      Fac: '\\operatorname{Fac}',
+      add: '\\operatorname{add}',
+      ind: '\\operatorname{ind}',
+      rad: '\\operatorname{rad}',
+      taucat: '\\tau\\text{-category}'
+    }
+  },
+  chtml: { scale: 1 }
+};
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+<style>
+  :root {
+    --paper: #fbfaf6;
+    --ink: #20242b;
+    --muted: #5d6470;
+    --line: #d8d3c7;
+    --navy: #27496d;
+    --navy-soft: #eaf0f6;
+    --green: #276044;
+    --green-soft: #e7f1ea;
+    --amber: #7a5816;
+    --amber-soft: #f6eedc;
+    --red: #8a3a35;
+    --red-soft: #f7e9e7;
+    --violet: #624777;
+    --violet-soft: #f0eaf4;
+    --code: #f0f2f3;
+    --mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    color: var(--ink);
+    background: var(--paper);
+    font: 17px/1.66 Georgia, "Times New Roman", serif;
+  }
+  a { color: #225487; text-underline-offset: 2px; }
+  a:hover { color: #12395f; }
+  a:focus-visible {
+    outline: 3px solid #dda92f;
+    outline-offset: 3px;
+  }
+  .skip {
+    position: absolute;
+    left: -9999px;
+    top: 8px;
+    z-index: 10;
+    padding: 8px 12px;
+    color: var(--ink);
+    background: white;
+    font: 700 14px system-ui, sans-serif;
+  }
+  .skip:focus { left: 8px; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 30px 80px; }
+  header {
+    padding: 52px 0 30px;
+    border-bottom: 3px double var(--line);
+  }
+  .eyebrow {
+    margin: 0 0 13px;
+    color: var(--navy);
+    font: 760 11px/1.2 system-ui, sans-serif;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+  }
+  h1 {
+    max-width: 900px;
+    margin: 0;
+    font-size: 40px;
+    line-height: 1.13;
+    letter-spacing: -.025em;
+  }
+  .subtitle {
+    max-width: 900px;
+    margin: 14px 0 0;
+    color: var(--muted);
+    font-size: 18px;
+    font-style: italic;
+  }
+  .meta {
+    margin-top: 17px;
+    color: var(--muted);
+    font: 13px/1.6 system-ui, sans-serif;
+  }
+  .verdict {
+    margin: 28px 0 0;
+    padding: 18px 21px;
+    border: 1px solid #b6d0bf;
+    border-left: 6px solid var(--green);
+    border-radius: 0 7px 7px 0;
+    background: var(--green-soft);
+  }
+  .label {
+    display: block;
+    margin-bottom: 5px;
+    color: var(--muted);
+    font: 760 11px/1.2 system-ui, sans-serif;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+  }
+  nav {
+    margin: 28px 0 10px;
+    padding: 17px 22px;
+    border: 1px solid #c9d4e1;
+    border-radius: 7px;
+    background: var(--navy-soft);
+    font: 14px/1.75 system-ui, sans-serif;
+  }
+  nav strong {
+    color: var(--navy);
+    font-size: 12px;
+    letter-spacing: .09em;
+    text-transform: uppercase;
+  }
+  nav ol {
+    margin: 7px 0 0;
+    padding-left: 21px;
+    columns: 2;
+    column-gap: 40px;
+  }
+  nav li { break-inside: avoid; }
+  nav a {
+    color: var(--ink);
+    text-decoration: none;
+    border-bottom: 1px dotted #7d91a9;
+  }
+  main section { scroll-margin-top: 18px; }
+  h2 {
+    margin: 52px 0 10px;
+    padding-top: 17px;
+    border-top: 1px solid var(--line);
+    font-size: 27px;
+    line-height: 1.28;
+  }
+  h3 { margin: 29px 0 7px; font-size: 20px; line-height: 1.35; }
+  h4 { margin: 22px 0 5px; font-size: 17px; }
+  p { margin: 12px 0; }
+  code {
+    padding: .06em .3em;
+    border-radius: 3px;
+    background: var(--code);
+    font: .86em var(--mono);
+  }
+  .theorem,
+  .box {
+    margin: 20px 0;
+    padding: 17px 21px;
+    border: 1px solid var(--line);
+    border-left: 5px solid var(--navy);
+    border-radius: 0 7px 7px 0;
+    background: white;
+  }
+  .theorem {
+    border-color: #b6d0bf;
+    border-left-color: var(--green);
+    background: var(--green-soft);
+  }
+  .theorem h3 { margin: 0 0 7px; color: var(--green); }
+  .box.scope { border-left-color: var(--amber); background: var(--amber-soft); }
+  .box.warning { border-left-color: var(--red); background: var(--red-soft); }
+  .box.technical { border-left-color: var(--violet); background: var(--violet-soft); }
+  .flow {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+    margin: 25px 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: stage;
+    font: 14px/1.52 system-ui, sans-serif;
+  }
+  .flow li {
+    position: relative;
+    min-height: 168px;
+    padding: 16px;
+    border: 1px solid #c9d4e1;
+    border-radius: 8px;
+    background: white;
+    counter-increment: stage;
+  }
+  .flow li::before {
+    content: counter(stage);
+    display: inline-grid;
+    place-items: center;
+    width: 26px;
+    height: 26px;
+    margin-bottom: 9px;
+    border-radius: 50%;
+    color: white;
+    background: var(--navy);
+    font-weight: 760;
+  }
+  .flow li:not(:last-child)::after {
+    content: "→";
+    position: absolute;
+    right: -19px;
+    top: 48%;
+    z-index: 2;
+    color: var(--navy);
+    font-size: 21px;
+    font-weight: 760;
+  }
+  .flow b { display: block; margin-bottom: 4px; color: var(--navy); }
+  .formula-map {
+    margin: 20px 0;
+    padding: 18px;
+    border: 1px dashed #9caec2;
+    border-radius: 7px;
+    background: #f7f9fb;
+    text-align: center;
+  }
+  .table-wrap { overflow-x: auto; margin: 19px 0; }
+  table { width: 100%; border-collapse: collapse; font-size: 15px; }
+  th, td {
+    padding: 10px 12px;
+    border: 1px solid var(--line);
+    text-align: left;
+    vertical-align: top;
+  }
+  th {
+    background: var(--code);
+    font: 760 12px/1.4 system-ui, sans-serif;
+    letter-spacing: .035em;
+    text-transform: uppercase;
+  }
+  tbody tr:nth-child(even) td { background: #f8f7f2; }
+  ul, ol { padding-left: 1.4em; }
+  li { margin: 6px 0; }
+  details {
+    margin: 17px 0;
+    border: 1px solid var(--line);
+    border-radius: 7px;
+    background: white;
+  }
+  summary {
+    cursor: pointer;
+    padding: 13px 17px;
+    color: var(--navy);
+    font: 720 14px/1.45 system-ui, sans-serif;
+  }
+  details > div { padding: 0 18px 15px; }
+  .sources { font: 14px/1.66 system-ui, sans-serif; }
+  .small { color: var(--muted); font-size: 14px; }
+  footer {
+    margin-top: 54px;
+    padding-top: 18px;
+    border-top: 2px solid var(--line);
+    color: var(--muted);
+    font: 13px/1.65 system-ui, sans-serif;
+  }
+  @media (max-width: 820px) {
+    .flow { grid-template-columns: 1fr; }
+    .flow li { min-height: auto; }
+    .flow li:not(:last-child)::after { display: none; }
+  }
+  @media (max-width: 620px) {
+    .wrap { padding: 0 18px 55px; }
+    h1 { font-size: 32px; }
+    nav ol { columns: 1; }
+  }
+  @media print {
+    body { background: white; font-size: 11pt; }
+    .wrap { max-width: none; padding: 0; }
+    nav, .skip { display: none; }
+    details > div { display: block; }
+    a { color: inherit; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to report</a>
+<div class="wrap">
+<header>
+  <p class="eyebrow">Owner-facing proof report</p>
+  <h1>A shorter proof of graded OP for representation-directed algebras</h1>
+  <p class="subtitle">The proof reduces to one closure criterion, one greedy complementary-basis theorem, and the Bruhat subword property.</p>
+  <p class="meta">Prepared 2026-07-17. Assumed background: finite-dimensional algebras, almost-split sequences, and elementary Coxeter groups. Modules are finite-dimensional right modules.</p>
+
+  <div class="verdict">
+    <span class="label">Present status</span>
+    <strong>Valid at agent level, independently audited.</strong>
+    The theorem remains <code>proved/agent</code>, not owner-checked. The simplification removes Zwara’s degeneration theorem from the proof and preserves the full algebraically closed representation-directed scope.
+  </div>
+</header>
+
+<nav aria-label="Contents">
+  <strong>Contents</strong>
+  <ol>
+    <li><a href="#theorem">The theorem and scope</a></li>
+    <li><a href="#map">The three-link proof map</a></li>
+    <li><a href="#a2">The complete A₂ example</a></li>
+    <li><a href="#matrix">The common AR matrix</a></li>
+    <li><a href="#closure">Closure as matrix positivity</a></li>
+    <li><a href="#word">The AR orbit word</a></li>
+    <li><a href="#interval">Interval-word positivity</a></li>
+    <li><a href="#greedy">Greedy complementary bases</a></li>
+    <li><a href="#bruhat">Bruhat conclusion</a></li>
+    <li><a href="#limits">Why the proof stops here</a></li>
+    <li><a href="#sources">Sources and proof records</a></li>
+  </ol>
+</nav>
+
+<main id="main">
+<section id="theorem">
+  <h2>1. The theorem and its exact scope</h2>
+
+  <p>Let \(A\) be a basic finite-dimensional algebra over an algebraically closed field. It is <em>representation-directed</em> when it has only finitely many indecomposable modules and no cycle of nonzero nonisomorphisms between them. Put \(\Omega=\ind(\operatorname{mod}A)\) and \(N=|\Omega|\).</p>
+
+  <p>A subset \(C\subseteq\Omega\) is quotient-closed when every indecomposable summand of every quotient of an object in \(\add C\) again lies in \(C\). This includes quotients of arbitrary finite direct sums. Submodule-closed is dual. Define</p>
+
+  \[
+    R_Q(A;q)=\sum_{C\text{ quotient-closed}}q^{|C|},
+    \qquad
+    R_S(A;q)=\sum_{C\text{ submodule-closed}}q^{|C|}.
+  \]
+
+  <div class="theorem">
+    <h3>The representation-directed graded OP theorem</h3>
+    <p>There are a finite simple graph \(\Delta\), its Coxeter group \(W(\Delta)\), and a reduced word \(R\) of length \(N\), spelling \(w_A\), such that</p>
+    \[
+      R_Q(A;q)=R_S(A;q)=\sum_{u\leq w_A}q^{N-\ell(u)}.
+    \]
+    <p>Quotient-closed sets are complements of greedy-left reduced supports in \(R\); submodule-closed sets are complements of greedy-right supports. Matching the two supports of the same \(u\) gives an explicit size-preserving bijection.</p>
+  </div>
+
+  <div class="box scope">
+    <span class="label">Boundary of the result</span>
+    <p>The group \(W(\Delta)\) may be infinite, but \([e,w_A]\) is finite. The result does not settle OP for arbitrary representation-finite algebras or for arbitrary base fields.</p>
+  </div>
+</section>
+
+<section id="map">
+  <h2>2. The three-link proof map</h2>
+
+  <p>Choose a Hom-compatible order of the indecomposables and set</p>
+  \[
+    H_{X,Y}=\dim_k\Hom_A(X,Y),\qquad K=H^{-1}.
+  \]
+
+  <p>For a kept set \(E\subseteq\Omega\), let \(D=\Omega\setminus E\). Form \(M_D\) by taking the identity column at each position in \(E\) and the corresponding column of \(K\) at each position in \(D\).</p>
+
+  <ol class="flow" aria-label="Three-stage proof dependency">
+    <li><b>Closure lemma</b>\(E\) is quotient-closed exactly when \(M_D^{-1}\) is entrywise nonnegative.</li>
+    <li><b>Greedy basis theorem</b>\(M_D^{-1}\geq0\) exactly when \(D\) is the greedy-left reduced support of the element it spells.</li>
+    <li><b>Bruhat and duality</b>Reduced supports are indexed by \(u\leq w_A\); the opposite algebra changes greedy-left to greedy-right.</li>
+  </ol>
+
+  <div class="formula-map">
+    \[
+      E\text{ quotient-closed}
+      \Longleftrightarrow M_D^{-1}\geq0
+      \Longleftrightarrow D=\operatorname{left}_R(u),
+      \qquad |E|=N-\ell(u).
+    \]
+  </div>
+
+  <p>The proof is genuinely shorter than the original agent proof: the closure step no longer uses degeneration or orbit dimensions, and the Coxeter step uses one cancellation identity instead of three separate sign packages.</p>
+</section>
+
+<section id="a2">
+  <h2>3. The complete \(A_2\) example</h2>
+
+  <p>For the quiver \(1\to2\), write</p>
+  \[
+    a=S_1,\qquad b=S_2=P_2,\qquad x=P_1.
+  \]
+
+  <p>The unique almost-split sequence and AR chain are</p>
+  \[
+    0\longrightarrow b\longrightarrow x\longrightarrow a\longrightarrow0,
+    \qquad b\longrightarrow x\longrightarrow a.
+  \]
+
+  <p>In the order \((b,x,a)\),</p>
+  \[
+    H=
+    \begin{bmatrix}1&1&0\\0&1&1\\0&0&1\end{bmatrix},
+    \qquad
+    K=H^{-1}=
+    \begin{bmatrix}1&-1&1\\0&1&-1\\0&0&1\end{bmatrix}.
+  \]
+
+  <p>The translation orbits are \(\{b,a\}\) and \(\{x\}\), so the word is \(R=s_2s_1s_2=w_0\).</p>
+
+  <p>“Greedy-left” means lexicographically first. “Greedy-right” means colexicographically maximal: compare the largest chosen positions first. Equivalently, reverse the word and support and then take greedy-left.</p>
+
+  <div class="table-wrap">
+  <table>
+    <thead>
+      <tr>
+        <th>Element</th>
+        <th>Left support</th>
+        <th>Right support</th>
+        <th>Quotient complement</th>
+        <th>Submodule complement</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>\(e\)</td><td>\(\varnothing\)</td><td>\(\varnothing\)</td><td>\(\{a,b,x\}\)</td><td>\(\{a,b,x\}\)</td></tr>
+      <tr><td>\(s_2\)</td><td>\(\{1\}\)</td><td>\(\{3\}\)</td><td>\(\{x,a\}\)</td><td>\(\{b,x\}\)</td></tr>
+      <tr><td>\(s_1\)</td><td>\(\{2\}\)</td><td>\(\{2\}\)</td><td>\(\{b,a\}\)</td><td>\(\{b,a\}\)</td></tr>
+      <tr><td>\(s_2s_1\)</td><td>\(\{1,2\}\)</td><td>\(\{1,2\}\)</td><td>\(\{a\}\)</td><td>\(\{a\}\)</td></tr>
+      <tr><td>\(s_1s_2\)</td><td>\(\{2,3\}\)</td><td>\(\{2,3\}\)</td><td>\(\{b\}\)</td><td>\(\{b\}\)</td></tr>
+      <tr><td>\(w_0\)</td><td>\(\{1,2,3\}\)</td><td>\(\{1,2,3\}\)</td><td>\(\varnothing\)</td><td>\(\varnothing\)</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <p>Quotient closure is the rule \(x\in C\Rightarrow a\in C\), while submodule closure is \(x\in C\Rightarrow b\in C\). Hence</p>
+  \[
+    R_Q(A;q)=R_S(A;q)=1+2q+2q^2+q^3.
+  \]
+
+  <p>The non-leftmost support \(D=\{3\}\) already shows the matrix mechanism:</p>
+  \[
+    M_D^{-1}=
+    \begin{bmatrix}1&0&-1\\0&1&1\\0&0&1\end{bmatrix}.
+  \]
+  <p>The negative entry detects that the complement \(\{b,x\}\) omits the quotient \(a\) of \(x\).</p>
+</section>
+
+<section id="matrix">
+  <h2>4. The common Auslander–Reiten matrix</h2>
+
+  <p>Directedness and algebraic closedness imply \(\End_A(X)=k\) for every indecomposable \(X\). Thus \(H\) is upper unitriangular.</p>
+
+  <p>For a nonprojective indecomposable \(X\), write its almost-split sequence as</p>
+  \[
+    0\longrightarrow\tau X\longrightarrow\theta X\longrightarrow X\longrightarrow0.
+  \]
+
+  <p>The right almost-split property, applied to every \(\Hom_A(Z,-)\), gives</p>
+  \[
+    K e_X=e_X-[\theta X]+e_{\tau X}.
+  \]
+  <p>For a projective \(P\), the boundary column is \(K e_P=e_P-[\rad P]\). Applying the left almost-split property to \(\Hom_A(-,Z)\) gives the key symmetry</p>
+  \[
+    K e_X=K^T e_{\tau X}. \tag{4.1}
+  \]
+
+  <p>This one identity is what replaces Zwara’s degeneration theorem.</p>
+</section>
+
+<section id="closure">
+  <h2>5. Quotient closure is complementary-basis positivity</h2>
+
+  <p>Order rows and columns as \((E,D)\), and write</p>
+  \[
+    H=\begin{bmatrix}A&B\\C&F\end{bmatrix},
+    \qquad
+    U=A^{-1}B,\qquad
+    S=F-CA^{-1}B.
+  \]
+
+  <p>Since \(A\) is upper unitriangular, its determinant is automatically one. Block inversion gives</p>
+  \[
+    M_D^{-1}=
+    \begin{bmatrix}I&U\\0&S\end{bmatrix}. \tag{5.1}
+  \]
+
+  <div class="theorem">
+    <h3>Closure lemma</h3>
+    <p>\(E\) is quotient-closed if and only if \(U\geq0\) and \(S\geq0\), equivalently \(M_D^{-1}\geq0\).</p>
+  </div>
+
+  <h3>Forward direction: the full trace</h3>
+
+  <p>For a module \(Y\), let</p>
+  \[
+    t_E(Y)=\sum_{X\in E,\ f:X\to Y}\operatorname{im}f.
+  \]
+
+  <p>If \(E\) is quotient-closed, \(t_E(Y)\in\add E\). Its multiplicity vector is the column \(Ue_Y\), so \(U\geq0\). Every map through \(\add E\) factors through this trace, and the Hom matrix of the factor category \((\operatorname{mod}A)/[\add E]\) on \(D\) is \(S\), so \(S\geq0\).</p>
+
+  <div class="box warning">
+    <span class="label">Why direct sums matter</span>
+    <p>For \(1\to3\leftarrow2\), let \(E=\{S_1,S_2,P_1,P_2\}\). Every quotient of each individual indecomposable in \(E\) stays in \(E\), but</p>
+    \[
+      0\longrightarrow S_3\longrightarrow P_1\oplus P_2
+      \longrightarrow I_3\longrightarrow0
+    \]
+    <p>shows that \(E\) is not quotient-closed. Its Schur block contains the entry \(-1\). The full trace, not an indecomposable-by-indecomposable test, sees this overlap.</p>
+  </div>
+
+  <h3>Converse: two-sided Hom rigidity</h3>
+
+  <p>Suppose \(Y\) is indecomposable, \(T\) has no \(Y\)-summand, and</p>
+  \[
+    [X,T]\leq[X,Y]\quad\text{for all indecomposable }X,
+    \qquad
+    [P,T]=[P,Y]\quad\text{for all projective }P.
+  \]
+
+  <p>Set \(v=e_Y-[T]\) and \(d=Hv\). Then \(d\geq0\) and its projective coordinates vanish. Equation (4.1) gives</p>
+  \[
+    v=Kd=K^T\sum_{X\text{ nonprojective}}d_Xe_{\tau X},
+  \]
+  <p>so \(H^Tv\geq0\): incoming Hom dominance automatically becomes outgoing Hom dominance. If \(Z\) is a summand of \(T\), then both \(\Hom(Z,Y)\) and \(\Hom(Y,Z)\) are nonzero, contradicting directedness. This proves the rigidity lemma.</p>
+
+  <h3>The factor-category step</h3>
+
+  <p>Assume \(U,S\geq0\). The formal trace object associated with a column of \(U\) and the rigidity lemma show that every column of \(S\) meets a surviving original projective. If \(\alpha\) is the projective indicator, then</p>
+  \[
+    y=\alpha_D^TS>0,\qquad yK_{DD}=\alpha_D^T. \tag{5.2}
+  \]
+
+  <p>Iyama’s factor theorem makes \((\operatorname{mod}A)/[\add E]\) a finite \(\tau\)-category. The only possible discrepancy from the principal mesh is that \(\tau X\) and \(X\) survive while every middle summand is killed. Then the principal column would contain \(e_X+e_{\tau X}\), and (5.2) would force \(y_X+y_{\tau X}=0\), impossible.</p>
+
+  <p>Thus the factor mesh is \(K_{DD}\). The positive right additive function \(y\) satisfies Iyama’s strictness theorem, so the factor Hom matrix is \(S=K_{DD}^{-1}\). Finally,</p>
+  \[
+    \Hom_{\mathrm{factor}}(A,Y)\cong Y/t_E(Y)
+  \]
+  <p>has positive dimension for every \(Y\notin E\). Hence no outside indecomposable is a quotient of an object of \(\add E\), proving actual quotient closure.</p>
+
+  <details>
+    <summary>Why Iyama’s hypotheses are exactly met</summary>
+    <div>
+      <p>The factor is finite and Hom-finite. With an additive generator \(T\), it is equivalent to \(\operatorname{pr}\End(T)^{op}\). Moreover \(\End_{\mathrm{factor}}(X)=k\): a nonzero scalar identity cannot factor through \(\add E\) unless \(X\) is already a summand of \(\add E\). Thus the mesh defects and Hom dimensions have precisely the unvalued normalization used above.</p>
+    </div>
+  </details>
+
+  <p>For \(A^{op}\), the matrices become \(H^T\), \(U_{A^{op}}=V^T\), and \(S_{A^{op}}=S^T\). Vector-space duality exchanges quotients and submodules.</p>
+</section>
+
+<section id="word">
+  <h2>6. The AR quiver produces one Coxeter word</h2>
+
+  <p>Each \(\tau\)-orbit is totally ordered by directed paths: the middle of the almost-split sequence supplies a path from \(\tau X\) to \(X\). Translation propagates every arrow between two orbits into an alternating ladder.</p>
+
+  <p>There is exactly one ladder between an unordered pair of orbits. A loop ladder, a second parallel ladder, or a second antiparallel ladder closes a directed cycle. ASS Proposition IV.4.9 excludes literal multiple arrows. The orbit graph \(\Delta\) is therefore simple.</p>
+
+  <p>Choose a linear extension of the AR arrow order and record the orbit label of every object:</p>
+  \[
+    R=(i_1,\ldots,i_N).
+  \]
+
+  <p>A nonzero map between distinct indecomposables has a nonzero class in some radical layer and hence yields a path of irreducible maps. Thus an AR-arrow linear extension is also Hom-compatible. Incomparable objects have nonadjacent orbit labels, so changing the extension only swaps commuting generators.</p>
+
+  <p>For consecutive occurrences \(p&lt;q\) of one label, the local word-mesh column is</p>
+  \[
+    e_q-\sum_{r\in\operatorname{middle}(q)}e_r+e_p,
+  \]
+  <p>with the \(e_p\) term omitted at a first occurrence. The ladder identifies these columns with the actual AR mesh, including projective-radical columns. Therefore \(K_R=K\).</p>
+</section>
+
+<section id="interval">
+  <h2>7. Interval words and principal inverse positivity</h2>
+
+  <p>A word is <em>interval-alternating</em> when every adjacent two-letter projection alternates except for a possible constant run at the beginning and end. The full AR word has this property.</p>
+
+  <p>For a selected set \(D\), split each old orbit at omitted occurrences. Maximal selected runs become new labels. The resulting word \(Q_D\) is interval-alternating and</p>
+  \[
+    K_{Q_D}=K_{DD}.
+  \]
+
+  <p>If the old \(D\)-subword is reduced, the split word is reduced. One first connects every run over adjacent old labels; length comparison under the map back to old generators proves reducedness. Spurious added edges join separated intervals and can be deleted without changing root positivity.</p>
+
+  <div class="theorem">
+    <h3>Interval-word inverse lemma</h3>
+    \[
+      Q\text{ is reduced}\quad\Longleftrightarrow\quad K_Q^{-1}\geq0.
+    \]
+  </div>
+
+  <h3>Reduced words give nonnegative inverses</h3>
+
+  <p>For \(Q=(j_1,\ldots,j_m)\), let</p>
+  \[
+    \beta_q=s_{j_1}\cdots s_{j_{q-1}}(\alpha_{j_q}).
+  \]
+
+  <p>Consecutive occurrences \(p&lt;q\) of a label satisfy the reflection telescope</p>
+  \[
+    \beta_p+\beta_q
+      =\sum_{\substack{p&lt;r&lt;q\\j_r\sim j_q}}\beta_r. \tag{7.1}
+  \]
+
+  <p>When \(Q\) is reduced, all \(\beta_r\) are positive. Their heights form a positive right additive function on the local mesh. Interval alternation also gives the translation pairing: if \(p,q\) are consecutive occurrences of \(i\), then every neighboring \(r\) between them satisfies \(p\to r\) exactly when \(r\to q\). The standard unvalued mesh is therefore a finite Hom-finite \(\tau\)-category. Iyama’s theorem makes it strict, so its Hom matrix is \(K_Q^{-1}\geq0\).</p>
+
+  <h3>A first cancellation creates a negative entry</h3>
+
+  <p>Let \(q\) be the first nonreduced position and \(K_0\) the preceding mesh. The preceding inversion roots have positive heights \(\ell\). If \(h\) is the upper part of the new inverse column, then</p>
+  \[
+    K_0h=\sum_{r\in\operatorname{middle}(q)}e_r-e_p.
+  \]
+  <p>The boundary defect \(b^T=\ell^TK_0\) is nonnegative and supported on first occurrences, while</p>
+  \[
+    b^Th=\operatorname{height}(\beta_q)&lt;0.
+  \]
+  <p>So a first-occurrence coordinate of \(h\) is negative. Later upper-unitriangular extensions preserve this leading inverse block.</p>
+
+  <p>Since \(K_R^{-1}=H\geq0\), the full word \(R\) is reduced. Since \(K_{Q_D}=K_{DD}\), every reduced old support satisfies</p>
+  \[
+    K_{DD}^{-1}\geq0. \tag{7.2}
+  \]
+</section>
+
+<section id="greedy">
+  <h2>8. Greedy complementary bases</h2>
+
+  <p>Let</p>
+  \[
+    \psi_a(x)=(M_D^{-1})_{a,x}.
+  \]
+  <p>The column equation \(M_D^{-1}M_D=I\) gives the exact recurrence</p>
+  \[
+  \psi_a(x)=
+  \begin{cases}
+    \delta_{a,x}, & x\notin D,\\[2mm]
+    \delta_{a,x}+\displaystyle\sum_{r\in\operatorname{middle}(x)}
+      \psi_a(r)-\psi_a(p(x)), & x\in D.
+  \end{cases} \tag{8.1}
+  \]
+
+  <p>At a selected position this is the local simple-reflection update. At an unselected occurrence it erases that orbit coordinate.</p>
+
+  <p>Formally, both walks use the fixed state space \(\mathbb Z^{\Delta_0}\), one coordinate per orbit label. Starting immediately after \(a\) with \(e_{i_a}\), the honest operator is \(s_{i_r}\) at \(r\in D\) and the identity otherwise. The pruned operator resets coordinate \(i_r\) at \(r\notin D\), and at \(r\in D\) uses the same reflection formula with only the neighbors present in the actual mesh window. Induction in \(r\) identifies the post-update \(i_x\)-coordinate with \(\psi_a(x)\).</p>
+
+  <h3>The first-cancellation identity</h3>
+
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>Event</th><th>Honest root walk</th><th>Recurrence (8.1)</th></tr></thead>
+    <tbody>
+      <tr><td>Selected, complete window</td><td>Uses the simple reflection</td><td>Uses the same reflection</td></tr>
+      <tr><td>Unselected occurrence</td><td>Retains the coordinate</td><td>Erases the coordinate</td></tr>
+      <tr><td>Selected, missing neighbor</td><td>Uses the neighbor coordinate</td><td>Omits it</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <p>Start at position \(a\) with the simple root \(\alpha_{i_a}\), and reflect at the later selected positions. Suppose this honest walk first cancels at \(x\). Comparing the honest and pruned update products gives</p>
+  \[
+    \psi_a(x)=\operatorname{honest}_a(x)
+      -\sum_{e&lt;x}c_e\psi_e(x)
+      -\sum_{p&lt;x}d_p\psi_p(x)
+      -d_x. \tag{8.2}
+  \]
+
+  <p>Here \(c_e\) is a coordinate erased at an unselected occurrence, and \(d_p\) is the sum of neighboring coordinates omitted by a mesh window. The final term \(-d_x\) is essential in the general identity.</p>
+
+  <p>At first cancellation the root immediately before \(x\) is \(\alpha_{i_x}\). A missing neighboring orbit is wholly future or wholly past by the unique-ladder theorem. In the first case its coordinate was never activated; in the second it is frozen, and a nonzero frozen coordinate would prevent the final root from being simple. Thus every \(d_p\), including \(d_x\), vanishes. All nonzero erased coordinates are positive, and (8.2) becomes</p>
+  \[
+    \psi_a(x)=-1-\sum_e c_e\psi_e(x),\qquad c_e>0. \tag{8.3}
+  \]
+
+  <h3>From cancellation to greedy support</h3>
+
+  <p>Strong Exchange gives two facts:</p>
+  <ol>
+    <li>A reduced support \(D\) is greedy-left exactly when \(\{a\}\cup D_{>a}\) is reduced for every \(a\notin D\).</li>
+    <li>A nonreduced \(D\) has an internal selected start whose selected suffix first cancels at a later selected position.</li>
+  </ol>
+
+  <p>If \(D\) is greedy-left, equation (7.2) gives the selected rows of \(M_D^{-1}\), and applying (7.2) to every \(\{a\}\cup D_{>a}\) gives all unselected rows. Hence \(M_D^{-1}\geq0\).</p>
+
+  <p>If \(D\) is nonreduced, apply (8.3) to the internal cancellation. If \(D\) is reduced but not greedy-left, apply it to the unused start supplied by Strong Exchange. In either case, (8.3) forces a negative entry. Therefore</p>
+  \[
+    M_D^{-1}\geq0
+      \quad\Longleftrightarrow\quad
+    D\text{ is greedy-left reduced}. \tag{8.4}
+  \]
+</section>
+
+<section id="bruhat">
+  <h2>9. Opposite algebra and the Bruhat formula</h2>
+
+  <p>Combining the closure lemma with (8.4),</p>
+  \[
+    D^c\text{ is quotient-closed}
+      \quad\Longleftrightarrow\quad
+    D=\operatorname{left}_R(u).
+  \]
+
+  <p>Vector-space duality sends \(\operatorname{mod}A\) contravariantly to \(\operatorname{mod}A^{op}\), exchanges quotients and submodules, transposes the mesh matrix, and reverses the AR word. The reversed word spells \(w_A^{-1}\). Reversing a support for \(u\) gives a support for \(u^{-1}\), and Bruhat inversion identifies \([e,w_A]\) with \([e,w_A^{-1}]\). Thus greedy-left in the reversed word becomes the colexicographically maximal greedy-right support in \(R\). Hence</p>
+  \[
+    D^c\text{ is submodule-closed}
+      \quad\Longleftrightarrow\quad
+    D=\operatorname{right}_R(u).
+  \]
+
+  <p>The Bruhat Subword Property identifies the elements with reduced supports in \(R\) with the interval \([e,w_A]\). Both greedy supports of \(u\) have \(\ell(u)\) positions, so their complements have \(N-\ell(u)\) objects. This proves</p>
+  \[
+    R_Q(A;q)=R_S(A;q)=\sum_{u\leq w_A}q^{N-\ell(u)}
+  \]
+  <p>and the explicit bijection</p>
+  \[
+    \Omega\setminus\operatorname{left}_R(u)
+      \longmapsto
+    \Omega\setminus\operatorname{right}_R(u).
+  \]
+</section>
+
+<section id="limits">
+  <h2>10. Why the proof stops here</h2>
+
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>Attempted further simplification</th><th>Exact outcome</th></tr></thead>
+    <tbody>
+      <tr><td>Zwara degeneration and orbit dimensions</td><td>Successfully removed by the AR symmetry \(Ke_X=K^Te_{\tau X}\).</td></tr>
+      <tr><td>Run splitting alone</td><td>Insufficient. In \(R=(1,2,3,1,2,1)\), \(D=\{1,6\}\) has \(K_{DD}=I\), although the old word is \(s_1s_1\); \(M_D^{-1}\) still has a negative entry.</td></tr>
+      <tr><td>Fixed root configurations or distinguished subexpressions</td><td>They locate greedy supports but lose occurrence coordinates and the birth or death of neighboring ladder edges.</td></tr>
+      <tr><td>Direct pivot induction</td><td>Produces a difference of nonnegative columns with no sign control; it reconstructs either strictness or the cancellation lemma.</td></tr>
+      <tr><td>Global repetition-quiver embedding</td><td>Not implied by the local translation axioms and unnecessary after the intrinsic ladder theorem.</td></tr>
+      <tr><td>Removing Iyama strictness</td><td>Available direct path expansions are longer versions of the same exactness argument.</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <div class="box technical">
+    <span class="label">The two genuinely technical pages</span>
+    <p>The factor-category closure converse and the vanishing of missing-neighbor terms at first cancellation are the irreducible interfaces. Keeping them as separate lemmas makes the proof easier to check than folding them into a single large theorem.</p>
+  </div>
+
+  <p>A targeted literature check found the Oppermann–Reiten–Thomas correspondence in the hereditary path-algebra scope, not an exact theorem subsuming this representation-directed result. This is not an exhaustive claim about the literature.</p>
+
+  <p>The deterministic nonhereditary \(D_5\) regression was rerun and left its committed artifacts unchanged: 492 compatible AR readings and 840 closed sets on each side. This checks conventions only; it is not proof evidence.</p>
+</section>
+
+<section id="sources">
+  <h2>11. Imported theorems and permanent records</h2>
+
+  <div class="sources">
+  <h3>Imported theorems</h3>
+  <ul>
+    <li>Standard Auslander–Reiten existence and simple-functor exactness for almost-split sequences.</li>
+    <li>ASS, <em>Elements I</em>, Proposition IV.4.9: no multiple AR arrows for representation-finite algebras.</li>
+    <li>Iyama, <em>tau-Categories I</em> and <em>II</em>: mesh categories and additive factors are \(\tau\)-categories, with the restricted-mesh rule.</li>
+    <li>Iyama’s right-additive-function theorem: a finite projective \(\tau\)-category with a positive right additive function is strict.</li>
+    <li>Björner–Brenti: the root/length criterion, Strong Exchange, Deletion, and the Bruhat Subword Property.</li>
+  </ul>
+
+  <h3>Primary proof records</h3>
+  <ul>
+    <li><a href="notes/2026-07-17-201458-representation-directed-graded-op-definitive-simplified-self-contained-proof.md">Definitive self-contained simplified Markdown proof</a></li>
+    <li><a href="notes/2026-07-17-195502-representation-directed-op-proof-simplification-audit.md">Final simplification audit and saturation record</a></li>
+    <li><a href="notes/2026-07-17-193457-ar-mesh-two-sided-hom-rigidity-removes-zwara.md">Detailed Zwara-free closure proof</a></li>
+    <li><a href="notes/2026-07-17-193850-greedy-complementary-basis-proof-compression.md">Detailed greedy complementary-basis proof</a></li>
+    <li><a href="CLAIMS.md">Canonical claim catalog</a> and <a href="LEDGER.md">thread ledger</a></li>
+  </ul>
+
+  <h3>Exact regression</h3>
+  <ul>
+    <li><a href="../../results/op-invariance/representation_directed_d5_bruhat_control.md">Nonhereditary D₅ result</a></li>
+    <li><a href="../../experiments/op-invariance/representation_directed_d5_bruhat_control.py">Reverification script</a></li>
+  </ul>
+  </div>
+
+  <div class="box scope">
+    <span class="label">Status reminder</span>
+    <p>The exact theorem remains <code>proved/agent</code>, independently reproved, for basic finite-dimensional representation-directed algebras over an algebraically closed field. General representation-finite OP remains open.</p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <p>Owner-facing report prepared from the complete proof-simplification campaign on 2026-07-17. The Markdown proof is the primary detailed proof source; this report is its structured reading guide.</p>
+</footer>
+</div>
+</body>
+</html>

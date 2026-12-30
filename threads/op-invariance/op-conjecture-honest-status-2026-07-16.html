@@ -1,0 +1,1097 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Conjecture OP: honest mathematical status and research audit</title>
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['\\(', '\\)']],
+    displayMath: [['\\[', '\\]']],
+    macros: {
+      modA: '\\operatorname{mod}A',
+      ind: '\\operatorname{ind}',
+      add: '\\operatorname{add}',
+      Fac: '\\operatorname{Fac}',
+      Sub: '\\operatorname{Sub}',
+      Hom: '\\operatorname{Hom}',
+      End: '\\operatorname{End}',
+      Ext: '\\operatorname{Ext}',
+      rad: '\\operatorname{rad}',
+      tr: '\\operatorname{tr}',
+      coker: '\\operatorname{coker}'
+    }
+  },
+  chtml: { scale: 1 }
+};
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+<style>
+  :root {
+    --paper: #fbfaf6;
+    --ink: #20242b;
+    --muted: #5c6470;
+    --line: #d8d3c7;
+    --blue: #344b7a;
+    --blue-pale: #edf1f8;
+    --green: #2f6b50;
+    --green-pale: #e8f2ec;
+    --gold: #8a620d;
+    --gold-pale: #f7f0df;
+    --purple: #74498a;
+    --purple-pale: #f1eaf5;
+    --red: #963c32;
+    --red-pale: #f8e9e6;
+    --slate: #4f5b66;
+    --slate-pale: #f0f2f3;
+    --mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font: 17px/1.66 Georgia, "Times New Roman", serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: #274f87; text-underline-offset: 2px; }
+  a:hover { color: #17345c; }
+  a:focus-visible, summary:focus-visible {
+    outline: 3px solid #e0a72f;
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+  .skip {
+    position: absolute;
+    left: -9999px;
+    top: 8px;
+    padding: 8px 12px;
+    background: #fff;
+    z-index: 10;
+    font: 600 14px system-ui, sans-serif;
+  }
+  .skip:focus { left: 8px; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 30px 90px; }
+  header {
+    padding: 54px 0 30px;
+    border-bottom: 3px double var(--line);
+  }
+  .eyebrow {
+    margin: 0 0 14px;
+    color: var(--blue);
+    font: 700 11px/1 system-ui, sans-serif;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+  }
+  h1 {
+    margin: 0;
+    max-width: 900px;
+    font-size: 39px;
+    line-height: 1.15;
+    letter-spacing: -.02em;
+  }
+  .subtitle {
+    max-width: 880px;
+    margin: 15px 0 0;
+    color: var(--muted);
+    font-size: 18px;
+    font-style: italic;
+  }
+  .meta {
+    margin-top: 18px;
+    color: var(--muted);
+    font: 13px/1.65 system-ui, sans-serif;
+  }
+  .statusline {
+    margin: 28px 0 0;
+    padding: 18px 21px;
+    border: 1px solid #d8c99d;
+    border-left: 5px solid var(--gold);
+    border-radius: 0 7px 7px 0;
+    background: var(--gold-pale);
+  }
+  .statusline strong {
+    display: block;
+    margin-bottom: 5px;
+    color: #624708;
+    font: 750 12px/1.2 system-ui, sans-serif;
+    letter-spacing: .11em;
+    text-transform: uppercase;
+  }
+  nav.toc {
+    margin: 28px 0 14px;
+    padding: 19px 24px;
+    border: 1px solid #d6dceb;
+    border-radius: 8px;
+    background: var(--blue-pale);
+    font: 14px/1.85 system-ui, sans-serif;
+  }
+  nav.toc h2 {
+    margin: 0 0 7px;
+    padding: 0;
+    border: 0;
+    color: var(--blue);
+    font: 750 11px/1.2 system-ui, sans-serif;
+    letter-spacing: .15em;
+    text-transform: uppercase;
+  }
+  nav.toc ol {
+    margin: 0;
+    padding-left: 22px;
+    columns: 2;
+    column-gap: 42px;
+  }
+  nav.toc li { break-inside: avoid; }
+  nav.toc a { color: var(--ink); text-decoration: none; border-bottom: 1px dotted #9ba9c8; }
+  main section { scroll-margin-top: 18px; }
+  h2 {
+    margin: 56px 0 8px;
+    padding-top: 18px;
+    border-top: 1px solid var(--line);
+    font-size: 26px;
+    line-height: 1.27;
+    letter-spacing: -.009em;
+  }
+  h2 .n { margin-right: 9px; color: var(--blue); }
+  h3 {
+    margin: 31px 0 6px;
+    font-size: 20px;
+    line-height: 1.35;
+  }
+  h4 {
+    margin: 23px 0 4px;
+    color: var(--slate);
+    font: 750 14px/1.4 system-ui, sans-serif;
+  }
+  p { margin: 12px 0; }
+  .lede {
+    margin: 0 0 20px;
+    color: var(--muted);
+    font-size: 15.5px;
+    font-style: italic;
+  }
+  .plain { font: 15px/1.65 system-ui, sans-serif; }
+  .box {
+    margin: 20px 0;
+    padding: 16px 20px;
+    border: 1px solid var(--line);
+    border-left: 5px solid var(--blue);
+    border-radius: 0 7px 7px 0;
+    background: #fff;
+  }
+  .box.theorem { border-left-color: var(--green); background: var(--green-pale); }
+  .box.computed { border-left-color: var(--blue); background: var(--blue-pale); }
+  .box.open { border-left-color: var(--purple); background: var(--purple-pale); }
+  .box.warning { border-left-color: var(--gold); background: var(--gold-pale); }
+  .box.refuted { border-left-color: var(--red); background: var(--red-pale); }
+  .box.neutral { border-left-color: var(--slate); background: var(--slate-pale); }
+  .box .head {
+    margin-bottom: 7px;
+    color: var(--muted);
+    font: 750 11px/1.2 system-ui, sans-serif;
+    letter-spacing: .13em;
+    text-transform: uppercase;
+  }
+  .tag {
+    display: inline-block;
+    margin-left: 7px;
+    padding: 4px 7px 3px;
+    border-radius: 4px;
+    vertical-align: 2px;
+    font: 750 10px/1 system-ui, sans-serif;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+  }
+  .tag.theorem { color: var(--green); background: var(--green-pale); border: 1px solid #b7d3c2; }
+  .tag.computed { color: var(--blue); background: var(--blue-pale); border: 1px solid #bdcbe0; }
+  .tag.open { color: var(--purple); background: var(--purple-pale); border: 1px solid #d3bddf; }
+  .tag.refuted { color: var(--red); background: var(--red-pale); border: 1px solid #e2bcb6; }
+  .tag.target { color: var(--gold); background: var(--gold-pale); border: 1px solid #dec890; }
+  .tag.neutral { color: var(--slate); background: var(--slate-pale); border: 1px solid #cbd0d4; }
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+    margin: 21px 0;
+  }
+  .card {
+    padding: 16px 18px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: #fff;
+  }
+  .card .number {
+    display: block;
+    margin-bottom: 2px;
+    color: var(--blue);
+    font: 750 29px/1.1 system-ui, sans-serif;
+  }
+  .card .label {
+    color: var(--muted);
+    font: 700 11px/1.35 system-ui, sans-serif;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+  }
+  .flow {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 9px;
+    align-items: stretch;
+    margin: 23px 0;
+    font: 13.5px/1.48 system-ui, sans-serif;
+  }
+  .flow .step {
+    position: relative;
+    padding: 14px;
+    border: 1px solid #cfd5e2;
+    border-radius: 7px;
+    background: #fff;
+  }
+  .flow .step:not(:last-child)::after {
+    content: "→";
+    position: absolute;
+    right: -12px;
+    top: 50%;
+    z-index: 2;
+    transform: translateY(-50%);
+    color: var(--blue);
+    font-size: 18px;
+    font-weight: 700;
+  }
+  .flow .step b { display: block; margin-bottom: 4px; color: var(--blue); }
+  .branches {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+    margin: 22px 0;
+  }
+  .branch {
+    padding: 17px 19px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: #fff;
+  }
+  .branch h3 { margin: 0 0 8px; font-size: 18px; }
+  .branch p { margin: 7px 0; }
+  .table-wrap { overflow-x: auto; margin: 19px 0; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 15px;
+  }
+  th {
+    padding: 9px 10px;
+    border-bottom: 2px solid var(--ink);
+    color: var(--muted);
+    text-align: left;
+    font: 750 11px/1.35 system-ui, sans-serif;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+  }
+  td {
+    padding: 10px;
+    border-bottom: 1px solid var(--line);
+    vertical-align: top;
+  }
+  tbody tr:nth-child(even) { background: rgba(255,255,255,.52); }
+  ul, ol { padding-left: 25px; }
+  li { margin: 7px 0; }
+  code {
+    padding: 1px 5px;
+    border-radius: 3px;
+    background: #efeee9;
+    font: 14px var(--mono);
+  }
+  mjx-container[display="true"] {
+    max-width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+  }
+  .math-note { color: var(--muted); font-size: 14px; }
+  details {
+    margin: 17px 0;
+    border: 1px solid var(--line);
+    border-radius: 7px;
+    background: #fff;
+  }
+  details summary {
+    cursor: pointer;
+    padding: 11px 15px;
+    color: var(--blue);
+    font: 700 13.5px/1.4 system-ui, sans-serif;
+  }
+  details[open] summary { border-bottom: 1px solid var(--line); }
+  details .inside { padding: 8px 18px 16px; }
+  footer {
+    margin-top: 70px;
+    padding-top: 19px;
+    border-top: 3px double var(--line);
+    color: var(--muted);
+    font: 13px/1.7 system-ui, sans-serif;
+  }
+  @media (max-width: 800px) {
+    body { font-size: 16px; }
+    .wrap { padding: 0 17px 60px; }
+    h1 { font-size: 30px; }
+    nav.toc ol { columns: 1; }
+    .cards, .branches { grid-template-columns: 1fr; }
+    .flow { grid-template-columns: 1fr; }
+    .flow .step:not(:last-child)::after {
+      content: "↓";
+      right: 50%;
+      top: auto;
+      bottom: -17px;
+      transform: translateX(50%);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  @media print {
+    body { background: #fff; font-size: 11.5pt; }
+    .wrap { max-width: none; padding: 0; }
+    nav.toc { break-after: page; }
+    a { color: inherit; text-decoration: none; }
+    .box, .branch, .card, table { break-inside: avoid; }
+    tr { break-inside: avoid; }
+    mjx-container[display="true"] { overflow: visible; }
+    details .inside { display: block; }
+    details summary { display: none; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the report</a>
+<div class="wrap">
+<header>
+  <p class="eyebrow">Conjecture OP · mathematical status report</p>
+  <h1>What has been proved, what has merely been reformulated, and where the search has repeated itself</h1>
+  <p class="subtitle">A self-contained report for a representation theorist. The organization is mathematical rather than chronological, and the final sections audit the efficiency of the research record.</p>
+  <p class="meta">
+    Prepared 16 July 2026 · canonical state through 21:39 JST · right modules · basic finite-dimensional representation-finite algebras.<br>
+    Unless stated otherwise, the field is algebraically closed. Exact claim statements and evidence are in the
+    <a href="CLAIMS.md">claim catalog</a>; the concise canonical overview is the
+    <a href="LEDGER.md">thread ledger</a>.
+  </p>
+  <div class="statusline">
+    <strong>Honest present verdict</strong>
+    Graded OP and weak OP are open. No counterexample is known. The general algebraically closed theorem reaches
+    \(n=|\ind A|\leq 9\), while the representation-directed theorem reaches \(n\leq 15\).
+    The current matrix and homological formulations are exact and mathematically useful, but the last global identity in
+    each formulation is still of OP strength. The memo volume therefore substantially exceeds the number of changes to
+    the actual theorem boundary.
+  </div>
+</header>
+
+<nav class="toc" aria-label="Report contents">
+  <h2>Contents</h2>
+  <ol>
+    <li><a href="#problem">The conjecture and exact verdict</a></li>
+    <li><a href="#theorems">Theorems that changed the boundary</a></li>
+    <li><a href="#matrix">The exact matrix reduction in the directed case</a></li>
+    <li><a href="#universal">The remaining universal homological problem</a></li>
+    <li><a href="#categorical">The filtered categorical construction</a></li>
+    <li><a href="#reformulations">Useful reformulations versus completion</a></li>
+    <li><a href="#audit">Research-efficiency audit</a></li>
+    <li><a href="#rediscovery">Facts repeatedly rediscovered</a></li>
+    <li><a href="#frontier">The genuine present frontier</a></li>
+    <li><a href="#sources">Status language and sources</a></li>
+  </ol>
+</nav>
+
+<main id="main">
+<section id="problem">
+  <h2><span class="n">1.</span>The conjecture and exact verdict</h2>
+  <p class="lede">This section starts from the definition; no earlier report or campaign notation is assumed.</p>
+
+  <p>Let \(A\) be a basic finite-dimensional representation-finite algebra, and let
+  \(\Omega=\ind(\modA)\) be a fixed set of representatives of its indecomposable right modules. Put
+  \(n=|\Omega|\). For \(C\subseteq\Omega\), write \(\add C\) for its additive closure.</p>
+
+  <p>The subset \(C\) is <em>quotient-closed</em> when</p>
+  \[
+     \ind\Fac(\add C)=C,
+  \]
+  <p>where quotients of direct sums are included. It is <em>submodule-closed</em> when
+  \(\ind\Sub(\add C)=C\). Define</p>
+  \[
+    R_Q(A;q)=\sum_{C\text{ quotient-closed}}q^{|C|},
+    \qquad
+    R_S(A;q)=\sum_{C\text{ submodule-closed}}q^{|C|}.
+  \]
+
+  <div class="box open">
+    <div class="head">Conjecture OP <span class="tag open">open</span></div>
+    For every representation-finite algebra \(A\), one has \(R_Q(A;q)=R_S(A;q)\).
+    Weak OP asks only for \(R_Q(A;1)=R_S(A;1)\). Vector-space duality gives
+    \(R_S(A;q)=R_Q(A^{\mathrm{op}};q)\), so OP is precisely invariance of the quotient-closed
+    profile under passage to the opposite algebra. Duality alone is not a proof.
+  </div>
+
+  <div class="cards">
+    <div class="card">
+      <span class="number">9</span>
+      <span class="label">General size boundary over an algebraically closed field</span>
+      <p class="plain">Every representation-finite algebra with \(n\leq9\) satisfies graded OP.</p>
+    </div>
+    <div class="card">
+      <span class="number">15</span>
+      <span class="label">Representation-directed size boundary</span>
+      <p class="plain">Every representation-directed algebra with \(n\leq15\) satisfies graded OP.</p>
+    </div>
+    <div class="card">
+      <span class="number">0</span>
+      <span class="label">Certified OP or weak-OP counterexamples</span>
+      <p class="plain">No certified counterexample occurs in the literature or in the retained searches.</p>
+    </div>
+  </div>
+
+  <p>Consequently, the first possible general counterexample has \(n=10\). A counterexample with
+  \(10\leq n\leq15\) would necessarily be non-directed. A representation-directed counterexample must have
+  \(n\geq16\). The owner has explicitly stopped the directed size-by-size search: the theorem through fifteen is a
+  boundary result, not the beginning of an \(n=16,n=17,\ldots\) census.</p>
+
+  <div class="box warning">
+    <div class="head">Correctness status</div>
+    The hereditary Dynkin theorem is literature-verified. Most newer theorems are
+    <code>proved/agent</code>, often with independent agent audits and exact computational certificates, but they are
+    not thereby <code>proved/owner-checked</code>. The report preserves that distinction.
+  </div>
+</section>
+
+<section id="theorems">
+  <h2><span class="n">2.</span>Theorems that actually changed the mathematical boundary</h2>
+  <p class="lede">These results enlarged a proved class, proved a new coefficient, or imposed a new necessary condition on a counterexample.</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">Result</th>
+          <th scope="col">Scope</th>
+          <th scope="col">Status</th>
+          <th scope="col">Actual consequence</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Hereditary Dynkin profile</td>
+          <td>Algebraically closed field; finite-field folded extension separately audited</td>
+          <td><span class="tag theorem">literature / agent</span></td>
+          <td>Orientation independence and OP via the Coxeter-group Poincaré polynomial.</td>
+        </tr>
+        <tr>
+          <td>Nakayama theorem</td>
+          <td>Every basic finite-dimensional Nakayama algebra over an arbitrary field</td>
+          <td><span class="tag theorem">proved / agent</span></td>
+          <td>Both closure lattices are products of chains with the same length multiset.</td>
+        </tr>
+        <tr>
+          <td>Radical-square-zero theorem</td>
+          <td>Algebraically closed field</td>
+          <td><span class="tag theorem">proved / audited</span></td>
+          <td>An explicit Coxeter quotient formula proves OP for the whole class.</td>
+        </tr>
+        <tr>
+          <td>Dynkin-quotient theorem</td>
+          <td>\(A=kQ/I\), \(Q\) Dynkin, arbitrary ideal \(I\), algebraically closed \(k\)</td>
+          <td><span class="tag theorem">proved / audited</span></td>
+          <td>Every quotient of a Dynkin path algebra satisfies OP.</td>
+        </tr>
+        <tr>
+          <td>Universal extreme coefficients</td>
+          <td>Every representation-finite algebra over an algebraically closed field</td>
+          <td><span class="tag theorem">proved / audited</span></td>
+          <td>Bottom ranks and top coranks agree through level four; hence \(n\leq9\).</td>
+        </tr>
+        <tr>
+          <td>Sparse Auslander–Reiten branching</td>
+          <td>Acyclic multiplicity-free AR quiver with at most two decomposable almost-split middles</td>
+          <td><span class="tag theorem">proved / agent</span></td>
+          <td>Gives a genuinely unbounded positive class controlled by AR branching.</td>
+        </tr>
+        <tr>
+          <td>String and gentle subclasses</td>
+          <td>Several terminal-overlap, terminal-chain, fan, and equioriented double-fork families</td>
+          <td><span class="tag theorem">proved / agent</span></td>
+          <td>Explicit product formulae in unbounded parameter families; not all gentle algebras.</td>
+        </tr>
+        <tr>
+          <td>Representation-directed divisibility</td>
+          <td>Representation-directed, algebraically closed</td>
+          <td><span class="tag theorem">proved / agent</span></td>
+          <td>\(R_Q-R_S=q^5(q+1)H\), \(\deg H\leq n-11\); hence \(n\leq10\).</td>
+        </tr>
+        <tr>
+          <td>Representation-directed theorem through fifteen</td>
+          <td>Representation-directed, algebraically closed</td>
+          <td><span class="tag theorem">proved / agent</span></td>
+          <td>Raises the first possible directed counterexample from \(11\) to \(16\).</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>2.1 What the computations establish</h3>
+  <p>Exact retained computations certify no counterexample in several hundred gentle or string profiles, all twenty
+  retained tilted-\(D_4\) full profiles, the recorded tilted-\(D_5\) extreme-coefficient profiles, the fixed
+  cluster-tilted \(E_6\) families, and many smaller asymmetric controls. They also certify the matrix reciprocity
+  discussed below for every one of 127,228 unvalued valid translation quivers through five vertices and for the
+  recorded larger random samples.</p>
+
+  <div class="box computed">
+    <div class="head">Honest meaning of the computations <span class="tag computed">verified finite scope</span></div>
+    These calculations are strong regression tests and they eliminate many proposed counterexample shapes. They do
+    not enlarge the universal theorem beyond \(n\leq9\), nor the directed theorem beyond \(n\leq15\). Repeating a
+    positive census in a nearby closed family is evidence, not a new mathematical advance.
+  </div>
+
+  <h3>2.2 The class-specific campaigns</h3>
+  <p><strong>Gentle OP</strong> remains open. The quotient and submodule conditions have exact descriptions by
+  collective peak and valley occurrences of strings, but repeated interfaces retain an unbounded amount of path
+  information. The proved terminal families do not cover all tilted or cluster-tilted type \(A\), or all
+  radical-cube-zero gentle algebras.</p>
+
+  <p><strong>Incidence OP</strong> remains open. Incidence algebras whose Hasse quiver is Dynkin are covered by the
+  Dynkin-quotient theorem. Outside that base, the current exact gap is whether complete trace-minimal epimorphic
+  implications are precisely the rooted circuits of a Hom-adapted sorting antimatroid. That circuit equality would
+  prove Incidence OP and is therefore still a target-strength statement.</p>
+</section>
+
+<section id="matrix">
+  <h2><span class="n">3.</span>The exact matrix reduction in the representation-directed case</h2>
+  <p class="lede">This is the cleanest present formulation. It is a genuine structural theorem followed by an OP-equivalent matrix identity.</p>
+
+  <p>Assume that \(A\) is representation-directed over an algebraically closed field, so the relation generated by
+  nonzero nonisomorphisms among indecomposable modules is acyclic. Order \(\Omega\) compatibly with that relation and
+  form the Hom-dimension matrix</p>
+  \[
+      H_{X,Y}=\dim_k\Hom_A(X,Y).
+  \]
+  <p>Then \(H\) is unimodular and \(K=H^{-1}\) is the Auslander–Reiten mesh matrix. If
+  \(0\to\tau Y\to E_Y\to Y\to0\) is the almost-split sequence ending in a nonprojective \(Y\), its column records
+  \([\tau Y]-[E_Y]+[Y]\); a projective column records \([P]-[\rad P]\).</p>
+
+  <p>For a candidate kept set \(E\subseteq\Omega\), write \(W=\Omega\setminus E\) and block</p>
+  \[
+      H=\begin{bmatrix}A_E&amp;B\\ C&amp;F\end{bmatrix},
+      \qquad S_E=F-CA_E^{-1}B.
+  \]
+
+  <div class="box theorem">
+    <div class="head">Hom–Schur closure criterion <span class="tag theorem">proved / agent</span></div>
+    The set \(E\) is quotient-closed if and only if
+    \[
+       \det A_E=\pm1,\qquad A_E^{-1}B\geq0,\qquad S_E\geq0
+    \]
+    entrywise. It is submodule-closed if and only if
+    \[
+       \det A_E=\pm1,\qquad CA_E^{-1}\geq0,\qquad S_E\geq0.
+    \]
+    The forward implications come from minimal approximations. The converse uses Hom-order degeneration and the
+    Schur property of indecomposables in the directed category.
+  </div>
+
+  <p>There is an equivalent complementary-basis form. For a deleted set \(D\subseteq\Omega\), let \(M_D(K)\) be the
+  matrix whose \(i\)-th column is the standard basis vector \(e_i\) when \(i\notin D\), and the mesh column \(Ke_i\)
+  when \(i\in D\). Then</p>
+  \[
+  \begin{aligned}
+    \Omega\setminus D\text{ is quotient-closed}
+      &amp;\Longleftrightarrow M_D(K)^{-1}\geq0,\\
+    \Omega\setminus D\text{ is submodule-closed}
+      &amp;\Longleftrightarrow M_D(K^{\mathsf T})^{-1}\geq0.
+  \end{aligned}
+  \]
+
+  <div class="box warning">
+    <div class="head">Logical status <span class="tag target">equivalent to directed OP</span></div>
+    Counting the inverse-positive complementary bases of \(K\) and \(K^{\mathsf T}\) by \(|D|\) is exactly graded
+    OP. The reduction is not a proof. Its genuine gain is that the closure predicates are now completely numerical,
+    the essential matrix is the AR mesh matrix, and the remaining symmetry can be tested against translation
+    incidence rather than against the entire module category.
+  </div>
+
+  <h3>3.1 Why naive induction still fails</h3>
+  <p>Let \(z\) be a simple injective. Submodule-closed sets freely toggle \(z\), producing a factor \(1+q\). On the
+  quotient side, omitting \(z\) forces omission of the whole composition hammock</p>
+  \[
+      R_z=\{X\in\Omega\setminus\{z\}:\Hom_A(X,z)\neq0\}.
+  \]
+  <p>The principal restriction of the mesh matrix is again a valid translation-quiver mesh, but reconstructing the
+  original counting problem retains the deleted boundary column and the mark \(R_z\). Thus deletion is not an
+  induction on an unmarked smaller algebra or unmarked smaller mesh.</p>
+
+  <p>After peeling a unit row and a unit column, all ordinary smaller-mesh terms cancel by induction and one
+  two-boundary Schur-sign identity remains. Further peeling reproduces the same identity on a smaller frame; it does
+  not prove it. This is the precise current matrix obstruction.</p>
+
+  <h3>3.2 Why ordinary dualities do not close the matrix identity</h3>
+  <p>Single mesh slides and balanced block slides leave nonzero component defects which cancel only after aggregation.
+  A vertex permutation need not exchange the two inverse-positive families. Moreover, ordinary Gale duality relates</p>
+  \[
+      [I\mid K] \quad\text{to}\quad [I\mid -K^{\mathsf T}],
+  \]
+  <p>whereas OP needs \([I\mid K^{\mathsf T}]\). The fixed reorientation is exactly the missing boundary sign. An
+  oriented-matroid argument which ignores it proves the wrong symmetry.</p>
+</section>
+
+<section id="universal">
+  <h2><span class="n">4.</span>The remaining universal homological problem</h2>
+  <p class="lede">Outside the representation-directed case, the numerical conditions are necessary but their sufficiency is open.</p>
+
+  <p>Let \(E\subseteq\Omega\) satisfy the quotient-side numerical conditions, and suppose for contradiction that \(E\)
+  is not quotient-closed. Choose a quotient \(Q\notin\add E\) of minimal dimension which is generated by \(\add E\),
+  and let</p>
+  \[
+      0\longrightarrow K\longrightarrow T_0\longrightarrow Q\longrightarrow0
+  \]
+  <p>be its minimal right \(\add E\)-approximation sequence. The universal converse has been reduced to properties of
+  the kernel \(K\).</p>
+
+  <div class="box open">
+    <div class="head">Universal kernel problem <span class="tag open">open</span></div>
+    At a hypothetical full numerical counterexample, prove
+    \[
+    \Hom_A(\add E,K)=0,\qquad
+    \Ext_A^1(\add E,K)=0,\qquad
+    \dim\Ext_A^1(K,K)&lt;\dim\End_A(K).
+    \]
+    These three assertions force a contradiction with the Schur-complement inequalities, and hence prove the missing
+    numerical converse.
+  </div>
+
+  <p>There is one general theorem. Define the right perpendicular category</p>
+  \[
+      E^{\perp}=\{N:\Hom_A(\add E,N)=0=\Ext_A^1(\add E,N)\}.
+  \]
+  <p>For every \(N\in E^{\perp}\), pushing forward the extension class gives a natural isomorphism</p>
+  \[
+      \Hom_A(K,N)\simeq\Ext_A^1(Q,N).
+  \]
+  <p>This theorem requires neither representation-finiteness nor the numerical conditions. It makes semibrickness of
+  \(K\) equivalent to a one-dimensional extension condition once \(K\in E^{\perp}\).</p>
+
+  <div class="box computed">
+    <div class="head">What the kernel computations do and do not say</div>
+    Approximately 85,000 instances satisfying the first two numerical layers have
+    \(\Hom_A(\add E,K)=0\), with no failure. Stronger rigidity and semibrick laws hold in most tested instances but
+    fail in 49 examples under those weaker hypotheses. They were not tested in the hypothetical full-condition
+    counterexample configuration, because every tested set satisfying all numerical conditions is already closed.
+    The full-condition evidence is therefore vacuous; the desired theorem must use the last Schur condition
+    theoretically.
+  </div>
+
+  <p>The same universal problem can be expressed over the Auslander algebra
+  \(\Gamma=\End_A(\bigoplus_{X\in\Omega}X)^{\mathrm{op}}\). Coordinate idempotent ideals are quotient- or
+  submodule-reflexive exactly when one of two canonical second syzygies vanishes. This two-kernel description is exact
+  and organizes the obstruction, but it supplies no equality between the two zero loci.</p>
+</section>
+
+<section id="categorical">
+  <h2><span class="n">5.</span>The filtered categorical construction behind the matrix identity</h2>
+  <p class="lede">This is the strongest current attempt to prove the two-boundary identity without choosing a pointwise correspondence.</p>
+
+  <p>Fix \(E\subseteq\Omega\). For objects \(a,b\), the augmented factorization bar \(B_E(a,b)\) is the finite complex
+  whose degree-zero term is \(\Hom_A(a,b)\), and whose positive-degree terms are sums over chains of radical
+  factorizations through selected objects of \(E\). Its Euler matrix on \(W=\Omega\setminus E\) is</p>
+  \[
+      \bigl(K_{W,W}\bigr)^{-1}.
+  \]
+  <p>Adding one object to \(E\) gives a support-filtered short exact sequence whose quotient realizes the corresponding
+  rank-one Schur pivot, including its grading shift. Thus every term in the matrix recurrence has a categorical
+  complex before cancellation.</p>
+
+  <p>After duality and a finite relative-bar resolution, the projective-end and injective-end constructions meet in a
+  common filtered scalar complex \(D B_E(P_i,I_j)\), where \(D=\Hom_k(-,k)\). This creates the boundary maps which
+  earlier numerical and ideal formulations lacked.</p>
+
+  <div class="box theorem">
+    <div class="head">Orthogonal-kernel truncation <span class="tag theorem">proved / agent</span></div>
+    If \(0\to K\to T\to W\to0\) is an epic minimal right \(\add E\)-approximation and
+    \(\Hom_A(\add E,K)=0\), then naturally in \(a\),
+    \[
+        B_E(a,W)\simeq [\Hom_A(a,T)\longrightarrow\Hom_A(a,W)].
+    \]
+    Its positive homology is exactly \(\Hom_A(a,K)\). The approximation kernel is therefore an actual boundary
+    characteristic, not merely a negative Euler correction.
+  </div>
+
+  <p>For inward hereditary \(A_3\), a bicartesian square with vertices \(P_1,P_0,P_2,I_1\) transports the two missing
+  kernel classes. The six local states admit a unique complete comparison consisting of two identities, two shifted
+  pivots, and two square exchanges. Literal comparison by equal support or one removed support reaches only four of
+  the six states.</p>
+
+  <p>Hereditary \(D_4\) shows why the local square is not enough. The dual of a genuine quotient-side tensor has a
+  compulsory length-two coordinate resolution ending at two injective boundary modules; it is not any single
+  submodule-side tensor. The three branching occurrences are related by a mesh diagonal. They must be retained and
+  totalized before minimalization.</p>
+
+  <div class="flow">
+    <div class="step"><b>Common bar complex</b>Realize Schur entries and selected-object pivots before cancellation.</div>
+    <div class="step"><b>Complete AR characteristics</b>Retain every repeated middle occurrence and every projective or injective endpoint.</div>
+    <div class="step"><b>Strict filtered decomposition</b>Decompose into invertible pairs, orthogonal-kernel squares, branching rows, and contractible terms.</div>
+    <div class="step"><b>Reverse minimalization</b>Only after totalization, identify the opposite coordinate complex and verify both composites.</div>
+  </div>
+
+  <div class="box open">
+    <div class="head">Exact remaining categorical theorem <span class="tag open">open</span></div>
+    Prove that every common endpoint complex has the strict filtered decomposition in the third box above, with the
+    quotient- and submodule-closure loci identified with the corresponding filtered subquotients. Then minimalize and
+    prove that the two comparison maps are partial inverses. The \(A_3\) square proves one isolated local piece; it
+    does not prove global coverage or strictness.
+  </div>
+</section>
+
+<section id="reformulations">
+  <h2><span class="n">6.</span>Useful reformulations versus actual completion</h2>
+  <p class="lede">Several exact statements reorganize OP. Their value varies: some produced derivative theorems, while others ended with the original equality in new notation.</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">Reformulation</th>
+          <th scope="col">Exact content</th>
+          <th scope="col">New leverage obtained</th>
+          <th scope="col">Honest status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Annihilator localization and faithful strata</td>
+          <td>General OP is equivalent to the faithful identity for every factor algebra.</td>
+          <td>Produced faithful equality through five objects outside the faithful core and a lower bound of six outsiders in a dimension-minimal counterexample.</td>
+          <td><span class="tag theorem">useful equivalent reduction</span></td>
+        </tr>
+        <tr>
+          <td>Mandatory-subset and Möbius formulation</td>
+          <td>Each residual Boolean family has a unique minimum; its Möbius transform is a delta function.</td>
+          <td>Made boundary ownership explicit and clarified the \(q=-1\) specialization.</td>
+          <td><span class="tag target">last equality OP-strength</span></td>
+        </tr>
+        <tr>
+          <td>Two commuting closure operators</td>
+          <td>Quotient and submodule data are two quotients of one semilattice; partial-inverse equations would give OP.</td>
+          <td>Identified the loss caused by ideal multiplication and motivated unmultiplied tensor and bar constructions.</td>
+          <td><span class="tag target">construction missing</span></td>
+        </tr>
+        <tr>
+          <td>Auslander two-kernel platform</td>
+          <td>Closure is vanishing of one of two canonical second-syzygy defects.</td>
+          <td>Gave the perpendicular-category corepresentability theorem and the universal kernel problem.</td>
+          <td><span class="tag theorem">new structure; equality open</span></td>
+        </tr>
+        <tr>
+          <td>Hom–Schur and mesh-pivot formulation</td>
+          <td>In the directed case, closure is exactly inverse positivity for complementary bases of \(K\) or \(K^{\mathsf T}\).</td>
+          <td>Closed the numerical recognition problem and reduced OP to one precise translation-mesh reciprocity.</td>
+          <td><span class="tag theorem">major structural advance</span> <span class="tag target">reciprocity open</span></td>
+        </tr>
+        <tr>
+          <td>Two-variable hammock filtration</td>
+          <td>A factorization \(F_Q-F_S=(z-x)C\) with \(C\geq0\) is equivalent to OP plus a stochastic-dominance refinement.</td>
+          <td>Identified the selected filtration which a chain comparison must preserve.</td>
+          <td><span class="tag target">stronger than OP</span></td>
+        </tr>
+        <tr>
+          <td>Filtered factorization bar</td>
+          <td>Categorifies Schur pivots and realizes boundary kernels as homology.</td>
+          <td>Constructs actual maps and the first complete local crossed-square comparison.</td>
+          <td><span class="tag theorem">genuine new mechanism</span> <span class="tag open">coverage open</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p>The distinction is important. “OP is equivalent to statement \(X\)” is not progress by itself. It becomes progress
+  only when the new setting yields a theorem not already implicit in OP, eliminates a family of counterexamples,
+  constructs maps which did not previously exist, or reduces the remaining work to a recognizably smaller lemma. The
+  Hom–Schur converse, the corepresentability theorem, and the bar truncation meet this test. Several earlier aggregate
+  identities did not.</p>
+</section>
+
+<section id="audit">
+  <h2><span class="n">7.</span>Research-efficiency audit</h2>
+  <p class="lede">The large memo count records genuine work, failed claims, corrections, finite controls, and repeated reformulations. It should not be read as a comparable number of theorem advances.</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">Memo family</th>
+          <th scope="col">Typical output</th>
+          <th scope="col">Net mathematical value</th>
+          <th scope="col">Honest verdict</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Extreme-coefficient campaigns</td>
+          <td>Local AR classifications, hook identities, signed incidence balances</td>
+          <td>Levels three and four became theorems; level five did not.</td>
+          <td><strong>Mixed.</strong> Real advance through level four; the long corank-five continuation saturated without changing the theorem.</td>
+        </tr>
+        <tr>
+          <td>Special-family transfer formulae</td>
+          <td>String, terminal-overlap, fan, and double-fork formulae</td>
+          <td>Several unbounded class theorems and useful branching controls.</td>
+          <td><strong>Genuine progress</strong>, but not a general route once interfaces interact.</td>
+        </tr>
+        <tr>
+          <td>Bijection and involution searches</td>
+          <td>\(\tau\)-, Nakayama-, syzygy-, support-, chain-, or state-preserving pairings</td>
+          <td>Eventually produced rigorous no-go theorems for broad rigid families.</td>
+          <td><strong>Mostly negative progress.</strong> After the no-go map was complete, further rigid pairing searches revisited a closed obstruction.</td>
+        </tr>
+        <tr>
+          <td>One-object deletion and peeling</td>
+          <td>Projective deletion, sink recurrence, hammock deletion, matrix peel</td>
+          <td>Successively identified the necessary retained data: old boundary tests, the full Hom hammock, connecting maps, then complete characteristics.</td>
+          <td><strong>Genuine refinement</strong>, but many memos rediscovered that unmarked deletion is not Markovian.</td>
+        </tr>
+        <tr>
+          <td>Common-core and operator formulations</td>
+          <td>Closure projectors, ideal products, tensor channels, partial inverses</td>
+          <td>Showed exactly where multiplication loses occurrence data; led to the unmultiplied bar.</td>
+          <td><strong>Useful route development</strong>, with several intermediate formulations ending in an unspecified OP-strength map.</td>
+        </tr>
+        <tr>
+          <td>Positive censuses</td>
+          <td>More algebras or valid meshes with equal profiles</td>
+          <td>No counterexample; strong regression suite.</td>
+          <td><strong>Evidence only.</strong> Once a scope was closed, nearby extensions did not move the proof.</td>
+        </tr>
+        <tr>
+          <td>Corrections and adversarial audits</td>
+          <td>Withdrawn proofs, scope repairs, malformed controls, handedness corrections</td>
+          <td>Prevented false theorems from entering canonical state and isolated exact obstructions.</td>
+          <td><strong>Epistemically essential</strong>, but a correction should not be counted as a new positive theorem.</td>
+        </tr>
+        <tr>
+          <td>Directed size classification</td>
+          <td>Exact \(n=11,\ldots,15\) Tits-root and closure analyses</td>
+          <td>A real theorem through fifteen.</td>
+          <td><strong>Clear progress.</strong> Correctly stopped before becoming an endless size sieve.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>7.1 Major corrections which should not be mistaken for positive advances</h3>
+  <ul>
+    <li>A claimed general String peak–valley proof had a wrong hereditary-\(A_3\) calculation and a target-strength final compensation step. String OP remains open.</li>
+    <li>The general factorial “uncrossed nerve” formula is false; a certified self-opposite double fork refutes the formula but not OP.</li>
+    <li>Several early corank-four assemblies were withdrawn. The later independent rank-four and corank-four proofs are the actual support for the \(n\leq9\) theorem.</li>
+    <li>The corank-five signed-incidence program did not assemble globally. Support-preserving, same-rank, and unmarked-family matchings all failed; the owner suspended the route.</li>
+    <li>Scheuer’s canonical projective–injective boundary permutation is too sparse to be the required comparison map.</li>
+    <li>Hereditary \(D_4\) refutes tensor-by-tensor duality: one quotient-side tensor rotates to a length-two complex, not to one submodule-side tensor.</li>
+    <li>Local and first-characteristic positivity are false; cancellation occurs only after later characteristics and cross-branch aggregation.</li>
+    <li>A proposed universal kernel exclusion theorem was withdrawn and then refuted. The corrected kernel program retains only the precisely stated orthogonality, perpendicularity, and endomorphism-dominance targets.</li>
+  </ul>
+
+  <div class="box neutral">
+    <div class="head">A fair reading of the memo volume</div>
+    The project has not made “hundreds of independent advances.” It has made a smaller number of substantial advances,
+    surrounded by a very large search tree. The append-only record preserves failed branches and corrections. This is
+    good for auditability, but it makes the research look more progressive than it is if memo count is used as the
+    measure.
+  </div>
+</section>
+
+<section id="rediscovery">
+  <h2><span class="n">8.</span>Mathematical facts repeatedly rediscovered in different language</h2>
+  <p class="lede">The following themes recur across string combinatorics, ideal factors, Auslander coordinates, mesh matrices, and characteristic complexes.</p>
+
+  <h3>8.1 There is generally no natural objectwise quotient/submodule correspondence</h3>
+  <p>This appeared first as failures of \(\tau\), Nakayama, syzygy, stable, and derived transports; later as mismatches
+  of cover-degree and defect distributions; then as failed support matchings and unequal maximal-chain counts; and
+  finally as the absence of a vertex permutation for valid mesh matrices. These are manifestations of the same fact:
+  equality, if true, is aggregate and signed or homological, not a canonical bijection of closed subsets.</p>
+
+  <p><strong>Net advance:</strong> the later work turned a recurring annoyance into a rigorous exclusion of broad rigid
+  mechanisms. After that exclusion, another pointwise matching with a slightly different local statistic is not a new
+  route unless it explicitly escapes the failure map.</p>
+
+  <h3>8.2 Interior AR terms pair; endpoints and branching are chiral</h3>
+  <p>The same boundary principle appeared as sliding-triangle balance in the corank-three proof, terminal charge at
+  \(q=-1\), projective/injective boundary terms in ideal factors, unmatched terms in hammock decompositions, the two
+  endpoint defects in matrix peeling, and the injective endpoint modules of the \(D_4\) coordinate resolution. In each form,
+  translation pairs the interior and leaves projective/injective ends and branch intersections to carry the
+  asymmetry.</p>
+
+  <p><strong>Net advance:</strong> later formulations made the endpoint defect exact and functorial. The fact itself was
+  rediscovered many times before the common filtered bar supplied an actual carrier.</p>
+
+  <h3>8.3 Deleting one object is not Markovian</h3>
+  <p>Naked projective induction failed in inward \(A_3\). Retaining the old boundary tests repaired only part of the
+  problem. The full composition hammock and its largest old submodule and quotient still did not determine closure.
+  The missing datum was the kernel of a Yoneda connecting map. In \(D_4\), even one such tensor was insufficient; its
+  complete AR characteristic had to be retained.</p>
+
+  <p><strong>Net advance:</strong> there is a genuine refinement chain</p>
+  \[
+    \text{one object}
+    \;\longrightarrow\;
+    \text{marked boundary}
+    \;\longrightarrow\;
+    \text{full Hom hammock}
+    \;\longrightarrow\;
+    \text{connecting map}
+    \;\longrightarrow\;
+    \text{complete characteristic}.
+  \]
+  <p>But memos which return to an earlier, smaller state are re-entering a settled failure.</p>
+
+  <h3>8.4 Branching contributions cannot be balanced independently</h3>
+  <p>The double-fork counterexample to the local nerve, the failure of independent corank-five claimants, the
+  hereditary-\(D_4\) length-two tensor resolution, the negative first characteristic, and the nonzero individual
+  translation-cycle currents all express the same obstruction: different branch occurrences share relations and
+  cancel only after aggregation.</p>
+
+  <p><strong>Net advance:</strong> occurrence-labelled Koszul and bar complexes now encode the required aggregation.
+  What remains is to prove that the actual closure filtration realizes those complexes globally.</p>
+
+  <h3>8.5 Many routes end with one unnamed aggregate identity</h3>
+  <p>The Brauer transfer route, string crossing route, rejective-subcategory route, corank-five signed incidence, mandatory-subset
+  Möbius formula, terminal cancellation, closure-projector formulation, valid-mesh peel, and current filtered-bar
+  route each eventually isolate “one remaining aggregate identity.” This is not automatically convergence: in several
+  cases that identity would imply OP in every unresolved case and had no independent mechanism.</p>
+
+  <p><strong>Net advance:</strong> the present two-boundary identity is better specified than earlier residues: its
+  matrices, filtered complex, local \(A_3\) realization, and \(D_4\) obstruction are explicit. Nevertheless it remains
+  OP-strength until the global coverage theorem is proved.</p>
+
+  <h3>8.6 Positive finite evidence repeatedly returns the same answer</h3>
+  <p>No retained census has found a counterexample. This is compatible with OP, but after the main test families
+  were covered, more positive instances primarily checked implementations and refuted over-rigid mechanisms. They did
+  not reveal the global cancellation law.</p>
+
+  <div class="box warning">
+    <div class="head">Practical conclusion from the rediscovery audit</div>
+    A new route should begin by stating which one of the six recurring obstructions above it escapes. If it merely
+    renames the endpoint defect, changes the local matching statistic, or peels the same marked recurrence once more,
+    it should be recorded as a reformulation or test calculation, not presented as movement toward a proof.
+  </div>
+</section>
+
+<section id="frontier">
+  <h2><span class="n">9.</span>The genuine present frontier</h2>
+  <p class="lede">Only a few statements now deserve to be called load-bearing general targets.</p>
+
+  <div class="branches">
+    <div class="branch">
+      <h3>Representation-directed target</h3>
+      <p>Prove the principal-pivot reciprocity for actual AR mesh matrices, equivalently the two-boundary Schur-sign
+      cross-identity left after one row and one column peel.</p>
+      <p>The proposed mechanism is the strict filtered decomposition of the common endpoint bar into complete AR
+      characteristics, followed by reverse minimalization and verification of the two partial-inverse composites.</p>
+    </div>
+    <div class="branch">
+      <h3>Universal target</h3>
+      <p>Prove, at a hypothetical minimal missing quotient satisfying all Hom–Schur inequalities, the orthogonality,
+      perpendicularity, and endomorphism-dominance properties of its minimal approximation kernel.</p>
+      <p>This would extend the numerical closure criterion beyond directed algebras and make the mesh route available
+      at the full representation-finite scope.</p>
+    </div>
+  </div>
+
+  <h3>9.1 The next decisive local test</h3>
+  <p>The inward-\(A_3\) crossed square is complete. The next meaningful test is not another algebra count; it is the
+  hereditary-\(D_4\) characteristic row with both injective endpoint terms and all three branch occurrences. A
+  successful construction must preserve the selected-object filtration and satisfy the chain equations before
+  minimalization. Failure would invalidate the present categorical mechanism; success would supply the first genuine
+  branching piece of the desired theorem.</p>
+
+  <h3>9.2 Work which should now be regarded as stopped unless it has new input</h3>
+  <ul>
+    <li>Directed classification at \(n=16,n=17,\ldots\).</li>
+    <li>Extension of already closed positive censuses merely to collect more examples.</li>
+    <li>Pointwise or fixed-statistic quotient/submodule matchings.</li>
+    <li>Unmarked one-projective, one-injective, or one-AR-vertex induction.</li>
+    <li>Independent positivity or cancellation on a single branch, characteristic, or translation cycle.</li>
+    <li>Ordinary Gale, matroid, determinant, or trace duality which drops the fixed sign reorientation or boundary data.</li>
+    <li>Incremental revival of the suspended corank-five local-occurrence enumeration.</li>
+  </ul>
+
+  <h3>9.3 A proposed standard for calling a future memo “progress”</h3>
+  <p>A future memo should count as movement toward OP only if it does at least one of the following:</p>
+  <ol>
+    <li>proves OP for a genuinely larger mathematically defined class, rather than a finite nearby sample;</li>
+    <li>proves one of the two load-bearing targets above in its full stated scope;</li>
+    <li>constructs the actual functorial filtered comparison and verifies its two composites;</li>
+    <li>produces a certified graded or weak-OP counterexample;</li>
+    <li>or decisively refutes the current mechanism on its mandatory \(D_4\) test and thereby forces a real pivot.</li>
+  </ol>
+  <p>An equivalent statement without new structure, a new local statistic failing on the old controls, or another
+  positive census should be labelled accurately as reformulation, obstruction test, or evidence.</p>
+</section>
+
+<section id="sources">
+  <h2><span class="n">10.</span>Status language and source notes</h2>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th scope="col">Label</th><th scope="col">Meaning in this report</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><span class="tag theorem">proved / literature</span></td><td>The exact statement, scope, and conventions were matched to an identified published source.</td></tr>
+        <tr><td><span class="tag theorem">proved / agent</span></td><td>An agent proof is recorded; it has not been declared owner-checked.</td></tr>
+        <tr><td><span class="tag computed">verified</span></td><td>An exact finite scope has a retained certificate and re-verification procedure.</td></tr>
+        <tr><td><span class="tag refuted">refuted</span></td><td>The stated method or claim has a counterexample. A method counterexample need not be an OP counterexample.</td></tr>
+        <tr><td><span class="tag target">OP-strength</span></td><td>The remaining statement would settle all unresolved cases in the stated scope; it is not a completed reduction.</td></tr>
+        <tr><td><span class="tag open">open</span></td><td>No accepted proof, exact source, or certified counterexample is recorded.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <details>
+    <summary>Principal source records for the theorem boundary</summary>
+    <div class="inside plain">
+      <ul>
+        <li><a href="CLAIMS.md">Complete stable claim catalog</a>, especially claims 1–6, 10, 29, 34–35, 73, and 78–87.</li>
+        <li><a href="notes/2026-07-13-1947-codex-rank4-corank4-consolidated-proof.md">Rank-four and corank-four consolidated proof</a>.</li>
+        <li><a href="notes/2026-07-16-095539-codex-fifteen-object-representation-directed-op-theorem.md">Representation-directed theorem through fifteen</a>.</li>
+        <li><a href="notes/2026-07-16-100530-owner-pivot-from-size-sieve-to-uniform-ar-analysis.md">Owner pivot away from the size sieve</a>.</li>
+      </ul>
+    </div>
+  </details>
+
+  <details>
+    <summary>Principal source records for the current matrix and homological routes</summary>
+    <div class="inside plain">
+      <ul>
+        <li><a href="notes/2026-07-16-123700-codex-hom-order-closes-knitting-converse.md">Hom-order proof of the Hom–Schur converse</a>.</li>
+        <li><a href="notes/2026-07-16-131023-codex-hom-order-and-valid-mesh-reciprocity-synchronization.md">Matrix-reciprocity synchronization</a>.</li>
+        <li><a href="notes/2026-07-16-193210-codex-bounded-harmonic-gate-telescope-and-endpoint-restriction.md">Exact endpoint defects and cross-characteristic obstruction</a>.</li>
+        <li><a href="notes/2026-07-16-212630-claude-corepresentability-theorem.md">Perpendicular-category corepresentability theorem</a>.</li>
+        <li><a href="notes/2026-07-16-213049-codex-eorthogonal-bar-truncation-and-a3-crossed-square-window.md">Bar truncation and the complete \(A_3\) crossed square</a>.</li>
+        <li><a href="notes/2026-07-16-213902-filtered-bar-and-kernel-program-synchronization.md">Latest shared synchronization</a>.</li>
+      </ul>
+    </div>
+  </details>
+
+  <details>
+    <summary>Principal source records for the audit and abandoned routes</summary>
+    <div class="inside plain">
+      <ul>
+        <li><a href="notes/2026-07-14-192111-codex-corank-five-eighth-wave-suspension-synchronization.md">Corank-five suspension and exact obstruction</a>.</li>
+        <li><a href="notes/2026-07-15-220133-tiered-state-migration-synthesis.md">Historical correction and route registry</a>.</li>
+        <li><a href="ACTIVE.md">Current representation-directed state and cautions</a>.</li>
+        <li><a href="ACTIVE-universal.md">Current universal state and cautions</a>.</li>
+        <li><a href="../gentle-op/LEDGER.md">Gentle OP ledger</a> and <a href="../incidence-op/LEDGER.md">Incidence OP ledger</a>.</li>
+      </ul>
+    </div>
+  </details>
+</section>
+</main>
+
+<footer>
+  This is an explanatory status report, not a proof source and not an owner verification of agent proofs.
+  It adds no theorem or conjecture. Its purpose is to distinguish changes in the mathematical boundary from
+  reformulations, finite evidence, corrections, and repeated encounters with the same obstruction.
+</footer>
+</div>
+</body>
+</html>

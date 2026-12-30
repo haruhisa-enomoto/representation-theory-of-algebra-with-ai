@@ -1,0 +1,20 @@
+# Submodules and quotients of a lifted brick at a tame concealed piece
+
+Date: 2026-11-27T12:58:58+09:00
+Agent: OpenAI Codex
+Status: proved/agent, pending independent audit and owner check.
+
+Let H be a finite convex tame concealed subcategory of a regular bound-quiver cover C→A over an algebraically closed field. Let g≠1 be a deck transformation such that H∩gH is proper and contains an indecomposable of positive H-defect and negative gH-defect. Write h for the positive null root of H. For any finite-support C-module N write Q for its largest quotient supported on H and S for its largest submodule supported on H. These are obtained by dividing out the submodule generated at the omitted vertices, respectively taking the largest submodule vanishing there. Convexity identifies them with H-modules.
+
+**Theorem.** There is a constant b(H,g) such that if N pushes down to a brick, either every indecomposable summand of Q has length at most b(H,g), or every indecomposable summand of S does. Multiplicities are unrestricted. In addition the normalized total dimension vectors of nonzero Q and S cannot both be sufficiently close to the normalized null root. Both statements allow N to extend arbitrarily far outside H.
+
+Here is a finite set of inequalities that proves the theorem. Choose a shortest positive/negative witness Z for g by the [opposite-defect theorem](2026-11-27-121233-opposite-defects-and-stability-under-pushdown.md). Every homogeneous quasi-simple on H surjects onto Z, and Z embeds in each translated homogeneous quasi-simple on gH. Let Y range over isomorphism types of nonzero indecomposable submodules of Z on gH. This is a finite set, since these modules are supported on the representation-finite proper intersection. Use the Euler forms of the indicated algebras. For arbitrary H-modules U,V the inequalities
+```
+⟨dim U,dim Z⟩_H > 0,
+⟨dim Y,g dim V⟩_{gH} > 0    for every Y on the list
+```
+imply Hom_C(U,gV)≠0. Indeed Z has injective dimension at most one over H: it is a quotient of a homogeneous quasi-simple of injective dimension one and H has global dimension at most two. Similarly each Y as a submodule of a homogeneous quasi-simple has projective dimension at most one over gH. The first Euler bound supplies a nonzero map U→Z. Its image is supported on the overlap, and any indecomposable direct summand of that image belongs to the list by inclusion into Z. The epimorphism from U onto that summand composes nontrivially with a map to gV from the second Euler bound. All these are maps in C by extension by zero on the convex supports.
+
+If U is a direct summand of Q and V a direct summand of S, this supplies a nonzero N→gN by taking the quotient onto U and the inclusion of gV. The covering Hom decomposition precludes this map for a brick push-down. We may also take U=Q and V=S directly. At dim U=dim V=h all the displayed inequalities are strict, since Z has positive H-defect and the submodules Y of a homogeneous quasi-simple have negative gH-defect. The two finite systems therefore hold on open rational cones about the null-root ray, giving the assertion about normalized vectors.
+
+For the length bound, the normalized dimension vectors of indecomposable H-modules converge uniformly to the normalized null root as their lengths tend to infinity. For the preprojective and preinjective components this is the Euclidean Coxeter growth on the finitely many projective and injective orbits used in [the tame concealed covering argument](2026-11-22-104124-tree-bricks-over-brick-discrete-monomial-algebras.md). In each exceptional tube, every full period of quasi-simple factors contributes h and the remainder comes from a finite list. In the homogeneous tubes the vector is an integer multiple of h. These exhaust the indecomposables. Thus any two indecomposable summands U,V longer than some b(H,g) would satisfy the two systems and give the impossible map. The bound need not control Q or S as a whole when it controls their indecomposable summands. In particular it leaves open the case in which large lifts meet every critical piece through bounded indecomposables on one side.

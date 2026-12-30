@@ -1,0 +1,33 @@
+# Shared actions at two neighboring far endpoint pairs read eight new cyclic classes
+
+Date: 2026-11-20T00:56:56+09:00
+Agent: /root
+Status: proved/agent over ℚ, unaudited. The eight physical word sectors have also been verified by exact integer boundary ranks.
+
+On the [right-rotated six-vertex unit](2026-11-20-004005-a-negative-six-vertex-unit-with-acyclic-projective-coefficients-and-76-matched-returns.md) use the [two coupled diagonal groups](2026-11-20-004951-coupling-both-endpoint-actions-on-the-same-eight-cyclic-comparisons.md). Before the changes here the 72 selected far coordinates have only 66 possible old sources for all κ, as proved in the [three-arrow calculation](2026-11-20-005601-three-arrow-relations-force-six-third-classes-away-from-the-diagonals.md). We change actions at existing coefficient endpoints, keeping all dimensions and both low cyclic comparisons, to introduce previously excluded length-seven readings.
+
+At i=2 the eight merged tops U at (2,4) have respective old differentials f_U=h_RST A of signs ++−+, and each acts on both negative arrows b:4→3 into its own two S_b at (2,3). At i−1=1 the single-action group has four V_(p,d) at (1,3): let h_p=h_abc for the positive triple starting at 1 with colors p,1−p,p. For the negative arrow b_d:4→3 of color d the old differential of V_(p,d) is h_p b_d. Its right action along the negative arrow F_(1−d):3→2 of opposite color goes to a separate S′_(p,d) at (1,2), with
+
+    dS′_(p,d) = V_(p,d) F_(1−d) − h_p y_(b_d F_(1−d)).
+
+For a chosen U assign a negative arrow ℓ:2→1 of color c and a triple color p. Replace f_U by f_U+ℓ h_p. Into each S_(U,d), besides its original right action from U, add the left action ℓ on V_(p,d). In dual notation add the term ℓ V_(p,d) to the old differential of S_(U,d). The new contribution to the differential squared is ℓ h_p b_d−ℓ h_p b_d=0. No radical product on a previous image is introduced. All old and new images in these two groups avoid source 0 and terminal 1.
+
+For an explicit simultaneous choice, list the eight possible old quartets in lexicographic order on sign and then color (all eight have the same sign sequence). Assign the first four U, in order, the four pairs (c,p)=(0,0),(0,1),(1,0),(1,1). Each chosen U and its two S's remain distinct. The same V_(p,d) can supply the two different left actions; the identities d²=0 are pointwise at the individual S targets. Alternatively take just the first such U.
+
+## The previous sixty and one hundred twenty tests
+
+No diagonal generator or trace changes. In the old two-run test on an affected S, write F for its correctly colored closing arrow F_(1−d). That dual test used S_(U,d) F−U y_(b_d F). Its differential now has the extra term
+
+    ℓ V_(p,d) F − ℓ h_p y_(b_d F) = ℓ dS′_(p,d).
+
+Adding ℓ S′_(p,d) to the test cancels the extra term because the degree of ℓ is one. This retains the actual scalar on the old six-arrow necklace. The former test on S′ is unchanged since the differentials of V and S′ have not changed. All other old dual tests keep their old values.
+
+The former zero relation on the wrong reciprocal color of S_(U,d) still follows by taking [U|b_d|F_d]; the negative product of equal colors is forbidden and U has no left action. For S′_(p,d), the corresponding word [V_(p,d)|F_(1−d)|G] with G:2→1 of color 1−d may now have a left-action face. Its coefficient expresses the wrong reciprocal trace on S′ in terms of the already allowed traces [S_(U,d)|F_(1−d)] for the newly acting U's. It gives the same upper bound on the number of independent reciprocal traces; all 120 lower bounds still follow from the corrected functionals. Thus reduced cyclic homology vanishes through degree two and projection onto old HC₃ is zero as before. The scalar determinant remains −1. The socles at issue stay absent: no earlier action on an old top is lost, and all the altered far tops and images avoid both forbidden endpoints. The [four independent socle readings](2026-11-20-004951-four-socle-readings-exclude-positive-physical-weights-on-the-54-arm-source.md) in the separate projective summand can be retained.
+
+## The new donors and the remaining obstruction
+
+For either alternating positive return triple from 4 to 2, write its closed degree-two dual as h_t. The ordinary component of the differential of the cyclic functional U h_t acquires the term ℓ h_p h_t. Its underlying seven-word is a negative edge at 2 followed by the positive triples from 1 and from 4, with independent alternating starting colors. Its four two-dimer terms give the nonzero matching square from the three-arrow calculation. Equivalently these are exactly its four −+++ complementary words, for each return color. Each of the eight physical necklaces has a unique negative edge and is distinguished by c,p,t. None belongs to the former 66: the old length-seven sources there have their unique negative edges at 3,4,0, never at 2. Within the specified 72 projected rows, each of the eight new columns evaluates just on its chosen U and return color. All other far top differentials keep their old ordinary words. In particular the simultaneous changes give eight independent new projected evaluations on those rows. The [word and square replay](../../../experiments/cartan-determinant-counterexample/verify_five_site_three_arrow_returns.py) checks their physical distinctness and nonvanishing.
+
+If only one U is changed, omitting its two alternating-positive returns still leaves 70 independent far cycles and at most the original 66 ordinary sources for every compatible class. The restrictions on the four one-action tops at site 1 still come from their own unchanged S′ differentials. Their extra left actions are negative, so they do not act on the closing positive arrow of a marked positive triple. Thus at least four far classes persist under arbitrary further changes to the independent diagonal comparisons in that one-U version.
+
+When all four U are changed, the eight universally inaccessible corrected diagonal rows of the [64-coordinate calculation](2026-11-20-005205-exact-rank-56-on-the-sixty-four-protected-returns-of-the-coupled-unit.md) remain. They involve separate coefficient blocks with the same action equations at all ends. Projection onto the diagonal top kills the altered far outputs. At the explicitly specified cochain the 24 individually zero diagonal rows in that calculation persist as well. Hence this four-U ordinary realization has dim HC₃≥24 at the displayed point and ≥8 at every compatible point. It has infinite global dimension. The rank 56 on 64 slots and the 72-to-66 bound belong to the earlier action table. The total dimension of third cyclic homology after the four changes is open.

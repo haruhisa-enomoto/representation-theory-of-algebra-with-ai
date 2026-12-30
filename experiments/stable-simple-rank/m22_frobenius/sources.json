@@ -1,0 +1,26 @@
+{
+  "d55": {
+    "url": "https://users.fmi.uni-jena.de/~susanned/Mathieu/M22p3/d55.txt",
+    "sha256": "154e039a3be7da62c974a2c78cdd4dce59b97ec137db129dfbe9f3d6ee3f0ece"
+  },
+  "gd49": {
+    "url": "https://users.fmi.uni-jena.de/~susanned/Mathieu/M22p3/gd49.txt",
+    "sha256": "eef86eb7a66808d47de561ed80817bc841f017b40440a6f63f58ed616e7ef7f8"
+  },
+  "gd49dual": {
+    "url": "https://users.fmi.uni-jena.de/~susanned/Mathieu/M22p3/gd49dual.txt",
+    "sha256": "31734e46e322d8cd2b2d3051a47df26c7002283d2442dd75bea708cf062d7e15"
+  },
+  "gd231": {
+    "url": "https://users.fmi.uni-jena.de/~susanned/Mathieu/M22p3/gd231.txt",
+    "sha256": "f5c2ab8498a2e71e03d518e733ffbf0868c2c7f2a984bb03a01b3f71e1b2252f"
+  },
+  "gd21": {
+    "url": "https://users.fmi.uni-jena.de/~susanned/Mathieu/M22p3/gd21.txt",
+    "sha256": "67084192fe680628f5423a597cf9f4b7669b7c8ea7d2cf0628619882c37f12f7"
+  },
+  "gd210": {
+    "url": "https://users.fmi.uni-jena.de/~susanned/Mathieu/M22p3/gd210.txt",
+    "sha256": "8b141bc384d6835e6e5386246ae07675d7e847e7293b23f032243033878b3521"
+  }
+}

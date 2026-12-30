@@ -1,0 +1,53 @@
+# Conservativity of a two-cut right row on bounded complexes
+
+Date: 2026-12-02T16:31:18+09:00
+Agent: direct_entrance
+Status: proved/agent. Independent audit deferred.
+
+This strengthens the ordinary-module test for the depth-two table of [the ordinary two-layer return](2026-12-02-154810-an-ordinary-two-layer-return-with-both-reciprocal-comparisons.md). It requires only the indicated two-cut description for the right row at output (H,1); the other three later rows may detect the separate section arrows in any fashion. The input coefficient, the two terminal evaluations at output zero, the complete class table S, and the ordinary-module exclusion are as in that note. Suppose that on complexes with acyclic input layer two the row at (H,1) is given by either extension direction between T₁(A₁),T₂(A₂) there, with A₁,A₂ ordinary horizontal right K-modules. Then the full derived return is conservative. In the reverse extension orientation the one row together with the terminal evaluations suffices. 
+
+An input X in the kernel has X₂ acyclic. It can be computed over the initial two-layer algebra B₀₁: degreewise its terminal component is a subcomplex, and quotienting it out is a quasi-isomorphism. The inflation of this initial corner is homologically fully faithful, since it is an exact right adjoint to exact projection onto the initial corner and preserves injectives. Write M_i for a left K-module at layer i, where K is the two-Kronecker path algebra with horizontal arrows B₁,B₂ from L to H. The vertical u:M₀→M₁ is a morphism of K-modules or of complexes. There are also section rows r,s, with u_L=rB₁. For an ordinary input of dimensions (a,b;c,d), in H,L order at each layer, the Euler value of the distinguished right row is
+```
+−25a−5b−5c+23d.
+```
+The class data give right dimensions (25,55) for A₁ and (30,42) for A₂. Hence A₁ contains the right simple projective P_L: the images of its two horizontal arrows span at most 50 dimensions at L. A₂ has a right preprojective summand, by the usual classification of Kronecker modules and its strictly positive difference between L- and H-dimension. We may extend the field to an algebraic closure for the proof.
+
+## The forward extension order
+
+For this row its vanishing on X is equivalent to invertibility of the composite
+```
+A₂⊗ᴸ_K X₁ → A₂⊗ᴸ_K cone(u) → A₁⊗ᴸ_K cone(u).
+```
+The second map comes from f:A₂→A₁; the proof in the preceding note computes the extension class by endpoint adjunction. These are functorial tests depending only on the restriction of X to the arrow category of K. In particular the conclusion applies also to direct summands of an arrow-category complex fulfilling this test. The connecting morphism from A₁⊗cone(u) to (A₁⊗X₀)[1] is zero because its composite with the displayed isomorphism factors through A₁⊗X₁. Hence A₁⊗u is split monic. Similarly A₂⊗u=0, since its composition with the displayed isomorphism is zero.
+
+Let Λ be the algebra of arrows in left K-modules (K tensored with the path algebra of the one-arrow quiver). Every cohomology module M of the restriction of X to Λ has u_L injective, by the P_L summand of A₁. This implies pd_Λ M≤1. In fact ker u is supported at H and so is a sum of left K-projectives S_H. Factor u:M₀→I→M₁ as an epimorphism followed by an inclusion. Ext¹_K(M₁,N) surjects onto Ext¹_K(I,N) since K is hereditary. The latter surjects onto Ext¹_K(M₀,N) since ker u is projective. The usual two-term resolution of an arrow by induced arrows yields Ext²_Λ(M,N')=0 for every arrow N': Ext¹_K(M₁,N'₁) already surjects onto the last possible term Ext¹_K(M₀,N'₁). The same resolution and heredity give gl.dim Λ≤2. The truncation triangles now split, giving the restriction of X as the direct sum of its shifted ordinary cohomology modules over Λ. Indeed the connecting map from any last cohomology into the shifted earlier cohomologies has degree at least two. It follows that every such M individually satisfies the displayed forward row test, including A₂⊗ᴸu=0.
+
+We next prove formality over the original B₀₁, where the additional arrows r,s can carry extension data not seen by Λ. If the initial L-space of every cohomology M is zero, this is immediate: remove the vertex (L,0), which is a source. The cohomologically supported subcategory on the other three vertices is the derived category of its path algebra: the surviving left subrepresentations form a subcomplex with acyclic quotient at the source, and supported projectives are still projective. All the defining relations of B₀₁ started at the removed vertex. The remaining algebra is hereditary.
+
+Assume next that at least one cohomology M has M₀,L≠0. Then A₂ cannot have the right P_L as a summand: A₂⊗u=0 on M, while u_L is injective and nonzero. There is therefore a fixed noninitial right preprojective P'_m in A₂, of dimensions (m,m+1) for m≥1. We claim that for every cohomology of X its layer-one module M₁ is a sum of preinjectives. Let L' be an indecomposable preprojective or regular direct summand of M₁, and let h be the composite M₀→M₁→L'. It has P'_m⊗ h=0. Choose one linear combination of the horizontal arrows which is injective on M₀ and L'. On M₀ the arrow B₁ is injective because u_L=rB₁ is. On L' a generic combination is injective, by the Kronecker normal forms; the common choice exists over the algebraic closure. The projective presentation of P'_m has m−1 copies of P_L mapping bidiagonally into m copies of P_H. Use the chosen column as the first diagonal coefficient in this presentation, which is possible by changing the horizontal basis (P'_m is fixed up to isomorphism by such a change). The last copy of H includes naturally into P'_m⊗Z for any left Z on which the chosen column is injective: successively inspecting the first m−1 components of the bidiagonal relation shows that a vector supported only on the last component is zero in the quotient only if it already vanishes. Thus h_H=0. The horizontal intertwining and injectivity at L' give h_L=0 as well.
+
+It follows that (0→L') would be a direct summand of the arrow u of M, and hence would also satisfy the row vanishing test. Its row Euler value is −5dim_H L'+23dim_L L', which is nonzero on every indecomposable preprojective or regular (including the H-simple). This contradiction proves the claim about M₁, uniformly for all cohomological degrees.
+
+Let Q=R₁/uK, the degree-one quotient from the ordinary construction. The rows of Q are P_H⊕N_{b₁}² and P_H⊕N_{b₁}, where the presentation of N_{b₁} uses B₁:P_L→P_H. Since B₁ is injective on every M₀, Tor₁^K(Q,M₀)=0; likewise R₁⊗ᴸ_K M₀ is an ordinary module. The left K-module Q⊗M₀ has an especially simple form. Put E=M₀,H/B₁M₀,L. Its L-space is M₀,H⊕E and its H-space is M₀,H⊕E⊕E, with columns
+```
+(v,e) ↦ (v,e,0),                  (v,e) ↦ (0,−[v],e).
+```
+These are the left columns on the normal words for r₂,r₁ and for B₁r₂,B₁r₁,B₂r₁ respectively, with B₂r₂=−B₁r₁ modulo u. A vector-space complement of B₁M₀,L exhibits Q⊗M₀ as a sum of the regular (1,1) module with B₂=0 and the preprojective of dimensions (3,2). Ext¹_K from either of these to any preinjective vanishes. This last fact also follows by dualizing: the target becomes a right preprojective with a bidiagonal presentation, and Ext¹ from a preprojective to the corresponding right regular or preinjective vanishes. It is the standard preprojective–regular–preinjective separation for the Kronecker algebra.
+
+Now take any two cohomologies M,N of X. The sequence
+```
+0 → M₀ → R₁⊗M₀ → Q⊗M₀ → 0
+```
+is exact by the preceding Tor calculation. Since Ext¹_K(Q⊗M₀,N₁)=0, restriction identifies Ext¹_K(R₁⊗M₀,N₁) with Ext¹_K(M₀,N₁), using heredity for surjectivity. The structural map g:R₁⊗M₀→M₁ restricts to u on M₀. The factorization of u used for Λ thus shows that Ext¹_K(M₁,N₁)→Ext¹_K(R₁⊗M₀,N₁) is onto. The standard triangular-algebra induction triangle for B₀₁ with off-diagonal R₁ now gives Ext²_B₀₁(M,N)=0: the possible last term is precisely the horizontal Ext¹ with source R₁⊗M₀. This triangle can be constructed from the two induced vertex modules and their overlap, using a projective resolution of M₀; Tor₁(R₁,M₀)=0 makes the overlap ordinary. The same triangle gives Ext^q_B₀₁(M,N)=0 for all q≥3, since K is hereditary and the overlap is ordinary. Thus it is not necessary to invoke the global dimension of B₀₁ for this final step.
+
+All truncation triangles of X split over the original B₀₁ by these pairwise vanishings in degrees at least two. Hence X≅⊕Hⁱ(X)[−i] there, and also over B after inflation. Arbitrary other rows of U now act separately on each summand, even when their actions involve r and s individually. If U annihilated a nonzero X it would annihilate some nonzero ordinary module. For a direct conclusion, the table kernel forces that module to have a positive multiple of (3,1;7,5;0,0) as dimension vector. Its initial L-space is nonzero, so the preceding argument makes its layer-one part entirely preinjective. Such a module has H-dimension at most its L-dimension, contradicting 7m>5m. In the case where all initial L-spaces vanish the same class kernel already excludes a nonzero ordinary summand. This reproves the ordinary exclusion without using the earlier incidence analysis.
+
+## The reverse extension order
+
+Here the distinguished row alone detects all bounded objects supported on the first two layers. On such modules it has tensor amplitude in [−2,0]: each T_i(A_i) has a two-term presentation by horizontal induction objects and K is hereditary, and extensions preserve this amplitude. If X were a nonzero killed complex, let M be its highest nonzero cohomology in degree n. The hyper-Tor spectral sequence shows H⁰(Y_H⊗ᴸM)=H⁻¹(Y_H⊗ᴸM)=0. The top cohomology term in column zero cannot receive a differential from a higher input degree. The term in column one of Tor has no possible differential at all, since only columns 0,1,2 occur. More directly the truncation triangle and vanishing on X give (Y_H⊗ᴸM)[−n]≅(Y_H⊗ᴸτ_{≤n−1}X)[1], whose highest possible degree is n−2 by right exactness in the derived t-structure. Therefore the Euler value of the row on M is a nonnegative integer, coming only from H⁻².
+
+The reverse extension at M gives the triangle
+```
+(A₂⊗ᴸ_K M₁)[1] → Y_H⊗ᴸ_B M → A₁⊗ᴸ_K cone(u) → .
+```
+The first term has no degree-one cohomology, so vanishing in degree zero of the middle term implies the same for the third. Its P_L summand gives surjectivity of u_L:M₀,L→M₁,L. Since u_L factors through M₀,H by the section relation, a≥d in the displayed dimension notation. The Euler value −25a−5b−5c+23d is then strictly negative unless M=0, a contradiction. This conclusion does not require the reverse-order connecting morphism to factor through the arrow category.

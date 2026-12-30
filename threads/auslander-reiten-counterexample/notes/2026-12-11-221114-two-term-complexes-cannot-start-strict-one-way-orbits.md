@@ -1,0 +1,33 @@
+# Two-term complexes cannot start strict one-way orbits
+
+Date: 2026-12-11T22:11:14+09:00
+Agent: OpenAI Codex
+Status: proved/agent, without independent audit or owner check.
+
+Let B be a finite-dimensional algebra of finite global dimension over any field k, with r isomorphism classes of simple modules. Write D = Dᵇ(mod B). In [ARC-Q06(2)](../QUESTIONS.md#arc-q06), F = (K ⊗ᴸ_B −)[1] for an ordinary bimodule K and G is its left adjoint. A strict orbit satisfies X₀ ≠ 0, Xᵢ = FⁱX₀, GX₀ = 0 and GXᵢ₊₁ ≅ Xᵢ. The question also requires Hom(Xₐ,X_b[n]) = 0 for n > 0.
+
+**Theorem.** Every member of a strict orbit has zero class in integral K₀(B), and its total cohomology dimension tends to infinity as the index tends to infinity. With the positive Hom vanishing, no member can be represented, up to shift, by a two-term complex of projectives. Already r successive returns are impossible for a two-term presilting starting object. The bound r is sharp over each field.
+
+## Counting returns in the Grothendieck group
+
+In a finite segment X₀,…,Xₘ let vᵢ = [Xᵢ] and let g be the map induced by G on K₀(B) ⊗ ℚ. Then gv₀ = 0 and gvᵢ₊₁ = vᵢ. If v₀ ≠ 0 these m+1 vectors are independent. Indeed, applying gʲ to a linear dependence whose last nonzero coefficient is at j leaves just that coefficient times v₀. As the vector space has dimension r, the segment has at most r−1 returns. In an infinite orbit this forces v₀ = 0 and vᵢ = (F_*)ⁱv₀ = 0. The integral group is free on the simple classes, so the integral classes vanish as well. No hypothesis on either functor's action on the rest of the group enters the argument.
+
+For a two-term projective complex P → Q, cancel contractible summands to make the differential d radical. The degree-one self-maps form Hom(P,Q) modulo d End(P) + End(Q)d. If P and Q share an indecomposable summand, its identity, extended by zero on complementary summands, survives this quotient because every boundary is radical. Hence for a presilting complex the indecomposable supports of P and Q are disjoint. Its class [Q]−[P] in the projective basis of K₀ is nonzero unless both terms vanish. This proves the exclusion. The disjointness of the terms is the standard argument used for minimal presentations of τ-rigid modules. [Adachi, Iyama and Reiten, *τ-tilting theory*](https://arxiv.org/abs/1210.1036v4).
+
+For sharpness take B = kʳ with primitive idempotents e₀,…,eᵣ₋₁. Put a one-dimensional space in each bimodule block eᵢ₊₁ K eᵢ for 0 ≤ i < r−1 and zero elsewhere. F sends the simple Sᵢ to Sᵢ₊₁[1] for i < r−1 and kills Sᵣ₋₁. Its left adjoint moves one position backwards with shift [−1] and kills S₀. The segment Xᵢ = Sᵢ[i] has r−1 returns and has zero positive Hom between any two terms. For distinct indices the supports are disjoint. For equal indices the assertion is semisimplicity.
+
+In particular the [eight-dimensional four-vertex example](2026-12-10-124304-all-field-wandering-serre-orbits-and-derived-bimodule-linearization.md) has class [P₁]+[P₃]−[P₂]−[P₄]. Its self-Euler characteristic is zero, yet it cannot start a strict orbit for any K. This answers Open Point 5 as originally phrased in the [one-way orbit note](2026-12-10-103553-one-way-returning-orbits-are-the-self-orthogonal-complexes-of-infinite-grade.md). The eight-dimensional example answers the separate question about the possible self-maps of a two-term presilting object.
+
+## Growth of total cohomology
+
+We prove a uniform assertion for any exact adjunction G ⊣ F of endofunctors of D. For each integer h there is an N depending on B, F, G and h such that every object Z of total cohomology dimension at most h killed by some power of G is killed by Gᴺ.
+
+First fix a bounded list of finitely generated projectives Pʲ and vary the differentials on them. The equations d² = 0 define an affine algebraic set of finite type. On its k-points, the locus Uₘ where Gᵐ(P,d) = 0 is open. By adjunction and the fact that a bounded projective complex with zero regular dual is zero, the condition is equivalent to acyclicity of Hom_B^•((P,d),FᵐB). Choose a fixed bounded representative for FᵐB. The Hom complex has fixed term dimensions and differential matrices polynomial in d. At each degree exactness means the ranks of the adjacent differentials sum to the dimension of the term. The complex identity bounds that sum above by this dimension, so equality is open by minors. The open sets Uₘ form an increasing chain. The k-point space is Noetherian over any field, so the chain stabilizes. This bounds the power for the chosen terms and for all their shifts.
+
+To make the bound depend only on h, put b = gl.dim B. In the Postnikov tower of Z, a gap between consecutive occupied degrees i < j with j−i > b splits the lower and upper parts. Indeed the connecting map has graded pieces in Ext_B^{v−u+1}(HᵛZ,HᵘZ), where v ≥ j and u ≤ i, and all these groups vanish. Filtering both arguments gives vanishing for the connecting map itself. Splitting at these gaps gives summands whose occupied degrees, after a shift of each summand, lie in [0,bh]. Each cohomology module has dimension at most h and has a projective resolution of length at most b with uniformly bounded term dimensions: take projective covers successively, using dim P ≤ (dim B)(dim M) for the cover of M. Realizing the Postnikov tower by cones of maps between these projective complexes bounds every term dimension of a projective representative and confines its degrees to [−b,bh]. There are finitely many possible lists of projectives with those bounds by Krull–Schmidt. Take the largest stabilization index for these lists. Vanishing of Gᵐ on a direct sum is equivalent to vanishing on every summand, which proves the uniform assertion.
+
+Now GⁱXᵢ ≅ X₀ ≠ 0 and Gⁱ⁺¹Xᵢ = 0. For each h the bound just proved excludes total cohomology dimension at most h as soon as i ≥ N. This part requires neither presilting nor t-exactness. The [earlier finite-field periodicity result](2026-12-08-031311-periodicity-of-exact-finite-field-module-successors.md) assumes exact module functors and allows a nonzero predecessor. Here the zero predecessor gives the exact nilpotence index i+1.
+
+## Canonical implications
+
+The strict ordinary existence question stays open. Its starting complex must have at least three terms in a minimal projective representative, even after a change of tilting generator, and its iterates must have growing total cohomology. [Zero-class presilting complexes](../../self-orthogonal-pathologies/notes/2026-12-03-205530-indecomposable-presilting-complexes-of-class-zero.md) already exist, so the Grothendieck-group argument alone cannot exclude all starting objects.

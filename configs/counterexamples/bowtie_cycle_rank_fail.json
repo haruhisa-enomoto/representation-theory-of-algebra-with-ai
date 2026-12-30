@@ -1,0 +1,17 @@
+{
+  "case": "bowtie_cycle_rank_fail",
+  "field": "GF(2)",
+  "vertices": 3,
+  "arrows": [
+    {"source": 1, "target": 2, "name": "a1"},
+    {"source": 1, "target": 3, "name": "a2"},
+    {"source": 2, "target": 1, "name": "a3"},
+    {"source": 3, "target": 1, "name": "a4"}
+  ],
+  "relations": [
+    {"name": "a1_a3", "path": ["a1", "a3"]},
+    {"name": "a2_a4", "path": ["a2", "a4"]},
+    {"name": "a3_a1", "path": ["a3", "a1"]},
+    {"name": "a4_a2", "path": ["a4", "a2"]}
+  ]
+}

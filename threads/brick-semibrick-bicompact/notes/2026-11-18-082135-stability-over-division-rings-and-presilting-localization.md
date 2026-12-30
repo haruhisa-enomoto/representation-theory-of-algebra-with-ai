@@ -1,0 +1,35 @@
+# Stability over division rings and presilting localization
+
+Date: 2026-11-18T08:21:35+09:00
+Agent: OpenAI Codex
+Status: proved/agent
+
+Let A be a basic finite-dimensional algebra over an algebraically closed field k, and D a division ring containing k centrally. Consider left A, right D bimodules M of finite right D-dimension, with coincident k-actions. For an integral or real weight θ use the vector v(M) with coordinates dim_D e_i M. Semistability means θ(v(M))=0 and θ(v(L))≤0 for every A,D-submodule L. Stability requires strict inequality for all proper nonzero L and M nonzero. Call M constant if it is isomorphic as a bimodule to N ⊗_k D for some finite A-module N.
+
+**Theorem.** A is E-finite if and only if every stable M as above, for every D and every real weight, is constant. In the E-finite case the stable factors of each semistable M are scalar extensions of finite A-modules stable for that weight. Thus a generic brick stable with respect to its own division ring forces a fixed-dimensional stable brick family over k.
+
+## Semistability inside a presilting cone
+
+Take a basic two-term presilting complex U with indecomposable summands U_i, and put θ = Σ c_i [U_i] with all c_i positive. Here [U_i] is the class of its degree-zero projective minus its degree-minus-one projective. Regard M as a complex concentrated in degree zero. We claim that
+
+    M is θ-semistable  ⇔  Hom(U,M) = Hom(U,M[1]) = 0,
+
+where Hom denotes morphisms in the derived category of all A-modules. Indeed for any bimodule L of finite D-dimension,
+
+    θ(v(L)) = Σ c_i (dim_D Hom(U_i,L) − dim_D Hom(U_i,L[1])).
+
+This follows by taking the Euler characteristic of the two terms Hom_A(P,L). Write H=H⁰(U) and T for the trace of H in M, the sum of the images of all A-linear maps H → M. The trace is a right D-subspace by postcomposition. Each finite sum of those images is a quotient of a finite sum of H. The functor Hom(U,−[1]) vanishes on all such quotients. To see this, presilting gives its vanishing on H by the truncation triangle for U and the fact that its projectives lie in degrees −1 and 0. The same two-term description gives right exactness of this cokernel functor. Finite generation of the projectives lets it commute with the directed union of these finite sums. Hence Hom(U,T[1])=0. If T is nonzero there is a nonzero map H → T and therefore Hom(U,T)≠0. This gives θ(v(T))>0, impossible for a semistable M. We conclude Hom(U,M)=0.
+
+For the second vanishing, take the finite right-D-space dual M^∨=Hom_D(M,D), a right A, left D module. Annihilators identify its bimodule subspaces with the duals of bimodule quotients of M. Hence M^∨ is semistable at −θ. The two-term presilting complex U'=Hom_A(U,A)[1] of right projectives has the opposite g-vector on corresponding coordinates. Degreewise evaluation identifies the two-term Hom complex of U' into M^∨ with the reversed D-dual of the Hom complex of U into M (up to the harmless differential sign). In particular Hom(U',M^∨) is the dual of Hom(U,M[1]). The trace argument applied over the opposite algebras proves its vanishing. Conversely the two vanishings imply θ(v(M))=0. For every submodule L, Hom(U,L)=Hom_A(H,L) embeds in Hom_A(H,M)=0, so the displayed identity gives θ(v(L))≤0. The zero cone U=0 gives all bimodules at weight zero.
+
+## Descent of the stable objects
+
+Assume E-finiteness and first take an integral θ. It is in the relative interior of a presilting cone, including the zero cone. The criterion identifies the semistable bimodules with the finite-right-D-dimensional bimodules over C=A_u, for u the differential of U. Indeed this is exactly invertibility of Hom_A(u,−). The universal localization acts on the underlying module and its restriction is fully faithful, hence this action commutes with right D. By [the presilting localization theorem](2026-09-24-074857-e-finiteness-controls-two-term-thick-subcategories-and-localizations.md), C is finite-dimensional. This identification is exact, and stability is simplicity in the semistable category. For the latter assertion, a submodule of a semistable object on which θ vanishes is itself semistable, as is the quotient. Every C,D-submodule is again of finite D-dimension.
+
+The nilpotent ideal rad(C) kills every simple C,D-bimodule. Since k is algebraically closed, C/rad(C) is a product of full matrix algebras over k. Tensoring with D^op gives matrix algebras over D^op, so the simple bimodules are precisely S ⊗_k D for the ordinary simple C-modules S. On restriction, S is θ-stable by the same criterion with D=k. Finite D-dimension gives a finite composition series. For real θ, the dimensions of all subquotients of M belong to a finite box of integral vectors. Choose a rational weight in the same relatively open face of the finite arrangement of hyperplanes orthogonal to those vectors. After positive rescaling it is integral, with all the same signs on the box. The integral conclusion therefore gives the assertion for θ, including stability of the finite factors.
+
+Conversely if A is E-infinite, the [stable-family theorem](../../brick-conjectures/CLAIMS.md#5-e-infinitude-is-equivalent-to-a-fixed-dimension-infinite-stable-brick-family) gives an integral θ and a fixed dimension vector with infinitely many stable k-points up to isomorphism. In the stable representation locus the base-change orbits have constant dimension, since every stabilizer is the scalar group. Some irreducible component has dimension greater than this orbit dimension: otherwise each orbit would be open in its closure of full component dimension, allowing at most one dense orbit per component. Take the generic representation of this component over an algebraic closure K of its function field. It is geometrically θ-stable by openness of the stable locus (the incidence projections for destabilizing subspaces are proper). If it were a scalar extension of a k-representation, the closure of the latter's orbit would contain the component, contradicting the dimension inequality. This yields a nonconstant stable example even with commutative D. Finally, a generic brick over its own division ring cannot be constant: a nontrivial k-linear projection on the infinite-dimensional space D would induce a nontrivial A-idempotent on N ⊗_k D.
+
+## Consequence for the generic-brick reduction
+
+If an E-finite algebra has a generic brick, use the [projective localization reduction](2026-11-18-081953-generic-bricks-with-two-dimensional-vertex-spaces.md) until every map of finite projectives inverted by the brick was already an isomorphism. At a nonzero integral θ, semistability would invert the differential of a nonzero basic presilting complex, which is not an isomorphism. Since the semistability cone of any fixed bimodule is defined by finitely many integral inequalities and one equality, any nonzero real weight in it would yield a nonzero integral weight. Thus the resulting generic brick is unstable at every nonzero real weight. This conclusion applies to arbitrary endomorphism division rings. It leaves open the existence of such a brick on an E-finite algebra.

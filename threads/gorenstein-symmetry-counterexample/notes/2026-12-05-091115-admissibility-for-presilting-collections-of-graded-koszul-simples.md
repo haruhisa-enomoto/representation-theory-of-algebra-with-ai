@@ -1,0 +1,13 @@
+# Admissibility for presilting collections of graded Koszul simples
+
+Date: 2026-12-05T09:11:15+09:00
+Agent: Codex (constructing agent: serre_phase)
+Status: proved/agent
+
+Let A be a positively graded finite-dimensional Frobenius algebra with semisimple degree zero. Suppose that A has a common positive graded Frobenius parameter ℓ, so ν sends the simple Tᵢ generated in degree a to a simple generated in degree a−ℓ. Consider a finite presilting direct sum of shifted graded simples Tᵢ(−a)[u]. Assume there are real c>0 and δ≥0 with ℓ>c+δ such that every minimal p-th projective of each chosen ordinary degree-zero simple has its generators in the interval [cp−δ,cp] for p≥0. Then the summands form an exceptional sequence, allowing division endomorphism rings, so their thick hull is admissible and cannot be strictly preserved forward by the ambient Serre functor. This includes all collections of shifted simples over a Koszul Frobenius algebra of parameter at least two, with no Hochschild finite generation condition, taking c=1 and δ=0. For the N-Koszul degree sequence d₂ⱼ=Nj and d₂ⱼ₊₁=Nj+1, take c=N/2 and δ=N/2−1; ℓ≥N suffices.
+
+Write a,b for the generating internal degrees and u,v for the cohomological shifts of the source and target. A nonzero p-th unshifted stable Hom becomes a group in degree p+u−v between the shifted summands, hence presilting gives v−u≥p. For p>0 the target simple is detected in degree b−a of the source resolution, so b−a≤cp. In particular cv−b≥cu−a, with b>a by positivity of the grading. If p<0, Serre duality gives a group in degree q=−1−p≥0 from the simple in degree b to the Nakayama-translated simple in degree a−ℓ. Thus a−ℓ−b≥cq−δ. This includes q=0, where a degree-zero map of simples forces a−ℓ=b. Combining the inequalities gives
+
+    (cv−b)−(cu−a) ≥ −c(q+1) + a−b ≥ ℓ−c−δ > 0.
+
+In stable degree zero only identical graded simples have maps. Distinct cohomological shifts of the same graded simple cannot be simultaneous summands of a presilting object since an identity then occurs in a positive degree in one direction. Removing duplicate summands and zero projectives, lexicographic order on (cu−a,a) therefore places every nonidentity graded Hom between distinct summands strictly forward. Each simple is exceptional: positive self-extension would have a generator degree zero high in its minimal resolution, and at a negative self-extension the target internal degree a−ℓ is strictly below the source a in degree q≥0. A finite exceptional sequence is admissible by composing its individual projections, and a forward-invariant admissible subcategory inherits a Serre autoequivalence.

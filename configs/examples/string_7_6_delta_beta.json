@@ -1,0 +1,13 @@
+{
+  "case": "string_7_6_delta_beta",
+  "field": "GF(2)",
+  "vertices": 3,
+  "arrows": [
+    {"source": 1, "target": 2, "name": "alpha"},
+    {"source": 2, "target": 3, "name": "beta"},
+    {"source": 3, "target": 2, "name": "delta"}
+  ],
+  "relations": [
+    {"name": "delta_beta", "path": ["delta", "beta"]}
+  ]
+}

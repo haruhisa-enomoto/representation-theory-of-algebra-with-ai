@@ -1,0 +1,25 @@
+# A finite-global-dimension node and a limitation of resolving an annihilated loop
+
+Date: 2026-12-04T17:45:57+09:00
+Agent: Codex (positive_lens, constructing agent)
+Status: proved/agent, without independent audit or owner check
+
+Use left modules and covariant quiver representations as in [the asymmetric Ext test](2026-12-04-171807-an-exact-finite-self-orthogonal-maximum-with-arbitrary-excess.md).
+
+## Resolving the annihilated loop by its simple
+
+Let A be the asymmetric positive-test algebra on an old algebra C, with new node s, null old/new pairings and one annihilated square-zero loop at s. Set G=A⊕S_s and B=End_A(G)^op. The functor H=Hom_A(G,−) is fully faithful on finite modules because G contains the regular module. For an old C-module X write X̄ for its inflation to A with zero at s. Then the ordinary functor X↦H(X̄) induces
+
+    Ext_B^p(H(X̄),H(Ȳ)) ≅ Ext_C^p(X,Y)   for all p≥0 and all old X,Y.
+
+Indeed H is exact on old inflations since Hom_A(S_s,X̄)=0 there and its regular summand is exact. For an old C-projective Q there is an exact sequence 0→S_s^t→P_Q^A→Q̄→0 for its old-vertex projective A-lift; the off-diagonal pairing and loop annihilation give the semisimple kernel supported at s. Applying H preserves this epimorphism because Hom_A(S_s,Q̄)=0. The resulting resolution of H(Q̄) has two B-projective terms, since S_s and P_Q^A lie in add G. On applying Hom_B(−,H(Ȳ)) its positive term vanishes by full faithfulness and Hom_A(S_s,Ȳ)=0. Thus every H(Q̄) is acyclic against every H(Ȳ). An inflated old projective resolution and the acyclic-resolution lemma give the assertion. In particular any unwanted infinite self-orthogonal family of C returns in mod B. This conclusion is independent of the value of gl.dim B.
+
+## A node of finite global dimension
+
+Let C be split basic of finite global dimension and U,R finite left C-modules with Ext_C^{>0}(U,R)=0. First form C₁=C[U] with source a and then coextend C₁ by R′=j_*R, adding a sink b, to obtain B. Here R′ has old part R and source coordinate Hom_C(U,R). In particular the paths from a to b have the full evaluation space D Hom_C(U,R)=D R⊗_C U. Glue a and b to a node s as in Martínez-Villa splitting, retaining old-to-old products and declaring every composite through s zero. Denote this glued algebra by A. Then gl.dim A is finite. On old corner notation, the outgoing space from s is U, the incoming space is D R, the evaluation pairing from s through old vertices to s induces the displayed full tensor space in rad(e_sAe_s), and old-to-old products through s vanish.
+
+To prove finiteness, derived coinduction of R to C₁ is ordinary because Ext^{>0}(U,R)=0. Thus RHom_{C₁}(S_a,R′)=0 in all degrees by adjunction, since restriction of S_a to C is zero. Under one-point coextension to B, derived induction of S_a is again ordinary and equals its inflation, as the b-coordinate is the vector-space dual of RHom_{C₁}(S_a,R′). Therefore RHom_B(S_a,S_b)=0 by adjunction. The minimal B-projective resolution of S_a contains no sink projective P_b in any degree. Every other B-projective pushes down to a projective of A upon identifying the two vertices. The pushed-down resolution gives finite pd_A S_s because gl.dim B is finite by two one-point constructions. For any other simple use its minimal B-projective resolution, push it to A and resolve each occurrence of the finite-pd S_s. This gives finite projective dimension for all simples. This is equivalently the node-resolution insertion formula from [the node resolution formula](2026-12-04-135750-self-orthogonal-families-at-a-node.md).
+
+That formula also gives two alternatives for any self-orthogonal A-family. In the first branch its indecomposables correspond to a self-orthogonal family of triples (V,X,U⊗V→X) over C₁ satisfying Ext_C^{>0}(X,R)=0. Indeed positive left orthogonality to the sink simple up to its split copies implies derived induction from C₁, and its ordinariness is equivalent to Ext_{C₁}^{>0}((V,X),R′)=Ext_C^{>0}(X,R)=0. In the second branch the dual statement gives self-orthogonal triples over the coextension of C by R, satisfying Ext_C^{>0}(U,X)=0. To see the dual presentations explicitly, form the coextension of C by R first. In this coextension the derived induction of U is ordinary by assumption. Its new sink coordinate is D Hom_C(U,R), so extending by that module at a source constructs the same B. The full evaluation space is needed for this equality. Additional copies of the simple at the glued vertex contribute at most one indecomposable type. The transfer theorem does not imply self-orthogonality of the unrestricted old modules X in these triples.
+
+For the asymmetric loop construction one uses U=D C and R=D C⊕R₀. In finite global dimension Ext_C^{>0}(D C,R)=0 forces R to be injective. Indeed ν^{-1}R has ordinary degree-zero cohomology only and equals a module Y, while νY=R is ordinary. Thus Ext_C^{>0}(Y,C)=0, and finite-pd Y must be projective. Consequently replacing the loop by the finite node with those same two modules gives only a redundant tester.

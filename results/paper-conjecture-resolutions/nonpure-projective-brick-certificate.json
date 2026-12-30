@@ -1,0 +1,14 @@
+{
+  "vertices": ["0", "1", "2"],
+  "arrows": [["0", "1", "p"], ["0", "1", "q"], ["0", "2", "r"], ["1", "2", "a"]],
+  "zero_paths": [["p", "a"]],
+  "algebra_dimension": 8,
+  "module": {
+    "dimension_vector": [1, 2, 2],
+    "matrices": {"p": [[1, 0]], "q": [[0, 1]], "r": [[1, 0]], "a": [[0, 0], [0, 1]]}
+  },
+  "proper_solid_cuts": {"a": [0, 1, 0], "b": [0, 2, 1], "c": [0, 0, 2], "d": [0, 2, 2]},
+  "facets": [["a", "b", "d"], ["c", "d"]],
+  "filtration_length_counts": {"1": 1, "2": 2, "3": 2, "4": 1},
+  "simple_projective_dimensions": [2, 1, 0]
+}

@@ -1,0 +1,22 @@
+# The second cut at leaf six for the full two-quotient right completion
+
+Date: 2026-11-19T23:16:09+09:00
+Agent: /root/transport
+Status: proved/agent, unaudited.
+
+Let S be the stripped two-stage model and attach the two active quartic letters at the selected private sites. In the full induced-right-module pullback, the high initial A_iv=X_i⊗D_kB₀,v projects on its old left through X_i→L₄,i⊕L₅,i. Consequently all its positive right actions, including the right-module operations on the full completion, vanish on its left submodule W_i=ker(X_i→L₄,i⊕L₅,i). Write D for the adjacency counts of private detours, equal to 3 above and 2 below the diagonal on the five old sites.
+
+For all old i,j and n≥1,
+
+    dim Tor_(9n)(D_k X_i,X_j) ≥ (Dⁿ)_ij,
+    dim Tor_(9n)(E,E) ≥ ¼ ∑_ij(Dⁿ)_ij ≥ 5·8ⁿ/4.
+
+The source retains arbitrarily active specified quartics, all paired all-lower surgeries of degrees seven or eight, and the right completion via the two old leaves. Adding the old source-simple quotient changes the kernel W and the proof does not apply to that further repair.
+
+In degree two choose a functional w on Ext²(X_i,X_i) annihilating z₄,z₅ and evaluating nontrivially on z₆. Such a functional exists because z_l=c_l p_l are independent over the three leaf labels. In the long exact sequence on Tor for W_i→X_i→L₄,i⊕L₅,i the outgoing degree-two map is dual to pullback along the two leaf quotients. Its image on Ext is spanned by z₄,z₅ because Ext²(L_l,X_i)=k c_l. Hence w has a lift in Tor₂(D_kX_i,W_i). Choose a normalized ordinary cycle representing it. Its vector in the left endpoint module W_i lies in the indicated submodule in every term, and W_i has zero vertex fibers at leaves 4 and 5.
+
+For a walk on old sites replace every step i→j by the high initial A_iv followed by its private terminal lower Y_v⊗D_kX_j. Use the W_i-valued degree-two cut before each A, including the open start with right coefficient D_kX_i. At every private site insert a scalar cut pairing nontrivially with the quotient Y_v→B₀,v. Finish with the old scalar identity cut into left coefficient X_j. The external tensor decompositions factor the ordinary cut differential, so this is an ordinary cycle.
+
+Each positive operation on the existing high initial factors through its left old quotient, hence kills the actual W-vector. This remains true after any ordinary left action since W is a submodule. At a terminal lower the mixed leaf extension needs a positive private cut and cannot act. Its pure right extension into the private terminal with old label l=4 or 5 would consume the entire degree-two cut on its right and leave a scalar ordinary tensor D_kL_l⊗_(vertex algebra) W_j, which is zero because W_j has zero l-fiber. At the open right end there are only scalar cuts. No two consecutive lowers occur, and no initial lower occurs. These facts exclude the other ordinary products, both quartic operations, and square-zero socle tests pulled back from the all-lower quotient: even a single terminal lower has at most two adjacent ordinary inputs. Thus the displayed ordinary cycles are full cycles.
+
+For detection project the high initial's old left module by p₆:X_i→L₆,i, retain the terminal lowers, and send all remaining positive letters, including every induced output, to zero in a square-zero model. All high-initial right products then have zero projected output. The sole additional morphism equation comes from the initial four-extension; its old second α projects into Ext²(X_i,L₆,i)=0. An ordinary normalized primitive provides the bar-map correction supported on one initial lower, as in the [high-initial projection](2026-11-19-225709-exponential-simple-tor-on-the-degree-four-compensations.md). Equivalently lift α through ker p₆ and change its representative for the projected equation. This does not require a simultaneous change of the representatives chosen for the original two-leaf pullback. The correction does nothing on words containing no initial lower. The projected old second cut pairs nontrivially with c₆ by w(c₆p₆)≠0. The private scalar and final endpoint scalar are unchanged. Distinct physical positive words are independent summands in the square-zero target, so all these cycles are independent before projection. The degrees are 5 for the suspended high initial, 2 for the suspended lower, and 2 for the old cut. The simple-Tor inequality follows from the multiplicity at most two in each old brick, by the same-degree Tor long exact sequence on the two composition filtrations.

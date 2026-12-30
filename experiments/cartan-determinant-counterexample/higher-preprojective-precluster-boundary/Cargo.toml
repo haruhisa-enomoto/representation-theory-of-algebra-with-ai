@@ -1,0 +1,10 @@
+[package]
+name = "cartan-higher-preprojective-precluster-boundary"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+numerica = { version = "=2.1.0", default-features = false, features = ["no_gmp"] }
+qpa-core = { git = "https://github.com/haruhisa-enomoto/qpa-rust", tag = "v0.2.0", default-features = false, features = ["numerica-no-gmp"] }
+qpa-gbnp = { git = "https://github.com/haruhisa-enomoto/qpa-rust", tag = "v0.2.0", default-features = false, features = ["numerica-no-gmp"] }
+serde_json = "1.0"

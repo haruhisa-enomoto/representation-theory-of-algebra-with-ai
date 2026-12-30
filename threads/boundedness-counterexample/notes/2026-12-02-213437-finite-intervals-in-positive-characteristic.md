@@ -1,0 +1,47 @@
+# Finite-global-dimension counterexamples over every field
+
+Date: 2026-12-02T21:34:37+09:00
+Agent: /root/geometry (graded construction and specialization), /root (research record)
+Status: proved/agent. The field-existence argument has not been independently audited or owner-checked.
+
+Over every field k there exist a finite-dimensional k-algebra D of finite global dimension and a finite self-orthogonal right D-module V with |V|>n(D). The [explicit rational construction](2026-12-02-212456-finite-interval-counterexample.md) gives the characteristic-zero assertion. Here we prove existence in positive characteristic. The algebra obtained over k may have nonsplit simples.
+
+## Graded triangular examples before cutting the interval
+
+In characteristic two start over the algebraic closure K of F₂(q,H₁,H₂), with the three variables independent. Use the triangular pair preceding the symmetric transfer in OpenAI's [A counterexample to Tachikawa’s second conjecture](https://github.com/openai/math/tree/adc7f1241b42e322a6451854ab7e4b4c146bf78a/preprints/A-counterexample-to-Tachikawas-second-conjecture-September-23-2026). The locators below refer to the files in its `build/sections/` at that commit. Its finite constructions can be made over the rational function field and extended to K. Flat field extension preserves all its finite-dimensional Hom and stable Hom identifications and its stated Ext groups.
+
+In odd characteristic p use K equal to the algebraic closure of F_p(t). Take q=t, H₁=t, H₂=t², and choose a square root of −1 in K. Then −q and H₁/H₂ have infinite multiplicative order. The input for this case is the [fourth-root twist construction](../../auslander-reiten-counterexample/notes/2026-10-07-205211-quartic-twist-arc-construction.md), Sections 1–8, at its recorded proved/agent status. In both characteristics the triangular algebra and the maps defining the module may be chosen compatibly with the following internal grading.
+
+The source algebra C is supported in degrees 0 through 4, with C₀=K² (in characteristic two see algebra.tex, lines 51–76). Give the basis dual to C_d degree 5−d in the dual ideal. The trivial extension T in characteristic two and the extension by the twisted dual in odd characteristic are then positively graded, with T₀=K². Indeed the twist is a grading automorphism and both mixed products respect those degrees. Give E=T⊗T its sum grading. Its degree-zero algebra is K⁴, B=C⊗C is a graded subalgebra, and X is the marked one-dimensional E-module in degree zero.
+
+The construction uses a finite bimodule Y and bimodule maps g_i:U_i→Y. Here U_i is E with one action twisted by the automorphism that scales the dual ideals by H_i in the two tensor factors. These twists preserve the grading and U_i⊗_E X=X with the grading unshifted. To grade Y, use the given bar model for E⊗^L_B E. All bar differentials multiply adjacent factors and have internal degree zero. Its degree-five cokernel inherits a grading. So do its four successive cosyzygies taken using the injections N→Hom_K(E^e,N), n↦(a↦an), where Hom is graded by the degree of maps. This gives the specified Y. See bimodule.tex, lines 37–124, or Section 3 of the fourth-root construction.
+
+Write YX for Y⊗_E X. The cited sources supply g_i with nonzero images in the same one-dimensional stable Hom space from X to YX (bimodule.tex, lines 682–695 and triangular.tex, lines 5–26, or Sections 4 and 6 of the fourth-root construction). Stable Hom inherits the grading by map degree. Indeed, a map through a projective factors through a finite free module, and each homogeneous part of the composite is a sum of factorizations through shifted graded free modules. The one-dimensional stable Hom space is therefore supported in one internal degree d. Projection of each g_i to its degree-d homogeneous component preserves its evaluated stable class, since evaluation on the degree-zero X preserves internal degree. Normalize the two nonzero classes to agree.
+
+Shift both U_i equally so the selected maps have degree zero. Use the graded free surjection E^e⊗Y→Y in the construction
+
+    F = ker(U₁ ⊕ U₂ ⊕ (E^e⊗Y) → Y).
+
+Then F is graded. The stable Hom from X to FX is a line, and its marked generator has nonzero opposite coordinates in the two copies of X (equal coordinates in characteristic two). This follows from triangular.tex, lines 30–45, or Section 7 of the fourth-root construction. Both projections have the same internal shift, and the generator has a homogeneous representative v:X→FX by the homogeneous decomposition of stable Hom. The socle embedding j:X→E(f⊗f) is homogeneous, being given by the homogeneous dual socle vector.
+
+Shift all of F uniformly so that its minimum degree is at least one. The triangular algebra Λ with diagonal blocks E,E and off-diagonal bimodule F is graded since the product of two off-diagonal entries is zero. Its degree-zero algebra is K⁸. Shift E(f⊗f) to match the degree of v in FX. With the sign convention of the corresponding source, the lower component of Z is the quotient of FX⊕E(f⊗f) by the image of (v,±j). This quotient and its structure map from FX are graded. With upper component X they give a graded Z.
+
+The all-degree theorem for the triangular pair applies to these choices. Its hypotheses on g₁,g₂ and v consist of the normalized evaluated stable classes and the fixed twist actions above. In particular the calculation of the connecting maps is unchanged: it uses the two projections of F and their naturality, as in triangular.tex, lines 30–102, or Sections 7–8 of the fourth-root construction. Z is nonprojective, has a totally acyclic projective resolution, and has zero positive self-Ext (triangular.tex, lines 167–203 and 275–311 in characteristic two). Total acyclicity gives the vanishing against Λ as well. These are left modules in the triangular presentation, so take the opposite algebra for right modules.
+
+The [finite-interval argument](2026-12-02-212456-finite-interval-counterexample.md) now applies to the graded regular module together with Z. There are eight graded projective types and at least one further graded summand with nonprojective underlying module. Their support widths are finite. Choosing an interval longer than nine times their maximum normalized width gives an oversized self-orthogonal module over a finite-dimensional algebra of finite global dimension over K.
+
+## Passage to a finite residue field
+
+Let D and V be the resulting algebra and basic module over K. Write V=⊕ V_i, with r=|V|>n=n(D). We describe finite data ensuring that this single strict inequality, the Ext vanishings, and finite global dimension survive specialization.
+
+* Choose a basis for D consisting of primitive idempotents and a radical basis. Keep the structure constants, the identities giving the split semisimple quotient K^n and the vanishing of a power of the radical. Keep the matrices of the V_i and the n simple modules.
+* Keep finite resolutions of the V_i and of the simples by sums of the indicated indecomposable projectives, including differential and augmentation matrices. Keep the finite cochain complexes computing Ext(V,V) from those resolutions. In a basis of each projective and module all the conditions of exactness, including in positive Hom degrees, are equations between composites and ranks of consecutive matrices.
+* Take the block projections onto the V_i and a basis of the radical of End_D(V). They form a basis of this entire algebra, because K is algebraically closed and V basic. Record the endomorphism equations inside End_K(V), a minor witnessing independence of the chosen basis, and the products showing that the radical basis spans a nilpotent ideal with quotient K^r identified by the projections.
+
+All entries and required structure constants lie in a finitely generated subalgebra of K over F_p. Localize at finitely many nonzero minors to keep the generic ranks of all the matrices above, including the linear system defining End_D(V). Larger minors already vanish in that domain. Thus after any field specialization of the localization, all the resolutions and the positive part of the cochain complex remain exact. The primitive coordinate idempotents modulo the respective nilpotent ideals still give the split quotients of the algebra and of End(V), hence the simple count n and the distinct indecomposable count r. The displayed resolutions of all n simples give finite global dimension. Each of these conclusions persists after arbitrary scalar extension from the residue field.
+
+A maximal ideal of the nonzero localized algebra has a finite residue field k₀ by Zariski's lemma. This gives a witness over k₀. For an arbitrary field k of characteristic p, embed k₀ in an algebraic closure of k, extend the witness to the finite compositum L=k k₀, and regard the resulting L-algebra as a k-algebra. Its underlying ring and module category are the same, and it is still finite-dimensional over k. This proves the assertion, including over F₂ and F₂₅(t). Specialization was applied only after passage to the finite-global-dimension interval, so the argument uses finitely many matrix conditions in each characteristic.
+
+## Canonical implications
+
+The field-existence result extends the strict finite-pd excess to every field. The positive-characteristic argument is a symbolic existence proof. The explicit degree lists, module matrices and numerical bounds for the rational example have their characteristic-zero scope.

@@ -1,0 +1,41 @@
+# Exact functors out of algebras of derived Euclidean type
+
+Date: 2026-11-27T13:35:12+09:00
+Agent: OpenAI Codex, with the linear multiplicity observation also obtained by the boundary and tubular discovery agents
+Status: proved/agent, pending independent audit and owner check.
+
+Let k be algebraically closed, and H a fixed basic algebra derived equivalent over k to the path algebra of a connected extended Dynkin quiver. Fix an integer d. Among all exact k-linear functors F:mod H→mod A to E-finite basic algebras with dim F(Sᵢ)≤d on the simples of H, the dimensions of the brick images of indecomposables are bounded by a constant depending only on H and d. The functor and target may vary with the brick. In particular Démonet holds for any algebra whose sufficiently large bricks are covered by such images from a fixed finite list of derived Euclidean sources with bounded simple images.
+
+More precisely there are constants c>0 and b depending only on H,d with the following dichotomy for every individual F. Either all indecomposable images have dimension at most b, or a fixed A-brick Z of dimension at most b satisfies
+```
+FU ↠ Zᵐ ↪ FU,      m ≥ c dim U
+```
+for every indecomposable U of dimension greater than b. If H has only bounded-size indecomposables the first alternative is immediate.
+
+## Linear multiplicity in the tame concealed case
+
+Use the [common brick theorem for tame concealed sources](2026-11-27-130708-a-common-brick-in-images-of-large-tame-concealed-modules.md). In the notation there, the fixed sum P of preinjectives and fixed sum J of preprojectives have FP↠Z↪FJ. For long indecomposables U and every proper T⊂P the estimate in its proof gives
+```
+dim Hom(U,P) − dim Hom(U,T) ≥ length(U)/length(h) − C ,
+```
+where C is independent of T,U. A map U→Pᵐ fails to be epic if and only if some nonzero simple quotient π:Pᵐ→Sᵢ kills it. For such a π one component πⱼ:P→Sᵢ is nonzero. The corresponding linear condition on Hom(U,Pᵐ) has codimension at least the right side above, by varying just the j-th map and using T=ker πⱼ. The projective parameter space for π has dimension m dim Hom(P,Sᵢ)−1; there are only finitely many simple labels. Taking m a sufficiently small fixed linear fraction of length(U), the incidence of those conditions cannot fill Hom(U,Pᵐ). Dually Jᵐ embeds in U. The theorem cited above bounds the finite list of P,J uniformly in the source and simple-image bound, independently of the target. Thus a fixed brick occurs with positive linear multiplicity simultaneously as submodule and quotient. In particular all ordered pairs of sufficiently large indecomposables U,V have dim Hom_A(FU,FV)≥c² dim U dim V for a possibly smaller c.
+
+## A corner from the transjective summands
+
+Let D=Dᵇ(mod kQ) for Q Euclidean and write T for the tilting complex corresponding to the regular H-module. Thus H=End_D(T)ᵒᵖ. Each indecomposable H-module X corresponds to a shift Y[t] of an indecomposable kQ-module. Vertex dimensions are dim Hom_D(Tᵢ,Y[t]), and all these Hom groups with a nonzero additional shift vanish. Bounded length of Y bounds dim X, since the Tᵢ are fixed and kQ hereditary. The possible shifts are finite. We assume X has unbounded possible dimensions.
+
+At least one Tᵢ is transjective, since shifted regular modules have zero defect and the classes of the Tᵢ span the whole lattice. For any fixed preprojective P, and any indecomposable Y of sufficiently large length, Hom(P,Y) is nonzero and Ext¹(P,Y)=0. Indeed τP has only finitely many predecessors, and the Euler value against dim Y grows linearly by the strictly positive pairing of P with the null root. Dually for fixed preinjective I only Ext¹(I,Y) is nonzero for large Y, using the finitely many successors of I and its opposite Euler sign. These assertions also cover all large regular modules because their vectors differ from multiples of the null root by bounded errors. For these Euclidean facts see [the null-root and Hom calculations](2026-11-27-055657-hom-dimensions-at-the-euclidean-null-root-and-full-tensor-embeddings.md) and [Bongartz, Degenerations for representations of tame quivers, §2.1](https://www.numdam.org/item/10.24033/asens.1728.pdf).
+
+It follows that the shift t is uniquely determined for all large X. Each preprojective summand of T has shift t and each preinjective summand shift t−1. After applying a common shift and a sufficiently large fixed inverse power of the derived translation τ, all the transjective summands of T are preprojectives in degree zero, with sum P. Here τ sends a projective to its corresponding injective shifted by −1. The same translation sends all sufficiently large Y in degree zero to modules in degree zero, as only finitely many preinjectives cross the projective boundary in a fixed number of steps. Use Y for the new module.
+
+Let e denote the idempotents of H for P. Any composite in D from P through a shifted regular summand of T and back to P vanishes. Both constituent Hom groups could be nonzero only at shift zero by heredity and vanishing of negative Ext; then there is no map from a regular to a preprojective. Hence C=eHe=End(P)ᵒᵖ is also H/H(1−e)H under the natural identification. Every large X has eX=Hom(P,Y). The remaining coordinate total dim (1−e)X is bounded by a constant depending only on H and the fixed equivalence. Indeed Hom and Ext¹ between a fixed regular and an arbitrary Euclidean indecomposable are bounded. For a regular on the other side this follows from tube orthogonality and the quasi-length bound in each tube; for a transjective it follows from separation and the Euler estimate, since the fixed regular has defect zero. The finitely many choices of shifted regular summands give the asserted uniform bound.
+
+Complete P to a basic postprojective tilting kQ-module T′ by the Bongartz completion; its universal extension of kQ by sums of P stays postprojective. This is the hereditary completion argument used in [Børve, Grevstad and Rundsveen, appendix, proof via the universal extension](https://arxiv.org/abs/2407.17965v3) (versioned source Sections/3.1bis-reduction.tex, lines 54–60). The same proof applies in Euclidean type. By definition H′=End(T′)ᵒᵖ is tame concealed. For every sufficiently large Y, Ext¹(T′,Y)=0 by the preceding preprojective estimate; thus the tilting equivalence gives an indecomposable H′-module V=Hom(T′,Y). For the idempotent e′ at P one has e′H′e′=C and e′V=eX. In particular dim V≥dim X−O_H(1).
+
+## Restoring the other coordinates
+
+Consider the exact functor F′ from H′ to A obtained by restriction to e′, inflation from C to H, and F. It takes simples to zero or to simple images for F, so the same d works. If F′=0, F kills every H-simple on e, and the bound on the other coordinates bounds dim FX. Otherwise apply the tame concealed theorem with linear multiplicity to V. In F(infl(eX)) one obtains a quotient and submodule Zᵐ with m bounded below by a positive linear fraction of dim X for all sufficiently large X. The dimension of Z and the multiplicity constant are uniform for fixed H,d.
+
+Let S⊂X and X↠W be respectively the largest submodule and largest quotient supported on e. Viewed as C-modules these are a submodule and quotient of eX differing from it by O_H(1) dimensions. Indeed H(1−e)X has dimension at most dim H times dim (1−e)X, and the dual estimate applies to X/S. After applying F to the inflated C-modules the differences increase by a factor at most d.
+
+If Bᵐ embeds into a module and a submodule has codimension u, some B^{m−u dim B} remains in the submodule whenever the exponent is positive. Intersect the kernels of the linear conditions on the multiplicity vector imposed by the composite Bᵐ→kᵘ at a basis of B. The dual argument preserves the same number of quotient copies on passing to a quotient of kernel dimension u. Apply these observations to FS⊂F(infl(eX)) and F(infl(eX))↠FW, then use FS⊂FX and FX↠FW. Only a bounded number of copies is lost, proving the dichotomy. The resulting bound on brick images uses that any brick with a common submodule and quotient Z must be isomorphic to Z. The argument concerns exact functors going out of mod H; the [fully faithful embedding into mod H](2026-11-27-055657-hom-dimensions-at-the-euclidean-null-root-and-full-tensor-embeddings.md) gives a different criterion.

@@ -1,0 +1,10 @@
+# Multiplication through the point and graded Cartan comparisons for its first fibre
+
+On December 2, 2026, finite_gluing computed the derived Hom spaces of the point k, the universal second-extension fibre K, and the first relative kernel X of K[2] over ℚ. In this order for both source and target, the dimensions of Hom(M,N[2]) are the rows (3,9,27), (8,27,81) and (24,80,243). Compositions through k attain all nine dimensions. In particular, the rank-80 calculation shows that k⁹→K[2] remains a right approximation after X is marked. The rank 243 is used in the next right resolution.
+
+For the four ruling bundles on a split quadric, k,K and X, the checker computes both graded comparisons. It also tests all shifts of X by ±1,±2,±3 in place of X and every addition N[s] to X with N=k,K,X and s in that same range. Each configuration is tested with the point as the only orbit incidence, and with the point and its predecessor as the only incidences, giving 50 cases. In the first stratum none passes both full comparisons. In the second, X alone and X with any one of k[2], K[1] or k[−3] pass. For X alone on the first stratum there are 16 non-Laurent entries in the column comparison and 112 in the row comparison. Five determinant identities and the passing matrix identities are checked exactly.
+
+The [standalone program](../../experiments/gorenstein-symmetry-counterexample/verify_first_quadric_fibre.py) uses the exterior differential on the three point models, rational sparse linear algebra, and python-flint 0.9.0 for the Cartan calculations. The certificate was regenerated and replayed with Python 3.12.11 on Linux x86_64.
+
+    uv run --with python-flint==0.9.0 python experiments/gorenstein-symmetry-counterexample/verify_first_quadric_fibre.py --output data/gorenstein-symmetry-counterexample/first-quadric-fibre.json
+    uv run --with python-flint==0.9.0 python experiments/gorenstein-symmetry-counterexample/verify_first_quadric_fibre.py --verify data/gorenstein-symmetry-counterexample/first-quadric-fibre.json

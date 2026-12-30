@@ -1,0 +1,1580 @@
+% !TeX program = pdflatex
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,mathpazo}
+\usepackage[scale=0.91]{tgheros}
+\usepackage{microtype}
+\usepackage[margin=25mm,top=24mm,bottom=24mm,headheight=22pt,headsep=9mm]{geometry}
+\usepackage{fancyhdr,tikz,booktabs}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\usepackage{enumitem}
+\definecolor{ink}{HTML}{142F3B}
+\definecolor{teal}{HTML}{00685F}
+\definecolor{rust}{HTML}{A34220}
+\definecolor{pale}{HTML}{EDF6F3}
+\definecolor{muted}{HTML}{455F69}
+\definecolor{rulegrey}{HTML}{B7CBCB}
+\usepackage[colorlinks=true,linkcolor=teal,urlcolor=teal,filecolor=teal,
+  pdftitle={Why equidistribution works},
+  pdfsubject={Auslander--Reiten translation, defects and reflection functors},
+  pdfauthor={Codex}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\bfseries\color{teal}EQUIDISTRIBUTION\enspace\textbar\enspace RESEARCH GUIDE}
+\fancyhead[R]{\sffamily\footnotesize\color{muted}\see{sources}{Reading routes}\enspace\textbar\enspace\see{proofs}{Proof index}\enspace\textbar\enspace 16 December 2026}
+\fancyfoot[L]{\sffamily\footnotesize\color{muted}Auslander--Reiten translation, defects and reflection functors}
+\fancyfoot[R]{\sffamily\bfseries\color{teal}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{rulegrey}\leaders\hrule height .45pt\hfill}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.3pt plus .3pt minus .4pt}
+\setlist{nosep,leftmargin=1.55em,itemsep=4pt,topsep=3pt}
+\setlength{\abovedisplayskip}{6pt plus 1pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 1pt minus 2pt}
+\setlength{\abovedisplayshortskip}{4pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\renewcommand{\arraystretch}{1.16}
+\setlength{\emergencystretch}{1em}
+\raggedbottom
+\newcommand{\head}[3]{\clearpage\pdfbookmark[1]{#3}{#1}\label{#1}%
+  {\sffamily\bfseries\small\color{rust}#2\par}\vspace{1mm}%
+  {\sffamily\bfseries\color{ink}\fontsize{22}{25}\selectfont #3\par}\vspace{1.4mm}}
+\newcommand{\sub}[1]{\par\vspace{2.2mm}{\sffamily\bfseries\color{teal}\large #1\par}\nobreak}
+\newcommand{\key}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{10pt}%
+ \colorbox{pale}{\begin{minipage}{\dimexpr\linewidth-2\fboxsep\relax}\color{ink}#1\end{minipage}}\par\endgroup\smallskip}
+\newcommand{\see}[2]{\hyperref[#1]{#2}}
+\newcommand{\proofrec}[2]{\href{run:notes/#1}{#2}}
+\newcommand{\cat}[1]{\mathcal{#1}}
+\newcommand{\C}{\cat C}
+\newcommand{\B}{\cat B}
+\newcommand{\T}{\cat T}
+\newcommand{\U}{\cat U}
+\newcommand{\A}{\cat A}
+\newcommand{\W}{\cat W}
+\newcommand{\PP}{\cat P}
+\newcommand{\II}{\cat I}
+\newcommand{\HH}{\mathsf H}
+\newcommand{\QQ}{\mathsf Q}
+\newcommand{\SSS}{\mathsf S}
+\newcommand{\LL}{\mathsf L}
+\newcommand{\RR}{\mathsf R}
+\newcommand{\LLen}{\operatorname{LL}}
+\newcommand{\Def}{\operatorname{Def}}
+\newcommand{\Irr}{\operatorname{Irr}}
+\newcommand{\soc}{\operatorname{soc}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\gr}{\operatorname{gr}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\add}{\operatorname{add}}
+\newcommand{\Mod}{\operatorname{mod}}
+\newcommand{\kk}{k}
+\newcommand{\db}{\mathrm D^{\mathrm b}}
+\newcommand{\arr}{\longrightarrow}
+\newcommand{\into}{\hookrightarrow}
+\newcommand{\degr}{\mathrm{deg}}
+\begin{document}\color{ink}
+\head{idea}{THE QUESTION}{Why equidistribution works}
+{\large\itshape There are two symmetries here. One interchanges the two boundaries of a category. The other follows one Auslander--Reiten relation through a change of category. The first proves the counting theorem. The second explains the reflections.\par}
+\sub{What is counted}
+Let $\C$ be an idempotent-complete extriangulated category of finite type, linear and Hom-finite as an additive category over a commutative Artinian ring. Write $\PP,\II$ for its projectives and injectives. All subcategories are full, additive, replete and closed under summands. The size $|\T|$ counts indecomposable isoclasses.
+
+Write $\QQ(\T)$ for closure under targets of deflations from objects in $\T$, and $\SSS(\T)$ for closure under sources of inflations into $\T$. Include maps from and into zero. For modules with the usual exact structure these operations take quotients and submodules. Write $\HH(\T)$ for the smallest subcategory containing $\T$ and closed both ways, called its hull.
+\key{\textbf{Equidistribution.} There is a bijection $\Phi_\C$ from $\QQ$-closed to $\SSS$-closed subcategories. It preserves the hull, the size and the multiset of residue division rings $\End(x)/\rad\End(x)$ of their indecomposables. It fixes every subcategory closed both ways.}
+\sub{Maps between the boundaries}
+Write $[\T]$ for the ideal of maps factoring through $\T$. There are enough projectives and injectives here. For instance, repeatedly replace each nonprojective summand by the middle of the Auslander--Reiten (AR) extriangle ending there. The composite is a deflation. The remaining nonprojective components eventually vanish by radical nilpotence and can be cancelled. Dually one obtains inflations. Consequently
+\[
+  Y\in\QQ(\T)\ \Longleftrightarrow\ \C(\PP,Y)=[\T](\PP,Y),
+ \qquad
+  X\in\SSS(\T)\ \Longleftrightarrow\ \C(X,\II)=[\T](X,\II).
+\]
+Test the first equality at every projective. Lift in one direction. In the other, factor a projective deflation through $\T$ and cancel the first factor. Deflations compose. The octahedral axiom gives $\HH=\QQ\SSS=\SSS\QQ$. The second assertion is dual.
+
+It follows that $[\T](\PP,\II)$ is unchanged by either operation. If $\T$ is $\QQ$-closed, then $\HH(\T)=\C$ precisely when $\II\subseteq\T$. Indeed, full hull forces all maps from projectives to injectives to factor through $\T$. Conversely $\SSS(\II)=\C$. Dually an $\SSS$-closed subcategory has full hull precisely when it contains $\PP$.
+
+\sub{What the Coxeter group remembers}
+The defects measure which maps fail to lift through deflations. One noncrossing partition encodes an entire category of defects. In a module category it even recovers the intersection of the annihilator with the radical of the algebra. The \see{fork}{fork on page \pageref*{fork}} follows one AR pair through the construction. The \see{recovery}{inverse on page \pageref*{recovery}} leads to the \see{forkagain}{complete list of four partitions on page \pageref*{forkagain}} for the same fork.
+\vfill
+{\small\color{muted}\textbf{Scope and status.} The starting point is basic AR and extriangulated theory. Later routes use derived adjunctions, line bundles and dg modules. The research results have status \texttt{proved/agent}. They await independent review and owner checking. No priority claim is intended. See the \see{sources}{reading routes} and \see{proofs}{proof index}.\par}
+
+\head{recursion}{THE PROOF}{Remove the compulsory objects}
+\sub{Work in the hull}
+If $\B$ is closed both ways, take exactly the ambient extriangles with middle term in $\B$. Their endpoints are automatically in $\B$. For endpoints in $\B$ these extensions form a biadditive subfunctor. A pushforward middle is a deflation target of the old middle plus the new first object, and the pullback assertion is dual. Direct sums and the diagonal and codiagonal maps give addition. The square axioms restrict by fullness. In the octahedral axiom the new object is a deflation target of a given object, and dually an inflation source. This proves the extriangulated axioms in $\B$.
+
+Both closures inside $\B$ are the original ones on its subcategories. Projectives and injectives can change. For the next step write $\PP,\II$ for the boundaries of $\B$.
+\sub{The choice of structure on the quotient}
+Retain those extriangles in $\B$ whose deflations lift every map from $\II$. This makes $\II$ projective as well as injective. Take their images in the ideal quotient
+\[
+          \B^+=\B/[\II].
+\]
+The \href{https://arxiv.org/abs/1805.03776v3}{Iyama--Nakaoka--Palu construction} makes this extriangulated. Surviving indecomposables retain their local endomorphism rings modulo a radical ideal. The quotient again satisfies our finiteness and splitting hypotheses.
+
+AR translation gives an additive equivalence $\tau\colon\B/[\PP]\simeq\B/[\II]$. For this generality compose \href{https://arxiv.org/abs/2007.15806v1}{Lin's defect duality} with Artin duality, then take projective objects. Simple defects identify the labels. In particular $|\PP|=|\II|$. The AR extriangles ending outside $\PP\cup\II$ survive by right almost splitness. The others disappear. Thus
+\[
+    \PP^+=\text{image of }\PP,\qquad
+    \II^+=\tau(\text{image of }\II\text{ in }\B/[\PP]).
+\]
+\key{For $\,\HH(\T)=\B=\HH(\U)$ the two unrestricted problems in $\B^+$ are obtained by
+\[
+  \QQ\text{-closed }\T\ \longmapsto\ \T\setminus\II,\qquad
+  \SSS\text{-closed }\U\ \longmapsto\ \tau(\U\setminus\PP).
+\]
+Differences use indecomposable labels. Each map is a bijection onto the corresponding family in $\B^+$.}
+Indeed the first factorization test takes place in $\B/[\T]$, which already kills $\II$. The second takes place in $\B/[\U]$, which already kills $\PP$. Transport the latter by $\tau$ and use the displayed formula for $\II^+$. Reinstating the boundary inverts each map.
+
+Choose the hull, then repeat. If the boundary is empty the factorization tests force the whole hull on both sides. Otherwise the size drops. Translation identifies the complements of the two boundaries with their residue division rings. Cancelling these from the multiset for $\B$ proves equality of the two boundary multisets at \emph{each} step. This proves the theorem.
+
+\head{fork}{A WORKED EXAMPLE}{One short exact sequence, one braid}
+Take finite-dimensional representations of $1\to2\leftarrow3$ over a field $k$. Write $S_i$ for the simples, $V_j=[1,j]$ for the interval on the first $j$ vertices, and $W=[2,3]$. The hull $\B$ supported on $1,2$ has one AR sequence
+\[
+             0\arr S_2\arr V_2\arr S_1\arr0.
+\]
+Take its two injectives $\{V_2,S_1\}$. These match its projectives $\{S_2,V_2\}$. The only omission that changes is $S_2$, which moves to $S_1$. The three omissions outside $\B$ stay fixed.
+
+\begin{center}
+\begin{tikzpicture}[x=3.65cm,y=1cm,>=Stealth,ar/.style={->,thick,ink,shorten >=2pt,shorten <=2pt},
+    obj/.style={draw,rounded corners=3pt,minimum width=16mm,minimum height=8mm,fill=white,thick,inner sep=3pt},
+    inb/.style={obj,draw=teal,fill=pale},outsideobj/.style={obj,draw=muted},pt/.style={font=\scriptsize\sffamily\bfseries,text=muted}]
+\foreach \xx in {0,1,2,3} {
+ \draw[rulegrey] (\xx,-1.72)--(\xx,1.48);
+ \node[pt] at (\xx,1.79) {HEIGHT \xx};
+}
+\node[inb] (a) at (0,0) {$S_2$};
+\node[inb] (b) at (1,0.88) {$V_2$};
+\node[outsideobj] (w) at (1,-0.88) {$W$};
+\node[outsideobj] (c) at (2,0) {$V_3$};
+\node[inb] (y) at (3,0.88) {$S_1$};
+\node[outsideobj] (p) at (3,-0.88) {$S_3$};
+\foreach \u/\v in {a/b,a/w,b/c,w/c,c/y,c/p}{\draw[ar] (\u)--(\v);}
+\foreach \u/\v in {a/C,b/R,w/L,c/C,y/L,p/R}{\node[font=\sffamily\small\bfseries,text=rust,below=2pt of \u] {\v};}
+\end{tikzpicture}
+
+{\small One connected component of the height lift. Arrows are ambient irreducibles.\\
+\textcolor{teal}{Tinted vertices} belong to $\B$. Letters identify ends of ambient AR meshes.}
+\end{center}
+The ambient meshes have endpoint pairs $(S_2,V_3)$, $(W,S_1)$ and $(V_2,S_3)$. Give each such pair one letter, respectively $C,L,R$. The simple reflections $r_C,r_L$ attached to $C,L$ satisfy a braid of length three. Read this component up to $S_1$, placing $S_3$ last. The two words on the omissions are
+\[
+  \underbrace{C\,L\,C}_{S_2,\ W,\ V_3}
+       \;=\;\underbrace{L\,C\,L}_{W,\ V_3,\ S_1}.
+\]
+\sub{Where the extra unit of height comes from}
+The contravariant defect $F$ of the sequence in the ambient category is the cokernel of $\C(-,V_2)\to\C(-,S_1)$. It is $k$ at $S_1$ and $V_3$, with the map $F(S_1)\to F(V_3)$ an isomorphism, and zero elsewhere. Its top is at $S_1$ and its radical at $V_3$. The map $V_2\to S_1$ factors through $V_3$ in the ambient category. Inside $\B$ it is irreducible.
+
+\key{Read two consecutive heights of the defect, from left to right. The dimension vectors are
+\[
+  \alpha_C \ \xrightarrow{\ r_L\ }\ \alpha_C+\alpha_L
+     \ \xrightarrow{\ r_C\ }\ \alpha_L .
+\]
+The middle representation is the interval on $L,C$. The reflections carry the colour of the first omitted endpoint to that of the last one. See the \href{run:equidistribution-a3.html}{interactive diagram} for the three cuts.}
+
+\head{degrees}{THE INTEGER COVER}{A mesh has a length in its ambient category}
+For an AR extriangle $a\to M\to y$ in a hull $\B$, form its defect in $\C$
+\[
+ F_y=\operatorname{coker}\big(\C(-,M)\to\C(-,y)\big).
+\]
+In $\B$ this presentation gives the simple at $y$. In $\C$ it gives a functor with extra composition factors. Write $s_z$ for the simple functor at $z$ and $\sigma_\C=\tau_\C^{-1}$ on noninjective labels.
+\sub{What happens to a simple}
+Taking the same presentations embeds the contravariant defects of $\B$ exactly and fully faithfully into the defects of $\C$. Its image is wide, meaning closed under kernels and cokernels of its maps and under extensions. Thus the $F_y$ are bricks, and distinct ones have no maps between them. Much more is true. Put $\ell=\LLen(F_y)$, the Loewy length.
+\[
+  \operatorname{top} F_y=s_y,\qquad
+  \soc F_y=s_{\sigma_\C a},\qquad
+  \rad^j F_y=\soc^{\ell-j} F_y\quad(0\le j\le\ell).
+\]
+Place $a$ at height zero, $y$ at height $n_y=1+\ell$, and the $j$-th radical layer at height $n_y-j$, counting the top as layer zero. The socle lies at height two, exactly where the ambient mesh starting at $a$ ends.
+
+\key{On $\Irr_\B(x,y)$ take the image filtration of the powers of the ambient radical $J=\rad\C$. The actual AR pairing between $\Irr_\B(a,x)$ and $\Irr_\B(x,y)$ induces perfect pairings in degrees $e,d$ with $e+d=n_y$. Terms with $e+d>n_y$ pair to zero.}
+For a glimpse of the proof, let $\delta$ be the extension class. Pulling back by a map in $J^i$ gives a subdefect of $\rad^i F_y$. Duality exchanges radical and socle. Hence pushing that pullback forward by a map in $J^j$ gives zero when $i+j\ge n_y-1$. Removing one radical factor from each of the two irreducibles turns this vanishing into the asserted orthogonality. The layer calculation gives equality of the complementary dimensions.
+\sub{The length is genuinely relative}
+Lengthen the fork to $1\to2\leftarrow3\leftarrow\cdots\leftarrow m$ with $m\ge3$, keeping the same hull. The same sequence now has a uniserial defect supported on
+\[
+              V_3\to V_4\to\cdots\to V_m\to S_1.
+\]
+Only intervals starting at $1$ map to $S_1$. Among these, the maps from $V_j$ for $j\ge3$ cannot lift through $V_2$, and the successive inclusions act nontrivially on the defect. Thus $n_{S_1}=m$. A fixed AR sequence can have arbitrarily large degree.
+
+At every later stage one still uses the Loewy length in $\C$. Induce back through hulls and inflate by zero through boundary quotients. For the resulting degrees $n_y$, translation takes the image of $J^d$ on stable maps $y\to z$ onto the image of $J^{d+n_y-n_z}$ on costable maps $\tau y\to\tau z$. Nonpositive powers mean all maps.
+
+\head{matrix}{THE CALCULATION}{Restriction and deletion do different things}
+First suppose that the category is split over a field, so each residue division algebra is the field. Write $A_{xy}=\dim\Irr_\C(x,y)$, let $U_{ay}=1$ for $a=\tau_\C y$ and zero otherwise, and set
+\[
+                         K(t)=1-tA+t^2 U .
+\]
+An entry in degree $d>0$ at $(x,y)$ joins $(x,h)$ to $(y,h+d)$ at every integral height $h$. This is the $\mathbb Z$-cover. A negative coefficient gives arrows and a positive coefficient in positive degree gives a pair. A pair $a\to y$ of degree $n$ records all its middle terms by
+\[
+                         K_{xy}(t)=t^n K_{ax}(t^{-1}).
+\]
+Thus reversing a paired row gives the entire paired column.
+\sub{Two operations}
+For retained labels $B$ and omitted labels $D$, define formal series
+\[
+ G=K_{DD}^{-1},\qquad L=-K_{BD}G,\qquad R=-G K_{DB}.
+\]
+The left closure test is $G,L\ge0$ coefficientwise. The right test is $G,R\ge0$. These are exactly deflation and inflation closure respectively. For example, the left test expresses that every omitted label is reached from a projective in the quotient by $[B]$.
+\key{\textbf{Restricting to a hull} retains all composites through other labels. Its matrix is the Schur complement
+\[
+                 S=K_{BB}-K_{BD}G K_{DB}.
+\]
+\textbf{Deleting a boundary} kills maps factoring through its labels. Take the principal submatrix on the survivors. Translation identifies the two resulting matrices after the degree shifts on page \pageref{degrees}.}
+The force of the first operation is a rigidity theorem. Every positive coefficient of $S$ in positive degree is $1$ and again forces the \emph{whole} reversed row-column equality. It identifies a genuine pair $a=\tau_\B y$ of degree $1+\LLen(F_y)$. The column $(e_y,R_{\bullet y})$ in $B,D$ order lists the dimensions of the layers of $F_y$ by radical degree. In the fork the new column is
+\[
+                      e_{S_1}-t^{m-1}e_{V_2}+t^m e_{S_2}.
+\]
+Here $e_x$ denotes the unit column at $x$.
+\sub{How much input does the matrix proof use?}
+One can start with formal matrices obeying the pairing rule, with finitely many labels, constant term $1$ and at most one pair per row or column. In the integral case take nonnegative integral arrow multiplicities. For $0<r\le1$ require positive vectors $f,g$ with $f^\top K(r)>0$ on paired columns and $K(r)g>0$ on paired rows. Only those rows and columns need be polynomial. The two operations preserve these hypotheses. There is also a valued version, using the lengths of the residue division rings to normalize arrows and layers.
+
+\head{gluing}{THE DERIVED EXPLANATION}{One category for both closure tests}
+Use integral arrow multiplicities over a field $k$. On a finite interval of the lift, ordered by height with fixed ties, take the free path category on the ordinary arrows. Add a dashed arrow $\rho_a$ for each pair $a\to y$ in the interval. It has cohomological degree $-1$. Its differential is the sum of the length-two paths in the mesh relation, using dual bases across each middle vertex. An empty relation gives zero. Ordinary arrows have cohomological degree zero and differential zero. The differential preserves the height difference.
+
+Call this differential graded (dg) category $\Gamma$. Work with contravariant dg modules of finite-dimensional total cohomology in its derived category. Its heart is $\Mod H^0\Gamma$. For the simple $s_y$ and a heart object $H$, derived Hom from $s_y$ is computed in degrees $0,1,2$ by
+\[
+                       H(y)\longrightarrow\bigoplus_{x\to y} H(x)
+                                \longrightarrow H(a).
+\]
+Use one term per ordinary arrow. Omit the last term for an unpaired column. This follows by resolving the simple using the last generator of each path, including the dashed generator.
+
+\sub{Pairs are a Serre duality statement}
+The Euler form satisfies $\chi(s_y,s_x)=K_{xy}$ on occurrences, where $K_{xy}$ now denotes the coefficient at the height difference. The product of two degree-one classes contracts against the mesh tensor. Perfection on shifted simples and generation give, for a pair $a\to y$,
+\[
+           D_k\Hom(s_y,H)\ \simeq\ \Hom(H,s_a[2])
+\]
+naturally for all derived objects $H$, with $D_k$ vector-space duality. This formula also detects the pair. It specifies the Serre dual of an individual simple.
+\sub{The two adjoints}
+Retain the occurrences of $B$. Let $r$ denote restriction to the full dg subcategory there and $j_!\dashv r\dashv j_*$ its derived adjoints. Separately, let $\Gamma_D$ be the quotient killing the retained identities. The following conditions are tested in every finite interval.
+\key{\begin{tabular}{@{}ll}
+Deflation closure & $H^{<0}\Gamma_D=0$ and coinduction $j_*$ is $t$-exact.\\
+Inflation closure & $H^{<0}\Gamma_D=0$ and induction $j_!$ is $t$-exact.
+\end{tabular}}
+The three matrices $G,L,R$ count signed paths in the quotient, coinduction and induction complexes, respectively. A nonnegative inverse forces the corresponding path complexes to have no negative cohomology. This is the substantive direction of the criterion.
+
+For a hull, the full dg subcategory is quasi-isomorphic to the dg mesh of $S$. Denote its simples by $s_y^B$. Adjunction gives the new pair precisely when
+\[
+                D_k\Hom(j_!s_y^B,H)\simeq\Hom(H,j_*s_a^B[2]).
+\]
+For split categorical input, $j_!s_y^B$ is $\gr F_y$ with the heights of page \pageref{degrees}, on an interval containing the pair. The two adjoints recover the two sides of the mesh.
+
+\head{slices}{THE COXETER GROUP}{The reflection is a change of slice}
+A \emph{colour} is a chain of occurrences connected by successive pairs in the lift. At a cut, keep the colours with an occurrence on each side. For each, take its next occurrence. This gives a finite set $Z$ with no pair inside it. Killing all other occurrences gives a path category. Thus the simples of $Z$ generate a hereditary derived category. For contravariant modules the arrows point from later to earlier.
+\sub{Why a simple reflection?}
+In the basis of these simples, the symmetrized Euler form has diagonal $2$ and off-diagonal entries minus the numbers of edges. This is twice the Gram form of the simple roots $\alpha_x$, normalized to have square one. Write $s_x$ for the simple module in this paragraph and $r_x$ for the reflection.
+
+Move past an occurrence $x$ with a paired predecessor and successor $y=\sigma x$. The old slice has a sink at $x$ and the new one replaces it by a source at $y$. In the principal dg category on the union of the two slices, the pair gives
+\[
+                 s_y^\perp={}^{\perp}s_x .
+\]
+These orthogonals use all shifts. Restricting this \emph{same} subcategory to either slice is an equivalence, by the two adjunctions on the previous page. The change replaces the sink space by the homotopy fibre of the sum of its incoming maps. On classes it changes only the sink coordinate
+\[
+                     d_x\ \longmapsto\ \sum_{z\sim x} b_{xz}d_z-d_x ,
+\]
+where $b_{xz}$ counts the edges. This is $r_x$. When a colour starts or ends only the support changes. No equivalence of slices of different ranks is asserted.
+\sub{Why the roots are actual representations}
+Return to the split category and one pair of the hull, of degree $n$. Write $H_i(z)=(\gr^{n-i} F_y)(z)$ in heights $2\le i\le n$, zero otherwise. Before height $i$ use the two layers $H_i,H_{i+1}$ on their respective colours, with arrows acting by precomposition. At an omitted $x$ of height $1\le i<n$ one has
+\[
+        0\longrightarrow H_{i+2}(\sigma x)
+           \longrightarrow \bigoplus_{x\to z}H_{i+1}(z)
+           \longrightarrow H_i(x)\longrightarrow0 .
+\]
+An absent successor contributes zero. Surjectivity is radical factorization. Injectivity follows from the reversed socle filtration. The mesh gives zero composite and the layer formula gives the dimensions.
+\key{The kernel is exactly the next layer, with its actual arrow maps. This is the \href{https://doi.org/10.1070/RM1973v028n02ABEH001526}{Bernstein--Gelfand--Ponomarev reflection functor}. The representations start and end simple. All are exceptional, since the kernel step preserves the endomorphism ring and the Euler quadratic form stays one.}
+Retained intermediate occurrences have zero space on both sides of their step. Their adjacent dimensions give the arrow multiplicities in the hull. The roots in the sorting proof are the dimension vectors of these representations.
+
+
+\head{simultaneous}{THE WHOLE SLICE}{A bound from simultaneous crossings}
+Fix one cut in the original lift. Each individual pair in a later stage that straddles this cut supplies a representation of the original hereditary slice. Its spaces are the two visible layers on page \pageref{slices}. What happens when we take \emph{all} these representations at once?
+
+\key{\textbf{Simultaneous crossings.} These representations are the simple objects of a wide hereditary subcategory. Their endomorphism rings are the residue division rings at their endpoints. Their valued Ext-quiver is exactly the later slice, in the contravariant orientation. Through a flag of restrictions and boundary deletions the wide subcategories are nested inside a single hereditary category.}
+\sub{Why these roots fit together}
+Compare two pairs that both cross the cut. Move back to just after the later start. Its representation is then simple at the new source, while the earlier representation is zero there. Thus there are no maps in either direction. Extensions can only run from the new simple to the earlier object, and the available off-diagonal arrow maps give exactly the arrow multiplicity in the smaller mesh. From here to the chosen cut, both representations undergo the same kernel equivalences or changes at zero spaces. These preserve Hom and first extensions.
+
+The argument works over the original Artinian base. At $x$ use a right space over the residue division ring $D_x$. Replace the sum in the reflection formula by
+\[
+                    \bigoplus_z H_{i+1}(z)\otimes_{D_z}\Irr_\C(x,z).
+\]
+The AR pairing supplies precisely the dual bimodules for the new arrows. This is sink reflection for species. In coordinates divide the base length at $x$ by $\sqrt{c_x c_w}$, where $c_z$ is the base length of $D_z$ and $w$ the endpoint of the given pair. The roots then give an embedding of the smaller active Coxeter group into the original one.
+
+For integral graded meshes one can see the whole functor. Take a representation of the smaller slice, put zero at its other occurrences, induce from the hull and read the original slice. This exact embedding is fully faithful. A map on the cut continues uniquely into the future by kernels and into the past by cokernels. The same construction continues extensions.
+\sub{A numerical consequence}
+Let $N$ be the number of nonprojective indecomposables in $\C$. At any stage, let $w$ run over the current nonprojective labels, once each. Then
+\[
+                  \sum_w n_w=\sum_w\bigl(1+\LLen(F_w)\bigr)\ \le\ 2N.
+\]
+Each pair of degree $n_w$ has $n_w$ translates crossing a cut between heights. Their classes are independent since their Euler matrix is triangular with positive diagonal. The original slice has rank $2N$. Equality forces a full exceptional sequence, hence the whole hereditary heart. Its simples are vertex simples. Thus equality holds exactly when all original pairs remain with degree two. A single longer mesh forces strict inequality.
+
+\head{count}{FROM ONE PAIR TO THE WHOLE WORD}{What the sorting proof measures}
+For each subcategory select its \emph{omissions} at every height. Each occurrence carries the simple reflection of its colour. Adjacent colours are joined when their chains have an arrow between them. Mesh rotation ensures the same multiplicity wherever the two chains meet. Use the corresponding Coxeter group.
+\sub{The same bijection}
+For a deflation-closed subcategory the selected word satisfies the following test. At any occurrence, apply the subsequent selected reflections to its simple root in chronological order, stopping anywhere in a finite interval. The root stays positive. Inflation closure gives the reversed test. Each test is also sufficient.
+
+The recursive proof matches the omissions. At each hull it fixes the outside ones, first matches the inside ones recursively, then advances the resulting endpoint $z$ to $\tau_\B^{-1}z$. In the lift this last step moves forward by the degree of that pair. The matching $\varphi$ is periodic and has bounded nonnegative displacements.
+\key{In every finite interval keep the matches wholly inside it. The ordered product of their starting reflections equals the ordered product of their ending reflections. Both expressions are reduced.}
+Indeed moving the outside factors to the right conjugates the other reflections. The calculation on two layers makes the conjugated colours at a new pair agree. Apply this at each stage. The identity together with the two sign tests identifies the categorical bijection with periodic sorting.
+\sub{A length formula at any cut}
+Let $D,E$ be the respective sets of omitted occurrences. For $H=D,E$, multiply the selected letters in a sufficiently long past, and take the right parabolic factor on colours appearing in the future. Call the stable result $x_i(H)$ at cut $i$. The right parabolic factor is the suffix remaining after the shortest coset representative. Write $\ell_W$ for Coxeter length. Then
+\[
+ \ell_W(x_i(D))-\ell_W(x_i(E))
+       =\#\{u\in D:u<i\le\varphi(u)\}.
+\]
+There is a saturated strong Bruhat chain from $x_i(E)$ to $x_i(D)$. Each cover is labelled by the reflection of the two layers at the crossing. For cuts between heights, periodicity turns the count into
+\[
+              \sum_{\text{individual advances in one period}}
+                       (1+\LLen(F)),
+\]
+where $F$ is the corresponding simple defect embedded back into the original category. A single advance in the fork contributes three, one for each translated path passing the cut.
+
+The periodic Hecke calculation also has a uniqueness theorem. Multiply at selected letters and project to the next future parabolic, requiring a right ascent even at every skip. Each legal periodic word has only the stable trajectory, even if longer periods are allowed. Thus no extra descent marks are needed to count fixed states.
+
+
+\head{recovery}{ONE FIXED COXETER GROUP}{A noncrossing partition remembers the defects}
+Fix the cut just before height zero in the original lift. The active ends are \emph{two copies of every nonprojective label}. Write $v^-$ for the copy at height zero and $v^+$ for the one at height one. The hereditary category $\cat H$ of this cut is the separated quiver of the stable category $\C/[\PP]$, with its bimodules. The arrows act from $z^+$ to $x^-$ via $\Irr_\C(x,z)$. Factoring through projectives does not change those irreducibles.
+\sub{The inverse to taking two layers}
+Write $\Def\C$ for the contravariant defects, equivalently the finitely presented functors vanishing on $\PP$. Let $\cat E\subseteq\Def\C$ be the embedded defect category at any stage of the recursion. For $F$ in $\Def\C$ put $F_j=\gr^j F$ for the radical layers, with negative layers zero. Define a representation $L_j(F)$ using the arrow actions by precomposition,
+\[
+          L_j(F)(v^+)=F_j(v),\qquad L_j(F)(v^-)=F_{j+1}(v)
+                      \quad(j\ge-1).
+\]
+Include both end terms, the pure top on the sinks and the last layer on the sources. Let $\W(\cat E)$ be the wide category on page \pageref{simultaneous}, whose simples are the nonzero $L_j$ of all the simples of $\cat E$.
+\key{\textbf{Recovery.} For any $F\in\Def\C$ one has
+\[
+             F\in\cat E \quad\Longleftrightarrow\quad
+             L_j(F)\in\W(\cat E)\quad\text{for every }j\ge-1 .
+\]
+This detects membership of an ungraded functor even when the layers alone need not determine its isomorphism class.}
+For the forward direction filter the associated graded by shifted associated gradeds of the embedded simples. For the converse, at a hull restriction induce the restriction of $F$ back up. The counit is onto since the top is supported on the hull. It is an isomorphism on the hull. If it is an isomorphism on layer $j$, its kernel on $L_j$ is supported only on sinks. In $\W(\cat E)$ all such objects live on the hull, so this kernel vanishes. Starting at $j=-1$ proves the claim. At a deletion one only tests vanishing on the deleted labels.
+\sub{Absolute order}
+Take the Coxeter group of $\cat H$ and let $c$ be the product of its simple reflections, sources first. Write $\ell_T$ for length in \emph{all} reflections. Absolute order is $u\le v$ when $\ell_T(u)+\ell_T(u^{-1}v)=\ell_T(v)$. The interval $[1,c]$ is the noncrossing partition poset.
+
+Multiply the reflections of the simple objects of $\W(\cat E)$ in decreasing order of their pair starts. By the exceptional-sequence theorem of \href{https://arxiv.org/abs/1310.1907v2}{Hubery and Krause}, this gives $u(\cat E)\in[1,c]$. Its absolute length is the sum of the inherited mesh degrees. Recovery identifies inclusion of the categories $\cat E$ with absolute order of their partitions. Even inclusion of the corresponding reflection subgroups, with the generators forgotten, gives the same order.
+
+\head{flags}{THE COMMON PARAMETERS}{A descending chain and its extra labels}
+At one step choose a hull $\B$ in the current category. Let $\B^\circ$ consist of all labels in any of its AR extriangles, including the middles. Let $Y$ be the ends and $X$ the starts of its pairs. Thus $\tau_\B$ is a bijection $Y\to X$. Let $\cat E$ be its embedded category of defects in the original $\Def\C$.
+
+\key{The partition $u(\cat E)$ determines $\B^\circ$, the least hull giving that partition in the current category. The remaining choice $J=\B\setminus\B^\circ$ can be any face of a simplicial complex. It affects the size but none of the later choices.}
+\sub{How to read the labels}
+The ambient vertex simples $v^-$ in $\W(\cat E)$ give exactly $Y$. The vertex simples $v^+$ give $X$ after applying the original $\tau_\C$ to $v$. Let $V$ be the current labels and $K$ the original matrix. On the original nonprojectives put
+\[
+       h_v=\frac{1}{\sqrt{c_v}}\sum_{L\text{ simple in }\W(\cat E)}
+                     \operatorname{length} L(v^-),
+\]
+using lengths over the base and $h_v=0$ on projectives. Then
+\[
+       \B^\circ=X\cup Y\cup\{v\in V:(K(1)h)_v<0\}.
+\]
+Each layer of each embedded simple occurs once at the sinks. Multiplication by $K(1)$ gives the sum of the corresponding mesh columns with positive weights. Away from the two endpoint sets only middle terms contribute, with negative sign.
+
+To test a proposed entry, check that this least hull is closed both ways and that the expansion of its pairs gives the proposed simple classes. A set $J\subseteq V\setminus\B^\circ$ is allowed exactly when the union is closed both ways with unchanged partition. These choices of $J$ are downward closed. The two end supports forced by the available middle terms already lie in $\B^\circ$, even if all of $J$ is available.
+\sub{The next entry}
+If $X=Y$ both sides take all of $\B$ and stop. Otherwise keep $X$ as the next labels. The next ambient defects are precisely those in $\cat E$ vanishing on $\B^\circ\setminus X$. All of $\cat E$ already vanishes on $J$. At least one simple of $\cat E$ has been lost, so the next chosen partition is strictly smaller. A nonterminal entry contributes $|\B|-|Y|$ to the size, a terminal one $|\B|$. This parametrizes both families by the same admissible chains with extra labels.
+\sub{A factorization of the sorting states}
+At entry $j$ take the Serre subcategory of $\W(\cat E_j)$ on all crossing pairs whose ends are omitted on the inflation side. Its partition $v_j$ lies below $u(\cat E_j)$. With stages $0,\ldots,d$ and the fixed-cut states from page \pageref{count},
+\[
+ x(D)^{-1}x(E)=v_d\cdots v_0,\qquad
+ \ell_W(x(D))-\ell_W(x(E))=\sum_{j=0}^d\ell_T(v_j).
+\]
+Indeed the Bruhat insertions at each stage run in reverse exceptional order.
+
+\head{ideals}{ORDINARY MODULES}{Two-sided ideals in the noncrossing interval}
+Let $\Lambda$ be a representation-finite Artin algebra with radical $J$. Work with finite right modules and the ordinary exact structure. The hulls are precisely $\B_I=\Mod(\Lambda/I)$ for two-sided ideals $I$. A faithful finite module over its annihilator factor contains the regular module of that factor in a finite power, by evaluation on generators. Taking submodules and quotients gives the whole factor category.
+
+Write $Z_\C(q)=\sum_{\T}q^{|\T|}$ for the common counting polynomial, summing over either closed family in $\C$. Let $u_I$ denote the partition of the embedded defects of $\B_I$ and $S_I$ the set of simple $\Lambda$-modules killed by $I$.
+\key{For any two-sided ideals $I,L$,
+\[
+  \begin{aligned}
+   u_I\le u_L &\quad\Longleftrightarrow\quad I\cap J\supseteq L\cap J,\\
+   I\supseteq L &\quad\Longleftrightarrow\quad u_I\le u_L\ \text{ and }\ S_I\subseteq S_L.
+  \end{aligned}
+\]
+In particular, the ideals inside the radical embed in reverse order in the noncrossing interval.}
+\sub{The missing information is semisimple}
+A label of $\B_I$ missing from its AR extriangles must be projective and injective. If such a module $p$ is nonsimple, $p\to p/\soc p$ is its minimal source. Every nonsection kills the essential simple socle. The quotient is indecomposable and nonprojective, so $p$ occurs in an AR middle. Thus the missing labels are exactly the simple projective injectives.
+
+Consequently the least hull for a partition consists of the nonsemisimple direct factors. One can adjoin any subset of the remaining simples as isolated factors. Submodules and quotients split across the disjoint supports. The largest hull adds all missing simples, so its annihilator is $I\cap J$. This proves both order tests.
+\sub{Two enumerators and a rank gap}
+For fixed annihilator $I$ the contribution on each side is $q^{|S_I|}Z_{\B_I^+}(q)$. For a fixed partition with least hull $\B^\circ$ the entire contribution is
+\[
+               q^b(1+q)^{s-b}Z_{(\B^\circ)^+}(q),
+\]
+where $s$ counts all original simples and $b$ those in $\B^\circ$. The extra factors are independent, and $Z_0=1$.
+
+Strictly increasing an ideal inside $J$ lowers $\ell_T(u_I)$ by at least two. Indeed a projective cover changes. Its new quotient was a nonprojective label in the old category. The new defects vanish there, removing all the old crossing simples of that label, at least two. The first possible drop from $c$ occurs precisely by removing a single nonsimple indecomposable projective injective. The order embedding need not preserve meets or joins.
+
+\head{forkagain}{RETURN TO THE FORK}{Four partitions, thirteen hulls}
+For $1\to2\leftarrow3$ the nonprojectives are $V_3,S_1,S_3$. The separated quiver at a fixed cut has one component of type $A_3$ and three isolated vertices. The three cuts in the \href{run:equidistribution-a3.html}{interactive example} now appear simultaneously, in three translates of the same pair.
+\begin{center}
+\begin{tikzpicture}[>=Stealth,x=1cm,y=1cm,
+ o/.style={circle,draw=muted,thick,fill=white,minimum size=10mm,inner sep=1.5pt},
+ a/.style={o,fill=pale,draw=teal,very thick}, d/.style={text=rust,font=\sffamily\bfseries\small}]
+\node[a] (L) at (0,.55) {$S_1^+$};
+\node[a] (C) at (2,-.55) {$V_3^-$};
+\node[o] (R) at (4,.55) {$S_3^+$};
+\draw[->,ultra thick,teal] (L)--(C);
+\draw[->,thick,muted] (R)--(C);
+\node[d,above=2pt of L] {L};
+\node[d,below=2pt of C] {C};
+\node[d,above=2pt of R] {R};
+\draw[rulegrey] (5.35,-1.17)--(5.35,1.17);
+\node[a] (d) at (6.8,0) {$V_3^+$};
+\node[a] (e) at (8.8,0) {$S_1^-$};
+\node[o] (f) at (10.8,0) {$S_3^-$};
+\foreach \x in {d,e,f}{\node[d,above=2pt of \x] {\x};}
+\end{tikzpicture}
+
+{\small The tinted support for the hull on $1,2$ gives three exceptional objects.\\
+There is one interval on $L,C$ and there are two isolated simples at $d,e$.}
+\end{center}
+Identify $L,C,R$ with $(12),(23),(34)$ in the symmetric group on four letters. Write $d,e,f$ for the three commuting reflections on the isolated vertices. The Coxeter element is $c=LRC\,def$, where the last three letters denote a product.
+
+\begin{center}
+\begin{tabular}{@{}llrrl@{}}
+\toprule
+Least hull & Partition & Rank & Hulls & Contribution to $Z$\\
+\midrule
+Zero & $1$ & 0 & 8 & $(1+q)^3$\\
+On $1,2$ & $u=(13)\,de$ & 3 & 2 & $q^2(1+q)^2$\\
+On $2,3$ & $v=(24)\,df$ & 3 & 2 & $q^2(1+q)^2$\\
+Whole fork & $c$ & 6 & 1 & $q^3(1+q)^3$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The radical is spanned by the two arrows, with distinct primitive endpoints. Its four subideals give this entire list. The edge and the fork have disjoint projective and injective boundaries that exhaust their labels. Thus in their costable categories all extriangles split, on one and three vertices respectively. Adding the four rows gives
+\[
+               Z(q)=1+3q+5q^2+6q^3+5q^4+3q^5+q^6 .
+\]
+The two middle entries have the common lower bound $d$ and common upper bound $(13)(24)\,def$ of rank five. Indeed $LRC=(13)(24)(14)$ in right-to-left permutation notation. Their meet and join in the ambient noncrossing interval are therefore both missing from this list.
+\key{For the matching on page \pageref{fork}, $x(D)^{-1}x(E)=u$. Its reflection length is three, the difference of the ordinary lengths of the two states. Its own ordinary length is five, since $(13)=LCL$. This is the same braid seen in the first diagram.}
+
+\head{split}{BACK TO THE BIJECTION}{One extension chooses the next hull}
+Fix a first hull $\B$. All maps and extensions on this page are in $\B$. Write $P,I$ for sums of the indecomposable projectives and injectives, respectively, and $\mathbb E(I,P)$ for the group of extensions $P\to M\to I$. Take $\T$ and $\U=\Phi_\B(\T)$ of full hull.
+\key{\textbf{There is a common subbimodule of extensions.} For each $\xi\in\mathbb E(I,P)$ the following two conditions are equivalent.
+\begin{itemize}
+\item All pushouts of $\xi$ along $P\to T$ with $T\in\T$ split.
+\item All pullbacks of $\xi$ along $U\to I$ with $U\in\U$ split.
+\end{itemize}
+For arbitrary full-hull inputs, equality of these two subbimodules is equivalent to agreement of the next hull on page \pageref{recursion}.}
+\sub{How to make a matched pair}
+Choose \emph{any} conflation $p\to M\to i$ from a projective to an injective, allowing finite sums. Form its two defect zero sets
+\[
+ \begin{aligned}
+  \T_{\max}&=\{X:\B(M,X)\arr\B(p,X)\ \text{is onto}\},\\
+  \U_{\max}&=\{Y:\B(Y,M)\arr\B(Y,i)\ \text{is onto}\}.
+ \end{aligned}
+\]
+They are matched. Indeed the first is closed under deflation targets by projective lifting. It contains all injectives. Dually for the second. Passing to the next category identifies the two sets with the \emph{same hull}. These are the largest members giving that next hull. Every next hull occurs in this way.
+
+To see the mechanism, let $\overline\B=\B/[\II]$ and use AR duality
+\[
+               \overline\B(P,\tau I)\simeq D\mathbb E(I,P).
+\]
+The duality uses scalars through $P$ if the two scalar actions differ. The left side is precisely the new space of maps from the projective to the injective boundary. Test a functional in it by factoring through $X$. Varying the second factor detects pushout along every $P\to X$. Factoring through $\tau Y$ instead and varying the first factor detects pullback along every $Y\to I$. The criterion on the next page says these maps determine the hull.
+
+\sub{The condition on a proposed subbimodule}
+For a subbimodule $K\subseteq\mathbb E(I,P)$ take the direct sum of extensions for a finite generating set and form the two zero sets above. Then take all extensions killed by pushout to the first set. This enlarges $K$ to the least attainable subbimodule containing it, equally given by pullback from the second set. On the fork the next category is split. Its maps through subcategories generate ideals by identities, so the annihilator of the ideal spanned by a single radical arrow fails this test.
+
+\head{paths}{TWO BOUNDARIES}{When do the maps determine the hull?}
+For each label $x$ let $A_x$ be the subspace of $\C(P,I)$ consisting of maps factoring through sums of $x$. Over an Artinian base use submodules. The subspace for a subcategory is their sum. The argument on page \pageref{idea} shows that this sum is unchanged on passing to the hull.
+\sub{With monic projective sinks}
+Assume the minimal right almost split maps to indecomposable projectives are monic. This is automatic after one boundary deletion. Then
+\[
+               x\in \HH(\T)\quad\Longleftrightarrow\quad
+                   A_x\subseteq\sum_{y\in\T} A_y .
+\]
+Here is why. A hull $\B$ has left and right adjoints $L,R$ to its inclusion, with epic unit and monic counit, by the approximation theorem. The $Lp$ for projectives $p$ and the $Ri$ for injectives $i$ generate the two new boundaries. Moreover
+\[
+        \B(Lp,Ri)\into\C(p,i)
+\]
+identifies the former space with all maps through $\B$, preserving factorization through any smaller subcategory. Apply this with $\B=\HH(\T\cup\{x\})$. If $A_x$ adds nothing, all the maps between the boundaries of $\B$ already factor through $\T$. Thus $\HH(\T)=\B$ by page \pageref{idea}.
+\sub{What can go wrong}
+Take the cycle $1\to2\to3\to1$ with all paths of length three zero. In its module category use the extension-closed subcategory on the three projectives $123,231,312$ and the modules $1,23$, listing factors from top to socle. The projectives are also the injectives. The only nonsplit extensions between the two remaining indecomposables have middle terms $123,231$.
+The hull of $312$ contains just this label, by tops and socles. Yet the composite $123\to1\to231$ also factors through $312$. Thus $A_1\subseteq A_{312}$.
+\key{\textbf{A uniform remedy.} Form the $A_x$ using paths modulo the AR mesh relations alone, with no further boundary relations. For valuations use the copies in the \proofrec{2026-12-16-103753-restricting-meshes-and-removing-the-two-boundaries.md}{path construction}. With these spaces the test holds for every input. For $n$ labels in ordinary degrees it suffices to retain weights through $4n$.}
+In fact the inverse matrix on the omissions counts the remaining paths between the boundaries. Block inversion shows that a strict increase of the hull removes some paths there. A difference of two such inverse entries has numerator of degree at most $4n$ after clearing denominators. Both denominators are units at zero.
+
+\head{stability}{DETECTING AN UNGRADED OBJECT}{Two tests in the original functor category}
+At any point in the recursion, let $\cat E\subseteq\Def\C$ be the embedded defect category, with simple objects $F_y$ of top $s_y$, $y\in Y$. The labels in $Y$ are the current nonprojectives. Let $Z$ consist of all current labels together with all labels removed by boundary deletion. Every other label has been omitted at a hull restriction.
+\sub{One vector and a top}
+Write $[F]$ for the vector of composition multiplicities of the original simple functors. For every defect $F$,
+\[
+ F\in\cat E\quad\Longleftrightarrow\quad
+ \operatorname{supp}(\operatorname{top} F)\subseteq Y
+ \quad\text{and}\quad [F]\in\operatorname{span}_{\mathbb R}\{[F_y]:y\in Y\}.
+\]
+Indeed the restriction of each $F_y$ to $Z$ is the simple there at $y$. The span test fixes all multiplicities from these coordinates and forces vanishing on $Z\setminus Y$. Inducing the restriction of $F$ back to $\C$ gives an object of $\cat E$ of the same length. Its map to $F$ is onto by the top test, hence invertible.
+
+\sub{One stability weight}
+There is a second description in $\Mod\C$. Put $P_x=\C(-,x)$. For each $x\notin Z$ take a minimal left approximation $P_x\to Q_x$ by sums of the $P_z$ with $z\in Z$. For a projective $P$ let $\lambda_P(F)$ be the length over the base ring of $\Hom(P,F)$. Take any strictly positive coefficients in
+\[
+ \theta=\sum_{x\notin Z}a_x(\lambda_{Q_x}-\lambda_{P_x})
+                       +\sum_{z\in Z\setminus Y} b_z\lambda_{P_z}.
+\]
+\key{The category $\cat E$ consists exactly of the $\theta$-semistable functors. These have weight zero, with nonnegative weight on every quotient. Its simples $F_y$ are exactly the stable functors, where nonzero proper quotients must have strictly positive weight.}
+A semistable functor has top on $Z$ since the outside simples have negative weight. For a functor generated on $Z$, the maps $\Hom(Q_x,F)\to\Hom(P_x,F)$ are onto by lifting to the projectives on $Z$. Its weight thus counts kernels and the forbidden coordinates in $Z\setminus Y$. Vanishing puts it in the perpendicular of the two-term complex made of the approximation maps and the stalks $P_z$ for $z\in Z\setminus Y$.
+
+This complex is presilting. Every map from it to a positive shift of itself is null-homotopic by the approximation property. Successive small perturbations of a weight in this one space can realize a whole flag of the categories $\cat E$, even when $\Mod\C$ has infinite representation type.
+
+\head{jordan}{LENGTHS FROM ONE SUBSPACE}{Move a pair of layers by one place}
+Fix the two-layer space of page \pageref{recovery}. Use real coordinates given by base length divided by $\sqrt{c_x}$ at each vertex, where $c_x$ is the length of its residue division ring. Write $V$ for all labels of $\C$, $N$ for the nonprojective labels and $h_j(F)$ for the vector of layer $j$. Extend by zero on projectives and in negative degrees. Write
+\[
+ S(\cat E)=\operatorname{span}_{\mathbb R}
+    \big\{ (h_j(F_y),h_{j+1}(F_y)):y\in Y,\ j\ge -1 \big\}
+       \subseteq\mathbb R^N\oplus\mathbb R^N.
+\]
+In the recovery test on page \pageref{recovery}, it suffices that the \emph{vectors} of all consecutive layers of $F$ belong to this span. Inclusion of the spaces is equivalent to inclusion of the embedded categories, and therefore to absolute order of the partitions.
+
+\sub{Two partial shifts}
+Use $K(z)=1-zM+z^2U$ where $M_{xy}$ is the geometric mean of the two valuations on $x\to y$ (zero for no arrow), in source-by-target order, and $Ue_x=e_{\tau_\C x}$ on $N$, zero elsewhere. Write $D=V\setminus Z$ with $Z$ from the preceding page. Let $\pi_D$ zero out all coordinates off $D$. On pairs consider the operations
+\[
+ T(p,q)=(q,\pi_D(Mq-Up)),\qquad
+ R(p,q)=(U^{\mathsf t}\pi_D(Mp-q),p).
+\]
+\key{On $S(\cat E)$ these move along a basis. For each simple $F_y$ they take its successive two-layer vectors one step forward and backward respectively, with zero beyond the two ends. Thus each has \textbf{one Jordan block of size $n_y$ per pair}.}
+The forward formula uses the mesh recurrence on the omitted rows and the vanishing of positive layers on the other rows. The backward one uses the opposite layers and the corresponding vanishing in the dual defect. In particular the first vectors are the sink simples at $Y$ and the last vectors are source simples at the original successors of the new starts. This reads off the entire partial translation together with its degrees.
+
+\sub{The fork, in a single space}
+For the hull on $1,2$ in the fork, the three representations on page \pageref{forkagain} are the three lines of one block
+\[
+ (0,e_{S_1})\ \xrightarrow{\ T\ }\ (e_{S_1},e_{V_3})\
+                 \xrightarrow{\ T\ }\ (e_{V_3},0)\ \xrightarrow{\ T\ }\ 0 .
+\]
+The shifts need only $M,U$ and the omitted labels. Together with the ungraded closure tests they recognize the admissible subspaces without expanding the mesh columns.
+
+\head{line}{THE GEOMETRY OF THE LIFT}{Two Laurent coefficients on a projective line}
+Why does the number two keep appearing? Write $z=t/s$ on a projective line over $\mathbb C$. It records a single change of height. Homogenize the mesh matrix to
+\[
+                    K^h=s^2\,1-stM+t^2U.
+\]
+We use the convention that $\mathcal O(a)$ is the line bundle of degree $a$. On the overlap of the two affine charts, the first cohomology of $\mathcal O(-n-1)$ for $n>0$ is represented by the Laurent terms $z^{-1},\ldots,z^{-n}$. Terms of all other degrees can be subtracted using one chart or the other.
+\sub{The kernel for an embedded category}
+With $D,Z,Y,N$ as before, put $\Xi=(D\cap N)\cup Y$. For the simple defect $F_y$ divide its radical-layer vectors by $\sqrt{c_y}$ and form the polynomial
+\[
+       h^y(z)=\frac{1}{\sqrt{c_y}}\sum_{r\ge0}h_r(F_y) z^r .
+\]
+It has degree $n_y-2$. Homogenizing these columns gives a splitting
+\[
+ \mathcal V_{\cat E}=\ker\big(K^h_{D,\Xi}:
+        \mathcal O(-2)^{\Xi}\arr\mathcal O^D\big)
+       \simeq \bigoplus_{y\in Y}\mathcal O(-n_y).
+\]
+In fact the mesh equations on $D$ say exactly that these columns land in the kernel. On one chart they are independent by their top labels, on the other by their socle labels. They span the generic kernel since $K_{DD}$ has constant term one.
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Point & Fibre of the kernel, up to the ambient twist\\
+\midrule
+$0$ & Coordinate span of the current ends $Y$\\
+$1$ & Span of the composition vectors in the scaled coordinates\\
+$\infty$ & Original successors of the current starts\\
+\bottomrule
+\end{tabular}
+\end{center}
+\key{The inclusion $\mathcal V_{\cat E}\subseteq\mathcal O(-2)^N$, twisted by $-1$, sends $H^1$ injectively to $H^1(\mathcal O(-3)^N)$. The image is exactly $S(\cat E)$, complexified. The two surviving Laurent coefficients are the two layers of the reflection.}
+Indeed a basis element $z^{-j}$ in the $y$-summand multiplies $h^y(z)$. Retaining just the coefficients at $-2,-1$ gives
+\[
+                    \big([z^{j-2}]h^y,[z^{j-1}]h^y\big).
+\]
+As $j$ runs from $1$ to $n_y$ these are precisely the crossings. The same kernel thus has the AR endpoints as its two extreme fibres, the ungraded classes as a third fibre, and the exceptional sequence as cohomology.
+
+\head{sheaf}{THE GROTHENDIECK GROUP ALONG THE LIFT}{What can run forever?}
+Use all rows and all paired columns in the preceding matrix. Define $\mathcal G$ by
+\[
+ 0\arr\mathcal O(-2)^N\xrightarrow{\,K^h_{V,N}\,}
+      \mathcal O^V\arr\mathcal G\arr0 .
+\]
+The first map is injective since it has full rank at zero. This time the object of interest is the cokernel. At zero and infinity the fibres have bases the projectives and injectives respectively. At $1$ the relations are the AR relations. When the two endpoint residue lengths agree across each pair, this is $K_0(\C)\otimes\mathbb C$ after rescaling. The length agreement holds for linear extensions and also when no middle is empty.
+
+\sub{The two copies reappear}
+The connecting map identifies $H^0(\mathcal G(-1))$ with $H^1(\mathcal O(-3)^N)$, exactly the space on page \pageref{line}. Coordinate multiplication gives
+\[
+ H^0(\mathcal G(-1))\ \xleftarrow{\ \ t\ \ }\ H^0(\mathcal G(-2))\
+           \xrightarrow{\ \ s\ \ }\ H^0(\mathcal G(-1)).
+\]
+In Laurent coordinates the middle consists of triples $(p,q,r)$ of vectors supported on $N$ satisfying $r-Mq+Up=0$ on \emph{all} labels. The images are $(p,q)$ and $(q,r)$. Thus we have a partially defined shift
+\[
+                  B(p,q)=(q,Mq-Up)
+\]
+whenever the output vanishes on projectives. The shift on page \pageref{jordan} projects onto the omitted labels. Here the entire equation must hold.
+
+\key{Each line summand $\mathcal O(a)$ of $\mathcal G$ gives a finite chain of $a$ states. Its torsion subsheaf gives exactly the states that admit arbitrarily many steps. On that part $B$ has finite order.}
+Indeed $\mathcal G$ is generated by global sections. Its bundle part splits into lines of degrees $a\ge0$. On $H^0(\mathcal O(a-1))$ the shift decreases the exponent of $z$ by one, and stops at the constant term. The torsion avoids both ends, so the shift there is multiplication by $1/z$. In particular
+\[
+    \sum a+\operatorname{length}(\operatorname{tors}\mathcal G)=2|N|.
+\]
+The finiteness of the order is the unexpected part. It comes from the very Euler form that defines the Coxeter group, even if the full group is infinite.
+
+\head{period}{MONODROMY}{Why only roots of unity appear}
+The Euler form of the separated slice, in normalized coordinates, is
+\[
+     b((p,q),(r,u))=p^{\mathsf t}r+q^{\mathsf t}u-(Mp)^{\mathsf t}u .
+\]
+Rotation gives $M^{\mathsf t}Up=Mp$ for $p$ supported on $N$. Substitution shows the partial shift on page \pageref{sheaf} preserves $b$. Put $Q=b+b^{\mathsf t}$.
+\sub{Positivity on a smaller space}
+An eigenvector on the reversible part has the form $v=(p,\lambda p)$ with $Mp=\lambda p+\lambda^{-1}Up$, so
+\[
+ \tfrac12 Q(v,\bar v)
+      =\|p\|^2-\operatorname{Re}\big((\bar\lambda/\lambda)p^*Up\big)\ge0.
+\]
+Equality would force $Up=(\lambda/\bar\lambda)p$. This requires support on translation cycles, where the compressed arrow matrix would have an eigenvalue of modulus $|\lambda|+|\lambda|^{-1}\ge2$. Yet on those cycles the strict mesh inequality gives spectral radius less than two. Average a positive subadditive function over one period and use the weighted maximum norm.
+
+Thus every eigenvector has positive norm. Isometry forces modulus one and excludes nontrivial Jordan blocks. The eigenvalues are algebraic integers since the shift, projected back to $N$, has algebraic integer coefficients. The same argument applies to every conjugate, since conjugation changes arrow weights at most by signs. Boundedness of the coefficients of the monic polynomials on conjugate powers now forces roots of unity.
+\key{The symmetric Euler form is positive definite on the reversible part. Every Smith factor of the paired columns over $\mathbb C[z]$ has simple zeros, all roots of unity. This persists through the whole recursion with inherited degrees.}
+\sub{What this gives on a cyclic cover}
+Use integral multiplicities with unit endpoints, requiring the scaling on page \pageref{sheaf}. Let $F$ be the resulting paired matrix and $G_n$ its cokernel over $\mathbb Z[z]/(z^n-1)$. Thus each label and each relation is repeated at heights modulo $n$. For the original category $G_1=K_0(\C)$. Put
+\[
+       A=\operatorname{coker}_{\mathbb Z[z,z^{-1}]} F^{\mathsf t}.
+\]
+The two ends of the relations reduce all powers to two per pair. Hence $A$ is finitely generated as an abelian group. The action of $z$ has finite order $h$, first over $\mathbb Q$ by the theorem, then integrally since its torsion subgroup is finite. Comparing the integer Smith forms of the cyclic matrix and its transpose gives
+\[
+            G_n\simeq \mathbb Z^{n|\PP|}\oplus A/(z^{\gcd(n,h)}-1)A.
+\]
+
+\head{abelian}{DEGREES AT THE TWO BOUNDARIES}{An equality that detects abelianness}
+Here take an idempotent-complete Hom-finite, finite strict $\tau$-category over a commutative Artinian ring. This includes ordinary module categories of finite type. In this convention the first map in each mesh is monic and the second epic. At the unmatched columns the sinks are monic and at the unmatched rows the sources are epic. Use the corresponding $\tau$-projectives and $\tau$-injectives.
+
+For a projective $p$ let $d_p$ be the largest $j$ with $\rad^j(p,-)\ne0$. Let $N$ be the set of nonprojective labels as before.
+\key{One always has $\displaystyle\sum_p d_p\ge 2|N|$. Equality holds exactly when the category is abelian. Equivalently, every injective must occur at the last nonzero layer out of some projective.}
+\sub{Why the excess is a length}
+Let $H_{xy}(z)$ count the radical layers of morphisms from $x$ to $y$, using base length divided by $\sqrt{c_xc_y}$. Exactness of the graded meshes gives $HK=KH=1$. In particular $K$ is unimodular. The sheaf $\mathcal G$ is a vector bundle of degree $2|N|$, with no torsion. The projective rows of $H$ give a frame of its dual away from infinity.
+
+Homogenizing each such row to its own degree $d_p$ gives an inclusion
+\[
+            \bigoplus_p\mathcal O(-d_p)\into\mathcal G^\vee .
+\]
+Its cokernel is supported at infinity and has length $\sum d_p-2|N|$. At infinity the map is given by the last layers evaluated on the injectives. All last layers end there, since a monic source elsewhere would continue the map. Equality forces all injectives to occur. This makes the source of each injective nonmonic, giving abelianness by \href{https://arxiv.org/abs/math/0307392v1}{Iyama's Nakayama-pair criterion}.
+\sub{Why an abelian category gives equality}
+For a simple $x$ let $p_x$ be its projective cover and $i_x$ its injective envelope. Use $a_x,b_x$ for the respective depths of $p_x\to x$ and $x\to i_x$, meaning the largest radical powers containing the maps. Rotation identifies the frame on the other chart with the injective columns of $H(z^{-1})$. Evaluating the two frames on simples diagonalizes the transition. It gives
+\[
+   d_{p_x}=a_x+b_x,\qquad
+   H_{p_x,y}(z)=z^{a_x+b_x}H_{y,i_x}(z^{-1}),\qquad
+   \mathcal G\simeq\bigoplus_x\mathcal O(a_x+b_x).
+\]
+The coefficient equality is realized by perfect composition pairings in the associated graded category. The total degree gives the desired equality.
+
+\head{onestring}{IDEALS REVISITED}{Every ideal cuts the same strings}
+Return to finite right modules over a representation-finite Artin algebra $\Lambda$. Put $J=\rad\Lambda$. Choose $I\subseteq J$. In the notation of page \pageref{abelian}, define
+\[
+   A_x(I)=\operatorname{depth}(p_x\to p_x/p_x I),\qquad
+   B_x(I)=\operatorname{depth}(\operatorname{ann}_{i_x} I\to i_x).
+\]
+The two objects here are the new projective cover and injective envelope of $x$ in $\Mod(\Lambda/I)$. Regard their depths in the \emph{original} category.
+\sub{The two ends of a string}
+At $x$ the summand of $\mathcal G$ has degree $d=a_x+b_x$. Its sections after twisting by $-1$ are the monomials $z^r$, $0\le r<d$, in the projective frame. For the smaller category with the inherited mesh degrees, take just
+\[
+                        A_x(I)\le r<d-B_x(I).
+\]
+\begin{center}
+\begin{tikzpicture}[x=1.08cm,y=1cm]
+\foreach \j in {0,...,10}{
+ \filldraw[fill=white,draw=rulegrey] (\j,0) rectangle +(1,.66);
+}
+\foreach \j in {2,...,7}{\filldraw[fill=pale,draw=teal] (\j,0) rectangle +(1,.66);}
+\foreach \j in {0,...,10}{\node[font=\small] at (\j+.5,.33) {$z^{\j}$};}
+\draw[rust,thick] (2,-.08)--(2,.79) (8,-.08)--(8,.79);
+\node[font=\small\sffamily,text=rust] at (1,1.04) {vanish at $0$};
+\node[font=\small\sffamily,text=teal] at (5,1.04) {retained};
+\node[font=\small\sffamily,text=rust] at (9.5,1.04) {vanish at $\infty$};
+\end{tikzpicture}
+
+{\small A schematic summand with $d=11$, $A_x(I)=2$ and $B_x(I)=3$.}
+\end{center}
+Indeed on omitted rows the paired equations reduce at zero to identity columns and one monomial $z^{A_x(I)}$ per changed projective. The latter comes from its universal left approximation by the hull. The other chart uses the dual approximation. This proves the interval rule. Inclusion of ideals is precisely coordinatewise increase of the two depths, and
+\[
+                2|N|-\ell_T(u_I)=\sum_x \big(A_x(I)+B_x(I)\big).
+\]
+\key{The monomial lines in the two-layer space are the roots of \textbf{one complete exceptional sequence}. For each ideal keep its intervals and take the corresponding subword of reflections. The result is its partition $u_I$.}
+To order the lines, first take those with $r<a_x$ in decreasing order of $a_x-1-r$, then those with $r\ge a_x$ in increasing order of $r-a_x$. They come from the layers of maps into and out of $x$ respectively. Reflection gives real roots and the Euler matrix is triangular in that order. All subsequences give one Boolean subposet of the noncrossing interval. The four partitions of the fork illustrate how the ideal image can miss ambient meets and joins inside it.
+
+\head{multiply}{INFORMATION IN THE AR QUIVER}{Even ideal multiplication survives}
+Use the radical of the whole module category $\C=\Mod\Lambda$ to filter the algebra and its modules. Under evaluation at $1$ put
+\[
+       F^j X=\rad_\C^j(\Lambda,X),\qquad
+       F^j\Lambda=\rad_\C^j(\Lambda,\Lambda).
+\]
+These are submodules and two-sided ideals respectively. Composition makes $\bar X=\gr_F X$ a module over $\bar\Lambda=\gr_F\Lambda$. For a submodule $Y\subseteq X$ write $\gr_X Y$ for the associated graded using the filtration \emph{induced from $X$}. Put $\operatorname{in}I=\gr_\Lambda I$.
+\key{On forgetting the grading, $X\mapsto\bar X$ is a bijection on module isoclasses, respecting both closure systems and their matching. The map $I\mapsto\operatorname{in}I$ is a lattice isomorphism onto \emph{all} two-sided ideals of $\bar\Lambda$. They are homogeneous. For arbitrary ideals
+\[
+                   \operatorname{in}(IJ)=(\operatorname{in}I)(\operatorname{in}J).
+\]}
+Why does this respect products? The additive $\gr\C$ is again abelian by the graded mesh and realization theorems of Iyama. The projectives are unchanged as labels. Evaluation at their generator gives precisely the modules $\bar X$. The universal quotient by $I$ and the largest submodule killed by $I$ are the two adjoints to a hull inclusion. Their maps remain universal on taking leading forms in the degrees given by the approximation theorem. This gives
+\[
+ \gr_X(XI)=\bar X(\operatorname{in}I),\qquad
+ \gr_X(\operatorname{ann}_X I)=\operatorname{ann}_{\bar X}(\operatorname{in}I).
+\]
+For the passage from sums to products use the residual
+\[
+       (L:J)=\{a\in\Lambda:aJ\subseteq L\},\qquad
+       (L:J)/L=\operatorname{ann}_{\Lambda/L} J .
+\]
+There is an inclusion of the initial residual in the residual of the initial ideals. The displayed formulas give equal lengths. Testing $IJ\subseteq L$ by $I\subseteq (L:J)$ proves the product identity.
+\sub{What the valuations alone give}
+The valued AR quiver with translation already determines this multiplication table. For a basic algebra each bimodule $e\Lambda f$ at primitive endpoints has linearly ordered subbimodules. Thus the lengths in each corner determine ideal inclusions. The two approximation labels and the composition multiplicities needed for the residual are recovered from the valued meshes. Products of individual elements need not retain their leading terms in the predicted degree.
+
+\head{cartan}{THE PERIOD IN A HOM MATRIX}{A cyclotomic test on Cartan columns}
+Use the strict categories on page \pageref{abelian}. Here take $H_{xy}(z)$ in integral coordinates, dividing the length of each layer by $c_x$. Let $Y$ be any set of labels, and choose rows $R_0$ containing all projectives, $Y$ and every defined $\tau^{-1}y$ with $y\in Y$. Write $C_0=H_{R_0,Y}$.
+\key{Every rational Smith factor of $C_0$ is a product of distinct cyclotomic polynomials, up to a scalar. Over $\mathbb Z[z,z^{-1}]$, the transpose presents a finitely generated abelian group $T$ on which $z$ has finite order.}
+In fact the complementary matrix
+\[
+             K_{V\setminus Y,\ V\setminus R_0}
+\]
+still consists of complete paired columns. The row hypothesis guarantees this even after deleting $Y$. The two cokernels agree. Take the free module on all vertices modulo the columns of $K$ indexed by $V\setminus R_0$ and the unit vectors on $Y$. Projecting presents the complementary cokernel, while multiplying first by $H$ gives the one for $C_0$. The same proof works for transposes. Now apply page \pageref{period}.
+
+\sub{Projective-injectives}
+In the ordinary module case take the projective rows and any set of projective-injective columns. For a representation-finite selfinjective algebra the full block is its Cartan matrix in the AR grading. The complementary matrix is exactly the stable mesh matrix. Its leading and constant coefficients are invertible, so $T$ is free of rank twice the number of nonprojectives. The dual of $z^{-1}$ is precisely the stable two-layer shift.
+
+\sub{An example for all periods}
+For $\Lambda=k[x]/(x^r)$ the full graded Cartan matrix has a single entry
+\[
+                         1+z^2+\cdots+z^{2(r-1)}.
+\]
+Each multiplication by $x$ uses one step down the indecomposable lengths and one back up. For period $n$ put $g=\gcd(n,2)$ and $e=\gcd(n/g,r)$. The cyclic cokernel is
+\[
+                     \mathbb Z^{g(e-1)}\oplus(\mathbb Z/(r/e))^g .
+\]
+Indeed the step $u=z^2$ has $g$ orbits. Multiplying the relation by $u-1$ imposes $u^r=1$, leaving $e$ labels per orbit. The remaining relation is $r/e$ times their sum.
+
+Selecting fewer columns can leave torsion even before cyclic specialization. A real trivial extension in the \proofrec{2026-12-16-144656-cyclotomic-blocks-of-the-radical-layer-matrix.md}{boundary calculation} gives the column $(2z^a,1+z^6)^{\mathsf t}$. Its rational factor is one, but $T=\mathbb F_2[z]/(1+z^6)$.
+
+\head{allpaired}{WHEN EVERY LABEL IS PAIRED}{All the roots are visible in radical layers}
+Suppose $\cat D$ is a Hom-finite idempotent-complete triangulated category of finite type with shift $\Sigma$ and Serre equivalence $S$ for Artin duality, linear over our base ring. Write $\Omega=\Sigma^{-1}$ and $\tau=\Omega S$. Work on a shift orbit $V$ of connected components, so that isolated vertices exchanged by shift stay together. Write $L$ for the least positive integer with $\rad^L=0$ there. Use the same symbols for permutations of vertices and their matrices acting on the left on columns.
+
+All objects are forced by zero in either closure, so the counting problem itself is trivial here. Yet the two-layer space is at its richest. The shift $B$ of page \pageref{sheaf} is defined everywhere. Use normalized layers $H(z)=\sum H_j z^j$ and $K=1-zM+z^2\tau$.
+\[
+  H K=K H=1+z^{L+1}\Omega,\qquad
+  H(z)^{\mathsf t}=z^{L-1}S\, H(z^{-1}).
+\]
+The error term in the first identity comes from the preceding map in an AR triangle. The kernel left over in the mesh is one simple at the shifted vertex. Graded weak exactness makes the error nonnegative, so this simple occurs in only one degree. Commuting the two matrix products forces that degree to be constant along arrows. The leading term gives $L+1$.
+\sub{Follow a sink simple}
+Write $v_x=(0,e_x)$ and use $H_{-1}=H_L=0$. Then
+\[
+ B^j v_x=(H_{j-1}e_x,H_j e_x)\quad(0\le j\le L),
+                   \qquad B^{L+1}=-\Omega .
+\]
+\key{These $(L+1)|V|$ positive vectors are \textbf{every positive root exactly once} in the separated slice. The Coxeter number on each component is $L+1$.}
+Indeed $B$ permutes roots by a graph permutation and sink reflections. The Euler form has positive definite symmetrization by page \pageref{period}, so the group is finite. Every positive root must change sign within $L+1$ steps. At that step its sink coordinates must already be zero since they pass unchanged to the sources. A root supported only on sources is a simple. The next step therefore gives a negative sink simple, which identifies the root by running back. No intermediate vector in the list returns to a sink simple, since each layer into $x$ through $L-1$ is nonzero.
+
+For the source-first Coxeter element $c$ one has $B^2=c^{-1}\tau$. Thus $c^{L+1}$ permutes the simple roots and must be the identity. If $c^j$ fixes a root, then $B^{2j}$ takes a sink simple to a positive sink simple, by commutation and the root list. Hence $2j$ is an even multiple of $L+1$. In particular $\Omega^2=\tau^{L+1}$ on labels.
+
+\head{configs}{NEGATIVE CALABI--YAU CONFIGURATIONS}{How many roots does one object occupy?}
+Keep the triangulated setting. Let $d\ge1$ and take labels $A\subseteq V$. Call $A$ $d$-orthogonal when its endomorphism rings are division rings, distinct members are Hom-orthogonal, and
+\[
+         \cat D(a,\Omega^i b)=0\qquad(a,b\in A,\ 0<i<d).
+\]
+A $(-d)$-Calabi--Yau configuration is such a set that also \emph{detects} every nonzero object $x$. This means $\cat D(x,\Omega^i a)\ne0$ for some $a\in A$ and $0\le i<d$. These conventions follow \href{https://arxiv.org/abs/1812.03737v3}{Jin}, allowing residue division rings. We allow $S\ne\Omega^d$.
+
+Put $\nu=S\Sigma^d$, $m=(d+1)(L+1)-2$, and let $r_A$ be the product of the commuting reflections at the sink simples $v_a$ for $a\in A$.
+\key{The following are equivalent.
+\begin{enumerate}
+\item $A$ is a configuration.
+\item $A$ is $d$-orthogonal, $\nu A=A$ and $m|A|=2|V|$.
+\item $m|A|=2|V|$ and $(B^{-1}r_A)^m=(-1)^{d+1}\nu$ on the slice.
+\end{enumerate}
+In this case the lines of $B^jv_a$, taken in decreasing order $m-1\ge j\ge0$ and for all $a\in A$, form a complete exceptional sequence of roots.}
+\sub{Where the number comes from}
+Any configuration is $\nu$-stable by the evaluation and Serre duality argument of Jin. For a $\nu$-stable $d$-orthogonal set the Euler matrix on the indicated list is upper triangular with diagonal one. In fact, for $0<k<m$ write $k=i(L+1)+j$ with $0\le j\le L$. Then
+\[
+          b(v_a,B^k v_t)=(-1)^i (H_j)_{a,\Omega^i t}=0.
+\]
+For $i<d$ use orthogonality and for $i=d$ use Serre duality, since only $j\le L-2$ occurs. This last missing layer is the reason for the endpoint correction in $m$.
+
+If the list were incomplete, some root would lie in its left Euler perpendicular. For the product $w$ of the listed reflections, the triangular matrix gives this perpendicular as $\operatorname{im}(1-w^{-1}c)$. A nonidentity element of a finite Weyl group has fixed space inside a reflection hyperplane. Yet each root is, up to sign, $B^jv_x$ with $0\le j\le L$. A nonzero layer exhibiting detection of $x$ gives a nonzero pairing with a term reached within the list. This proves completeness.
+
+\head{smallconfig}{THE SHORTEST NONTRIVIAL EXAMPLE}{Four roots from one simple}
+In the stable category of $k[t]/(t^3)$ write $s$ for the simple and $u$ for the length-two module. There is one stable arrow in each direction and both composites vanish stably. The shift exchanges $s,u$, translation fixes them and $L=2$. The separated slice has two components of type $A_2$.
+\begin{center}
+\begin{tikzpicture}[x=1.1cm,y=1cm,>=Stealth,
+ v/.style={draw=teal,circle,fill=pale,thick,minimum size=11mm},
+ vi/.style={draw=muted,circle,fill=white,thick,minimum size=11mm}]
+\node[v] (a) at (0,0) {$s^+$};
+\node[vi] (b) at (2,0) {$u^-$};
+\node[vi] (c) at (5,0) {$u^+$};
+\node[v] (d) at (7,0) {$s^-$};
+\draw[->,thick] (a)--(b);
+\draw[->,thick] (c)--(d);
+\end{tikzpicture}
+\end{center}
+Take $A=\{s\}$ and $d=1$. The map $u\to s$ survives stably, so the set detects. Now $m=4$, and we see the four consecutive root lines directly.
+\begin{center}
+\begin{tabular}{@{}ccl@{}}
+\toprule
+$j$ & $B^jv_s$ & Representation up to sign\\
+\midrule
+0 & $(0,e_s)$ & simple at $s^-$\\
+1 & $(e_s,e_u)$ & interval on $s^+\to u^-$\\
+2 & $(e_u,0)$ & simple at $u^+$\\
+3 & $(0,-e_u)$ & simple at $u^-$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Two of the three positive roots in each component have been used. They give a basis. Counting all positive roots would give the wrong answer.
+
+\sub{Back to an arbitrary selfinjective algebra}
+For a representation-finite selfinjective Artin algebra the nonprojective simples form a configuration with $d=1$. Any simple quotient of an indecomposable nonprojective remains nonzero stably. A factorization through projectives would lift to the projective cover and split off a projective summand.
+\key{On each connected stable component $G$ the number of nonprojective simples is $|G|/L_G$, where $L_G$ is its radical nilpotency index. The same formula holds \textbf{separately for each residue division ring type}, using only vertices of that type in the numerator.}
+For the refinement, each reflection remembers the division ring type of its root. A conjugacy between simple reflections uses odd edges, which here have valuation $(1,1)$ and identify the division rings. The complete factorization counts each type just as the simple factorization of $c$ does. Isolated vertices are already simple by the quotient argument. This recovers the numbers from the additive stable category.
+
+\head{insert}{FROM A CONFIGURATION TO AN ALGEBRA}{Why adding vertices makes the inverse stop}
+For each $a\in A$ add a vertex $p_a$ to the stable mesh by inserting
+\[
+                       a\longrightarrow p_a\longrightarrow\sigma a,
+                       \qquad \sigma=\tau^{-1}.
+\]
+Use its residue division ring and rank-one arrows. Add the two-arrow path to the mesh starting at $a$. If $E$ has columns $e_a$, the new matrix and its block on the new vertices after inversion are
+\[
+  K^+(z)=\begin{pmatrix}K(z)&-zE\\-z E^{\mathsf t}\tau&1\end{pmatrix},
+        \qquad C(z)=\big((K^+)^{-1}\big)_{p,p}.
+\]
+\key{The determinant of $K^+$ is $1$, so the inverse is polynomial, and
+\[
+   \det C=\det K,\qquad C(z)=(-1)^{d+1}z^m C(z^{-1})^{\mathsf t}\nu^{-1}.
+\]
+The modules presented by $C$ and $K$ agree integrally after the valuation scaling.}
+\sub{A compression of the cut}
+Write $V_0$ for the columns $v_a$ and $D_0 w=(b(w,v_a))_{a\in A}$. The Schur complement is
+\[
+        C(z)^{-1}=1-z^2 E^{\mathsf t}\tau K(z)^{-1}E
+                 =D_0(1-zB)^{-1}V_0 .
+\]
+Indeed the coefficients of $K^{-1}$ are the second blocks of the successive $B^j v_x$. Now $D_0 V_0=1$. By the triangularity on page \pageref{configs}, the columns of
+\[
+               B^{-1}V_0,\ B^{-2}V_0,\ \ldots,\ B^{-m+1}V_0
+\]
+form a basis of $\ker D_0$. Project $B$ onto this kernel along $V_0$. It moves each block to the preceding one and kills the first. Thus the compression is nilpotent. Taking a second Schur complement in $1-zB$ proves the determinant identity. Reversal uses $B^m=(-1)^{d+1}c\nu^{-1}$ and $b(v,cw)=-b(w,v)$.
+
+\sub{The change at two shifts}
+For $d=1$ the mesh category after insertion is the module category of a representation-finite selfinjective algebra. Its stable additive category is $\gr\cat D$. One proof uses detection to establish strictness, followed by the equality $m|A|=2|V|$ in the abelianness test on page \pageref{abelian}.
+
+For $d>1$ the inverse has an entry $-1$ in weight $2L+1$ from $\Sigma^{d-1}a$ to $p_{\nu a}$. To read this entry as a dimension we have to keep one more grading.
+
+\head{realization}{THE SIGN HAS A COHOMOLOGICAL MEANING}{The added vertices form a dg algebra}
+Return to the dg paths of page \pageref{gluing}. Let $\Gamma$ be the dg mesh on the extended species of page \pageref{insert}, with ordinary arrows of weight one in degree zero and a generator in weight two and degree $-1$ for each old pair. Its differential is the mesh relation, including the new path. Write $P=\bigoplus_{a\in A}p_a$ and
+\[
+            \Lambda=\Gamma(P,P),\qquad X_x=\Gamma(P,x).
+\]
+The ground field $k$ is the common residue field of the base ring on this shift orbit. The vertex division rings can be larger. Write $D$ for $k$-duality.
+\key{The dg category $\Gamma$ has finite total cohomology, in degrees $1-d$ through $0$ and weights $0$ through $m$. Its corner $\Lambda$ is $d$-self-injective, meaning $\Lambda\simeq D\Lambda[d-1]$ as right dg modules in the derived category. After taking sums, $x\mapsto X_x$ gives
+\[
+ \add H^0\Gamma\simeq
+ \operatorname{CM}\Lambda
+ =\mathrm D_{\mathrm{fd}}(\Lambda)^{[1-d,0]}.
+\]}
+The right side consists of dg modules with finite total cohomology in the indicated interval, called the window. It is Frobenius extriangulated with stable additive category $\gr\cat D$ and the original shift on labels. The construction makes no assertion identifying the original triangulation. For all $i\le0$ one has
+\[
+          H^i\Gamma(x,y)\simeq\Hom_{\mathrm D(\Lambda)}(X_x,X_y[i]).
+\]
+\sub{Where each shifted simple occurs}
+For $1\le i\le d$ the object $X_{\Sigma^i a}$ is the simple at $p_a$ shifted by $i-1$. Each row in the following table gives its only maps from or to the new vertices, of rank one over the corresponding division ring.
+\begin{center}
+\begin{tabular}{@{}llcc@{}}
+\toprule
+From & To & Degree & Weight\\
+\midrule
+$p_a$ & $\Sigma^i a$ & $1-i$ & $i(L+1)-1$\\
+$\Sigma^i a$ & $p_{\nu a}$ & $i-d$ & $(d-i+1)(L+1)-1$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Since $(K^+)^{-1}$ counts Euler characteristics at each weight, $i=d-1$ gives exactly the negative entry on the preceding page. Every negative degree in the interval occurs.
+
+The realization problem has precedents in \href{https://arxiv.org/abs/1812.03737v3}{Jin's work on configurations} and \href{https://arxiv.org/abs/2609.10396v1}{Fushimi's reconstruction from simple-minded systems}. Here the input to the construction is the valued AR species with its configuration. The extra weights and the pairings below come from the cut.
+
+\head{project}{THE CATEGORICAL COMPRESSION}{A reflection followed by a projection}
+Let $\cat H$ be the bounded derived category of the separated hereditary species. Its representations have source spaces $p$ and sink spaces $q$. For a label $u$ write
+\[
+      M(q)_u=\bigoplus_v q_v\otimes_{D_v}\Irr_{\cat D}(u,v)
+\]
+where $D_v$ is the residue division ring. The old arrow maps can be written $p_{\sigma u}\to M(q)_u$ by the mesh pairing. The derived reflection $B$ and its modification $T$ act as follows.
+\[
+ \begin{array}{c|cc}
+      & p'_u & q'_u\\
+ \hline
+ B    & q_u & \operatorname{cone}(p_{\sigma u}\to M(q)_u)\\
+ T    & q_u & \text{same cone off }A,\quad M(q)_u\text{ on } A .
+ \end{array}
+\]
+Thus $T=\Pi B$, where $\Pi$ forgets the selected sinks and puts them back freely. This projects to the objects with no derived maps to the chosen sink simples $v_a$.
+
+\sub{Why it computes the paths}
+In a path between old vertices replace every two-arrow passage through $p_a$ by the negative old mesh at $a$. This cancels a contractible pair, the two-arrow generator plus the old mesh and its differential preimage. What remains is the old dg mesh with relation generators omitted at $A$. Write $R_j(-,x)$ for its path complexes of weight $j$ ending at $x$. First-arrow decomposition gives
+\[
+                  T^j v_x=(R_{j-1}(-,x),R_j(-,x)).
+\]
+The shifted input of the cone is exactly a path beginning with a relation generator. The projection removes that input at each missing relation.
+\key{The complete sequence on page \pageref{configs} gives $T^m=0$. The last surviving term $T^{m-1}v_{\nu b}$ is the simple injective at the source $\sigma b$, shifted by $d-1$.}
+Indeed $T^j$ applies $B^j$ and then projects successively off the blocks $B^i v_A$ for $i=j-1,\ldots,0$. They are semiorthogonal by the same radical layers that gave the triangular Euler matrix. At the penultimate step only the block $B^{-1}v_A$ remains. Testing maps out of it gives the shifted injective. Evaluating there yields perfect composition pairings
+\[
+   H^i\Gamma(p_b,x)_r \ \times\
+       H^{1-d-i}\Gamma(x,p_{\nu b})_{m-r}\longrightarrow k .
+\]
+The subscript denotes weight. These pairings give self-injectivity, and the Serre pairs on page \pageref{gluing} identify the whole window by truncated coinduction.
+
+\head{windows}{RETURN TO EQUIDISTRIBUTION}{The bottom cohomology classifies all hulls}
+Take \emph{any} nonpositive dg algebra $\Lambda$ over a field with finite total cohomology concentrated in $[1-d,0]$, $d\ge2$. Take the same window $\C$ of finite right dg modules as on page \pageref{realization}. Write $A=H^0\Lambda$ and $L=H^{1-d}\Lambda$. There is an action
+\[
+              H^0X\otimes_A L\longrightarrow H^{1-d}X.
+\]
+For a collection $\T$ let $J_\T$ be the subbimodule of $L$ annihilated by $H^0 X$ for all $X\in\T$.
+\key{The hull of $\T$ consists of all $X$ such that $(H^0X)J_\T=0$. Every $A$-subbimodule $J\subseteq L$ occurs and gives
+\[
+ \B_J=\{X:(H^0X)J=0\}\simeq
+                   \mathrm D_{\mathrm{fd}}(\Lambda/J)^{[1-d,0]}.
+\]
+This hull theorem holds even without finite representation type.}
+For the quotient first truncate the dg algebra at $1-d$, so bottom cycles are an actual ideal. A map in the window is a deflation exactly when $H^0$ takes it to a surjection. It is an inflation exactly when $H^{1-d}$ takes it to an injection. Thus both closures preserve $J_\T$.
+
+Take $J=J_\T$. Every map $\Lambda\to X$ into $\B_J$ descends to $\Lambda/J$. The obstruction is exactly the action of $J$ on the image of $1$. Every such $X$ is therefore a deflation target of a sum of copies of $\Lambda/J$. Conversely the maps from $\Lambda/J$ into objects of $\T$ jointly separate the elements of $L/J$. Finitely many suffice, giving an inflation into a sum in $\T$. This proves the hull formula. Truncating derived tensor with $\Lambda/J$ gives the universal map into the hull, replacing only the bottom by its quotient by $(H^0X)J$.
+\sub{The finite-type consequence}
+In finite type the subbimodule lattice is distributive, by a chain property at each pair of primitive endpoints. Its opposite embeds in the noncrossing interval. There is \emph{no extra face} at this first step. A projective-injective $p$ has nonzero bottom, so its map to the simple top concentrated in degree zero is not an isomorphism. Some irreducible path representing it starts with an arrow to a nonprojective, since radical maps between projectives vanish on tops. Thus $p$ appears in an AR middle.
+
+If $s$ counts the simple $A$-modules, the resulting formula is
+\[
+                 Z_\C(q)=q^s\sum_{J\subseteq L} Z_{\B_J^+}(q),
+\]
+where the sum runs over subbimodules. This is the ordinary annihilator formula on page \pageref{ideals} with the algebra replaced by its bottom bimodule.
+
+\head{abstract}{THE GENERAL PRINCIPLE}{First extensions already suffice}
+The counting theorem admits an abelian formulation that starts with two Serre subcategories. Let $\A$ be the category of finite right modules over an Artin algebra. Write $s_x$ for its simple modules, labelled by a finite set $V$. Take an exact equivalence $\nu\colon\U\simeq\W$ between Serre subcategories of $\A$ such that for $F\in\U$ and $x\in V$
+\[
+           \Ext^1_\A(F,s_x)=0\quad\Longleftrightarrow\quad
+           \Ext^1_\A(s_x,\nu F)=0.
+\]
+Let $M(F)$ be the labels where the first group is nonzero. For a semisimple module let $\operatorname{supp}$ denote its simple labels.
+\key{Consider the two conditions on $T\subseteq V$, each for every $F\in\U$.
+\[
+\begin{array}{lll}
+ \text{Left} & M(F)\subseteq T &\Longrightarrow\ \operatorname{supp}\operatorname{top}F\subseteq T,\\
+ \text{Right} & M(F)\subseteq T &\Longrightarrow\ \operatorname{supp}\soc\nu F\subseteq T .
+\end{array}
+\]
+They have equinumerous solutions in every size, hull and multiset of endomorphism division rings of the selected simples.}
+\sub{The two operations, intrinsically}
+Restriction to a hull becomes the Serre quotient $r$ killing the outside simples. Let $L\dashv r\dashv R$ be its adjoints. The objects of $\U$ with $M(F)$ in the hull are exactly $\U\cap\operatorname{im}L$. Their translates are $\W\cap\operatorname{im}R$. This follows by looking at the first two terms of a minimal projective presentation and its injective counterpart.
+
+These identifications imply exactness on the relevant objects. For example, in a short exact sequence downstairs, apply the right exact $L$. The kernel of the resulting epimorphism translates into a kernel between objects of $\operatorname{im}R$. It therefore comes from $L$ itself, giving the missing left exactness. One works here on the Serre subcategory of $H$ with $LH\in\U$. The dual statement applies on the other side. After restriction, boundary deletion means taking $\W$ as ambient category and using $\nu\colon\U\cap\W\simeq\nu(\U\cap\W)$.
+\sub{Recovering the original setting}
+Take $\A=\Mod\C$, finitely presented contravariant functors. The two Serre subcategories vanish on $\PP$ and $\II$, respectively. The first consists of contravariant defects. Compose defect duality $\Delta$ with Artin duality $D$ to get $\nu=D\Delta$. In fact
+\[
+             D\Ext^1_\A(F,G)\simeq\Ext^1_\A(G,\nu F)
+                    \qquad(F\in\U,\ G\in\A).
+\]
+For an extriangle $a\to M\to y$ presenting $F$, compute the first extension by middle homology of $G(y)\to G(M)\to G(a)$. The weak kernel and weak cokernel properties give the same calculation on the dual side. The labels in $M(F)$ are exactly the middle summands of a minimal presentation. Thus the two implications are the original two closures.
+
+\head{offspring}{CONSEQUENCES AND LIMITS}{When translation lifts to a functor}
+\sub{A test on individual simples}
+In $\Mod\Lambda$ for any Artin algebra, fix $n\ge2$ and choose nonprojective simples $s$ satisfying
+\[
+      \Ext^i_\Lambda(s,\Lambda)=0\quad(0<i<n),\qquad
+      \tau_n s=D\operatorname{Tr}\Omega^{n-1}s\ \text{simple}.
+\]
+Here $\Omega$ and $\operatorname{Tr}$ are syzygy and transpose using minimal presentations. On the two Serre subcategories generated by the chosen simples and by their translates, there is a bijection of isoclasses preserving short exact triples in both directions. It extends $\tau_n$ on nonprojective indecomposables and supplies the missing injective summands on projectives. Over a field with separable semisimple quotient it comes from an exact equivalence.
+
+For $n=2$ this local test already gives the graded construction and the two closure systems on page \pageref{abstract}, using the correspondence on objects. The simple from an empty mesh may instead be projective paired with an injective simple. No general higher equidistribution assertion is made here.
+\sub{When the lift fails}
+Fix a commutative Artinian base $R$ and a single $n\ge2$. Suppose we ask for an $R$-linear exact lift for \emph{every} Artin $R$-algebra and \emph{every} choice of simples satisfying this test. This uniform property is equivalent to $R$ being a finite product of perfect fields.
+
+For $n=2$, take a doubled line on three vertices, with residue $k=\mathbb F_p$, corner ring $\mathbb Z/p^2$ at 1 and $k[\epsilon]/(\epsilon^2)$ at 2 and 3. Give each arrow the residue bimodule $k$. A return product generates the radical of its starting corner, and the two straight products are zero. The algebra is selfinjective, with $\tau_2$ interchanging 1 and 3 and fixing 2. Indeed the syzygies of the first simple have successive layers $(2,1),(3,2),(3)$, and the third syzygy of the middle simple is itself.
+
+Take the supports $\{1,2\}$ and $\{2,3\}$. Their module categories cannot even be additively equivalent. One has a projective with endomorphism ring of characteristic $p^2$, the other has characteristic $p$ throughout. The two closure tests still give $q+q^2+q^3$.
+\sub{What the omitted categories have in common}
+For a matched pair $\T,\U$, both $\C/[\T]$ and $\C/[\U]$ have descending full subcategories with successive ideal quotients $\C_j/[\B_j]$, where $\C_j,\B_j$ are the successive ambient categories and hulls. If every minimal right almost split map to an indecomposable projective is monic, the bounded derived categories of their functor categories admit semiorthogonal decompositions with the same ordered pieces. This hypothesis holds for ordinary modules and after the first boundary deletion.
+
+The gluings can differ. For $1\to2\to3$, write intervals by their endpoints. Match $\{12,1\}$ with $\{2,12\}$. The first quotient is connected on $\{3,23,2,13\}$, while $1$ is isolated in the second on $\{3,23,13,1\}$. Their bounded derived categories of functors cannot be equivalent.
+
+\head{ordinary}{FROM THE ADDITIVE CATEGORY}{Which choices of AR pairs are possible?}
+Return to the assumptions of page \pageref{idea}. First suppose the ground ring is a field $k$, the residue division rings are separable over $k$, and consider $k$-linear extriangulated structures. Start with just the finite additive category $\C$.
+\sub{A test on ordinary maps}
+At an indecomposable $y$ take the minimal radical sink $g:M\to y$. Thus every radical map into $y$ factors through $g$ and $g$ is right minimal. Use the dual convention for sources. For $M\ne0$ take a minimal weak kernel $f:a\to M$ of $g$. Accept $a\to y$ if $a$ is indecomposable, $f$ is its minimal radical source, and $g$ is a weak cokernel of $f$. The reverse test recovers $y$ from $a$.
+\key{Choose \textbf{any subset} of the accepted pairs. Separately match any zero sources to zero sinks, without repetitions on either side and with isomorphic residue rings over $k$. These are exactly the possible AR pairs.}
+Include an invertible rank-one bimodule at each empty pair to identify its residue division rings up to inner automorphism. Every choice occurs in a dg-enhanced triangulated category as the structure on a full extension-closed subcategory. The pairs alone determine all ordinary conflations, even for an input with no chosen enhancement. With the empty bimodules they classify the structures admitting such a realization up to an equivalence lifting the identity.
+\sub{Where all the later choices live}
+Present $\C$ by arrows and minimal relations, completed in path length. Form a dg category $A$ by adjoining a generator of degree $-1$ for each minimal relation with that differential, and the chosen empty pairs with zero differential. Use the category $\mathcal R=\mathrm D_{\rm fd}(A)$ of right dg modules of finite total cohomology. Its heart is $\Mod\C$. Write $s_y$ for a vertex simple and $\mathcal N$ for the thick span of those at the chosen paired ends. With $D_k$ denoting vector-space duality, the pairing is
+\[
+                  D_k\Hom_{\mathcal R}(s_y,-)
+                       \simeq\Hom_{\mathcal R}(-,s_a[2]).
+\]
+For a hull $\B$ replace $\mathcal R$ by
+\[
+                 \mathcal N\ \cap\ {}^\perp\{s_x:x\notin\B\}.
+\]
+The perpendicular means vanishing of maps to all shifts. This subcategory is closed under truncations. Its heart is exactly the wide category of induced defects. All subsequent pairs are read off by the same duality in degree two. Thus the whole sequence on page \pageref{flags} is a chain of full triangulated subcategories of a single $\mathcal R$.
+\sub{Back over the Artinian base}
+The two relative reductions on page \pageref{recursion} are even \emph{extriangulated} equivalent by AR translation. For bilinear extensions this is the \href{https://arxiv.org/abs/2608.29584v1}{He--Pan symmetry}. Comparing the dualities on the two scalar actions gives the result also for merely biadditive extensions.
+
+\head{doors}{TWO WAYS TO CHANGE THE BOUNDARY}{Which maps matter to the count?}
+\sub{Prescribe exactly the projective-injectives that stay}
+Use the general hypotheses on page \pageref{idea}. Write $J=\PP\cap\II$ and $\cat D=\C/[J]$. Fix $A\subseteq J$ to be present and put $R=J\setminus A$. In $\cat D$ make all the surviving outgoing neighbours of $R$ projective. In detail, retain the extriangles whose deflations lift maps out of
+\[
+                U_R=\{x\notin J:\Irr_\C(p,x)\ne0\text{ for some }p\in R\}.
+\]
+Call the resulting extriangulated category $\cat D_R$. Rotation makes the surviving incoming neighbours injective. For $X$ outside $J$ one has
+\[
+  \QQ_\C(A\cup X)=A\cup\QQ_{\cat D_R}(X),\qquad
+  \SSS_\C(A\cup X)=A\cup\SSS_{\cat D_R}(X).
+\]
+The identical formula holds for the hull and, on left closed inputs, for the actual bijection $\Phi$. With $Z$ the counting polynomial on either side and with a variable $t_p$ for each member of $J$, this gives
+\[
+       Z_\C(q;\mathbf t)=
+             \sum_{R\subseteq J}\left(\prod_{p\in J\setminus R}t_p\right) Z_{\cat D_R}(q).
+\]
+In particular for Frobenius input all these problems live in \emph{the same stable triangulated category}, with different choices of which deflations to keep.
+\sub{Restore enough maps to distinguish all hulls}
+Now use the field and separability assumptions of page \pageref{ordinary}. The ordinary maps between projectives and injectives can forget differences between hulls, as on page \pageref{paths}. There is a repair that changes neither closure.
+
+In the complete presentation of $\C$, keep only the relations at the chosen nonempty AR pairs, with all their higher terms. Call the resulting category $M$ and write $L=\ker(M\to\C)$. Its generators go from injectives to projectives. Consider
+\[
+      \cdots\arr M/L^3\arr M/L^2\arr M/L=\C.
+\]
+Each arrow has square-zero kernel. All the categories in this sequence are finite and admit compatible algebraic structures with the given AR pairs. At the last term use the algebraic model with the same conflations if necessary.
+\key{Every term has the original closures and bijection. If there are $r$ pairs, from $m=\max(1,2r)$ onwards the actual subspaces $[\B](\PP,\II)$ in $M/L^m$ distinguish \emph{every} hull $\B$, even when $M$ is infinite dimensional.}
+When $M$ itself is finite the uniform bound $r+1$ suffices and is sharp. Along a cover in the inclusion order on hulls one loses just one projective and one injective of the larger hull. These need not be the same object.
+
+\head{forced}{THE TWO CLOSURES OF ZERO}{Read a syzygy at the first sign change}
+There is a way to find the triangulated part of $\C$ from the same recurrence that computes the defects. Use the Artinian hypotheses of page \pageref{idea}. The two closures of zero are
+\[
+  \QQ_0=\{x:\C(\PP,x)=0\},\qquad
+  \SSS_0=\{a:\C(a,\II)=0\}.
+\]
+The extriangles $a\to0\to x$ define an equivalence $\Omega:\QQ_0\to\SSS_0$, with $\Omega x=a$. Indeed such a pair represents $\mathbb E(x,-)$ by $\C(a,-)$ and $\mathbb E(-,a)$ by $\C(-,x)$.
+\sub{Run the two-layer shift}
+Let $N$ be the nonprojectives, $M$ the normalized matrix of arrows and $Ue_x=e_{\tau x}$ on $N$. For $x\in N$ start at the simple sink root $v_x=(0,e_x)$ of the separated slice. Take the partial steps of page \pageref{sheaf},
+\[
+                  B(p,q)=(q,Mq-Up).
+\]
+Both input and output must be supported on $N$. Allow one exception at the very last step, a negative sink simple at a projective.
+\key{One reaches a first change of sign exactly when $x\in\QQ_0$. Writing $n_x=1+\LLen\C(-,x)$, the answer is
+\[
+          B^{n_x}v_x=-v_{\Omega x}.
+\]
+All earlier vectors are the consecutive layers of the representable, including both end layers.}
+An empty mesh illustrates why the unmarked additive category alone is insufficient. The extra translation arrow says which negative simple appears.
+\sub{The largest triangulated subcategory}
+The cycles of $\Omega$ give exactly the largest full summand-closed triangulated subcategory $\cat T_0$ with the inherited extriangles. The key closure argument is a rotation. Given $a\to b\to c$ with $b\in\QQ_0$, composing $0\to b\to c$ gives $c\in\QQ_0$ and a new extriangle $\Omega b\to\Omega c\to a$. If both ends of the first extriangle are on cycles, then $b\in\QQ_0$ by exactness. Repeated rotations now give arbitrarily many steps for $b$, so $b$ is on a cycle too.
+
+On the slice, the derived reflection of page \pageref{slices} is partially defined. The objects admitting arbitrarily many steps form a thick subcategory with wide hereditary heart $\W_0$ of Dynkin type. Its positive roots are exactly
+\[
+             B^jv_x\qquad(x\in\operatorname{ind}\cat T_0,\ 0\le j<n_x).
+\]
+They are the real roots that can run forever. The full space of vectors with this property can be much larger.
+
+\head{fixedpart}{NONCROSSING PARTITIONS REVISITED}{Thick subcategories are fixed points}
+Let $c_0$ be the Coxeter element of $\W_0$ in the exceptional order of its simples. The shift of the cut $B$ acts on $\db(\W_0)$ by an equivalence. On classes it preserves the Euler form, normalizes the reflection group and commutes with $c_0$. Write $\operatorname{NC}(\W_0,c_0)$ for the corresponding noncrossing interval.
+\key{There is an order isomorphism
+\[
+  \operatorname{thick}(\cat T_0)\ \simeq\
+  \{w\in\operatorname{NC}(\W_0,c_0):BwB^{-1}=w\}.
+\]
+A label $x$ of $\cat T_0$ belongs to the thick subcategory at $w$ exactly when $v_x\in\operatorname{im}(1-w)$. Left and right perpendiculars are respectively the Kreweras complements $w^{-1}c_0$ and $c_0w^{-1}$.}
+For a finite triangulated $\C$ itself, $\W_0$ is the whole separated slice. This classification needs no enhancement of $\C$. It works even if one has no orbit presentation for the given triangles.
+\sub{The very same partitions as for defects}
+Take a thick subcategory $\A$ in $\cat T_0$ with fixed partition $w$. Its wide hereditary category $\W_\A$ has simple objects the pairs of adjacent radical layers of the induced simple functors from $\Mod\A$, as on page \pageref{simultaneous}. One can use the very same Schur complement, even though $\A$ need not be a hull. The inverse on the omitted set may have signs. The two mixed blocks still have nonnegative polynomial entries, and the positive terms of the Schur complement give all the new pairs with their degrees. The number of positive roots for $w$ is $\sum_{x\in\operatorname{ind}\A}n_x$.
+\sub{Why take roots seriously?}
+For Frobenius $\C$ write $\cat D=\C/[J]$ as on page \pageref{doors}, and use its everywhere defined cut shift $B_{\cat D}$. For a boundary object $p\in J$ let $r_p=\sum_{x\notin J}M_{px}v_x$. Let $L$ be the span of all their $B_{\cat D}$-translates. Write $N(L)$ for the least moved space of a noncrossing partition containing $L$. Then, with right Euler perpendiculars,
+\[
+\begin{split}
+ \{\text{vectors admitting all steps in }\C\}&=L^\perp,\\
+ \operatorname{span}\{\text{real roots admitting all steps in }\C\}&=N(L)^\perp.
+\end{split}
+\]
+The first equality imposes the missing equations at the boundary. In the second, one takes the noncrossing join of the individual root reflections in the supports of the boundary vectors and their translates. With just one outgoing boundary arrow there are examples with no such roots but arbitrarily many linearly independent periodic vectors.
+
+\head{orbit}{RETURN TO THE INTEGER COVER}{The lift is a derived category}
+For a thick $\A\subseteq\cat T_0$ take $\W_\A$ from page \pageref{fixedpart}. Use the ambient filtration on maps of $\A$, including the maps factoring through labels outside $\A$. Write $\gr_\C\A$ for the associated graded. Its height cover has a vertex $(x,h)$ for each indecomposable $x$ of $\A$ and $h\in\mathbb Z$. Maps from height $h$ to height $j$ use exactly the layer $j-h$.
+\key{Every indecomposable of $\db(\W_\A)$ occurs exactly once in the labelling
+\[
+                       (x,h)=B^h v_x.
+\]
+Here $v_x$ now denotes the sink simple as an object. The Hom spaces are
+\[
+       \Hom_{\db(\W_\A)}((x,h),(y,j))\ \simeq\
+                            \gr_\C^{\,j-h}\A(x,y),
+\]
+with negative layers zero and composition given by multiplication in the associated graded.}
+\begin{center}
+\begin{tikzpicture}[>=Stealth,every node/.style={align=center},link/.style={->,thick,teal}]
+\node (x) at (0,0) {$(x,h)$};
+\node (y) at (4.7,0) {$(x,h+1)$};
+\node (z) at (9.4,0) {$(x,h+2)$};
+\node[draw=rulegrey,fill=pale,rounded corners=2pt,inner sep=6pt] (t) at (4.7,-1.65) {$x$ in $\gr_\C\A$};
+\draw[link] (x)--node[above] {$B$} (y);
+\draw[link] (y)--node[above] {$B$} (z);
+\draw[->,muted] (x)--(t);
+\draw[->,muted] (y)--(t);
+\draw[->,muted] (z)--(t);
+\end{tikzpicture}
+\end{center}
+The horizontal arrows indicate the functor on objects. The inverse suspension takes $(x,h)$ to $(\Omega x,h-n_x)$ by the first sign change. Thus the height of a map measures precisely how far to translate its target before looking for a map of the hereditary derived category.
+\sub{An orbit with triangles}
+Taking the dg orbit by $B$ gives a triangulation on the additive category $\gr_\C\A$. Equivalently take the full dg corner $\Delta$ of the ambient dg mesh on $\A$, and take the quotient of its perfect category by the objects of finite total cohomology. This describes the same triangulation.
+
+For triangulated $\C$ and $\A=\C$ the ordinary AR lift with its mesh composition is exactly this hereditary derived category. Its AR translation takes $(x,h)$ to $(\tau x,h-2)$. In particular every homogeneous configuration construction on pages \pageref{insert}--\pageref{project} gives the same stable triangulation on this graded category, even for different choices of $d$. To recover an original ungraded category one must also remember how the mesh relations deform.
+
+\head{higherterms}{DEFORMING THE LIFT}{When the mesh remembers the triangles}
+Work over a field $k$ with a finite set of vertices. Use the residue division rings and arrow bimodules, with perfect pairings at each mesh in complementary degrees. Recall the dg category $\Gamma$ of page \pageref{gluing}. A pair $a\to y$ contributes one relation generator $\rho_a$ of cohomological degree $-1$ with differential the quadratic mesh tensor $\mu_a$. The generator remains even at an empty pair. Its bimodule identifies the two residue division rings.
+\sub{Add higher terms}
+Give arrows positive integral weights with locally finite multiplicities. Complete in weight. Change the differential to
+\[
+                         \partial\rho_a=\mu_a+f_a
+\]
+where $f_a$ has strictly greater weight than $\rho_a$ and respects the bimodule actions. Write $A$ for this completion and $F$ for the decreasing filtration by minimum weight.
+\key{Every cohomology group deforms without losing a layer. As bigraded categories, including composition,
+\[
+                         \gr_F H^\bullet A\simeq H^\bullet\Gamma .
+\]
+One can even vary all the coefficients over a commutative $k$-algebra.}
+The key is generation by cohomological degrees $0$ and $-1$ on every finite window of heights. The last-arrow calculation gives flatness in degree zero, so the cycles in degree $-1$ lift. Products then lift every cycle class degree by degree. There is no restriction here on the total dimension of the ordinary homogeneous mesh.
+
+From now on use weights one and two. A change of generators can move a correction word along a mesh by replacing its first arrow by the dual arrow at the other end. After a full rotation each vertex of the word has advanced once. If any vertex is on a finite translation chain this process ends. Consequently a prescribed filtered dg isomorphism on the periodic part lifts across the other labels whenever its leading data extend to the full quadratic species.
+\sub{Every vertex paired}
+Suppose the homogeneous ordinary mesh is finite dimensional and all vertices are paired at both ends. With $\mathrm{fd}$ the perfect objects of finite total cohomology, representables give
+\[
+                         \add H^0 A\simeq\operatorname{per}A/\mathrm{fd}.
+\]
+Thus the category on the left has an algebraic triangulation. For separable residues a finite $k$-linear additive category admits a triangulation exactly when its radical grading is such a mesh. In that case it admits a dg-enhanced triangulation. Between \emph{dg-enhanced} inputs any prescribed $k$-linear additive equivalence lifts to a triangle equivalence provided it intertwines the suspensions on the isolated vertices. This last qualification includes the actions on their division rings.
+
+\head{marked}{RECONSTRUCTION WITH THE ORDINARY MAPS}{What to mark in the stable category}
+Recall the finite window $\cat C_d(\Lambda)=\mathrm D_{\rm fd}(\Lambda)^{[1-d,0]}$ for a proper nonpositive dg algebra $\Lambda$ with cohomology in those degrees. Here $d\ge1$, and proper means finite total cohomology. A basic projective dg algebra is the connective derived endomorphism algebra of one copy of each indecomposable projective of that window.
+\sub{What a boundary cone tests}
+Let $\C$ be a finite, idempotent-complete, extension-closed full subcategory of a $k$-linear dg-enhanced triangulated category $\cat D$. Assume finite-dimensional shifted Hom in every degree and separable residues. At each projective $p$ complete its minimal sink to a triangle
+\[
+                  M_p\arr p\arr b_p\arr M_p[1].
+\]
+Then the connective dg category of $\C$ is given by a completed deformed mesh as on page \pageref{higherterms} exactly when
+\[
+                         \cat D(\C,b_p[j])=0\quad(j<0,\ p\in\PP).
+\]
+This holds for finite windows as above. Under the test a prescribed additive equivalence respecting projectives, pairs and empty bimodules lifts on the connective dg categories. The point of the test is to control all the nonpositive Hom spaces from the relations on ordinary maps.
+\sub{The self-injective case}
+Fix $d$. Assume $\add\Lambda=\add(D_k\Lambda[d-1])$, finite type of the window and separable residues of the stable category. Omit semisimple factors if $d=1$. In the stable category mark the ordinary simple $H^0\Lambda$-modules in degree zero.
+\key{A $k$-linear additive equivalence of two such stable categories lifts to a zigzag of quasi-isomorphisms of the basic projective dg algebras exactly when it carries the set of marks to the other one and intertwines suspension on isolates. At $d=1$ this gives a Morita equivalence.}
+The possible markings are exactly the $(-d)$-Calabi--Yau configurations of page \pageref{configs}, up to additive autoequivalences preserving the isolated suspensions. Here one retains the actual stable composition.
+\sub{Why the construction survives deformation}
+Let the homogeneous full dg mesh $\Gamma$ be proper in degrees $1-d,\ldots,0$, with a bijection $p\mapsto i(p)$ of the boundaries satisfying $\Gamma(-,i(p))\simeq D_k\Gamma(p,-)[d-1]$. This includes the construction on page \pageref{project}. For every higher deformation $A$ the corner $\Lambda=A(\PP,\PP)$ then realizes the window by $x\mapsto A(\PP,x)$ and retains the full AR data. Inserting the marks in the deformed stable presentation therefore recovers the ordinary maps, and the given triangles for enhanced inputs.
+
+\head{negative}{THE EXTENSIONS BELOW DEGREE ZERO}{The two closures give adjoint shifts}
+Return to the Artinian setting of page \pageref{idea}. Suppose the minimal sinks at projectives are monomorphisms, equivalently the minimal sources at injectives are epimorphisms. This holds after the first boundary deletion. Use the equivalence $\Omega:\QQ_0\to\SSS_0$ of page \pageref{forced} with inverse $\Sigma$.
+\sub{An adjunction}
+The inclusion of $\QQ_0$ has a right adjoint $r$ with monic counit. The inclusion of $\SSS_0$ has a left adjoint $l$ with epic unit. Including the results back into $\C$ gives
+\[
+                 \lambda=\Sigma l\quad\dashv\quad\rho=\Omega r.
+\]
+The adjunction follows by passing between the two subcategories. It extends the familiar Hom groups in a triangulated category to the present setting.
+\key{Adjoin to the nonnegative Yoneda extensions the groups
+\[
+       N^{-n}(X,Y)=\C(\lambda^n X,Y)\simeq\C(X,\rho^nY),\qquad n\ge1.
+\]
+They give an \textbf{initial} bivariant $\delta$-functor with this nonnegative part, and recover actual negative Hom in finite windows.}
+Here a bivariant $\delta$-functor gives long exact sequences in both variables with natural connecting maps and commuting mixed squares. Use the published convention of \href{https://doi.org/10.1007/s00209-026-04051-2}{Gorsky--Nakaoka--Palu}. Comparisons fix every nonnegative degree. Initial means that precisely one comparison goes \emph{from} this system to any other.
+\sub{The numerical trace of the adjunction}
+Let $H(z)$ count radical layers, $K(z)=1-zM+z^2U$. Use multiplicity coordinates, dividing a Hom length by the residue length at its source. Write $R(z)$ for the matrix of $r$, placing a summand of $rY$ in the degree of the corresponding approximation into $Y$. Then
+\[
+               K(z)H(z)-1=\sum_{a\in\operatorname{ind}\QQ_0}
+                           z^{n_a}e_{\Omega a}R(z)_{a,-}.
+\]
+At $z=1$ this is precisely the matrix of $\rho$. The term discarded by taking the positive part in the radical-layer recurrence is a functor.
+\sub{The reverse universal property}
+With enough projectives and injectives call a first negative term reduced if it vanishes on every pair (injective, projective). Quotienting by what is generated on those pairs gives a universal map to a reduced first term. All comparisons between reduced terms are isomorphisms. For hereditary input these terms continue canonically, and a terminal full system exists exactly when their groupoid is equivalent to the trivial groupoid. In particular it exists for hereditary input under the monic hypothesis above.
+
+\head{obstruction}{A THREE-OBJECT TEST}{An invisible change of basis}
+The monic hypothesis matters. Here the two closures are exactly those of a module category of type $A_2$, while the negative extension systems fall into several components.
+\sub{The category}
+Over any field $k$ take $V=k^2$. Use sums of $X,Q,Y$ with radical generated by
+\begin{center}
+\begin{tikzpicture}[>=Stealth,every node/.style={font=\large}]
+\node (x) at (0,0) {$X$}; \node(q) at (3,0) {$Q$}; \node(y) at (6,0) {$Y$};
+\draw[->,thick,teal] (x)--node[above] {$i$}(q);
+\draw[->,thick,teal] (q)--node[above] {$p$}(y);
+\draw[->,thick,rust] (y) to[bend left=26] node[below] {$a_b,\quad b\in V$}(x);
+\end{tikzpicture}
+\end{center}
+Let $a_b$ depend linearly on $b$ and impose $pi=0$ and $i a_b p=0$ in ordinary composition order. The only nonsplit basic conflation is $X\to Q\to Y$, representing $\delta$ in $\mathbb E(Y,X)=k$. This is a hereditary, dg-realizable $0$-Auslander category. Its projectives are $X,Q$ and its injectives $Q,Y$. The sink at $Q$ fails to be monic, since $i$ kills the nonzero $a_b p$ for $b\ne0$.
+\sub{Two lifts of the same vector}
+For any first negative term $H$ write the connecting maps for $\delta$ as
+\[
+          \alpha_Z:H(X,Z)\to\C(Y,Z),\qquad
+          \beta_W:H(W,Y)\to\C(W,X).
+\]
+Form $W_H=H(X,Y)/\operatorname{im}(i^*p_*:H(Q,Q)\to H(X,Y))$. Exactness gives two isomorphisms $\kappa,\eta:V\to W_H$ by
+\[
+      \kappa(b)=[p_*v]\quad(\alpha_Q(v)=ia_b),\qquad
+      \eta(b)=[i^*u]\quad(\beta_Q(u)=a_b p).
+\]
+The quotient removes precisely the ambiguity of these lifts. Every comparison preserves both isomorphisms and hence the automorphism $\kappa^{-1}\eta$.
+\key{Every $g\in\mathrm{GL}(V)$ occurs. Use copies of $V$ with elements $v_b,u_b,h_b$ at $(X,Q),(Q,Y),(X,Y)$ respectively, zero elsewhere in negative degrees. Take the displayed connecting maps and the radical actions $p_*v_b=h_b$, $i^*u_b=h_{gb}$. All other radical actions vanish.}
+Exactness on the one conflation reduces to these isomorphisms and the ordinary Hom table. The only mixed square at degree $-1$ has both outgoing maps zero. Taking the identity and the interchange of basis vectors gives two systems without a common comparison target. Thus the terminal system of \href{https://doi.org/10.1007/s00209-026-04051-2}{Question 5.40} need not exist, even in \href{https://arxiv.org/abs/2303.07134v2}{the hereditary problem, part (b)}. Rotation in an ambient triangulated category singles out the identity.
+
+\head{singular}{THE DISCARDED PART REVISITED}{What survives in a singularity category?}
+An arbitrary choice of vertices need not give a hull. The same recurrence still has a categorical meaning after that deletion. Here are two settings for it.
+\sub{Ordinary corners}
+Let $\C$ be a finite Hom-finite strict $\tau$-category over a commutative Artinian ring, idempotent complete. For example take $\C=\Mod\Lambda_0$ for a representation-finite Artin algebra $\Lambda_0$. On each paired mesh the first map is monic and the second epic. The projective sinks are monic and the injective sources epic. Choose any sum $P$ of selected indecomposables. In this discussion $P$ need not consist of projectives. Put
+\[
+                  \Lambda=\End_\C(P),\qquad E=\C/[P].
+\]
+Delete those vertices in the mesh, keeping every surviving pair even with empty middle. Use $K(z)$ of this principal mesh and $H(z)$ for the layers of $E$ in multiplicity coordinates. Form
+\[
+                       T(z)=K(z)H(z)-1.
+\]
+\key{The coefficients of $T(z)$ are nonnegative. They count the graded multiplicities of $\operatorname{Tor}^{\C}_2(E,E)$, projective over $E$ on either side. On representables this bimodule takes the kernel of a minimal right $\add P$-approximation, then passes to $E$.}
+For a label $y$ the approximation and its kernel give the two terms before the representable at $y$ in the resolution of $E(-,y)$ over $\C$. The terms still give a minimal exact resolution on the associated grading. Modulo $P$ the approximation source vanishes and its kernel contributes the second Tor. The singularity category $\db(\Mod\Lambda)/\operatorname{per}\Lambda$ is obtained by making this kernel operation invertible. The object at $y$ comes from $\C(P,y)$.
+\sub{Dg corners}
+Take instead a proper completed deformed dg mesh $A$ over a field as on page \pageref{higherterms}, weights one and two. Fix any $P$, take the full corner $\Lambda=A(P,P)$, and let $B$ be the principal dg mesh obtained by killing $P$. Then
+\[
+         \mathrm D_{\rm fd}(\Lambda)/\operatorname{per}\Lambda
+                       \ \simeq\ \operatorname{per} B/\mathrm D_{\rm fd}(B).
+\]
+Both sides are obtained from $\operatorname{per} A$ by killing two sets of objects, the representables at $P$ and the simples at all the other vertices. This is the same double quotient in either order, in the spirit of \href{https://arxiv.org/abs/1205.1008v4}{Kalck--Yang}. Here take $E=H^0B$ for the computation of $T(z)$. In both settings the choice of vertices and the valued mesh suffice for the tests on the next page.
+
+\head{section}{READING THE SYZYGIES}{A second Dynkin slice}
+Use $T(z)$ from page \pageref{singular} and draw a directed graph. A term $m z^j$ in entry $x,y$ is $m$ arrows \emph{from $y$ to $x$} of weight $j$. These are the directions of syzygies. Delete all vertices from which no directed cycle is reachable.
+\sub{An elementary finiteness test}
+\begin{itemize}
+\item The singularity category vanishes precisely when nothing remains, equivalently when $T(1)$ is nilpotent. In the ordinary setting this tests finite global dimension of $\Lambda$.
+\item It is Hom-finite precisely when each vertex on a surviving cycle has just one outgoing arrow, counting multiplicities in the remaining graph. Equivalently, $T(1)$ has bounded powers.
+\item In this case the cyclic labels give exactly its indecomposables and their successors give inverse suspension. Maps between them are zero unless the mean weights of their cycles agree.
+\end{itemize}
+The graph counts the summands obtained by repeated syzygies. A vertex on a cycle with a second live exit produces unbounded multiplicities. If no such exit exists each vertex eventually gives a sum of cyclic ones.
+\sub{Recovering the AR arrows}
+Assume bounded powers. Write $C$ for the cyclic labels, $w_x$ for the weight of the surviving arrow out of $x\in C$. Use the graded model from the original radical filtration. The integer cover of its singularity category is again a hereditary derived category of Dynkin type.
+\key{Its integral Grothendieck group, rank and number of positive roots are
+\[
+   L=\operatorname{coker}_{\mathbb Z[z,z^{-1}]}K(z),\qquad
+   r=\deg\det K(z),\qquad
+   |\Phi^+|=\sum_{x\in C}w_x .
+\]}
+Read the classes $a(x,h)=z^{-h} e_x$ at heights $h=-1,-2,\ldots$, taking all cyclic labels at each height. Keep each new class independent over $\mathbb Q$ of the earlier ones. The first $r$ retained classes are an integral basis. Expand $a(y,0)$ in this basis. The unique negative coefficient is $-1$ and gives the start of the lifted mesh. Positive coefficients give the middle terms. Translating in height and forgetting heights recover the valued AR quiver of the ungraded singularity category. Higher mesh terms do not change this answer.
+
+Within the bounded-powers case, vanishing is equivalent to $\det K(z)=1$. For ordinary corners this is a criterion using the graded Cartan determinant with the ambient filtration. Specializing at $z=1$ would forget the degree.
+
+\head{finitecriterion}{THE INVERSE PROBLEM}{One strict inequality per mesh}
+Return to a finite translation quiver, with the partial matching $a=\tau y$ of page \pageref{matrix}. Write $P$ for unmatched columns and $I$ for unmatched rows. Assume finite symmetrizable valuations with the mesh rotation rule. Write $m_{xy}$ for the multiplicity of $x$ in the middle at $y$, and use positive vertex sizes $c_x$. Thus $m_{xy}=b_{xy}\sqrt{c_y/c_x}$ for normalized arrow weight $b_{xy}$, with the other valuation $b_{xy}\sqrt{c_x/c_y}$. Use equal sizes across pairs for a field-linear realization.
+\sub{When can one require finite Hom?}
+\href{https://arxiv.org/abs/1805.03776v3}{Iyama--Nakaoka--Palu} give an inverse construction without imposing finite Hom. Here the following conditions on the finite data are equivalent.
+\begin{enumerate}
+\item They are the AR data of a category as on page \pageref{idea}.
+\item There are positive numbers $w_x$ with
+\[
+           \Delta_y=w_y+w_{\tau y}-\sum_x m_{xy}w_x>0
+                        \qquad (y\notin P).
+\]
+\item The ordinary homogeneous mesh after killing $P$ has finite-dimensional Hom. Equivalently one can kill $I$ instead.
+\end{enumerate}
+Condition 2 also implies \emph{all} the inequalities with a real parameter on page \pageref{matrix} for every compatible grading. With unequal sizes just at empty pairs one can still take the additive category linear and Hom-finite over a field, allowing two scalar actions on extensions.
+\sub{Why strictness is the right test}
+Necessity is immediate by taking $w_x$ to be the length of the maps from a basic generator to $x$. Exactness at the middle bounds the deficit, and the identity at $y$ is missing from the image of the sink.
+
+Conversely take a finite nilpotent right module on the mesh killed at $P$. Write $l_x,t_x,s_x$ for the multiplicities at $x$ in the module, its top and its socle. Apply the module to each mesh. The kernels and cokernels at the ends give the estimate
+\[
+            \sum_{y\notin P}\Delta_y l_y
+                  \ \le\ \sum_{y\notin P}(w_y t_y+w_{\tau y}s_y).
+\]
+A functional detecting a homogeneous nonzero path gives such a module with simple top and simple socle, by pairing prefixes and suffixes into that functional. Its length is bounded independently of the path, so path lengths are bounded after killing $P$.
+\key{The whole mesh can still be infinite. To realize the data, impose extra relations only from $I$ to $P$. One can protect every path space below any given length, even with prescribed higher mesh terms over a field with separable residues.}
+
+\head{infinite}{EQUIDISTRIBUTION BEYOND FINITE HOM}{Keep the two actual boundaries}
+Drop the strict inequalities. Work first with ordinary arrow multiplicities over a field. Use a finite translation quiver with mesh rotation and take the path category $\mathcal M$ with only the quadratic mesh relations. The tested maps are from the original projectives $P$ and to the original injectives $I$. For a kept set $T$ let $D$ be its complement and $\mathcal M_D=\mathcal M/[T]$. Then
+\[
+\begin{aligned}
+ x\notin\QQ(T)&\ \Longleftrightarrow\ \mathcal M_D(P,x)\ne0,\\
+ x\notin\SSS(T)&\ \Longleftrightarrow\ \mathcal M_D(x,I)\ne0 .
+\end{aligned}
+\]
+Maps here may be detected by a path of any degree. The hull omits $x$ exactly when a nonzero composite from $P$ to $I$ passes through $x$ in $\mathcal M_D$. It is essential that the composite itself survive.
+\sub{The same counting theorem}
+With $G,L,R$ as on page \pageref{matrix} for the kept set $T$, the exact test for $\QQ$-closure is
+\[
+                    G,L\ge0,\qquad G_{P,y}\ne0\quad(y\in D)
+\]
+with rows outside $D$ read as zero. Dually use $G,R$ and columns $I$ for $\SSS$. The tests also hold for normalized valuations, using biregular copies of the labels. The extra nonvanishing condition detects a path from the actual boundary.
+\key{The two families are equidistributed for \emph{every} finite translation quiver of this kind. The same hull restriction, boundary deletion and translation steps give the bijection.}
+The new point is that a projective appearing on restriction to a hull is still visible from an old projective through the eliminated vertices. Reduce to a cover of hulls. On the omitted set there is a single original projective and a single original injective. A shortest surviving path between them, tested by a functional, gives a finite module with simple top and socle seeing every omitted vertex. Indeed every boundary map must factor through each such vertex by maximality of the hull. The top and socle estimate then forces the visibility at the new boundary.
+\sub{Infinite computations are unnecessary}
+In unit arrow weights, let $A$ be the arrow matrix on $D$ and $U$ the translation matrix keeping pairs with both ends in $D$. With $(\ )_+$ denoting entrywise positive part, the path dimensions are
+\[
+         H_0=1,\qquad H_1=A,\qquad H_{j+1}=(A H_j-U H_{j-1})_+ .
+\]
+This uses \href{https://doi.org/10.1007/s10468-005-0968-5}{Iyama's radical layers}. Every first hit from $P$ occurs by $2(|D|-1)$ for nonempty $D$. Restrict to the labels hit from $P$. This does not change those paths, and there the dimensions come from an inverse with cofactors of at most that degree.
+
+\head{infinity}{WHAT THE GREEDY TEST REALLY SEES}{A second boundary at infinity}
+Compare page \pageref{infinite} to the two sign tests alone. Let $\QQ_\infty,\SSS_\infty$ denote the corresponding closures, and $\HH_\infty$ their common hull. The left sign test $G,L\ge0$ is exactly left greedy selection of the omissions in the integer cover. Right greedy selection corresponds to $G,R\ge0$.
+\sub{Cut open a finite window}
+In a finite height interval the ends of pairs whose starts have been cut off are projective there. Dually the starts of pairs whose ends have disappeared are injective. Passing to larger and larger intervals now gives
+\[
+ \begin{aligned}
+  x\notin\QQ_\infty(T)\ \Longleftrightarrow\
+     &\text{some nonzero path from }P\text{ ends at }x\\
+     &\text{or nonzero paths of unbounded degree end at }x.
+ \end{aligned}
+\]
+Use $\mathcal M_D$ throughout. Dually start at $x$. For the common hull one needs a single surviving path through $x$ for each requested length $l$. Its part before $x$ starts at $P$ or has degree at least $l$, and its part after $x$ ends at $I$ or has degree at least $l$.
+\key{Finite Hom realization is equivalent to $\QQ=\QQ_\infty$ on every set. One can instead require $\SSS=\SSS_\infty$, or equality of the hulls. Equivalently every nonempty periodic mask of period one greedy both ways meets $P$.}
+Indeed failure of the strict test gives arbitrarily long paths after killing $P$. Choose a repeated intermediate label far from both ends. Its copies can always survive in the middle of a finite window. Thus there is a nonempty mask greedy both ways avoiding $P$.
+\sub{The modified recursion}
+For a left greedy mask with omissions $D$ and kept set $T$,
+\[
+              \HH_\infty(T)=V
+        \quad\Longleftrightarrow\quad
+              I\subseteq T\quad\text{and}\quad\det K_{DD}(z)=1,
+\]
+where $V$ is the full label set. Indeed once $I$ is included, having full hull excludes arbitrarily long paths. Their dimensions on $D$ are $K_{DD}^{-1}$, which is polynomial exactly under the determinant condition.
+
+First restrict to $\HH_\infty(T)$ by Schur complement. Set aside the common outside omissions as stationary. Remove the new injectives on the left and use the ordinary recursion inside, transporting its answer to the right by successors as before. The determinant on omissions is preserved by ordinary recursion, since Schur restriction contributes a common factor and translation acts by diagonal conjugation. Thus the determinant condition survives the return. This gives a second bijection. Page \pageref{monodromy} illustrates how the answers can differ.
+
+\head{walks}{A FINER COVER}{A match can follow a zero path}
+For the mesh quiver take the walk groupoid $\Pi$ in the spirit of \href{https://doi.org/10.1007/BF01396624}{Bongartz--Gabriel}. Retain ordinary arrows, with a specified rotation $e\leftrightarrow e^\vee$, and add an arrow $r_a:a\to\sigma a$ for every pair, even an empty one. Here $\sigma=\tau^{-1}$. Invert all arrows and impose just the equations
+\[
+                 e\,e^\vee=r_a\qquad(e:a\to x,\ e^\vee:x\to\sigma a),
+\]
+in traversal order. Ordinarily use one arrow per space of irreducibles with its normalized weight. Several summands can be kept separate if their rotations are specified. A cover gives bijections of the fibres along arrows respecting these equations. Length gives the integer cover.
+\sub{Transport through restriction}
+Write the matrix entries using the actual walk classes in place of powers of the degree variable. Inverse and elimination are formal sums, finite in each degree. Positivity in the required blocks holds separately on each class. Indeed the complexes of paths on a finite window decompose by class. The inverse counts their cohomology concentrated in degree zero, exactly as on page \pageref{gluing}.
+\key{Every successive pair has a unique positive walk class of coefficient one. Following those classes gives a specified walk class for each match. Its length is the displacement of the match in the height cover. Its transport determines the partners on every finite cover.}
+\sub{Two paths of the same length}
+\begin{center}
+\begin{tikzpicture}[>=Stealth,every node/.style={font=\large}]
+\node(a) at (0,0) {$a$};\node(x) at (2.5,0) {$x$};\node(b) at (5,0) {$b$};
+\node(z) at (7.5,0) {$z$};\node(c) at (10,0) {$c$};\node(u) at (5,-1.15) {$u$};
+\draw[->,thick,rust] (a)--(x);\draw[->,thick,rust] (x)--(b);
+\draw[->,thick,rust] (b)--(z);\draw[->,thick,rust] (z)--(c);
+\draw[->,thick,teal] (x)--(u);\draw[->,thick,teal] (u)--(z);
+\draw[->,muted,dashed] (a) to[bend left=24] node[above,font=\small] {pair} (b);
+\draw[->,muted,dashed] (b) to[bend left=24] node[above,font=\small] {pair} (c);
+\end{tikzpicture}
+\end{center}
+The two relations kill $a\to x\to b$ and $b\to z\to c$ separately. All vertex weights one pass the strict test. Omit just $a$ on the left. The hull is full, the compulsory injectives leave the empty pair $a\to b$, and one more deletion leaves $a$ alone. On returning, the match advances to $b$ and then to $c$.
+
+The walk class goes through $b$. The \emph{only} nonzero path from $a$ to $c$ goes through $u$. A double cover interchanging sheets only on $x\to u$ distinguishes the two paths. The surviving map changes sheet, the matched pair stays on the same sheet. Thus the class is finer than the degree and need not be carried by a surviving morphism.
+
+\head{tree}{THE UNIVERSAL COVER}{Which roots can change sign?}
+Take a connected component $Y$ of the height cover. Collapse each translation chain to one vertex. Keep an edge for each string of arrows related by successive rotations, including parallel edges separately. Call the graph of these letters $G$. With $\pi$ the group of loops in $\Pi$ at the base vertex, put $\mathcal L=\ker(\ell:\pi\to\mathbb Z)$ for the kernel of length.
+\sub{What the integer cover forgets}
+Inside a translation chain there is a unique walk using just the pair identifications. After contracting each chain, each rotation string thus needs exactly one generator. Every rotation reverses it, and there is no closing relation since successive rotations increase height. Hence
+\[
+                \mathcal L\simeq\pi_1(G).
+\]
+On the universal mesh cover the corresponding graph is the universal covering tree $\widetilde G$ of $G$. Its deck group over $G$ is $\mathcal L$. In the preceding example the graph is a square. For a finite mesh, even without strict inequalities, finite covers distinguish all walk classes.
+\sub{Fold the reflections}
+Use the real root spaces with simple roots of norm one and inner products $-b/2$ at edges of weight $b$, adding parallel weights. Let $p$ send each simple root upstairs to the simple root at its image in $G$. A simple reflection downstairs acts upstairs by simultaneous reflection on its whole fibre. This is well defined even for infinite fibres since the simple roots in a fibre are orthogonal and only finitely many act on a given vector.
+\key{For a positive real root $\beta$ on $\widetilde G$ the following are equivalent.
+\begin{enumerate}
+\item Some sequence of these simultaneous reflections makes $\beta$ negative.
+\item $(p\beta,p\beta)>0$.
+\item $\beta$ is orthogonal to $g\beta$ for every $1\ne g\in\mathcal L$.
+\end{enumerate}
+Then $p\beta$ is a real root of norm one. Its lifts form a single orbit.}
+At a first sign change the root must be simple in the fibre being reflected. Conversely, a positive vector of positive norm cannot stay positive under every reflection. If its coordinate sum is at most $M$ and its squared norm is $a>0$, some simple pairing is at least $a/M$. Reflect there and the sum decreases by at least $2a/M$. The translate test follows from
+\[
+                      (p\beta,p\beta)=\sum_{g\in\mathcal L}(\beta,g\beta).
+\]
+Thus the signs used by sorting see precisely a specified set of roots on a tree. Inversion sets downstairs correspond to invariant sets of positive roots upstairs with finitely many orbits, both the set and its complement closed under positive combinations that are roots. Length counts orbits.
+
+\head{adjunction}{THE GREEDY RULE IN GENERAL}{An adjunction between two scans}
+Forget meshes for a page. Let $W$ be any Coxeter group with diagram automorphism $\theta$. Repeat a finite word $R$ as $\theta^i R$ for $i\in\mathbb Z$. A mask chooses positions periodically. Call it \emph{left greedy} if in every finite interval it is the leftmost reduced expression for its product. To find that expression scan from the left, taking each left descent of the remaining product and removing it by left multiplication. Reverse the scan for right greedy.
+\key{Sort a left greedy mask to the right in a long window. Outside a bounded number of blocks at the ends, the answer is a fixed periodic right greedy mask. The opposite scan inverts this operation. No finiteness of the group on the repeating letters is required.}
+\sub{A geometric reason for the inverse}
+Group blocks into one period and write $d$ for its selected product, $g(x)=d\,\theta(x)$ for its action on chambers, with $\theta$ now the shift by one such period. If the selection is nonempty it traces a bi-infinite shortest gallery through the chambers $g^i(1)$. A gallery is a path of chambers with consecutive chambers adjacent. Use all chambers on shortest paths between points of this gallery. A sufficiently remote past chamber defines a consistent Bruhat order on them by taking it as origin. A sufficiently remote future chamber gives exactly the reverse order.
+
+Let $f_s$ cross an $s$-wall if the crossing leads towards the future end, staying put otherwise. Define $p_s$ using the past end. Within this interval
+\[
+                        p_s x\le y\quad\Longleftrightarrow\quad x\le f_s y .
+\]
+The finite version follows from order preservation of descent removal and the two possibilities on a single edge. Thus if $F$ applies the future moves along $R$ and $P$ applies the past moves backwards, the maps $D=P g$ and $A=g^{-1}F$ satisfy $D\dashv A$.
+\sub{Why the comparison runs back}
+Left greediness says $A1=1$. Thus $1\ge D1\ge D^2 1\ge\cdots$. A wall argument gives stabilization at a chamber $y$. In brief, the iterates belong to a fixed finite-rank parabolic. Parallel walls among its repeated crossings give a repetition up to a translation commuting with a power of $g$. Adjunction forces that return to have zero height drop.
+
+Now $P(gy)=y$. The backward moves give the other product $e=y^{-1}d\,\theta(y)$. Since $y=D^j1$ for large $j$, adjunction gives $1\le A^j y\le1$. This recovers the original mask. In finite rank the extra recurrent states of the reduced-word automaton record signs on periodic walls. Their two permutations have the same cycle type, giving reversal symmetry in each exterior degree of the associated $0$-Hecke traces.
+
+\head{limits}{BACK TO MESHES}{How far can the ends affect a match?}
+The reflection identity on page \pageref{count} only compares the products of matches lying wholly inside an interval. A priori a sorting operation using \emph{all} the starts inside the interval could propagate changes a very long way from an endpoint. There is an intrinsic bound.
+\sub{Count the pairs crossing a cut}
+Use the triangular matrix of occurrences in the integer lift. Removing vertices by principal restriction can only decrease the number of pairs crossing a given cut. So can eliminating any set $U$ of omissions greedy both ways.
+
+Indeed let $S$ be the resulting Schur complement. For a crossing pair its start $a$ has an eliminating row $k_a$ and its end $y$ has an eliminating column $h_y$. These are the rows and columns extending the corresponding unit vectors by $L$ and $R$ from page \pageref{matrix}. They use only matched rows and matched columns of the old matrix, by the pair rigidity theorem. For any new crossing start $a$ and new crossing end $y$,
+\[
+       S_{ay}=k_a K h_y=(k_a)_{\rm past} K (h_y)_{\rm future}.
+\]
+The future part of the row has zero pairing with $K h_y$ by elimination, and the past part of the column has zero pairing with $k_a K$. The doubly discarded term vanishes by triangularity. Only old crossing pairs can contribute to the last expression. But on all the new starts and ends the matrix on the left is invertible, being the transpose of the unitriangular matrix on the starts after identifying the ends by translation. This proves the bound.
+\sub{A uniform interior}
+Write $n$ for the number of labels and $w$ for the sum of the pair degrees, raised to one if necessary. This sum counts the crossings between any two heights. Work with period one and a left greedy mask. In the infinite lift use the recursion with the extra boundary at infinity. In a finite window use the ordinary recursion with just the window's pairs and boundaries.
+\key{At distance at least
+\[
+                        (2nw+2)(6n+6)w
+\]
+in height from both ends, the starts, ends and \textbf{individual partners} agree. Thus the recursion with infinity gives exactly middle sorting.}
+First remove the periodic stationary omissions on both sides. The residual inverse has width at most $w$, by determinant one and the cofactor bound. Now every path witnessing a new stationary omission lies in an interval of width $w$. Restriction preserves the width bound on the remaining inverse by block inversion. Hence at each step the region of possible disagreement grows by only a bounded number of heights. At an empty periodic boundary one uses the number of finite omissions left near the ends to bound the last possible discrepancy. The displayed bound is deliberately generous.
+
+\head{monodromy}{A DISTINCTION IN LINEAR ALGEBRA}{Which recurrence is preserved?}
+Use a polynomial mesh $K(z)$ as on page \pageref{matrix}, without assuming finite Hom realization. Write $D,E$ for the left and right omission sets. Under sorting let $U$ denote the omissions stationary at the first step, that is, the largest submask greedy both ways. Then
+\[
+             K_{DD}\sim K_{UU}\oplus1_{D\setminus U},\qquad
+             K_{EE}\sim K_{UU}\oplus1_{E\setminus U},
+\]
+where $\sim$ uses invertible polynomial operations with polynomial inverses. This holds even with the positive walk classes of page \pageref{walks} in place of powers of $z$.
+\sub{Why the operations are polynomial}
+Write $K_{DD}=\left(\begin{smallmatrix}A&B\\ C&J\end{smallmatrix}\right)$ in the order $U,D\setminus U$. The rows of $L=-CA^{-1}$ belong to starts of pairs in the restricted mesh. They are supported within the degrees of those pairs. Thus $L$ is polynomial. So is $H^{-1}$ for $H=J+LB$, by the determinant-one condition of page \pageref{infinity}. Hence
+\[
+           \begin{pmatrix}1&-BH^{-1}\\0&1\end{pmatrix}
+           \begin{pmatrix}1&0\\ L&1\end{pmatrix}
+           \begin{pmatrix}A&B\\C&J\end{pmatrix}
+                  =\begin{pmatrix}A&0\\0&H\end{pmatrix}.
+\]
+On the other side use columns. Both polynomial cokernels are therefore canonically identified through that for $K_{UU}$.
+\sub{Even one Jordan block tells the two problems apart}
+Take $t\to p\to i$, with a loop at each label. The only pair is $p$ to $i$, with middle $p\oplus i$. Omit $D=\{t,p\}$. For ordinary boundary matching $t$ stays and $p$ moves to $i$. With $E=\{t,i\}$,
+\[
+                  K_{DD}=\begin{pmatrix}1-z&-z\\0&1-z\end{pmatrix},
+                  \qquad K_{EE}=\begin{pmatrix}1-z&0\\0&1-z\end{pmatrix}.
+\]
+The determinant stays the same and a Jordan block of length two splits. The coefficient of degree $j$ in the upper right inverse entry changes from $j$ to zero. For sorting the first mask already passes both tests and both labels stay fixed. The paths around the loops can be arbitrarily long.
+\key{Both bijections preserve the trace of $\log K_{DD}$ in each conjugacy class of closed walks. In particular they preserve the determinant twisted by \emph{any} finite-dimensional local system.}
+Indeed the trace in classes is cyclic. Formal differentiation proves additivity of the logarithmic trace on products. The stationary block contributes the same term, and the change of grading in the rest is just conjugation along the matched walks.
+
+\head{cyclic}{A CATEGORICAL TRACE}{Where the closed paths live}
+Use a split mesh over a field $k$ with its positive internal grading. One can also add words of length at least three to each relation provided they have the same internal degree, and the same walk class when using the walk grading. Take no extra boundary relations. Assume either matching and write $\mathcal M_D$ for the ordinary mesh on the left omissions. The full Hom spaces may be infinite dimensional.
+\sub{What happens to the higher words?}
+At a common elimination the dg corner still has a presentation by the new graded mesh, possibly with higher words. Filter the complexes of first visits between retained labels by the original word length. At fixed ends and weight their leading cohomology is concentrated in one degree, so their generators lift and the new quadratic pairings are perfect by triangularity. Keep the higher words.
+
+On the cover, dualizing the last-arrow resolution of a paired simple gives the first-arrow resolution at its predecessor shifted by two. This identifies the two hearts of finite-support representations on the two principal deletions. Evaluation at a vertex is represented on each bounded range of heights. Natural transformations of these evaluations recover all the maps of the lifted category. Thus translation identifies the two presentations with their degree shifts, including the higher terms.
+\sub{Why the cyclic chains split}
+Set $A=\mathcal M_D$, $U$ the stationary omissions and $F=D\setminus U$. Let $B$ be the full subcategory on $F$, so $A/[F]=\mathcal M_U$. Factor a path at its first or last visit to $F$. The restricted representables are sums of representables over $B$, and multiplication gives
+\[
+                  A(x,F)\otimes_B A(F,y)\ \simeq\ [F](x,y).
+\]
+The respective multiplicities come from the two nonnegative blocks $R,L$. At least one side has finite sums, by the paired-row or paired-column bound on page \pageref{monodromy}. This gives a semiorthogonal decomposition of the perfect category with pieces from $B$ and $\mathcal M_U$. Repeat inside $B$ after translation.
+\key{The two omitted mesh categories have the same perfect pieces up to order. Their Hochschild mixed complexes agree up to quasi-isomorphism in \emph{every free homotopy class} of closed walks. Thus their Hochschild and cyclic homology agree with the Connes operations.}
+Indeed the quotient and the matrix trace on the finite sums above give the two projections on cyclic chains. Closing a string of matrix entries conjugates the walk. For sorting, $B$ is finite dimensional of global dimension at most two. By \href{https://doi.org/10.1016/S0022-4049(96)00085-0}{Keller's comparison} its positive weights contribute nothing to the mixed complex up to quasi-isomorphism. Thus in that case both sides map to the very same $\mathcal M_U$ by isomorphisms on all positive-weight homology.
+
+\head{sources}{A READING MAP}{Routes through the argument}
+\begin{center}
+\begin{tikzpicture}[>=Stealth,every node/.style={align=center},
+ box/.style={rounded corners=2pt,draw=rulegrey,fill=pale,inner sep=7pt,minimum width=5.5cm,minimum height=1.25cm},
+ link/.style={->,thick,teal}]
+\node[box] (a) at (0,0) {\textbf{A hull $\B$ and its AR pairs}\\[-1pt]\small restriction of extriangles};
+\node[box] (b) at (8,0) {\textbf{A defect in $\C$}\\[-1pt]\small radical and socle layers};
+\node[box] (c) at (0,-2.45) {\textbf{The quotient $\B^+$}\\[-1pt]\small the same smaller problem};
+\node[box] (d) at (8,-2.45) {\textbf{A hereditary slice}\\[-1pt]\small an exceptional representation};
+\node[box] (e) at (0,-4.9) {\textbf{A boundary extension}\\[-1pt]\small the next hull};
+\node[box] (f) at (8,-4.9) {\textbf{The projective line}\\[-1pt]\small finite strings and periodic motion};
+\draw[link] (a)-- node[above,font=\scriptsize\sffamily] {induce} (b);
+\draw[link] (a)-- node[right,font=\scriptsize\sffamily] {remove injectives} (c);
+\draw[link] (b)-- node[right,font=\scriptsize\sffamily] {cut} (d);
+\draw[link] (c)-- node[above,font=\scriptsize\sffamily] {compare} (d);
+\draw[link] (c)-- node[right,font=\scriptsize\sffamily] {AR duality} (e);
+\draw[link] (f)-- node[right,font=\scriptsize\sffamily] {cohomology} (d);
+\end{tikzpicture}
+\end{center}
+\sub{For the bijection}
+Read \see{idea}{pages 1--2} and the \see{fork}{fork}. The two boundaries account for the equal sizes. Then go to \see{split}{the extension test} for the first invariant beyond the hull. For ordinary modules the \see{ideals}{annihilator} is the first parameter. The \see{windows}{extended module version} explains what replaces it in a dg window.
+\sub{For the Coxeter group and the integer cover}
+Follow the \see{degrees}{defect} through the \see{slices}{change of slice}, then use \see{recovery}{recovery} and \see{jordan}{the Jordan blocks}. The \see{line}{two Laurent coefficients} explain why the same slice sees both AR translation and the \see{period}{cyclic groups}. The \see{onestring}{single exceptional sequence} describes all ordinary radical ideals at once.
+\sub{For the reconstruction problem}
+Start at \see{allpaired}{the completely paired case}. The roots come from Hom layers in a finite triangulated category. A \see{configs}{configuration} fills a basis with consecutive strings. Their completeness forces a \see{insert}{polynomial inverse} and, on lifting the reflection to a functor, \see{project}{perfect composition pairings}. This produces another finite extriangulated category.
+\sub{For the part that moves forever}
+On \see{forced}{page \pageref*{forced}}, read the first return to a negative simple. The labels on cycles give the triangulated part. Go next to \see{fixedpart}{fixed noncrossing partitions} and \see{orbit}{the actual derived category of the lift}. For a finite triangulated category the entire slice is available, even without a chosen dg model.
+\sub{For the distinction between counting and realization}
+Use \see{ordinary}{the test on ordinary maps} and \see{doors}{the two changes at the boundary}. Higher terms matter to composition, even when the counting theorem forgets them. The \see{higherterms}{deformation theorem} explains \see{marked}{exactly what the stable category must remember}. See also the \see{negative}{adjunction at zero} and the \see{obstruction}{change of basis} invisible in the two closure systems.
+\vfill
+{\small\color{muted}\see{route2}{Continue to finite Hom, covers and singularities}\hfill\see{proofs}{Find a proof}\par}
+
+\head{route2}{FURTHER ROUTES}{Three tests of the explanation}
+\sub{Why does sorting give the same answer?}
+The short proof by restriction to a hull does not mention a group. The second proof works upstairs in a category of representations of a hereditary quiver. To see where they meet, read \see{matrix}{the Schur complement} and \see{slices}{the change of slice}. A new pair is one object moving through reflections at the omitted positions. Hence it carries both a degree and a reflection label. For what the degree forgets, read \see{walks}{the two paths} and \see{tree}{the tree}.
+\sub{What changes without finite Hom?}
+Take a mesh without asking for a realization. The \see{finitecriterion}{strict inequality} is the threshold. Below are the two ways to continue when it fails.
+\begin{center}
+\begin{tabular}{@{}p{33mm}p{57mm}p{58mm}@{}}
+\toprule
+ & \textbf{Original boundaries} & \textbf{Periodic sorting}\\
+\midrule
+A left witness & A path from a projective & Also arbitrarily long paths\\
+Full left hull & Keep the injectives & Also require determinant one on the omissions\\
+Always preserved & Twisted determinants and cyclic homology & Also the polynomial cokernel\\
+\bottomrule
+\end{tabular}
+\end{center}
+See \see{infinite}{the two actual boundaries}, \see{infinity}{the extra witnesses} and \see{monodromy}{the Jordan block}. The \see{adjunction}{adjunction between scans} is purely Coxeter theoretic. The \see{limits}{proof with a width bound} additionally identifies the individual partners in the window.
+\sub{What if the chosen labels do not give a hull?}
+Take a sum $P$ of modules over a representation-finite Artin algebra. Use the ordinary AR quiver on the complement in \see{singular}{the Tor calculation}. Read off the singularity category of $\End(P)$ by \see{section}{following the syzygies}. Even here a finite answer leads back to a Dynkin category.
+\sub{Questions left open here}
+\begin{itemize}
+\item Which extra data on the common pieces of page \pageref{offspring} reconstruct both gluings? Can the defect inclusions be used to compare the actual bimodules?
+\item When do the polynomial cokernels for ordinary boundary matching agree beyond the finite Hom case? A common determinant alone is insufficient by page \pageref{monodromy}.
+\item For a given triangulation with no chosen enhancement, when does the additive comparison of page \pageref{higherterms} preserve the original triangles?
+\end{itemize}
+\vfill
+{\small\color{muted}\see{sources}{First reading map}\hfill\see{proofs}{Proofs for pages 1--33}\hfill\see{proofs2}{Proofs for pages 34--53}\par}
+
+\head{proofs}{PROOF INDEX}{Arguments and further reading}
+The links open proof records relative to this guide. They give the hypotheses and source locators, including the conventions for residue division rings. The records are research arguments awaiting independent review and owner checking.
+\sub{The two proofs and their common parameters}
+{\small
+\begin{tabular}{@{}p{23mm}p{131mm}@{}}
+\toprule
+\textbf{Pages} & \textbf{Proofs and examples}\\
+\midrule
+1--2 & \proofrec{2026-12-16-105839-a-categorical-proof-by-passing-to-the-costable-category.md}{The categorical bijection and its smaller category}\\
+3--4 & \proofrec{2026-12-16-113351-radical-filtrations-on-irreducibles-and-reflection-functors-on-defects.md}{Reflection functors and the fork} $\cdot$ \proofrec{2026-12-16-110522-the-new-meshes-are-radical-layers-of-induced-defects.md}{Defect layers} $\cdot$ \proofrec{2026-12-16-113956-the-entire-recursion-inside-one-filtered-category-of-defects.md}{Iteration}\\
+4--5 & \proofrec{2026-12-16-103753-restricting-meshes-and-removing-the-two-boundaries.md}{Mesh restriction} $\cdot$ \proofrec{2026-12-16-124421-the-actual-ar-equivalence-has-the-predicted-shifts.md}{Shifts of translation} $\cdot$ \proofrec{2026-12-16-123951-all-morphisms-after-the-first-boundary-deletion.md}{All morphisms}\\
+6--7 & \proofrec{2026-12-16-121503-full-subcategories-of-graded-dg-mesh-categories.md}{The dg corner theorem} $\cdot$ \proofrec{2026-12-16-123313-closure-as-exact-gluing-and-the-coxeter-group-of-a-hereditary-slice.md}{Gluing and hereditary slices}\\
+8 & \proofrec{2026-12-16-130743-simultaneous-reflection-of-defects-over-the-residue-division-rings.md}{Simultaneous crossings over division rings} $\cdot$ \proofrec{2026-12-16-130949-exact-embeddings-of-hereditary-slices-under-mesh-restriction.md}{Slice embeddings}\\
+9 & \proofrec{2026-12-16-104941-what-the-reflections-remember-about-restriction.md}{Comparison with sorting} $\cdot$ \proofrec{2026-12-16-120751-the-coxeter-length-difference-counts-moving-defects.md}{Bruhat chains} $\cdot$ \proofrec{2026-12-16-120046-strict-mesh-inequalities-force-a-unique-periodic-hecke-state.md}{Uniqueness of states}\\
+10--11 & \proofrec{2026-12-16-132814-a-noncrossing-partition-recovers-a-category-of-defects.md}{Recovery and absolute order} $\cdot$ \proofrec{2026-12-16-133052-common-noncrossing-flags-and-the-factors-of-the-sorting-word.md}{Flags and factorizations}\\
+12--13 & \proofrec{2026-12-16-133521-two-sided-ideals-in-a-noncrossing-interval.md}{Annihilators, radical ideals and the four partitions}\\
+14--15 & \proofrec{2026-12-16-151642-choosing-the-next-hull-by-a-single-extension.md}{The shared extensions} $\cdot$ \proofrec{2026-12-16-150517-classifying-hulls-by-maps-between-the-boundaries.md}{Boundary maps} $\cdot$ \proofrec{2026-12-16-151337-universal-boundary-paths-separate-the-hulls.md}{Universal paths}\\
+\bottomrule
+\end{tabular}\par}
+\sub{Linear algebra, geometry and configurations}
+{\small
+\begin{tabular}{@{}p{23mm}p{131mm}@{}}
+\toprule
+\textbf{Pages} & \textbf{Proofs and examples}\\
+\midrule
+16--17 & \proofrec{2026-12-16-140322-semistability-and-two-term-reduction-along-the-defect-flags.md}{Stability and two-term reduction} $\cdot$ \proofrec{2026-12-16-134923-the-subspace-test-and-the-nilpotent-shift-of-a-mesh.md}{The subspace test and nilpotent shifts}\\
+18 & \proofrec{2026-12-16-135614-the-defect-subbundle-on-the-projective-line.md}{The defect subbundle, its fibres and its cohomology}\\
+19--20 & \proofrec{2026-12-16-143638-the-grothendieck-group-along-the-integer-lift.md}{The Grothendieck group, partial isometry and cyclic covers}\\
+21 & \proofrec{2026-12-16-142706-a-radical-length-criterion-for-a-finite-strict-tau-category-to-be-abelian.md}{Last radical layers and a criterion for abelianness}\\
+22--23 & \proofrec{2026-12-16-135807-all-radical-ideals-select-subwords-of-one-exceptional-sequence.md}{One exceptional sequence for all ideals} $\cdot$ \proofrec{2026-12-16-142215-ideal-multiplication-survives-passage-to-the-ar-grading.md}{Multiplication of ideals}\\
+24 & \proofrec{2026-12-16-144656-cyclotomic-blocks-of-the-radical-layer-matrix.md}{The integral action on the graded Cartan block}\\
+25--27 & \proofrec{2026-12-16-141706-the-size-and-periodicity-of-negative-calabi-yau-configurations.md}{The configuration count and power criterion}\\
+28 & \proofrec{2026-12-16-144417-completing-a-stable-mesh-from-a-configuration.md}{Polynomial inversion and the ordinary realization}\\
+29--30 & \proofrec{2026-12-16-145454-from-the-coxeter-cut-to-a-selfinjective-dg-algebra.md}{Projected reflection, perfect composition and the dg realization}\\
+31 & \proofrec{2026-12-16-150517-classifying-hulls-by-maps-between-the-boundaries.md}{All hulls of extended module categories}\\
+32--33 & \proofrec{2026-12-16-111738-equidistribution-from-two-serre-subcategories-and-first-extensions.md}{Two Serre subcategories} $\cdot$ \proofrec{2026-12-16-112616-when-higher-ar-translation-sends-selected-simples-to-simples.md}{Higher translation} $\cdot$ \proofrec{2026-12-16-113047-a-local-second-translation-test-for-the-graded-theory.md}{The local test} $\cdot$ \proofrec{2026-12-16-131810-the-uniform-lifting-property-for-higher-translation.md}{Base rings}\\
+33 & \proofrec{2026-12-16-122807-closure-rejective-subcategories-and-the-degrees-of-approximations.md}{Rejectivity} $\cdot$ \proofrec{2026-12-16-125149-common-factors-of-the-two-ideal-quotients.md}{Common factors and different gluings}\\
+\bottomrule
+\end{tabular}\par}
+\sub{Background}
+For the basic constructions see \href{https://arxiv.org/abs/1605.05607v4}{Nakaoka--Palu} on extriangulated categories, \href{https://arxiv.org/abs/1805.03776v3}{Iyama--Nakaoka--Palu} on AR duality and relative structures, \href{https://arxiv.org/abs/0804.1428v2}{Krause} on reflection functors, \href{https://arxiv.org/abs/1310.1907v2}{Hubery--Krause} on noncrossing partitions, \href{https://arxiv.org/abs/math/0407052v3}{Iyama} on higher AR translation and \href{https://arxiv.org/abs/1812.03737v3}{Jin} on configurations.
+\vfill
+{\small\color{muted}\see{idea}{Return to the question}\hfill\see{proofs2}{Proofs for pages 34--53}\hfill\see{sources}{Choose a reading route}\par}
+
+\head{proofs2}{PROOF INDEX}{Further arguments and examples}
+\sub{From ordinary categories to triangles and singularities}
+{\small
+\begin{tabular}{@{}p{23mm}p{131mm}@{}}
+\toprule
+\textbf{Pages} & \textbf{Proofs and examples}\\
+\midrule
+34 & \proofrec{2026-12-16-173000-ordinary-conflations-and-algebraic-structures-from-the-minimal-relations.md}{Choosing AR pairs} $\cdot$ \proofrec{2026-12-16-174127-the-entire-recursion-inside-one-triangulated-category.md}{One derived category for the recursion} $\cdot$ \proofrec{2026-12-16-173637-exact-ar-translation-with-two-scalar-actions.md}{Two scalar actions}\\
+35 & \proofrec{2026-12-16-160042-fixing-the-projective-injectives-reduces-to-one-quotient.md}{Prescribed projective-injectives} $\cdot$ \proofrec{2026-12-16-180708-restoring-boundary-maps-by-square-zero-extensions.md}{The sequence of square-zero extensions}\\
+36--37 & \proofrec{2026-12-16-153921-the-reversible-roots-and-the-largest-triangulated-subcategory.md}{Reversible roots} $\cdot$ \proofrec{2026-12-16-154246-thick-subcategories-as-fixed-noncrossing-partitions.md}{Fixed partitions} $\cdot$ \proofrec{2026-12-16-154718-induced-defects-for-triangulated-subcategories.md}{Induced defects} $\cdot$ \proofrec{2026-12-16-160255-periodic-vectors-and-periodic-roots-differ-by-noncrossing-closure.md}{A gap of arbitrary size}\\
+38 & \proofrec{2026-12-16-155346-the-integer-lift-as-a-hereditary-derived-category-and-a-dg-orbit.md}{The hereditary derived cover and its orbit} $\cdot$ \proofrec{2026-12-16-155513-one-stable-triangulation-for-all-configuration-realizations.md}{The stable triangulation}\\
+39 & \proofrec{2026-12-16-161242-higher-terms-in-mesh-relations-preserve-every-cohomology-layer.md}{Lifting cycles} $\cdot$ \proofrec{2026-12-16-161818-a-triangulation-from-a-deformed-mesh-and-lifting-a-prescribed-equivalence.md}{Enhanced triangulations} $\cdot$ \proofrec{2026-12-16-165234-lifting-an-isomorphism-of-the-periodic-mesh-through-its-boundary.md}{Lifting through the boundary}\\
+40 & \proofrec{2026-12-16-165629-which-negative-hom-spaces-are-forced-by-an-extriangulated-mesh.md}{Projective sink cones} $\cdot$ \proofrec{2026-12-16-165926-reconstruction-from-the-stable-category-with-its-simple-objects-marked.md}{Marked reconstruction} $\cdot$ \proofrec{2026-12-16-162355-all-higher-mesh-terms-realize-finite-windows.md}{Deforming windows}\\
+41--42 & \proofrec{2026-12-16-170755-the-two-closures-of-zero-give-adjoint-shifts-and-negative-extensions.md}{Closures of zero} $\cdot$ \proofrec{2026-12-16-172235-reduction-at-injective-projective-pairs-and-hereditary-continuation.md}{Hereditary reduction} $\cdot$ \proofrec{2026-12-16-171811-three-object-obstruction-to-universal-bivariant-extensions.md}{The three-object obstruction}\\
+43--44 & \proofrec{2026-12-16-164909-approximation-kernels-tor-and-singularities-over-an-artin-base.md}{Ordinary corners} $\cdot$ \proofrec{2026-12-16-162630-vertex-deletion-and-the-singularities-of-the-complementary-corner.md}{Dg corners} $\cdot$ \proofrec{2026-12-16-163238-finite-singularities-from-the-two-radical-layer-recurrences.md}{The syzygy graph} $\cdot$ \proofrec{2026-12-16-164057-recovering-the-dynkin-cover-of-a-singularity-category-from-the-mesh-polynomial.md}{The Dynkin section}\\
+\bottomrule
+\end{tabular}\par}
+\sub{Infinite paths, coverings and the cyclic trace}
+{\small
+\begin{tabular}{@{}p{23mm}p{131mm}@{}}
+\toprule
+\textbf{Pages} & \textbf{Proofs and examples}\\
+\midrule
+45 & \proofrec{2026-12-16-181649-one-strict-inequality-per-mesh-characterizes-finite-hom-realization.md}{Characterizing finite Hom realization by strict inequalities}\\
+46--47 & \proofrec{2026-12-16-183934-equidistribution-for-arbitrary-finite-translation-quivers.md}{Arbitrary translation quivers} $\cdot$ \proofrec{2026-12-16-192601-paths-from-the-boundary-and-paths-from-infinity.md}{The two boundary conditions}\\
+48--49 & \proofrec{2026-12-16-184605-the-homotopy-class-of-a-match.md}{The walk class of a match} $\cdot$ \proofrec{2026-12-16-185144-the-covering-tree-and-the-cycles-forgotten-by-height.md}{The tree} $\cdot$ \proofrec{2026-12-16-185441-which-roots-of-the-covering-tree-can-change-sign.md}{Which roots can change sign?}\\
+50 & \href{run:../op-invariance/notes/2026-12-16-190459-periodic-coxeter-sorting-without-a-finiteness-condition.md}{Periodic sorting in all Coxeter systems} $\cdot$ \href{run:../op-invariance/notes/2026-12-16-191209-periodic-wall-signs-and-individual-exterior-characters.md}{Periodic wall signs and the exterior traces}\\
+51 & \proofrec{2026-12-16-193002-the-matching-in-a-long-window.md}{The individual matches and a polynomial window bound}\\
+52 & \proofrec{2026-12-16-193357-polynomial-equivalence-and-closed-walks-under-sorting.md}{Polynomial equivalence and the classwise logarithm}\\
+53 & \proofrec{2026-12-16-193812-restriction-and-translation-for-deformed-graded-meshes.md}{The deformed graded corner} $\cdot$ \proofrec{2026-12-16-194059-common-mesh-pieces-and-cyclic-homology.md}{Common pieces and cyclic homology}\\
+\bottomrule
+\end{tabular}\par}
+\sub{Further background}
+The \href{https://arxiv.org/abs/2608.29584v1}{He--Pan} comparison concerns AR duality and exactness. See \href{https://arxiv.org/abs/2609.25583v1}{Ogawa} on bi-Serre subcategories and \href{https://arxiv.org/abs/2406.11226v1}{Chen} on dg realizations. For negative extensions compare \href{https://arxiv.org/abs/2103.09549v1}{Adachi--Enomoto--Tsukamoto} and the published \href{https://doi.org/10.1007/s00209-026-04051-2}{Gorsky--Nakaoka--Palu} convention. For covers and root systems see \href{https://doi.org/10.1007/BF01396624}{Bongartz--Gabriel}, \href{https://arxiv.org/abs/math/0203195v2}{Hubery} and \href{https://arxiv.org/abs/1108.5557v1}{Dyer}. The Euler series of cyclic homology recovers the logarithm by the method of \href{https://doi.org/10.1016/0022-4049(92)90158-C}{Igusa}.
+\vfill
+{\small\color{muted}\see{proofs}{Proofs for pages 1--33}\hfill\see{sources}{First reading map}\hfill\see{route2}{Further routes}\hfill\see{idea}{Return to the question}\par}
+\end{document}

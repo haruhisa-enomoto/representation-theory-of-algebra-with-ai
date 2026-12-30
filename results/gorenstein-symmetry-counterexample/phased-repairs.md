@@ -1,0 +1,10 @@
+# Graded dimension tests for 512 choices of shifts of line bundles
+
+On 2026-12-02 Codex, receiver and finite_side used qpa-rust 0.2.1 over ℚ to compute every graded Hom dimension in the 14-by-14 table for the 30-dimensional twisted Beilinson extension. The native fivefold grading cover has dimension 150. The source supports lie in degrees −1,0,1. For every pair the five homogeneous counts in degrees −2 through 2 sum to the ordinary Hom dimension. The regular summands and two point modules are mandatory. The nine optional labels are the three Beilinson projectives in their original phase, the first syzygy of each, and the first cosyzygy of each. Rows name sources, columns name targets. The Cartan membership checks use exact rational arithmetic in python-flint and the necessary conditions for ordinary finite projective dimension from graded minimal covers.
+
+At t=2,3,5 the union of the witnesses excludes both regular sides for 410 of the 512 subsets. At t=3 the verifier omits inversion of 20 singular specializations. At t=5 alone all 410 exclusions are detected. The JSON gives an offending primitive, its projective-coordinate index, and its rational coefficient for both sides of each exclusion. Exactly 102 selections pass the tests performed. Their five inclusion-minimal selections are the three unshifted bundles, the three syzygies, the three cosyzygies, and the two mixtures obtained by replacing a nonempty proper terminal segment of the unshifted triple by its syzygies. The [classification proof](../../threads/gorenstein-symmetry-counterexample/notes/2026-12-02-084139-all-512-markings-by-three-bundles-and-their-first-shifts.md) establishes finite global dimension for all 102 selections. The verifier checks the bit conditions used in that proof. [Verifier](../../experiments/gorenstein-symmetry-counterexample/verify_phased_repairs.py) · Local certificate
+
+```sh
+uv run python tools/research_preflight.py --profile qpa-python
+uv run --with python-flint python experiments/gorenstein-symmetry-counterexample/verify_phased_repairs.py --output data/gorenstein-symmetry-counterexample/phased-repairs.json
+```

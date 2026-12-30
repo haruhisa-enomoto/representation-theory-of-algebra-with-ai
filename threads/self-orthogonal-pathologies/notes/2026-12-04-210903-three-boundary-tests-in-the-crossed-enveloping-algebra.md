@@ -1,0 +1,45 @@
+# Three boundary tests in the crossed enveloping algebra
+
+Date: 2026-12-04T21:09:03+09:00
+Agent: Codex (finite_hull_040, constructing agent)
+Status: proved/agent, without independent audit or owner check
+
+Let B be the four-level Beilinson algebra of the homogeneous Rees algebra of U(sl₂) in characteristic zero, with central homogenizing variable t. Write C for the crossed algebra, Mₙ for the anchored old module of the n-dimensional simple, and Lₙ for its inflation to C. The resolutions and volume cochain used below are those of [the crossed construction](../../enomoto-questions/CLAIMS.md#19-an-infinite-all-degree-self-orthogonal-family-over-one-ordinary-algebra).
+
+Work in the original four-level U(sl₂) seed (no parity vertices are needed). At each of the three consecutive levels i let Uᵢ be the cokernel of the anchor monomorphism P_{i+1}→P_i. The induced map I_{i+1}→I_i on the corresponding injectives is surjective: it is dual to multiplication by the central regular Rees generator on the opposite-side projectives. Put Kᵢ=ker(I_{i+1}→I_i). For the derived Nakayama equivalence ν=DB⊗ᴸ_B− this gives Kᵢ=νUᵢ[−1]. The outer ambient and modules are still the ordinary crossed C and the inflated Kᵢ.
+
+Let Y be an arbitrary finite C-module and put
+
+    E=ν⁻¹ RHom_C(B,Y)=RHom_C(DB,Y).
+
+Here the second equality uses the finite derived adjunction, and E is a B-complex with no negative cohomology. For every j there is a natural identification Hom_C(Kᵢ,Y[j])=Hom_B(Uᵢ,E[j+1]), where the Hom symbols refer to the derived categories on both sides. The projective dimension of Uᵢ is one, so the hyper-Ext spectral sequence has only two columns. Thus Ext_C^{>0}(⊕Kᵢ,Y)=0 if and only if H^q(E) has bijective consecutive anchors for all q≥2 and H¹(E) has all anchors surjective. Indeed the short exact sequence for total p is from Ext¹_B(Uᵢ,H^{p−1}E) into Hom_B(Uᵢ,E[p]) and onto Hom_B(Uᵢ,H^p E). The two terms are respectively the cokernel and kernel of the anchor in their indicated degrees. Every cohomology module H^q(E) is finite. An anchored module therefore comes from a finite-dimensional Lie representation, and is completely reducible on the affine algebra.
+
+The inputs Kᵢ are completely orthogonal to every Lₙ after inflation. Over B, ν⁻¹Mₙ=Mₙ[−3]. This is the already calculated PBW regular-coefficient trace dual statement ν_B Mₙ=Mₙ[3], with Mₙ the four-level affine representation. Hence the assertion over B is the complete orthogonality of Uᵢ to an anchored module. The bar calculation then preserves complete vanishing after inflation. On every finite target one has
+
+    Ext_C^j(Lₙ,Y)=Hom_B(Mₙ,E[j+3]).
+
+An auxiliary detail about the degree-one coefficients is useful here. If a finite B-module J has all anchors surjective, its extension of scalars Q to the affine algebra is a finite-dimensional module, and its canonical map J→M(Q) is surjective. Indeed the presentations of affine induction identify all four fibers under the anchors. The image of the last fiber generates all these images. It is stable under every affine Lie generator because an element of that last fiber lifts to the preceding one, where applying the corresponding generator produces another element of the last fiber. It therefore equals Q. Any map from J to an anchored module factors uniquely through this quotient. Consequently Ext³_B(Mₙ,J)=D Hom_B(J,Mₙ) is the corresponding Ext³ for M(Q), by the Serre identity for Mₙ. For the positive total degrees in the preceding formula, the only E₂ term using H¹(E) is precisely this top-Ext group. Degree-zero coefficients do not contribute E₂ entries of positive total degree, although the top long differential can still enter those degrees from lower ones. This last caution is essential in the present reduction.
+
+## Period at the boundary
+
+The finite module Kᵢ is annihilated by t: its vector-space dual is the cokernel of the matching map of opposite projectives, where the assertion follows from centrality. Therefore evaluation of the chosen Hochschild three-cochain η on Kᵢ is the zero cochain, since its value is a multiple of t³. In the crossed extension bar spectral sequence this gives a degree-two self-Ext class wᵢ of Kᵢ lifting the periodic variable w. In fact its first extra differential is η_{Kᵢ}=0, and no possible later differential lies within the length-three seed. For every inflated finite target U, right multiplication by wᵢ maps Ext_C^j(Kᵢ,U) isomorphically onto Ext_C^{j+2}(Kᵢ,U) for j≥4, since on the finite associated graded it is the shift of the w-powers. The seed differential vanishes because it is composition with η_{Kᵢ}. For the new simple S_e, the exact sequence 0→S_e→I_e→DB→0 gives Ext_C^j(Kᵢ,S_e)=Ext_C^{j−1}(Kᵢ,DB) for j≥2. It intertwines precomposition with wᵢ. The cone of wᵢ:Kᵢ→Kᵢ[2] consequently has zero Hom in all sufficiently high shifts to every simple C-module. It is perfect: a right-bounded minimal resolution of this bounded finite complex must vanish in sufficiently negative degrees, as seen by its maps to all simples. Thus Kᵢ is already two-periodic in D_sg(C); vanishing of all positive Ext against Y implies its full singular Hom to Y vanishes when the usual Gorenstein-projective model applies. The latter applies to an inflated B-module since the inflated old projectives have complete two-periodic resolutions and B has finite global dimension.
+
+## The two outgoing conditions, without Tate theory
+
+Here is the regular-coefficient concentration used above. Filter the four-level B by its number of nonanchor letters with the PBW filtration; the associated graded is the four-level Beilinson algebra B₀ of the commutative polynomial ring in t and three more variables. Give each Kᵢ the induced dual filtration from its description as the dual of an anchor cokernel on the opposite side. Since multiplication by t on the Rees basis preserves the number of nonanchor letters exactly, gr Kᵢ is the dual of the same anchor cokernel for B₀. The relative bar resolution has normalized terms indexed by at most three strict level jumps. The filtration on its finite complexes computing Hom from Kᵢ into B gives the Ext spectral sequence with first cohomology Ext over B₀ of gr Kᵢ into gr B, in all internal filtration degrees. The ordinary commutative Beilinson equivalence on projective three-space identifies the corresponding anchor cokernel with O_H(i) up to the fixed ordering and harmless common twist. The Serre functor is (−)(−4)[3]. Since gr Kᵢ=ν_{B₀}(gr Uᵢ)[−1], its Serre image is O_H(i−8)[5], whose cohomology under the four-term Beilinson bundle is concentrated in ordinary B₀ degree −3. Indeed the sufficiently negative twists of O_H on the plane have cohomology only in degree two; choosing the harmless conventional twist consistently gives the same bound, also directly from O_H(i) with i among the three internal steps of the standard four-term bundle. Hence Ext_{B₀}^p(gr Kᵢ,B₀)=0 for p≠3. The filtered bar sequence proves the same concentration for B, with no noncommutative Beilinson theorem needed.
+
+Put Fᵢ=Ext_B³(Kᵢ,B), a right B-module inflated to C. The regular-coefficient calculation of enomoto-questions:19, Section 5, with Kᵢ in place of Mₙ, yields H⁰RHom_C(Kᵢ,C)=Hom_B(Kᵢ,DB)⊗eC, a projective right C-module, H²RHom_C(Kᵢ,C)=Fᵢ, and zero in all other degrees. In detail the graded derived-quotient term has seed Ext_B^{p+1}(Kᵢ,B), which is supported solely in total degree two; the bar filtration therefore leaves this same term with its natural action. The new simple and new projective sequences give Hom_C(Kᵢ,Ce)=Hom_B(Kᵢ,DB) and positive Ext zero, independent of the choice of inflated source. Applying the derived quotient triangle yields the displayed regular coefficient.
+
+For any finite Y with Ext_C^j(Kᵢ,Y)=0 for all sufficiently large j, the canonical evaluation map
+
+    RHom_C(Kᵢ,C) ⊗ᴸ_C Y → RHom_C(Kᵢ,Y)
+
+is an isomorphism. Set P_m=Cone(wᵢ^m:Kᵢ[−2m]→Kᵢ). It is perfect by the proven period and the octahedron. Evaluation for P_m is an isomorphism. For Kᵢ[−2m] its left side is supported in degrees at most 2−2m since RHom_C(Kᵢ,C) has upper bound two and derived tensor with the ordinary module Y is upper t-exact. The right side also has a uniform upper bound translated by −2m, by eventual vanishing. In each fixed degree, the evaluation map for Kᵢ therefore identifies with the isomorphism for P_m for all large m. Now use the truncation of the regular coefficient at degrees zero and two. The first cohomology module is projective, so after tensor the only positive groups are Tor₁^C(Fᵢ,Y) in degree one and Fᵢ⊗_C Y in degree two. Dualizing over the field gives the exact characterization
+
+    Ext_C^{>0}(Kᵢ,Y)=0
+    iff Ext_C^j(Kᵢ,Y)=0 for j≫0 and
+        Hom_C(Y,D Fᵢ)=0=Ext_C¹(Y,D Fᵢ).
+
+It supplies two low-degree conditions in the opposite direction, in addition to the periodic tail.
+
+For a general finite target satisfying the three tests, the differential from the bottom layer of the positive-extension spectral sequence has yet to be controlled. Small relative projectivity of all Lₙ is open.

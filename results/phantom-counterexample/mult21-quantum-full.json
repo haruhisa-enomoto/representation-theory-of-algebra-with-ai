@@ -1,0 +1,160 @@
+{
+ "stratum": "mult21-quantum-full",
+ "host": "quantum 8-dim (u^2=s^2=0, u b1=b2 s, u b2=q b1 s, q=11, GF(1009))",
+ "shape": "R -> Q^2 + R -> Q^2",
+ "alpha_scope": "all nilpotent {0,1}-combinations of the 8-dim End(Q^2) basis",
+ "n_alphas": 47,
+ "delta_scope": "zero and all nilpotent {0,1}-combinations of End(R)",
+ "n_deltas": 2,
+ "solution_scope": "weight<=3 {0,1}-combos of the (beta,gamma) nullspace basis",
+ "pairs": 94,
+ "cases": 23647,
+ "outer_zero_profiles": {
+  "(2, 0, 2)": [
+   [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0
+   ],
+   [
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0
+   ]
+  ],
+  "(2, 1, 1)": [
+   [
+    0,
+    0,
+    0,
+    1,
+    1,
+    0,
+    0,
+    0
+   ],
+   [
+    1,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    0,
+    1008,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0
+   ]
+  ],
+  "(6, 3, 3)": [
+   [
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   [
+    1,
+    0
+   ],
+   [
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    998,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    1
+   ]
+  ],
+  "(7, 3, 4)": [
+   [
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   [
+    1,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    998,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    1
+   ]
+  ]
+ },
+ "euler_self_test_failures": 0,
+ "minimal_object_hits": 0
+}

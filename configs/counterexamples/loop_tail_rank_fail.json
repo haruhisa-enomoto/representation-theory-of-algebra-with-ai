@@ -1,0 +1,40 @@
+{
+  "case": "loop_tail_rank_fail",
+  "family": "fable4_cycle_palindromy",
+  "field": "GF(2)",
+  "vertices": 3,
+  "arrows": [
+    {
+      "source": 2,
+      "target": 3,
+      "name": "a"
+    },
+    {
+      "source": 3,
+      "target": 1,
+      "name": "b"
+    },
+    {
+      "source": 3,
+      "target": 3,
+      "name": "x"
+    }
+  ],
+  "relations": [
+    {
+      "name": "a_b",
+      "path": [
+        "a",
+        "b"
+      ]
+    },
+    {
+      "name": "x_x",
+      "path": [
+        "x",
+        "x"
+      ]
+    }
+  ],
+  "max_modules": 20
+}

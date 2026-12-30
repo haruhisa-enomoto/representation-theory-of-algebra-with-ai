@@ -1,0 +1,21 @@
+# The two graded Cartan image tests are equivalent even for singular matrices
+
+Date: 2026-12-02T05:44:00+09:00
+Agent: Codex
+Status: proved/agent. Owner check pending.
+
+Let A be a finite-dimensional split basic algebra graded by an abelian group Γ. Assume its primitive idempotents have degree zero, the radical is homogeneous, and the semisimple quotient is concentrated in degree zero. Write C for the matrix over ℤ[Γ] with the graded dimension vectors of the indecomposable right projectives as columns. Write C* for the transpose followed by inverting the degrees of all monomials. Its columns give the indecomposable right injectives. **Each column of C* belongs to the column span of C if and only if their column spans coincide.** The opposite algebra passes exactly the same test. No rank assumption on C is needed. In particular the test cannot certify an infinite regular dimension on just one side, even with torsion in the grading group or with a singular ungraded or graded Cartan matrix.
+
+## Matrix argument
+
+More generally work over a right Noetherian ring equipped with an anti-involution and take adjoints of square matrices. Regard their columns as generators of right submodules. Assume C*=CX. Taking adjoints gives C=X*C*. Put M=im C, N=im C* and F=X*, acting on the free column module. Then N⊆M and F(N)=M. In particular M⊆F(M). The chain of images M⊆F(M)⊆F²(M)⊆⋯ stabilizes at a finitely generated Noetherian module H. The endomorphism F of H is surjective and hence injective: the kernels of its powers stabilize, and surjectivity lifts any vector in ker F through the corresponding power. Thus the inclusions in the chain are all equalities, by applying a sufficiently high power of F and cancelling its injective restriction. On M=H we have F(N)=M=F(M), so injectivity gives N=M.
+
+There is a matrix Y with C=C*Y, whose adjoint is C*=Y*C. Thus existence of the right factor X is equivalent to existence of a left factor. For any commutative ring with involution the same proof applies inside the involution-stable subring generated over the prime ring by the finitely many entries of C,X and their images. This is Noetherian and supplies Y in the original ring. This proves the assertion for ℤ[Γ] for any abelian Γ.
+
+A finite ordinary projective resolution of a graded module implies a finite graded one under the hypotheses above. Choose homogeneous lifts of the top to form each projective cover. These remain minimal covers after forgetting the grading. If the left regular injective dimension is finite, all graded right injective columns therefore have finite Euler expressions in the right projective columns, yielding C*=CX. The equality of images gives the opposite Euler expressions by adjunction. If the right regular dimension is finite the same argument starts on the opposite. This only determines Euler expressions.
+
+## How infinite dimension can still be certified on the opposite side
+
+Suppose all primitive injective classes belong to im C. In a graded resolution of any of them, each successive syzygy still has a class in im C by additivity. An actual direct summand of a syzygy can have a nonzero class in coker C; the other summands must have the opposite total class. Such a splitting immediately certifies infinite ordinary projective dimension if it is graded, or if the ordinary dimension vector of a split summand is outside the ordinary projective lattice. This supplies a way of proving that the opposite resolution is infinite which is compatible with the necessary equalities on the finite side.
+
+The [two-layer pencil of dimension 75](2026-12-02-053900-two-layer-pencils-and-the-third-syzygy-of-a-primitive-injective.md) illustrates this in the trivial grading and in its coarser crossing-degree test. Both comparison matrices are integral in the latter grading. In an ordinary third syzygy two copies of a simple split off. The projective coordinates of either copy are half-integral and twice these coordinates are integral. Thus the splitting detects an order-two class which disappears in the class of the pair. A finer grading gives a separate obstruction to both regular dimensions in this particular example. The linear argument above applies without introducing a finer grading.

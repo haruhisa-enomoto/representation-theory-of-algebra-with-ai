@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A circle in a quiver changes a Floer differential · Integral ARC</title>
+<meta name="description" content="An exterior calculation from the finite sphere in the integral ARC construction. Repeated bands, higher differentials and the role of the coefficient lattice.">
+<script>
+window.MathJax = {
+  tex: {inlineMath: [['$', '$']], displayMath: [['$$', '$$']], processEscapes: true},
+  options: {skipHtmlTags: ['script','noscript','style','textarea','pre','code','svg']}
+};
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+<style>
+:root{--primary:#693052;--second:#006a66}
+*{box-sizing:border-box}
+body{background:#fffefb;color:#212723;margin:0;font:1.17rem/1.59 "Charter","Bitstream Charter","Georgia","Cambria",serif}
+header,main,footer{width:min(100% - 2rem,47rem);margin:auto}
+header{padding:2.7rem 0 1rem}
+nav,summary,figcaption,dt,th,.eyebrow,.proof,label,button,select,.key,footer,svg text,.status,.number{font-family:"Inter","Segoe UI",system-ui,sans-serif}
+a{color:var(--primary);text-underline-offset:.18em;text-decoration-thickness:.07em}
+a:hover{color:var(--second);text-decoration-thickness:.13em}
+:focus-visible{outline:3px solid var(--second);outline-offset:3px}
+p{margin:1em 0} h1,h2,h3{font-weight:550;line-height:1.14;text-wrap:balance}
+h1{font-size:clamp(2.3rem,6vw,3.75rem);letter-spacing:-.035em;margin:.6em 0 .4em}
+h2{font-size:clamp(1.6rem,4.4vw,2.12rem);letter-spacing:-.024em;margin:.4rem 0 1rem}
+h3{font-size:1.39rem;letter-spacing:-.01em;margin:1.6em 0 .55em}
+.eyebrow,.number{font-weight:650;text-transform:uppercase;letter-spacing:.125em;font-size:.78rem;color:var(--primary)}
+.eyebrow{display:flex;gap:.45rem 1.5rem;justify-content:space-between;flex-wrap:wrap;border-bottom:2px solid;padding-bottom:.75rem}
+.number{color:var(--second);display:block;margin-bottom:.7rem}
+.lead{font-size:1.37rem;line-height:1.48;margin-top:.8rem}
+section{padding:2.3rem 0 .8rem;border-top:1px solid #cdd1ca;margin-top:1.4rem;scroll-margin-top:1rem}
+nav{font-size:.92rem;display:flex;gap:.5rem 1.25rem;flex-wrap:wrap;padding-top:1rem}
+.status,.proof,figcaption,footer,.key{font-size:.925rem;line-height:1.55;color:#45504d}
+.status{border-left:2px solid var(--second);padding:.1rem 0 .1rem 1rem;margin-top:1.45rem}
+.proof{display:flex;flex-wrap:wrap;gap:.5rem 1.15rem;margin:1.35rem 0 .5rem}
+.proof::before{content:"Details";color:#465452;font-size:.75rem;text-transform:uppercase;font-weight:620;letter-spacing:.07em;align-self:center}
+.take{border-block:1px solid var(--primary);padding:.05rem .25rem;font-size:1.25rem;margin:1.8rem 0}
+.take strong,dt{color:var(--primary)}
+aside{background:#edf3f1;padding:.1rem 1.25rem;margin:1.5rem 0}
+aside h3{margin-top:1rem}
+figure{margin:1.7rem 0 1.6rem;padding:1.3rem;border:1px solid #cdd3ce;background:#fafaf6}
+figure svg{max-width:100%;display:block;height:auto;margin:auto}
+figcaption{margin-top:1rem}
+form,.controls{display:flex;gap:1rem;align-items:center;flex-wrap:wrap;justify-content:center;margin:1rem 0}
+label,button,select{font-size:1rem;line-height:1.4}
+button,select{cursor:pointer;color:var(--primary);background:white;border:1px solid #89a3a3;border-radius:.25rem;padding:.25rem .5rem}
+button:hover{border-color:var(--primary);background:#f1f7f6}
+output{display:block;margin:.85rem 0 .5rem;text-align:center;font-size:1.12rem;color:var(--primary);font-weight:600}
+.table{overflow-x:auto;margin:1.6rem 0}
+table{border-collapse:collapse;text-align:left;width:100%;font-variant-numeric:tabular-nums}
+th,td{padding:.6rem .7rem;border-bottom:1px solid #d8ddd7;vertical-align:top}
+td{font-size:1.06rem} th{font-size:.88rem;color:var(--primary);background:#edf3f1}
+li{padding-left:.25rem;margin:.55rem 0}
+dt{font-size:1rem;font-weight:650}
+dd{margin:0 0 1rem}
+details{border-left:2px solid #bbc7c2;padding-left:1.1rem;margin:1.2rem 0}
+summary{cursor:pointer;color:var(--primary);font-weight:550;font-size:1rem}
+footer{margin:3.3rem auto 4.6rem;border-top:2px solid var(--primary);padding-top:1rem}
+mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;padding:.4rem 0;max-width:100%}
+code{font-size:.87em;overflow-wrap:anywhere}
+@media(max-width:560px){body{font-size:1.075rem}header{padding-top:1.5rem}.lead{font-size:1.2rem}.take{font-size:1.13rem}figure,aside{padding:.75rem} th,td{padding:.45rem}td{font-size:1rem}ul,ol{padding-left:1.35rem}mjx-container[display="true"]{font-size:94%!important}}
+@media print{body{font-size:11pt;background:white}nav,.controls,form{display:none}header,main,footer{width:100%}header{padding-top:0}h1{font-size:26pt}h2{font-size:20pt}h1,h2,h3,summary{break-after:avoid}figure,table,.take,mjx-container[display="true"]{break-inside:avoid}section{padding-top:1rem}a{color:inherit}}
+.labels{display:grid;grid-template-columns:repeat(3,1fr);gap:.7rem;text-align:center;font-size:.94rem;font-family:system-ui,sans-serif}
+.labels b{display:block;color:var(--primary);font-size:1.4rem}
+@media(max-width:480px){.labels{font-size:.81rem;gap:.4rem}}
+</style>
+</head>
+<body>
+<header>
+<div class="eyebrow"><span>From the parameter sphere to tori</span><span>16 December 2026</span></div>
+<h1>A circle in a quiver changes a Floer differential</h1>
+<p class="lead">Draw a square with alternating sources and sinks. Put $n$ copies of the constant line on it. At any prime $p$, the first higher differential occurs when $n$ reaches $2p-1$. Breaking one square at the threshold makes it disappear.</p>
+<p class="status">Research report for readers familiar with derived categories, quiver representations and spectral sequences. No Floer background is needed for the algebraic argument. The new proofs have status <strong>proved/agent</strong> and await independent and owner review. The Floer conclusion conflicts with a published conjecture and with a theorem stated in an arXiv preprint. The input from three-manifold topology is separated below.</p>
+<nav aria-label="Sections"><a href="#square">The square</a>
+<a href="#sphere">Why the sphere</a>
+<a href="#coordinates">Two coordinates</a>
+<a href="#test">The witness</a>
+<a href="#bands">The band criterion</a>
+<a href="#floer">Floer theory</a>
+<a href="#action">The two actions</a>
+<a href="#limits">Scope and sources</a></nav>
+</header>
+<main>
+
+<section id="square">
+<span class="number">01 · A calculation to try first</span>
+<h2>A square with twelve triangles</h2>
+<p>Take three matrices $A,B,C$ of sizes $2\times2$, $2\times n$ and $n\times2$. Treat their entries as distinct degree-one exterior generators. The alternating form</p>
+$$
+ a=\operatorname{tr}(ABC)=\sum_{i,j=1}^2\sum_{s=1}^n A_{ij}B_{js}C_{si}
+$$
+<p>has $4+4n$ variables. Each term is a triangle of matrix indices. For a fixed $s$, the four terms have a second description. The two $B$ entries and the two $C$ entries are the four vertices of a square. An entry of $A$ labels an edge between them. Changing $s$ gives another square with the same edge labels.</p>
+<p>On the exterior algebra there are two differentials. The first multiplies by $a$. The second starts with that multiplication and has corrections in exterior degrees $5,7,\ldots$. We will derive the correction rule. For now, filter the second complex by exterior degree and call its first differential $d_3$. The question is whether any differential survives after taking the homology of $d_3$.</p>
+<figure>
+<svg viewBox="0 0 612 184" role="img" aria-labelledby="sq-title sq-desc">
+<title id="sq-title">Three copies of a band on the alternating square</title>
+<desc id="sq-desc">Each copy has two opposite sources B and two opposite sinks C. The same four edge names are used across the copies.</desc>
+<defs>
+ <marker id="head" markerWidth="5.2" markerHeight="5.2" refX="4.6" refY="2.6" orient="auto"><path d="M0 0L5 2.6L0 5.2Z" fill="#693052"/></marker>
+ <g id="box" fill="#383d38" text-anchor="middle" font-size="15">
+  <g stroke="#693052" stroke-width="2.5" marker-end="url(#head)">
+   <path d="M-44 -40H39"/><path d="M48 35H-39"/><path d="M55 28V-25"/>
+  </g>
+  <g fill="#006a66"><circle cx="-55" cy="-40" r="7"/><circle cx="55" cy="35" r="7"/></g>
+  <g fill="white" stroke="#693052" stroke-width="2.5"><circle cx="55" cy="-40" r="7"/><circle cx="-55" cy="35" r="7"/></g>
+  <text y="-49">A₁₁</text><text y="56">A₂₂</text><text x="76" y="3">A₁₂</text>
+  <text x="-55" y="-57" fill="#006a66">B₁</text><text x="55" y="58" fill="#006a66">B₂</text>
+  <text x="55" y="-57">C₁</text><text x="-55" y="58">C₂</text>
+ </g>
+ <g id="lastEdge"><path d="M-55 -31V21" stroke="#693052" stroke-width="2.5" marker-end="url(#head)"/><text x="-76" y="3" fill="#383d38" text-anchor="middle" font-size="15">A₂₁</text></g>
+</defs>
+<g transform="translate(102 82)"><use href="#box"/><use href="#lastEdge"/></g>
+<g transform="translate(306 82)"><use href="#box"/><use href="#lastEdge"/></g>
+<g transform="translate(510 82)"><use href="#box"/><use href="#lastEdge" id="closing-edge"/></g>
+<g text-anchor="middle" fill="#505955" font-size="14"><text x="102" y="171">s = 1</text><text x="306" y="171">s = 2</text><text x="510" y="171">s = 3</text></g>
+</svg>
+<div class="controls">
+<label>Prime
+<select id="prime" aria-label="Prime"><option>2</option><option>3</option><option>5</option><option>7</option><option>11</option><option>13</option></select></label>
+<label>Copies <select id="copies" aria-label="Number of copies relative to the threshold">
+<option value="-1">One below</option><option value="0" selected>At threshold</option><option value="1">One above</option>
+</select></label>
+<label><input id="deletion" type="checkbox"> Break one square</label>
+</div>
+<div class="labels"><div><b id="nval">3</b>copies</div><div><b id="rankval">16</b>exterior letters</div><div><b id="bandsval">3</b>intact bands</div></div>
+<output id="outcome" aria-live="polite">The fifth differential is nonzero.</output>
+<figcaption>The drawing shows three sample copies, with the index $s$ suppressed at each vertex. The controls apply the theorem to the indicated number of copies. Breaking a square deletes one term at a fixed index. This is a formula evaluation, with no numerical rank computation in the browser.</figcaption>
+</figure>
+<script>
+(() => {
+const byId = id => document.getElementById(id);
+function updateSquare() {
+  const p = Number(byId('prime').value);
+  const n = 2*p-1 + Number(byId('copies').value);
+  const broken = byId('deletion').checked;
+  const count = n - Number(broken);
+  const digits = s => s.toString().replace(/[0-9]/g, m => '₀₁₂₃₄₅₆₇₈₉'[Number(m)]);
+  byId('nval').textContent = n;
+  byId('bandsval').textContent = count;
+  byId('rankval').textContent = 4+4*n;
+  byId('closing-edge').setAttribute('opacity',broken ? '.09':'1');
+  byId('outcome').textContent = count>=2*p-1 ? 'd'+digits(2*p+1)+' is nonzero over 𝔽'+digits(p)+'.':'The sequence collapses after d₃ over 𝔽'+digits(p)+'.';
+}
+['prime','copies','deletion'].forEach(id => byId(id).addEventListener('change',updateSquare));
+updateSquare();
+})();
+</script>
+<p>For $p=2$ and $n=3$ the two homology dimensions are <strong>10,820 and 10,804</strong>, adding the two parities. These numbers come from the binary incidence matrices on $2^{16}$ subsets. More important than the numbers is a proof by counting subsets, valid at every prime. It explains why the shape of the quiver matters.</p>
+<p class="proof"><a href="../../threads/auslander-reiten-counterexample/notes/2026-12-16-184816-the-trace-of-three-matrices-gives-a-nonzero-higher-cup-differential-at-every-prime.md">Matrix proof</a> <a href="../../threads/auslander-reiten-counterexample/notes/2026-12-16-200719-the-first-higher-differential-counts-one-dimensional-bands-on-an-even-cycle.md">Threshold theorem</a> <a href="matrix_trace_cup_f2.md">Binary certificate and reproduction</a></p>
+</section>
+
+<section id="sphere">
+<span class="number">02 · The source of the question</span>
+<h2>What happens if the point of the ARC example moves?</h2>
+<p>The integral Auslander–Reiten construction needs a module whose derived endomorphisms look like the cohomology of a sphere. One way to obtain it is to glue a circle times a disk to a disk times a circle along their boundary torus. This is the join $S^1*S^1=S^3$. The construction uses finite diagrams of modules. In a version that works for a whole family there is an actual finite directed category with this nerve up to homotopy.</p>
+<p>Here is all the algebra of that version we need. Use left modules, with $k$ a field or $\mathbb Z$. Write $Q$ for the category algebra, $q$ for the constant line, and $P$ for a vertex projective. The generator $\omega$ of $\operatorname{Ext}^3_Q(q,q)$ factors through $P[3]$. Choose a bounded projective resolution $r$ of $q$. The representing endomorphism $w$ of degree three factors as</p>
+$$
+r\longrightarrow P[3]\longrightarrow r[3].
+$$
+<p>Its square is literally zero, since the composite in the other order has degree three on a module in degree zero. This lets us form $r[u]$ with differential $d+u w$, where $u$ has cohomological degree $-2$. All the category arrows now act by quasi-isomorphisms. The derived endomorphisms of this replacement of a point are $k[u]$.</p>
+<div class="take"><p>Localize the category of perfect diagrams at the arrows between vertex projectives. Then kill the constant diagram. Up to idempotent completion, the successive quotients are</p>
+$$
+\operatorname{per} Q \longrightarrow
+\operatorname{per} k[u] \longrightarrow
+\operatorname{per} k[u,u^{-1}].
+$$
+<p>The projective $P$ goes to the free line both times. The constant $q$ goes first to $k[u]/u$ and then to zero. Over a field, the last category is the singularity category of the ordinary algebra implementing this degree-three operation.</p></div>
+<p>Now let $f:Y\to S^3$ be any map from a connected finite polyhedron. Subdivide it into a map of finite diagrams. Push the constant line forward by derived left Kan extension to get a perfect complex $X_f$ over $Q$. Maps from $X_f$ into the point in the first quotient are modeled by</p>
+$$
+\big(C^*(Y;k)[u],\ d+u\, f^*\omega\smile -\big).
+$$
+<p>Here $\omega$ denotes an actual square-zero orientation cocycle on a model of the sphere. Pull back that representative. For a general $Y$, recording just its cohomology class can lose information.</p>
+<div class="table"><table>
+<thead><tr><th>Coefficients for the same formula</th><th>What it measures</th></tr></thead>
+<tbody>
+<tr><td>$k[u]$</td><td>Maps to the point after inverting category arrows</td></tr>
+<tr><td>$k[u,u^{-1}]/u k[u]$</td><td>Ordinary derived maps to the inflated constant line, additively $H^*(\operatorname{hofib} f;k)$</td></tr>
+<tr><td>$k[u,u^{-1}]$</td><td>Eventual ordinary maps to the inflated point and, over a field, singular maps to it</td></tr>
+</tbody></table></div>
+<p>Inflation means using the quotient to $Q$ in this construction to view the modules over the algebra with the degree-three operation. In the middle row $u$ lowers powers of $u^{-1}$ and kills $1$. That one endpoint matters. A pair with differential $v\mapsto u^j w$ contributes a finite string of length $j$ in this row and disappears in the last. Over a field the polynomial complex splits into such pairs and free lines. <strong>A higher differential measures the length of a finite string before the singularity category discards it.</strong></p>
+<p class="proof"><a href="../../threads/auslander-reiten-counterexample/notes/2026-12-16-175250-a-fixed-three-sphere-parameter-acting-on-all-the-comparison-squares.md">Finite sphere</a> <a href="../../threads/auslander-reiten-counterexample/notes/2026-12-16-181817-the-singularity-functor-of-the-degree-three-operation-is-twisted-periodic-cohomology.md">Ordinary algebra and period</a> <a href="../../threads/auslander-reiten-counterexample/notes/2026-12-16-182712-the-two-verdier-quotients-of-the-finite-three-sphere.md">Two quotients</a> <a href="../../threads/auslander-reiten-counterexample/notes/2026-12-16-182844-the-ordinary-and-singular-cohomology-of-a-map-into-the-parameter-sphere.md">Homotopy fibre</a> <a href="../../threads/auslander-reiten-counterexample/notes/2026-12-16-183115-the-hopf-invariant-in-a-finite-projective-dimension-test.md">A Hopf map test</a></p>
+</section>
+<section id="coordinates">
+<span class="number">03 · Why a cubic has higher terms</span>
+<h2>Tensoring and taking maps use different coordinates</h2>
+<p>Specialize to $Y=L_{\mathbb R}/L$ for a free abelian group $L$ of finite rank. Every alternating integral cubic $a\in\Lambda^3 L^*$ is the pullback of the orientation along some $f$. For a basis monomial collapse a coordinate three-torus to the sphere by a degree-one map. Multiply these maps in $S^3=\mathrm{SU}(2)$ and invert factors to get all integral coefficients.</p>
+<p>The local system on this torus is a complex carrying an $L$-action. Write $S=k[L]$, $R=k[u]$ or $k[u,u^{-1}]$, and $E=\Lambda^*\operatorname{Hom}(L,k)$. The complex has cohomology $R$ with trivial $L$-action. The derived action can still contain information. The following classification works over any commutative $k$.</p>
+<h3>The coordinate for taking maps</h3>
+<p>Choose lattice generators $g_i$, with dual exterior letters $e_i$. Write $\iota_i$ for contraction with $e_i$ on the Koszul letters $\theta_i$ of degree $-1$. Every such action has a unique derived normal form</p>
+$$
+ P_F=\left(S\otimes R\otimes\Lambda(\theta),\
+ \sum_i (g_i-1)\iota_i+F(\iota)\right),
+ \qquad F=\sum_{j\ge1}u^j F_{2j+1},\quad F_h\in E^h .
+$$
+<p>The sum stops by exterior degree. In the periodic case, send $1$ to a cohomology generator and then lift successively on the words in $\theta$. In even word length there is no obstruction by parity. In length $2j+1$ the correction $u^j F_{2j+1}$ can cancel each obstruction separately. In the polynomial case lift the untwisted resolution in successive powers of $u$.</p>
+<p>Contractions give a simultaneous calculation of all the mapping complexes, compatible with composition,</p>
+$$
+ \operatorname{RHom}_{S\otimes R}(P_F,P_G)
+ \simeq (E\otimes R,(G-F)\wedge-).
+$$
+<p>This also proves uniqueness. An equivalence has a unit scalar term. Its whole exterior expression is therefore a unit, and its cycle equation forces $G=F$.</p>
+<h3>The coordinate for tensor products</h3>
+<p>There is a triangular integral polynomial change of variables $F=\mathcal A(\alpha)$. In the $\alpha$ coordinate the diagonal tensor product over $R$ is addition. Restriction along <em>any</em> lattice homomorphism is ordinary exterior pullback. The price is that the differential for a pure cubic $\alpha=u a$ now reads</p>
+$$
+ \mathcal A(u a)=u a+u^2 a^{\circ 2}+u^3 a^{\circ 3}+\cdots .
+$$
+<p>These are the insertion powers of <a href="https://arxiv.org/abs/2108.00984v3">Lin and Miller Eismeier</a>. There is a short way to see why trees enter the answer. In the group ring, tensoring means multiplying group elements. With two sets of variables $1+s_i$ and $1+t_i$ this includes the term $s_i t_i$. In a Koszul resolution eliminate the extra variables. Tensoring the current twist $F$ with a single odd monomial $m$ then gives the new twist</p>
+$$
+ F(e)+m\big(e_i(1-\partial_i F)\big).
+$$
+<p>Here $\partial_i$ removes the letter $e_i$ with the exterior sign. At each letter of the new monomial we may attach an earlier term containing that letter. Any repeated second letter kills the product. These choices are exactly trees of monomials joined at their common letters.</p>
+<aside>
+<h3>How to evaluate the answer one letter at a time</h3>
+<p>For an even expression $b$ of positive exterior degree let $\gamma_j(b)$ be its divided power. Expand it as the sum of all products of $j$ distinct monomial terms in $b$, with their coefficients. Over $\mathbb Q$ this is $b^j/j!$. The subset description works integrally.</p>
+<p>Suppress $u$ using periodicity. Start at $F=a$. For each exterior letter $v$ once, split $F=F_0+v b$ with $v$ absent from $F_0,b$. Make the replacement</p>
+$$
+ F\ \longmapsto\ F_0+v\big(b-\gamma_2(b)+\gamma_3(b)-\cdots\big)
+ = F_0+v(1-e^{-b}).
+$$
+<p>Splitting a tree at $v$ gives an unordered family of branches, exactly the divided power above. Restoring $u$ gives its $j$th power on terms of exterior degree $2j+1$.</p>
+</aside>
+<p>For the torus the pulled-back system has additive coordinate $u a$. Multiplication of maps to $S^3$ tensors the systems because the orientation is primitive and $S^3\times S^3$ has no odd cohomology above degree three. The comparison extends to every map of a torus by splitting off its restrictions to coordinate subtori. A map through a sphere of dimension greater than three gives the trivial system integrally. Thus the polynomial formula also knows the insertion powers before periodicization.</p>
+<p class="proof"><a href="../../threads/auslander-reiten-counterexample/notes/2026-12-16-185832-the-tensor-product-of-rank-one-lattice-actions-explains-the-insertion-powers.md">Classification and tensor calculation</a> <a href="../../threads/auslander-reiten-counterexample/notes/2026-12-16-190818-the-periodic-lattice-normal-form-identifies-the-universal-coefficient-filtration.md">Periodic normal form</a> <a href="../../threads/auslander-reiten-counterexample/notes/2026-12-16-190036-the-torus-fibre-calculation-before-inverting-the-loop.md">Passage from torus maps</a> <a href="../../threads/auslander-reiten-counterexample/notes/2026-12-16-184816-the-trace-of-three-matrices-gives-a-nonzero-higher-cup-differential-at-every-prime.md">One-letter rule</a></p>
+</section>
+
+<section id="test">
+<span class="number">04 · The witness</span>
+<h2>Where the prime enters</h2>
+<p>Work over $\mathbb Z$ localized at $p$. In each one-letter replacement the terms with $j&lt;p$ can be absorbed by multiplying $v$ by a unit, since $j!$ is invertible there. The first term left over gives, up to sign and a power of $u$, the operation</p>
+$$
+ d_{2p+1}=[D_p(a)\wedge-],\qquad
+ D_p(a)=\sum_v v\,\gamma_p(\partial_v a)
+$$
+<p>on the homology of $a\wedge-$. Multiplication by $\partial_v a$ is null-homotopic, with homotopy $\partial_v$. This proves that $p$ kills the operation, since $p\gamma_p(b)=b\gamma_{p-1}(b)$. The divided power itself can survive.</p>
+<p>For the square at $n=2p-1$, the two ways around the square give a relation among the coefficients of the cubic. The resulting cycle tests the class of $\gamma_p(\beta)$ modulo $(\beta)$, where $\beta=\sum_{i=1}^{2p-1} q_i r_i$ is a sum of whole exterior pairs. Give each product of $p$ whole pairs value one and every other basis monomial value zero. Every eligible input to multiplication by $\beta$ admits exactly $p$ enlargements, so modulo $p$ this functional kills the ideal. Its value on the divided power is</p>
+$$
+ \binom{2p-1}{p}\equiv 1\pmod p.
+$$
+<p>This detects the differential over the field and over the local integers. Exactness of localization gives integral nonvanishing. In the polynomial calculation over the field it detects a summand $k[u]/(u^p)$, up to shift.</p>
+<p class="proof"><a href="../../threads/auslander-reiten-counterexample/notes/2026-12-16-184816-the-trace-of-three-matrices-gives-a-nonzero-higher-cup-differential-at-every-prime.md">The cycle and detecting functional</a> <a href="../../threads/auslander-reiten-counterexample/notes/2026-12-16-190036-the-torus-fibre-calculation-before-inverting-the-loop.md">Polynomial strings</a></p>
+</section>
+<section id="bands">
+<span class="number">05 · The representation-theoretic criterion</span>
+<h2>What survives a change of basis?</h2>
+<p>Take any alternating even cycle of length at least four and any finite-dimensional representation over a field of characteristic $p&gt;0$. For an edge $e$ with matrix $M_e$, put exterior columns $X,Y$ at its ends and one letter $z_e$ on the edge. Form the cubic $\sum_e z_e X^\mathsf{T} M_e Y$. The columns are shared at each vertex. The one-letter rule first applied to all the $z_e$ reduces the multiplier, up to a filtered automorphism, to $\sum_e z_e(1-\exp(-X^\mathsf{T}M_eY))$. At a vertex only two edge letters can occur, which lets us absorb the remaining corrections by changes of variables.</p>
+<p>Over an algebraic closure decompose the representation into strings and bands. A string is an interval on the covering line. A band has invertible edge maps, with the monodromy around the cycle given by a single Jordan block. Count, for each eigenvalue, the direct summands with a block of size one.</p>
+<div class="take"><p><strong>There is a higher differential exactly when one such multiplicity is at least $2p-1$.</strong> In that case $d_{2p+1}$ is nonzero. Strings and larger Jordan blocks contribute zero to the count.</p></div>
+<p>On a string we can rescale letters successively from an endpoint. Around a cycle the final edge imposes a compatibility condition. The proof uses conjugation of the monodromy by matrices of even exterior expressions to remove the corrections on the longer blocks. The two paths around the cycle supply the detecting relation on the repeated scalar bands. This explains the deletion test in the drawing, with each damaged square becoming a sum of strings.</p>
+<p class="proof"><a href="../../threads/auslander-reiten-counterexample/notes/2026-12-16-200513-bilinear-forms-on-a-graph-and-the-insertion-differential.md">Graph reduction</a> <a href="../../threads/auslander-reiten-counterexample/notes/2026-12-16-200613-exterior-conjugation-and-the-multiplicity-of-one-dimensional-bands.md">Jordan blocks</a> <a href="../../threads/auslander-reiten-counterexample/notes/2026-12-16-200719-the-first-higher-differential-counts-one-dimensional-bands-on-an-even-cycle.md">Criterion and deletion test</a></p>
+</section>
+<section id="floer">
+<span class="number">06 · The topological input</span>
+<h2>Which filtration does this compute?</h2>
+<p>For a closed connected oriented three-manifold $M$ and a torsion spin$^c$ structure, take $L=H^1(M;\mathbb Z)$ and $a$ its triple cup product evaluated on the fundamental class. The fully twisted Heegaard Floer infinity complex uses the group ring of $L$. With the canonical orientation system its homology is a single Laurent line with trivial lattice action. This is the input to the periodic normal form, with $u=U^{-1}$ in the homological Floer convention.</p>
+<p>The additional geometric argument identifies its additive parameter as $\pm u a$. It uses equivariant surgery maps to restrict the parameter, the calculation on the three-torus to normalize the cubic, and the symmetries of connected sums of three-tori to kill the higher additive components. Restriction from such a sum realizes every integral alternating cubic. The argument for arbitrary $M$ also uses surgery equivalence.</p>
+<p>The universal coefficient filtration comes from a second Koszul resolution, with letters $\eta_i$. Substitution of $\theta_i-\eta_i$ for $\theta_i$ cancels the two linear Koszul differentials and compares the exterior and resolution filtrations from the first cohomology page. This is the step needed to identify the actual page differentials. The volume pairing exchanges multiplication and contraction with the corresponding reversal of exterior degree.</p>
+<p>Consequently the recorded proof gives $d_{2p+1}\ne0$ over $\mathbb Z$ and $\mathbb F_p$ for a realization of the trace form with $H_1(M;\mathbb Z)=\mathbb Z^{8p}$. The separate comparison with monopole Floer homology concerns the resulting groups. It supplies no filtration comparison by itself.</p>
+<p class="proof"><a href="../../threads/auslander-reiten-counterexample/notes/2026-12-16-191408-the-fully-twisted-infinity-complex-as-a-lattice-action.md">Geometric inputs and exact source locations</a> <a href="../../threads/auslander-reiten-counterexample/notes/2026-12-16-190818-the-periodic-lattice-normal-form-identifies-the-universal-coefficient-filtration.md">Filtered comparison</a> <a href="../../threads/auslander-reiten-counterexample/notes/2026-12-16-191526-higher-differentials-in-the-integral-ozsvath-szabo-spectral-sequence.md">Integral conclusion</a> <a href="../../threads/auslander-reiten-counterexample/notes/2026-12-16-183822-from-the-periodic-sphere-to-monopole-floer-homology-and-the-integral-cup-question.md">Monopole comparison</a></p>
+</section>
+<section id="action">
+<span class="number">07 · The two actions</span>
+<h2>What a collapse can conceal</h2>
+<p>Split $a=a_0+x b$ along one lattice direction, where $b$ has exterior degree two. On the homology for the remaining lattice the generator acts by $\exp(-b)$ in the chosen sign convention, with the periodic parameter suppressed. The crossing in the resulting cone is $1-\exp(-b)$. Splitting $b$ into a sum multiplies the monodromies. In the binary square each proper subsum at one edge has the leading rank, while combining all the terms raises the rank by eight. Taking the cone accounts for the difference of sixteen in the opening calculation.</p>
+<p>There is also the degree $-1$ action of first homology modulo torsion, given by contractions on the untwisted model. On a surface of genus $g$ times a circle the sequence collapses integrally. Yet the symplectic two-form acts with additive order $\prod_{2p-1\le g}p$ over the primes $p$. Its action on ordinary cup homology vanishes. Already at genus three the exterior modules differ modulo two.</p>
+<p class="proof"><a href="../../threads/auslander-reiten-counterexample/notes/2026-12-16-200834-the-monodromy-of-one-lattice-direction-is-the-exterior-exponential.md">Splitting one direction</a> <a href="../../threads/auslander-reiten-counterexample/notes/2026-12-16-200933-the-homology-action-and-the-residual-lattice-action-on-extended-cup-homology.md">Coefficient and first homology actions</a> <a href="../../threads/auslander-reiten-counterexample/notes/2026-12-16-201140-the-exact-order-of-the-symplectic-action-on-a-surface-times-a-circle.md">Order calculation</a></p>
+</section>
+<section id="limits">
+<span class="number">08 · Scope and sources</span>
+<h2>Where the conclusions need scrutiny</h2>
+<p>The algebraic calculation uses the insertion powers of <a href="https://arxiv.org/abs/2108.00984v3">Lin and Miller Eismeier</a>. The report’s geometric argument would contradict the collapse in <a href="https://arxiv.org/abs/math/0203265v2">Ozsváth and Szabó, Conjecture 4.10</a> and the general comparison proposed by <a href="https://arxiv.org/abs/2507.00844v1">Faulkner Valiente and Miller Eismeier</a>. At two it conflicts with the result stated in <a href="https://arxiv.org/abs/1011.4277v1">Lidman’s arXiv preprint</a>. The linked discussion of two filtrations concerns that version only.</p>
+<p>The finite calculation verifies the two exterior complexes for sixteen letters over $\mathbb F_2$. It does not compute holomorphic curves. The new proofs, especially the chain-level surgery comparison, await independent review. Minimality under deletion of terms leaves open the smallest possible ambient dimension among arbitrary cubics.</p>
+<p class="proof"><a href="../../threads/auslander-reiten-counterexample/notes/2026-12-16-185301-the-two-filtrations-and-the-mod-two-cup-comparison.md">Two filtrations and source boundary</a> <a href="matrix_trace_cup_f2.md">Exact computational scope</a></p>
+</section>
+</main>
+<footer>
+<p>Research notes on the integral Auslander–Reiten construction · <a href="../../threads/auslander-reiten-counterexample/CLAIMS.md">Claim catalog</a>, especially 268–279 and 287–289.</p>
+
+</footer>
+</body>
+</html>

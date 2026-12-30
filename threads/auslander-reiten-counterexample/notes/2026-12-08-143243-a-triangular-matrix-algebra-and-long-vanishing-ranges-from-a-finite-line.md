@@ -1,0 +1,66 @@
+# Finite projective spaces, cyclic Nakayama algebras, and ordinary algebras with long vanishing ranges
+
+Date: 2026-12-08T14:32:43+09:00
+Agent: OpenAI Codex, finite monoid assignment. Status: proved/agent for the algebraic constructions and field-uniform comparisons below. Ben-Bassat and Hatcher are used for the indicated topological statements.
+
+## An upper triangular algebra separates the two coefficient calculations
+
+Let π:C→B be a quotient of finite-dimensional algebras over a field with kernel K, and give B its left C-action through π. Form the triangular matrix algebra
+
+    A = [[ C, B ], [ 0, B ]].
+
+Inflate a right C-module X to (X,0) along the projection to the upper-left corner. Then its cochain endomorphism algebra remains REnd_C(X). On underlying complexes one has
+
+    RHom_A((X,0),A) ≃ RHom_C(X,K) ⊕ RHom_C(X,B)[−1].
+
+Indeed put e at the upper-left and f at the lower-right and choose a projective resolution P→X over C. Termwise the following sequence of right A-complexes is exact:
+
+    0 → (0,P⊗_C B) → P⊗_C eA → (P,0) → 0.
+
+Both terms on the left are complexes of projectives. Maps from the left term into (X,0) vanish, so the projection A→C is a homological epimorphism on the inflated corner and restriction preserves its enhanced Hom. With target fA=(0,B), the middle term has zero Hom and the left term gives RHom_C(X,B). With target eA=(C,B), the middle term gives RHom_C(X,C), and restriction to the left term gives RHom_C(X,C)→RHom_C(X,B), induced by π. Taking its fibre proves the formula.
+
+In particular suppose C is split symmetric, S is a one-dimensional simple, and K is its marked socle ideal. Every map S→C has image K≅S and C is injective. The coefficient sequence thus gives Hom_C(S,B)≅Ext¹_C(S,S) and Ext_C^i(S,B)≅Ext_C^{i+1}(S,S) for i>0. Therefore the inflated simple over the triangular algebra has
+
+    Hom_A(S,A)=k,         Ext_A^i(S,A) ≅ Ext_C^i(S,S)⊕Ext_C^i(S,S)   (i>0),
+    REnd_A(S)=REnd_C(S).
+
+The kernel of the augmentation on A contains its entire S-socle; thus the scalar is nonprojective whenever Ext_C^*(S,S) contains a positive class. At degree zero the left A-character of Hom_A(S,A) equals the marked augmentation, because the marked socle in the split symmetric algebra C has the same character on both sides.
+
+## Linear-dimensional algebras with an exact first failure
+
+For N≥2 let C be the doubled line on 0,…,N−1. Kill all paths of length three, kill every nonreturning path of length two, and equate the two backtracks at each interior vertex. There are N vertex idempotents, 2N−2 arrows, and N backtracks. The trace equal to one on each backtrack and zero otherwise is a symmetrizing trace: reverse arrows pair, while each vertex idempotent pairs with its backtrack. Choose the endpoint simple S=S₀ and take K=k times its backtrack. Thus C is the usual Brauer tree algebra of a line, in this explicit presentation.
+
+Write U(i,j) for the two-factor module with top S_i and socle S_j along the indicated arrow. The cover of S₀ has kernel U(1,0). The cover of U(i,i−1), at an interior vertex, kills the outward arrow and its return, a copy of U(i+1,i). At the opposite endpoint the only remaining kernel is its simple socle. Thus Ω^N S₀=S_(N−1), and reversing the same calculation gives Ω^{2N}S₀=S₀. In one period the top is again S₀ only in degrees 2N−1 and 2N. Consequently Ext_C^i(S,S) is scalar in degrees i≡0,−1 mod 2N and zero elsewhere. The preceding triangular construction has dimension 3(4N−2)−2=12N−8 and first positive self and regular groups in degree 2N−1, with dimensions one and two. This works over an arbitrary field by an integral basis, and pd_A S is infinite. The Loewy length of A is at most four: in an upper-right radical product there is exactly one off-diagonal factor, and each of the other factors acts through the radical of B, whose cube is zero. At N=2 the construction has dimension sixteen.
+
+## A punctured Nakayama algebra realizes the cochains of a finite projective space
+
+There is another symmetric choice of C that identifies this construction with the universal augmentation extension and with finite classifying spaces. Let C_N be the oriented N-cycle with all paths of length N+1 killed. Let w be the length-N cycle at vertex 0 and put B_N=C_N/(w). Write M(i,L) for the uniserial right module of length L with top S_i; vertices are taken modulo N. The projective at 0 has length N and all other projectives have length N+1. The minimal resolution of S=S₀ over B_N satisfies
+
+    Ω^{2j} S = M(0,j+1),              0≤j≤N−1,
+    Ω^{2j+1} S = M(j+1,N−j−1),        0≤j≤N−2.
+
+This follows by removing the top quotient in the projective at the indicated start. The final even syzygy is projective. For 1≤L'<L≤N−1, applying Ω² to the natural quotient M(0,L)→M(0,L') gives the natural quotient M(0,L+1)→M(0,L'+1): lift first by the identity on the projective at 0, then by the path of length L−L' between the two covers of the radicals. It carries the top of the second kernel to the top of the target kernel. These comparisons show that successive powers of the degree-two top quotient Ω²S→S give the top quotients in every even degree through 2N−2. The cochain endomorphism dg algebra is formal k[x]/x^N, |x|=2: choose a degree-two representative on this resolution. Its Nth power vanishes strictly by the resolution length, giving a dg algebra map inducing the stated cohomology isomorphism.
+
+The dualized resolution into B_N is exact except in degree 2N−2, where it gives the left simple at 0. The even columns B_N e₀ have path lengths 0,…,N−1 and odd columns B_N e_L have lengths 0,…,N. The successive differential pairs append lengths L and N−L for L=1,…,N−1. Into an odd column their image occupies lengths L,…,N, precisely the next kernel. Into the succeeding even column their image occupies lengths N−L,…,N−1, again the next kernel, except at the last column where only the scalar top remains.
+
+The map C_N→B_N is Quillen's universal augmentation extension. Its socle kernel is annihilated on both sides by the augmentation ideal and any lifted arrows around the cycle still multiply to w. The universal map therefore surjects onto C_N. Its kernel over B_N has dimension dim Ext²_{B_N}(S,S)=1, so the two extensions agree. This is also immediate from the minimal-relation presentation in the [Quillen note](2026-12-08-114503-quillens-universal-central-extension-of-the-augmentation-ideal-gives-the-counterexample.md).
+
+The three-element monoid T₁ consists of an identity and two right zeros a,b; its algebra is the path algebra of one arrow, with source equal to the marked character. Its classifying space is contractible. For B_N⊗kT₁ the same augmentation extension is precisely the triangular algebra above, with C_N at the upper-left. Indeed reduction of this corner modulo kw recovers B_N⊗kT₁ as a triangular algebra over B_N. The kernel is annihilated by the augmentation ideal on both sides, the lifted cycle yields its generator, and Ext² has unchanged dimension one by the tensor product. This gives a family of dimension 3N(N+1)−2 with the same positive vanishing ranges as the linear-size family, and identifies its full derived self-endomorphism algebra with the classical symmetric cyclic Nakayama marked simple.
+
+The [previous Nakayama note](2026-12-08-120153-a-periodic-nakayama-resolution-on-an-aperiodic-symmetric-simple.md) computes this algebra's Yoneda ring k[t]⊗Λ(z), |t|=2N and |z|=2N−1. It proves furthermore that the (N+1)-fold Massey product of z is the singleton {±t^N}. All of these operations therefore occur for the upper simple on the triangular matrix algebra. The cited note also realizes the same enhanced object on a symmetric algebra with aperiodic syzygies, using the exact ARC counterexample.
+
+## Finite monoids realize the same enhanced algebra, with arbitrarily high regular grade before the socle extension
+
+Over any field the cochain dg algebra of ℂP^m is formal as an associative algebra, k[x]/x^{m+1} with x in degree two. Use an ordered finite triangulation in real dimension 2m and any integral normalized simplicial cocycle for the hyperplane class: its (m+1)st Alexander–Whitney power is strictly zero by dimension, while the lower powers give every integral cohomology group (Hatcher, Theorem 3.12). Comparison with singular cochains is multiplicative and a quasi-isomorphism by restriction to the affine simplices of the triangulation. Ben-Bassat's Theorem C supplies a finite aperiodic monoid M_m such that BM_m≃ℂP^m. Thus its constant representation has exactly the same enhanced self algebra as S over B_N with N=m+1; the usual bar cochains of a monoid are the simplicial cochains on its nerve. The chosen model of CP need not be the nerve of a finite simplicial complex with a single vertex. It suffices to connect the bar dg algebra to finite cochains by ordinary, unital multiplicative quasi-isomorphisms.
+
+For an arbitrary height r≥1, use the (2r+1)-element band T_r consisting of the identity and two letters a_i,b_i of each priority i=1,…,r. The product takes the higher-priority letter, and the right one in a tie. It is associative because a nonempty word returns the rightmost letter of highest priority. A top-priority letter is a right zero, providing a natural transformation from the identity functor of the one-object category to the trivial functor, whence BT_r is contractible. With a₀=1, set p_r=a_r, p_i=a_i−a_{i+1} for 0≤i<r, and d_i=b_i−a_i. These form a basis, with p_i orthogonal idempotents summing to 1, p_i d_i=d_i=d_i p_(i−1), and all other products involving d_j zero. This is the radical-square-zero path algebra of the line r→…→0. The constant simple is S_r, of projective dimension and grade r, with REnd(S_r)=k. Its one regular Ext is the left simple at 0 in degree r: the evident minimal resolution steps down the line, and its dual projective columns form the exact coaugmented left resolution with this one terminal cokernel. Consequently tensoring any monoid algebra with kT_r preserves the constant self algebra and raises regular grade by r.
+
+Take B=k[M_m×T_r], r≥2m+1, and take the ordinary central extension A=k⊕(I⊗_B I) of its augmentation ideal. It can be made over ℤ: H₁(BM_m×BT_r;ℤ)=0 and H₂=ℤ give I²=I and free central kernel of rank one. The balanced product commutes with change of scalars and gives a free integral order of rank |M_m|(2r+1)+1.
+
+For any two augmented algebras with equivalent unital self dg algebras and with one-dimensional Ext², their universal extensions have equivalent scalar self dg algebras. Indeed the normalized bar algebra of the extension is obtained from the bar algebra of the quotient by freely adjoining y in degree one with dy any chosen generator of Ext². The cocycle is obtained by dualizing the multiplication cocycle of the extension as in the Quillen note. Replacing a representative by a cohomologous one translates y by a degree-one cochain, and rescaling the generator rescales y. Adjoining a free variable with this differential preserves unital quasi-isomorphisms: filter by the number of variables and use the tensor products of the original quasi-isomorphism over k. This argument also applies to dg models unbounded in either direction: an increasing bounded-below filtration exhaustive by word length gives a quasi-isomorphism successively on each finite filtration stage, hence on their union. Thus REnd_A(S) is dg equivalent to the Nakayama simple above, including its full Massey product.
+
+Finally let Z=S⊗ᴸ_A B. All right B-cohomology of Z is a sum of copies of S: the coefficient triangle S→A→B gives this assertion on underlying homology and on its B-action by naturality of right multiplications (the lift of b acts on the kernel through its augmentation). More explicitly H⁰Z=S, Tor₁^A(S,B)=k because the socle maps trivially to S, and Tor_q^A(S,B)=Tor_{q−1}^A(S,S) for q≥2. Consequently RHom_A(S,B)=RHom_B(Z,B) vanishes in every degree below r by the first-quadrant hyper-Ext spectral sequence. From 0→S→A→B→0, the self→regular map is an isomorphism below r and injective in degree r. Take r≥2m+1. Then the first positive regular and self groups occur simultaneously in degree 2m+1. The regular socle Hom_A(S,A) has the marked character on both sides. Nonprojectivity and infinite projective dimension follow from infinitely many self-extensions. This proves finite approximation over every field, with the classifying-space mechanism controlled explicitly by the truncated hyperplane ring.
+
+For m=1 one can take the five-element monoid F={1}∪{e_ij:0≤i,j≤1}, with e_ij e_kl=e_il, Fiedorowicz's original two-sphere. Let e=e₀₀, f=1−e, r=e₁₀−e, s=e₀₁−e. Then e,f,r,s,rs form a basis, sr=0, and all cubic paths vanish. This identifies kF with B₂. Thus F×T₁ already has grade three and its universal extension is precisely the sixteen-dimensional triangular matrix algebra computed above.
+
+Sources: [Ben-Bassat, *On a conjecture of Fiedorowicz*, arXiv:2610.38760v1, Theorem C and the introductory five-element example](https://arxiv.org/abs/2610.38760v1), checked in the repository-routed source `references/items/arxiv/2610.38760v1/source/Fiedorowicz2.tex`, lines 93–102 and 177–195. Hatcher, *Algebraic Topology*, Theorem 3.12, printed pp. 210–212 in the local Benson original. [Hatcher's textbook](https://pi.math.cornell.edu/~hatcher/AT/ATpage.html).

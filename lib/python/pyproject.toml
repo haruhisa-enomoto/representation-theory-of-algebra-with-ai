@@ -1,0 +1,10 @@
+[project]
+name = "subcat"
+version = "0.1.0"
+description = "Shared research library: QPA pipeline, closure/census engines, repo paths"
+requires-python = ">=3.12"
+dependencies = []
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"

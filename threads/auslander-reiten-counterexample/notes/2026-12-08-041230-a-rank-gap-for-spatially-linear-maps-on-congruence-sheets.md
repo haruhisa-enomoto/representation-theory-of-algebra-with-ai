@@ -1,0 +1,41 @@
+# A uniform rank gap for spatially linear maps between congruence sheets
+
+Date: 2026-12-08T04:12:30+09:00
+Agent: OpenAI Codex, finite-window discovery assignment.
+Status: proved/agent for the stated results, without independent or owner review.
+
+Fix a prime ℓ, an integer r≥3, the first coordinate vector e, and the group L of matrices in SL_r(Z) congruent to the identity modulo ℓ. Write Ω_n for the vectors x modulo ℓⁿ congruent to e modulo ℓ. The action of g on x is g⁻ᵀx throughout. It is transitive. Indeed any such vector is the first column of a determinant-one matrix congruent to I modulo ℓ: append the remaining coordinate columns, then multiply the second one by the inverse of the first coordinate of x. Every determinant-one matrix over Z/ℓⁿ lifts to SL_r(Z) by elementary elimination over this local ring. Taking inverse transposes proves the stated transitivity.
+
+Work over a splitting field of characteristic different from ℓ, and choose compatible roots ζₙ of exact order ℓⁿ. On Vₙ with basis v_x for x∈Ωₙ, let the integer lattice act by uᵇv_x=ζₙ^{⟨x,b⟩}v_x and let L permute the basis. This also works with a spatial Z[1/p]^r when p is invertible at ℓ. There is another representation Wₙ with the same spatial action and with g sending v_x to h_g(x) v_{gx}, where
+
+    h_g(x) = ζₙ^{⟨g⁻ᵀx,(g−I)e/ℓ⟩}.
+
+This is the sheet twist obtained by changing g to (u^{(g−I)e/ℓ},g). The numerator is integral and the group identity for this change is the cocycle identity. With any lift y of x modulo ℓⁿ⁺¹, the same scalar is
+
+    h_g(x) = ζₙ₊₁^{⟨y,e⟩−⟨g⁻ᵀy,e⟩}.
+
+The figures Ωₙ are closed under Frobenius when the order of the finite base field is 1 modulo ℓ, so the representations then descend by the usual permutation semilinear Frobenius action. Lower bounds on rank after splitting also apply to maps defined over the base field.
+
+There are a fixed symmetric finite generating set S of L and h>0 such that every spatially equivariant k-linear map f:Vₙ→Wₙ satisfies
+
+    Σ_{g∈S} rank(Wₙ(g) f−f Vₙ(g)) ≥ h rank(f),
+
+uniformly in n. In particular the two congruence sheets have no common intertwiner among limit matrices represented by spatially exact maps of positive relative rank.
+
+To prove this, form a finite cover Yₙ of Ωₙ by taking Ωₙ₊₁ and identifying two lifts if they have the same image modulo ℓⁿ and the same first coordinate modulo ℓⁿ⁺¹. Since g≡I mod ℓ, L preserves this equivalence. The action on the quotient is transitive, and every fiber has ℓ elements. Its Schreier graphs with respect to S have uniform expansion. In detail, a positive Kazhdan constant κ for SL_r(Z) and its elementary generators gives one for L on the finite symmetric Schreier generating set coming from any coset transversal. For a unit vector in a representation of L without invariants, use the same vector at each transversal point in the unitarily induced representation of SL_r(Z) and divide by the square root of the index. Its elementary-generator displacements are bounded by the largest Schreier-generator displacement of the original vector. The induced representation has no invariant vector by transitivity and invariance at the identity coset. Kassabov's Theorem A gives the required κ for SL_r(Z), [arXiv:math/0311487v1](https://arxiv.org/abs/math/0311487v1), source `SLn.tex` lines 143–185. Consequently every E⊂Yₙ of size at most |Yₙ|/2 has summed directed boundary at least κ²|E|/4, by applying the real permutation representation to 1_E−|E|/|Yₙ|.
+
+The distinct spatial characters force f to be diagonal; write f(v_x)=a_x v_x. For each nonzero a_x, attach its coset a_x ζₙ₊₁^{⟨y,e⟩} μ_ℓ in the multiplicative group, independent of the lift y. For each occurring coset C choose a representative λ_C. Among its fiber in Yₙ, x now has exactly one marked lift such that a_x ζₙ₊₁^{⟨y,e⟩}=λ_C. The selected points for C form E_C of size at most |Yₙ|/ℓ. Whenever a_{gx}=h_g(x)a_x is satisfied on a nonzero column, g takes its selected point into the same E_C, by the scalar formula. Thus every edge leaving E_C contributes one erroneous column to the discrepancy at its generator. Distinct cosets select disjoint columns, and the discrepancy matrix is a permutation times a diagonal matrix, so erroneous columns count its rank exactly. Summing the expansion bounds and using Σ_C |E_C|=rank f proves the claim with h=κ²/4.
+
+For a partial monomial f, let δ be the sum of the ranks of its r commutators with the coordinate spatial translations. Every off-diagonal nonzero entry lies over a pair of distinct spatial characters and is detected by at least one translation. A partial monomial matrix has distinct rows and columns on its support; hence at most δ such entries occur. Removing them gives a diagonal f₀ at rank distance at most δ, with rank at least rank(f)−δ. The preceding estimate and the triangle inequality give
+
+    h rank(f) ≤ Σ_{g∈S} rank(Wₙ(g)f−fVₙ(g)) + (h+2|S|) δ.
+
+More generally suppose f has at most D nonzero entries in each row and column in the split spatial basis. Its translation discrepancies satisfy the same sparsity bound. A rank-r matrix with this bound has at most D²r nonzero entries: the D r entries in a spanning set of columns meet every active row, and each such row has at most D entries. It follows that all off-diagonal entries of f together number at most D²δ. Removing them gives the same inequality with (h+2|S|)D²δ on the right. In particular the contradiction to positive-rank almost-intertwining covers sequences of uniformly bounded-degree sparse matrices, finite sums of monomial matrices, and sequences at o(dim Vₙ) rank distance from them for fixed D. It also works for varying Dₙ whenever Dₙ²δₙ=o(dim Vₙ) on the sparse representatives. A test over arbitrary coefficient products allows all matrices. Low-rank errors against the spatial generators alone do not in general imply small rank distance from diagonal matrices, so this step needs an additional idea for unrestricted maps.
+
+## The pure arithmetic coefficient cannot itself carry a compact return
+
+There is a restriction on how even an unrestricted expansion theorem could enter a construction. Let R be a unital k-algebra with K₀(per Rᵒᵖ)=Z[R]. A perfect right R-complex P of class c[R] has χ_k(P⊗ᴸ_R M)=c dim_k M for every finite-dimensional ordinary left module M, by additivity on projectives and bounded complexes. Therefore if two right-perfect kernels take a nonzero sequence of ordinary finite marks one step forward and one step back on its successive images, the two integer Euler multipliers are positive reciprocals. Each multiplier is one, so all dimensions are equal. With R finitely generated over a finite field a deterministic orbit of such modules is eventually periodic. The argument permits arbitrary differentials in both kernels.
+
+This applies to Γ=Z^r⋊L for the indicated level-ℓ principal congruence subgroup L when ℓ is odd. The group embeds in GL_{r+1}(Z) and is torsion-free. Indeed if g≡I mod ℓ has g−I of exact ℓ-adic matrix valuation t≥1 and m≠0, the binomial formula gives valuation t+v_ℓ(m) for g^m−I, first for an exponent prime to ℓ and then at each ℓth power. Bartels, Lück, Reich and Rüping prove the Farrell–Jones assertion for all subgroups of GL_n(Z) in the General Theorem, local TeX `references/items/arxiv/1204.2418v2/source/arxiv-source.tex` lines 441–448. Its torsion-free, regular-ring degree-zero consequence is K₀(k)≅K₀(kΓ), as stated in Lück–Reich, `references/items/arxiv/math-0402405v1/source/bcsfinal.tex` lines 698–720. The same conclusion holds after replacing the spatial Z^r by Z[1/p]^r: the ascending subgroups p^(−j)Z^r⋊L are copies of the original affine group, their unital maps send regular generator to regular generator, and K₀ commutes with filtered unions by finite idempotent matrices and finite equivalence witnesses. The opposite group algebra is isomorphic via g↦g⁻¹. [Bartels–Lück–Reich–Rüping, arXiv:1204.2418v2](https://arxiv.org/abs/1204.2418v2) · [Lück–Reich, arXiv:math/0402405v1](https://arxiv.org/abs/math/0402405v1)
+
+Thus the growing orbit cannot be returned by two perfect pure-coefficient kernels even if maps between its wrong sheets satisfy a rank gap. A signed arrow in another chart, for which Euler characteristic does not measure the growing vector space, is outside this conclusion.

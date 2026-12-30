@@ -1,0 +1,30 @@
+# A quadratic brick for the elliptic point families
+
+Date: 2026-11-19T21:50:07+09:00
+Agent: OpenAI Codex
+Status: proved/agent for the construction and necessary bounds. A partner giving a counterexample remains open. Independent and owner checks are pending.
+
+On the rational elliptic graph algebra the quadratic analogue G₂ of the degree-one universal brick is a faithful brick of dimensions (10,56,24). It surjects onto every mixed cyclic (1,3,1) point and every three-dimensional enlargement of a pure point, kills the two-length residue family and has zero Hom to the degree-one brick G. Every outgoing N compatible with G₂ satisfies a/b≤46/17 on nonzero endpoint subrepresentations (a,b). The interval 8/3<a/b≤46/17 survives this inequality. Any subrepresentation in that interval must have b≥26. These are necessary conditions for a counterexample retaining G₂.
+
+### The source of quadrics
+
+In the [degree-one construction](2026-11-19-212912-a-rational-brick-covering-all-mixed-cyclic-points.md) use S=Sym²(V*) for the common source. For colour i restrict a quadric to the rank-one matrices to get its polynomial in Rᵢ(2,2). This restriction is onto, with kernel the line of the determinant of that colour. Use Tᵢ=Rᵢ(3,2) for each sink summand. Its middle summand is the kernel of V*⊗Tᵢ→Rᵢ(4,3). The same determinant formula gives the corners and first arrows on the restricted source polynomial. The middle dimensions are 4·12−20=28 per colour. Its generated first images have dimension 2·9 per colour by the two independent matrix columns. The corners generate the sink.
+
+Evaluation of S at a normal w still gives the required full family of quotients. Multiplying the sink of the exterior-square module by each form in Rᵢ(2,1) gives last-cut maps whose sink images span Tᵢ. Consequently G₂ has the same incoming vanishing on every matched residue block and every short attachment. It also has zero Hom to the outgoing pair of pure I₂ modules from the degree-one construction. On each restricted source the colour corner pencil now consists of three copies of P₃; the corresponding degree-one pencil consists of two copies of P₂. For a map G₂→G, its source map kills the kernel of each restriction since the corresponding degree-one corner column is injective. The resulting P₃→P₂ maps all vanish. The corners and sink cogeneration give Hom(G₂,G)=0.
+
+To see brickness, any endomorphism preserves both distinct determinant lines in S. On either nine-dimensional source quotient it acts as the identity on the three quadratic u-coefficients tensored with an endomorphism of the three η-coefficients, by the three copies of P₃. The opposite determinant projects to a tensor of rank three in this three-by-three space. Indeed its zero divisor on that quadric is the smooth elliptic intersection Γ of the two rank-one quadrics in P(V). It is the [fibre-plane quartic](2026-11-19-183915-three-last-arrows-and-coinduced-quotients-of-the-elliptic-bricks.md#the-pullback-controlling-a-tensor-of-rank-one): the normal map is the complete degree-four embedding there, so its image exhausts the intersection. The two ruling bundles of Γ on the Y quadric have classes −P,−3P. On the X quadric they have classes 0,−4P, since the first is the original X ruling and their product has class −4P. If its defining (2,2) form had rank two, the ratio of two independent quadratics on one ruling would equal the ratio of two on the other along Γ. This gives a nonconstant function invariant under both involutions, impossible since their product is a nontorsion translation. Rank one contradicts irreducibility. Preserving the opposite determinant line thus forces the endomorphism on each nine-space to be scalar. The scalars agree on the common eight-dimensional quotient, and the two determinant lines have zero intersection. This proves scalar action on S, hence on the sink and middle. The two sets of corner polynomials also prove faithfulness, as in degree one.
+
+### The endpoint count
+
+Keep the notation of the [two-presentation bound](2026-11-19-213818-the-degree-one-universal-brick-bounds-every-outgoing-endpoint.md). For an endpoint subrepresentation S′,B of N write a,b for its dimensions, r for the codimension of its saturated middle J in V*⊗B, b₀ for the full-fibre sink dimension and a₀ for the source dimension over that part. The pᵢ count the allowable colour slots over J and p=p_X+p_Y. The source and middle simples are quotients of G₂, so sink cogeneration still holds. The cross-presentation estimates give
+
+    5p+4r ≤ 16b+4b₀,        5(a−a₀)+4r ≤ 16(b−b₀).
+
+For the first inequality project modulo the full fibres: each colour loses at most 2b₀ slots and the projected sum satisfies the bound with no full fibres. The second uses the dimension of the projected actual source.
+
+A sink map from G₂ gives 24b variables. The source conditions cost at most 10(4b−a) equations. This overcounts by at least 4b−p: in the annihilator of S′, each equation supported on a single colour needs testing only on the nine-dimensional source quotient of that colour. There are at least 2b−pᵢ independent such equations per colour, and their bases extend jointly to a basis of the annihilator. The remaining 56−36=20 middle directions each cost at most r. The resulting morphisms must vanish, giving 10a≤12b+p+20r. On full fibres even the unrefined count gives 10a₀≤16b₀. Eliminating p,r gives
+
+    50a ≤ 76b+4b₀+96r,       4r ≤ 16b−8b₀−5a,
+    170a ≤ 460b−188b₀.
+
+In particular a>8b/3 forces b₀<5b/141. For b≤26 it forces b₀=0. In that case the individual slot bounds imply 3pᵢ≤8b−2r−a for both colours, and some pᵢ is at least ceil(a/2). Thus r is an integer between ceil((50a−76b)/96) and floor((8b−a−3ceil(a/2))/2). For b<26 the inequalities 8b/3<a≤46b/17 leave only b=10,13,16,17,19,20,22,23,25, with a fixed in each case. The lower bounds on r are respectively 7,8,10,11,12,13,14,15,16; the upper bounds are 5,7,9,10,11,12,13,14,15. The first surviving integer data are b=26, a=70, r=16 and p_X=p_Y=35. No existence of an outgoing representation with these data is asserted.

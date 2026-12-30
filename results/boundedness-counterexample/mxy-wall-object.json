@@ -1,0 +1,93 @@
+{
+  "status": "verified-computationally",
+  "scope": "one explicit configuration over a prime field; maximal ranks imply the same dimensions on a nonempty Zariski-open set in characteristic zero",
+  "prime": 1009,
+  "seed": 260824,
+  "attempt": 1,
+  "points_affine_z_1": [
+    [
+      729,
+      908
+    ],
+    [
+      166,
+      296
+    ],
+    [
+      644,
+      205
+    ],
+    [
+      858,
+      12
+    ],
+    [
+      747,
+      1
+    ],
+    [
+      111,
+      735
+    ],
+    [
+      40,
+      960
+    ],
+    [
+      808,
+      491
+    ],
+    [
+      935,
+      589
+    ],
+    [
+      15,
+      736
+    ]
+  ],
+  "systems": [
+    {
+      "name": "minus_2G",
+      "degree": 26,
+      "multiplicities": [
+        10,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8
+      ],
+      "rows": 379,
+      "columns": 378,
+      "rank": 378,
+      "kernel_dimension": 0
+    },
+    {
+      "name": "K_minus_2G",
+      "degree": 23,
+      "multiplicities": [
+        9,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7
+      ],
+      "rows": 297,
+      "columns": 300,
+      "rank": 297,
+      "kernel_dimension": 3
+    }
+  ],
+  "numpy_version": "2.5.1",
+  "command": "uv run python experiments/boundedness-counterexample/verify_mxy_wall_object.py"
+}

@@ -1,0 +1,108 @@
+{
+  "date": "2026-09-28T09:40:19+09:00",
+  "agent": "/root",
+  "mathematical_audit": "deferred; author proofs accepted at proved/agent level; hashes certify byte integrity only",
+  "artifacts": [
+    {
+      "path": "results/homological-implications/nakayama-hdet/authored-proof.md",
+      "author": "/root/fresh_candidates",
+      "source": ".research-scratch/homological-implications/2026-09-28-twenty-sixth/fresh/rrz-localization-proof.md",
+      "sha256": "9ebe504064945ad11699d2c9b8846df16cc20e8c1bb780a65af21d4b2b2357a0",
+      "bytes": 13116
+    },
+    {
+      "path": "results/homological-implications/nakayama-hdet/source-status.md",
+      "author": "/root",
+      "source": ".research-scratch/homological-implications/2026-09-28-twenty-sixth/root/rrz-source-status.md",
+      "sha256": "26ecb730a15c1428aafd23d8a28b172e6cca141d0bdeaeb06ee8f0767d493dd1",
+      "bytes": 4219
+    },
+    {
+      "path": "results/homological-implications/nakayama-hdet/other-strands/fda012-cut-obstruction.md",
+      "author": "/root/fresh_candidates",
+      "source": ".research-scratch/homological-implications/2026-09-28-twenty-sixth/fresh/fda012-cut-obstruction.md",
+      "sha256": "3e0cd4f6207252bba1f9e3338f99892a7461f7eabbfc06194383d687a027142f",
+      "bytes": 2424
+    },
+    {
+      "path": "results/homological-implications/nakayama-hdet/other-strands/fkr-structural-pass.md",
+      "author": "/root/paper_candidates",
+      "source": ".research-scratch/homological-implications/2026-09-28-twenty-sixth/papers/fkr-structural-pass.md",
+      "sha256": "8ab3d72fec34d4e28e7be94e0f6e1804588f8c3b9f39350031dc238f35f57438",
+      "bytes": 4598
+    },
+    {
+      "path": "results/homological-implications/nakayama-hdet/other-strands/asai-iyama-localization-boundary.md",
+      "author": "/root/paper_candidates",
+      "source": ".research-scratch/homological-implications/2026-09-28-twenty-sixth/papers/asai-iyama-localization-boundary.md",
+      "sha256": "25bfc9241da8e2ee472ff654eee4ccc2f1667a198b150e4c991ba3337c86f998",
+      "bytes": 3885
+    },
+    {
+      "path": "results/homological-implications/nakayama-hdet/other-strands/ckww-localization-boundary.md",
+      "author": "/root/paper_candidates",
+      "source": ".research-scratch/homological-implications/2026-09-28-twenty-sixth/papers/ckww-localization-boundary.md",
+      "sha256": "b8892c3f916a289d6e489434e70b84b96af67c829774f545c76178769f79099b",
+      "bytes": 8370
+    },
+    {
+      "path": "results/homological-implications/nakayama-hdet/other-strands/hio-extension-realization-criterion.md",
+      "author": "/root/homological_candidates",
+      "source": ".research-scratch/homological-implications/2026-09-28-twenty-sixth/homological/hio-extension-realization-criterion.md",
+      "sha256": "4718ce8a6ca93b62d4f49ca1defe7b9076f8b851517e3066397ca6aa2f082b65",
+      "bytes": 6564
+    },
+    {
+      "path": "results/homological-implications/nakayama-hdet/other-strands/fda023-regular-simple-boundary.md",
+      "author": "/root/homological_candidates",
+      "source": ".research-scratch/homological-implications/2026-09-28-twenty-sixth/homological/fda023-regular-simple-boundary.md",
+      "sha256": "4f7d36387f5ca9d1dbbd4a82fe6425a5d2c45c804f471eb68129e6430159ed50",
+      "bytes": 2524
+    },
+    {
+      "path": "results/homological-implications/nakayama-hdet/other-strands/rrz-rigid-transport-normalization.md",
+      "author": "/root/homological_candidates",
+      "source": ".research-scratch/homological-implications/2026-09-28-twenty-sixth/homological/rrz-rigid-transport-normalization.md",
+      "sha256": "d68c2fa34b1b6c2f617c4aa7c4696ff39368e03c0a4d27dda415e5c1b0937d3f",
+      "bytes": 6253
+    },
+    {
+      "path": "results/homological-implications/nakayama-hdet/other-strands/ckww-finite-presentation-source-boundary.md",
+      "author": "/root/homological_candidates",
+      "source": ".research-scratch/homological-implications/2026-09-28-twenty-sixth/homological/ckww-finite-presentation-source-boundary.md",
+      "sha256": "2a099b3f9ec1b32362315f6efc7c27870635588a88dc4f113da29dc6d06264d1",
+      "bytes": 6176
+    },
+    {
+      "path": "results/homological-implications/nakayama-hdet/existing-target-record.json",
+      "author": "/root",
+      "source": ".research-scratch/homological-implications/2026-09-27-ninth-campaign/papers/local-formal-conjectures.json",
+      "sha256": "1ec3007f17d472622c0c594101d39a5eb201c2bb9333e8a18ee59b41b781d264",
+      "bytes": 732
+    },
+    {
+      "path": "data/homological-implications/hio-no-sinks/citations.json",
+      "role": "new citation data produced this campaign; not proof evidence",
+      "sha256": "6c568402a383c65fccae6cace6839898f9972bc827ce69ddcff341dcf5cbe4df",
+      "bytes": 63396
+    },
+    {
+      "path": "data/homological-implications/nakayama-hdet/citations.json",
+      "role": "new citation data produced this campaign; not proof evidence",
+      "sha256": "6d7fe1257a95f08b332dd5df74db397e1bf2b60a5f0f6afff236ed37ff927180",
+      "bytes": 32648
+    },
+    {
+      "path": "data/homological-implications/nakayama-hdet/original-paper-citations.json",
+      "role": "new citation data produced this campaign; not proof evidence",
+      "sha256": "0209af2a019cb772ee31d0a03ee8c08b1eb68b44ceb31554c63b629487f0dfb8",
+      "bytes": 82339
+    },
+    {
+      "path": "data/homological-implications/dg-localization/citations.json",
+      "role": "new citation data produced this campaign; not proof evidence",
+      "sha256": "df391167c632c7d1de479d5a7e97e796a5620e02aa353a76182eea955a4e3ef4",
+      "bytes": 7523
+    }
+  ]
+}

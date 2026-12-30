@@ -1,0 +1,421 @@
+# A minimal brick-infinite algebra with positive Euler minimum
+
+Date: 2026-09-05T11:34:55+09:00
+Agent: codex
+Status: proved/agent, with Wang's minimality theorem as literature input
+
+## The obstruction
+
+Work over an algebraically closed field `k`, of arbitrary characteristic,
+with finite right modules. Put
+
+```text
+A = kQ/(alpha^2,alpha beta,beta alpha,beta^2),
+Q: 1 --mu--> 2, with loops alpha,beta at 2.
+```
+
+This is Wang's seven-dimensional algebra `Omega_3`. It is minimal
+brick-infinite, but the minimum from Claim 87 is
+
+```text
+mu_A=1/28>0.
+```
+
+Every nonzero proper quotient also has positive Euler minimum, since it
+is brick-finite and hence E-finite. Thus the proposed implication
+
+```text
+brick-infinite ==> some brick-infinite quotient has mu<=0
+```
+
+is false, even for a minimal brick-infinite algebra. This does not refute
+Enomoto: `A` has an explicit affine-line semibrick.
+
+The same algebra gives two further obstructions. There are faithful
+indecomposable tau-rigid modules `T_r`, for every `r>=1`, with
+
+```text
+dim T_r=5r-1,                 dim End(T_r)=r^2-r+1.
+```
+
+Their DIJ brick quotients `B_r` are faithful and have open geometric
+orbits. Moreover, for `t>=3`, their inverse Auslander--Reiten translates
+`X_t=tau^(-1)B_(t-2)` satisfy
+
+```text
+dim X_t=4t-1,                dim End(X_t)=2t^2+1,
+dim Ext^1(X_t,X_t)=t(t-1),   chi(X_t,X_t)=t^2+t+1.
+```
+
+The endomorphism radicals of both families are square-zero. In particular,
+faithfulness and open orbits along an unbounded brick sequence do not
+force subquadratic endomorphism growth, or asymptotically vanishing Euler
+values, for its inverse translates.
+
+## The numerical minimum
+
+Let `R=k[alpha,beta]/(alpha,beta)^2`. A right `A`-module is a linear
+map `b:V->W`, where `W` is a right `R`-module. The indecomposable
+projectives are
+
+```text
+P_1=(k -> R), with 1 sent to 1,
+P_2=(0 -> R).
+```
+
+Thus, with the column convention of Claim 87,
+
+```text
+C_A = [[1,0],[3,3]],
+q(x,y)=x^2+3xy+3y^2,
+l(x,y)=4x+3y.
+```
+
+The injective-presentation cone is exactly
+
+```text
+K_A={x>=0, x+y>=0}.
+```
+
+Necessity follows from `C_A(x,y)>=0`. For sufficiency on integral
+vectors, when `y>=0` take the corresponding projective module. When
+`y=-s<0`, the inequality is `s<=x`; use the injection of `s`
+copies of `P_2` into `P_1^x` given by `mu` in distinct summands.
+Rational density proves equality of the real cones. Here no scaling
+multiplier is needed.
+
+The identity
+
+```text
+28 q(x,y)-l(x,y)^2=3(2x+5y)^2
+```
+
+proves `mu_A>=1/28`. Equality occurs on the ray `(5,-2)`, which
+belongs to `K_A`. A module witness is `P_1^3 direct-sum S_1^2`,
+since `g_(S_1)=(1,-1)`. Below, the indecomposable tau-rigid module
+`T_3` gives another witness: it has dimension 14 and Euler value 7.
+
+Also, `q` is positive definite on the whole plane. Consequently no
+sequence of nonzero normalized g-vectors can have Cartan values tending
+to zero. Minimal brick-infinitude alone does not imply tau-convergence.
+
+## A subspace calculation
+
+For `m>=1`, write `e_1,...,e_m` for the standard free generators of
+`R^m`, put `H_m=span_k(e_1,...,e_m)`, and set
+
+```text
+S_m=span_k(alpha e_i+beta e_(i+1) : 1<=i<m) subset J R^m.
+```
+
+Here `J=(alpha,beta)` and `dim S_m=m-1`. Scalar matrices are the
+only matrices `H in Mat_m(k)` whose diagonal action on
+`J R^m = alpha H_m direct-sum beta H_m` preserves `S_m`.
+
+To check this, write the action on the displayed generators as a matrix
+`L=(l_ji)`. Comparing the alpha and beta coefficients gives
+
+```text
+H e_i=sum_(j=1)^(m-1) l_ji e_j,
+H e_(i+1)=sum_(j=1)^(m-1) l_ji e_(j+1).
+```
+
+Thus consecutive columns of `H` are shifts of one another, and each
+of its first `m-1` columns has last entry zero. These conditions force
+the first column to be a multiple of `e_1`, and all columns to have the
+same scalar on the diagonal. The assertion for `m=1` is immediate.
+
+Every `R`-endomorphism of `R^m` has a unique expression
+
+```text
+G=H+alpha H_alpha+beta H_beta.
+```
+
+Its nilpotent part vanishes on `J R^m`. The preceding calculation
+will control its constant part in both constructions below.
+
+## Faithful tau-rigid modules with quadratic endomorphism dimension
+
+Define
+
+```text
+T_r=(H_r direct-sum S_r -> R^r),
+```
+
+with the inclusion as its arrow map. Since that map is injective, an
+endomorphism of `T_r` is determined by an `R`-endomorphism of `R^r`
+preserving `H_r direct-sum S_r`. The subspace calculation forces its
+constant part to be scalar. Its nilpotent part is precisely an arbitrary
+linear map `H_r->S_r`. Therefore
+
+```text
+End_A(T_r)=k direct-sum Hom_k(H_r,S_r),
+Hom_k(H_r,S_r)^2=0.
+```
+
+This is a local algebra of dimension `1+r(r-1)`, so `T_r` is
+indecomposable. Its projective resolution is
+
+```text
+0 -> P_2^(r-1) -> P_1^(2r-1) -> T_r -> 0.             (1)
+```
+
+Indeed, the map at vertex 2 onto `R^r` has columns the `r` free
+generators followed by `alpha e_i+beta e_(i+1)`. Its kernel is freely
+generated by the corresponding relations with coefficient 1 in the last
+`r-1` coordinates. Hence
+
+```text
+g_(T_r)=(2r-1,1-r),
+q(g_(T_r))=r^2-r+1=dim End_A(T_r).
+```
+
+It follows from (1) that `Ext^1(T_r,T_r)=0`. Since the projective
+dimension is at most one, this also gives tau-rigidity: surjectivity of
+`Hom(P_0,T_r)->Hom(P_1,T_r)` for the minimal presentation is the
+usual transpose criterion for `Hom(T_r,tau T_r)=0`.
+
+The module is faithful. The `R`-corner acts faithfully on the free
+module `R^r`; the arrow image contains its free generators, so no
+nonzero element of `mu R` annihilates it either. The vertex-1 scalar
+action is faithful as well.
+
+For `r>=2`, the sum of the images of radical endomorphisms is the
+submodule `(S_r -> S_r)` with identity arrow. Therefore the DIJ
+quotient is
+
+```text
+B_r=(H_r -> R^r/S_r).                                 (2)
+```
+
+The same formula holds for `r=1`, when `S_1=0`. A nonzero radical
+endomorphism of minimum rank has image `(k -> k)` with identity arrow
+and both loops zero. All minimum-rank images, for all `r>=2`, thus have
+one fixed brick isomorphism type. This realizes the recurring-image
+escape in the earlier contraction route.
+
+## The faithful open bricks
+
+The quotient in (2) has dimension vector `(r,2r+1)`. It is a brick:
+an endomorphism is determined by its action `H` on the framed top
+`H_r`; preserving the relations `S_r` forces `H` to be scalar,
+and the top generates the whole `R`-module.
+
+It is faithful as well. A nonzero combination `a alpha+b beta` maps
+`H_r` onto an `r`-dimensional subspace of `J R^r`. That image cannot
+be contained in the `(r-1)`-dimensional space `S_r`. Thus the
+`R`-action on `R^r/S_r` is faithful. If an element of `mu R` killed
+the framed top, the corresponding element of `R` would kill all of
+`R^r/S_r`, so it too would be zero.
+
+Here is a check of geometric openness that does not identify open orbits
+with self-extension vanishing. On the space `W=R^r/S_r`, the combined
+loop image and common loop kernel are the same subspace `Z`, of dimension
+`r+1`. The induced two maps `W/Z -> Z` are individually injective
+and their images span `Z`. One convenient choice of bases is
+
+```text
+W=span(u_1,...,u_r) direct-sum span(h_1,...,h_(r+1)),
+alpha u_i=-h_(i+1),        beta u_i=h_i,
+alpha h_j=beta h_j=0,
+b(e_i)=u_i.
+```
+
+In the variety of pairs of loop maps with all four products zero, the
+conditions
+
+```text
+dimension of combined image >= r+1,
+dimension of common kernel <= r+1
+```
+
+are open. Since the combined image lies in the common kernel, both
+dimensions must equal `r+1` there. This open set is an open subset of
+the vector bundle, over `Gr(r+1,2r+1)`, of pairs of maps `W/Z->Z`.
+It is irreducible of dimension `3r(r+1)`. The unrestricted arrow map
+adds `r(2r+1)` parameters, giving dimension `5r^2+4r`.
+
+The orbit of `B_r` has that same dimension:
+
+```text
+r^2+(2r+1)^2-dim End_A(B_r)=5r^2+4r.
+```
+
+It is therefore open in this irreducible open set, hence open in the
+full representation variety of dimension vector `(r,2r+1)`. This is
+an assertion about geometric orbits; no tangent-space equality is needed.
+
+## Inverse translates with square-zero quadratic radical
+
+For `t>=3`, define
+
+```text
+X_t=(S_t -> R^t),
+```
+
+again with the inclusion as arrow. The subspace calculation shows that
+its endomorphisms have scalar constant part and completely arbitrary
+nilpotent part. Thus
+
+```text
+End_A(X_t)=k direct-sum Hom_k(H_t,J R^t),
+rad End_A(X_t)^2=0,
+dim rad End_A(X_t)=2t^2.                               (3)
+```
+
+In particular `X_t` is indecomposable. Its minimal projective resolution
+is
+
+```text
+0 -> P_2^(t-1) --f--> P_1^(t-1) direct-sum P_2^t
+  -> X_t -> 0,                                        (4)
+```
+
+where the `P_1` block of `f` is the diagonal map `mu`, and column
+`i` of its `P_2` block is `-alpha e_i-beta e_(i+1)`. Injectivity
+is already clear from the `P_1` block. Thus
+
+```text
+g_(X_t)=(t-1,1),
+dimvec X_t=(t-1,3t),
+chi(X_t,X_t)=t^2+t+1.
+```
+
+Equations (3)--(4) give `dim Ext^1(X_t,X_t)=t(t-1)`.
+
+For completeness, compute its translate directly. Write
+
+```text
+I_1=(k -> 0),       I_2=(DR -> DR), with identity arrow.
+```
+
+The Nakayama functor sends `P_i` to `I_i`, and
+`tau X_t=ker(nu f)`. In `DR`, use the basis `h,a,b` dual to
+`1,alpha,beta`; then `alpha a=beta b=h`, with all other radical
+actions zero. At vertex 2 write the `i`-th input to `nu f` as
+`z_i=c_i h+a_i a+b_i b`, for `1<=i<=t-1`. Its kernel equations are
+
+```text
+a_1=0,
+a_i+b_(i-1)=0  (2<=i<=t-1),
+b_(t-1)=0.
+```
+
+At vertex 1 there are also the equations `c_i=0`, coming from the
+`I_1` block. Consequently the vertex-1 space is spanned by the
+`t-2` vectors having `b` in position `i` and `-a` in position
+`i+1`. The vertex-2 space adds the `t-1` independent vectors `h_i`.
+The two loop actions send the `i`-th framed vector to `-h_(i+1)`
+and `h_i`, respectively. These are exactly the displayed matrices for
+`B_(t-2)`. Hence
+
+```text
+tau X_t = B_(t-2),     X_t = tau^(-1)B_(t-2).           (5)
+```
+
+Every radical endomorphism in (3) factors through `P_2`: an elementary
+map sending `e_j` to `alpha e_i` or `beta e_i` factors by first
+mapping `e_j` to the indicated radical element of `R`. This first
+map kills `S_t` and so is a module map `X_t->P_2`. Conversely a
+map through a projective cannot be invertible on the indecomposable
+nonprojective module `X_t`. Thus
+
+```text
+P(X_t,X_t)=rad End_A(X_t),
+dim P(X_t,X_t)=2t^2.
+```
+
+Since `B_(t-2)` is faithful and noninjective, Claim 85 gives
+`Hom(DA,B_(t-2))=0`. The Auslander--Reiten formula therefore also
+gives
+
+```text
+dim Hom(X_t,B_(t-2))=dim Ext^1(X_t,X_t)=t(t-1).
+```
+
+This checks the Euler cancellation formula directly:
+
+```text
+1+dim P(X_t,X_t)-dim Hom(X_t,B_(t-2))=t^2+t+1.
+```
+
+In particular,
+
+```text
+dim End(X_t)/(dim X_t)^2 -> 1/8,
+chi(X_t,X_t)/(dim X_t)^2 -> 1/16.
+```
+
+The sum of the radical images in `X_t` is `(0 -> J R^t)`, so
+killing those images gives `S_1^(t-1) direct-sum S_2^t`. Also,
+`X_t` is annihilated by `J_A^2=span(mu alpha,mu beta)`, even
+though its translate `B_(t-2)` is faithful. Thus these inverse
+translates themselves lie in the proper brick-finite quotient
+`A/J_A^2`. The projective dimension and Euler values above are
+calculated over `A`, not over that quotient.
+
+## Why this is not a residual counterexample
+
+For each `lambda in k`, the module
+
+```text
+M_lambda=(k -> k u direct-sum k v),
+mu(1)=u,     alpha u=v,     beta u=lambda v,
+alpha v=beta v=0
+```
+
+is a brick, and morphisms between distinct parameters vanish. Commuting
+with alpha and preserving the framed vector first forces a morphism to
+be scalar; the beta equation then forces that scalar to be zero when
+the parameters differ. This is the semibrick already recorded in Claim 58.
+
+Each `M_lambda` is unfaithful, since `beta-lambda alpha` acts as
+zero. Their orbits are non-open: they form a positive-dimensional family
+of brick orbits in one irreducible component. In particular `A` does not
+meet the residual requirements that only finitely many bricks be
+unfaithful and that every brick orbit be open.
+
+The construction refutes using only minimality, or faithfulness and
+openness along the selected sequence, to force the desired estimates.
+It does not refute an estimate that also uses those global residual
+requirements. Any continuation of this numerical route needs that
+additional input explicitly.
+
+## Literature check and provenance
+
+Qi Wang, *tau-tilting finiteness of two-point algebras II*,
+[arXiv:2206.00239v2](https://arxiv.org/abs/2206.00239v2), local file
+`references/items/arxiv/2206.00239v2/source/arxiv-source.tex`:
+
+- lines 638--642 specify this exact algebra and state minimal
+  tau-tilting infinitude;
+- lines 645--666 display its two projectives and their Hom spaces;
+- lines 751--799 verify minimality by the socle quotient and its finite
+  support tau-tilting diagram.
+
+The official arXiv page was checked on this date: v2, dated 15 September
+2023, remains the current version. Minimality is used with its
+algebraically closed-field scope. Brick-infinitude and the semibrick are
+also independently visible in the preceding matrices.
+
+Mousavand--Paquette, *Geometric interactions between bricks and
+tau-rigidity*, arXiv:2311.14863v3, local
+`source/Third_Version__Dec_2025_.tex`, lines 888--899, discuss the
+possibility of tau-convergence for minimal brick-infinite algebras and
+ask for a linear endomorphism bound. The positive-definite Cartan form
+and the family `T_r` rule out those unrestricted proposed properties.
+Their conditional theorem that tau-convergence implies E-infinitude is
+not contradicted. No new campaign target is being allocated here.
+
+All module formulas and geometric arguments above are direct proofs.
+No finite computation or data artifact is used as evidence.
+
+## Canonical implications
+
+The universal quotient version of the nonpositive-Euler route is refuted.
+Claims 86--87 remain valid sufficient criteria. The explicit families
+also rule out linear or subquadratic endomorphism bounds based only on
+minimality and faithfulness, including faithful open bricks followed by
+inverse translation. These obstructions leave the global residual
+conditions in Claim 7 as essential possible inputs. Neither Enomoto's
+conjecture nor Asai's conjecture is resolved.

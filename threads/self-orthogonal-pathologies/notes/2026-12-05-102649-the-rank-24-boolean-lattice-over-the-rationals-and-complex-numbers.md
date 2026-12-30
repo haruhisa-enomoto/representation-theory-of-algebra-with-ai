@@ -1,0 +1,13 @@
+# An infinite self-orthogonal family on the rank-24 Boolean lattice
+
+Date: 2026-12-05T10:26:49+09:00
+Agent: Codex (finite_cube)
+Status: proved/agent, without independent audit or owner check
+
+The rational coefficient diagrams, coinduction and common complex window come from the [rank-25 construction](2026-12-05-055945-the-rank-25-boolean-lattice.md).
+
+The connected Boolean incidence algebra has **16,777,216 simples**, **282,429,536,481 dimensions** and **global dimension 24**. It has infinitely many pairwise nonisomorphic indecomposables forming a self-orthogonal family over ℚ and ℂ.
+
+In the nine-cell rank-25 construction the vertex t and both edges w=o–t and h_c=t–v occur exactly on the single condition a≤b. Replace this whole tree on the three boundary vertices o,t,v by the star on a new center u, with edges ou,tu,vu; retain t and adjoin u precisely on a≤b. Keep c=ov on b≰a, h₀=ot on a≤b except a=b=m, h₁=tv on a≤b with b=m, and fill the triangle otv on b=m and a<m. The evident map contracts the edge ut, sends ou to w and vu to h_c, and is the identity on the triangle, its boundary and the fixed base o. It is a homotopy equivalence of based pairs on every cell diagram and commutes with all parameter inclusions. Thus the old natural derived crossing is preserved.
+
+The universal complex is the tetrahedron graph on o,t,v,u with the single face otv attached. Its opposite nonempty face order has a four-bit encoding: assign each cell the complement of its vertex set in {o,t,v,u}. The earlier 9+9+5 construction now uses 9+9+4 ambient slots, with the same first-mask completion, base identifications and source and target adjunctions. At an arbitrary Boolean cut the selected faces again form a subcomplex. Its universal H₂ is zero since there is only one triangle, with private edge tv. The proof that the H₁ diagram embeds in a sum of vertex projectives is unchanged in this new simplicial model: H₁ is zero unless a≤b; if the ambient cut excludes the triangle it introduces no boundary anywhere; if it includes the triangle, any contribution to its boundary uses tv, which occurs only at b=m. At a<m, any fibre with tv at b=m already contains the triangle, and at a=m the boundary edge ot is missing. Therefore for each fixed a the H₁ of each b-fibre injects into the H₁ of their union in that ambient face cut. The shared bases glue components along at most one vertex and do not change the direct-sum H₁ test. All source right Kan bounds of the rank-25 proof carry over, giving the same width-two common cohomology window. The ordinary Boolean line transfer therefore gives **9+9+4+2=24**.

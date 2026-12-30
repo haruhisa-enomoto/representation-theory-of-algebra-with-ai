@@ -1,0 +1,250 @@
+# Internal proper resolution generators: checked literature and a relative GR obstruction
+
+Date: 2026-10-21T05:21:45+09:00
+Agent: /root/tensor_goodness; integrated by /root
+Status: source statements below checked against the indicated primary TeX;
+the monomorphism-category argument is `proved/agent`, not independently
+audited or owner-checked. No novelty claim is made.
+
+## The existence statement being sought
+
+Let A be an arbitrary Artin algebra and let C be a contravariantly finite
+resolving subcategory of finite left A-modules. The desired conclusion is
+that there is one finite E in C, containing A as a summand, such that every
+X in C has a finite proper add(E)-resolution. Proper means that applying
+Hom_A(E,-) preserves exactness. The established ordinary-resolution theorem
+and the [fixed-E equivalence](2026-10-21-045940-quotient-simples-and-uniform-proper-resolutions.md) are
+inputs, not rechecked here. Under a uniform ordinary bound for E, the
+desired fixed-E condition is equivalent to finite projective dimension of
+all simples of Gamma/Gamma e Gamma, where Gamma=End_A(E)^op and e selects
+the ambient projectives.
+
+The present bounded source search did not locate a theorem with this
+conclusion under exactly these hypotheses. This is a report of the checked
+sources, not a claim that no such theorem exists in the literature.
+
+## Checked sources and the unmatched hypotheses
+
+### Iyama: ambient enlargement and rejective chains
+
+Osamu Iyama, *Rejective subcategories of artin algebras and orders*,
+arXiv:math/0311281v1, primary source
+<https://arxiv.org/abs/math/0311281v1>.
+Local TeX: `references/items/arxiv/math-0311281v1/source/arxiv-source.tex`.
+
+* Lines 318–345 define proper right approximation resolutions and identify
+  their dimensions with projective dimensions of restricted representable
+  functors. The global-dimension assertions there concern an ambient
+  category with kernels and cokernels; they are not an internal-existence
+  theorem for an arbitrary resolving exact subcategory.
+* Lines 813–850 give rejective-chain criteria involving closure under
+  images, factors, subobjects, or the specified radical-image functors.
+  These are additional hypotheses, not consequences of being resolving.
+* Lines 858–880 give finite enlargement by successive radical images and
+  its dual. The new modules lie in the whole ambient module category.
+* Lines 1095–1103 define r_A(M) by allowing complements in all of mod A,
+  and prove its finiteness. The quantifier on the complement does not
+  restrict it to C.
+* Lines 1201–1233 discuss weak resolution dimension. Those resolutions
+  have no Hom(E,-)-exactness requirement and permit the finite object M
+  to lie in the ambient module category.
+
+These statements agree with the existing ambient-enlargement route. They
+do not remove its internal-closure or properness obstruction.
+
+### Rouquier: the definition extends to exact categories
+
+Raphael Rouquier, *Dimensions of triangulated categories*,
+arXiv:math/0310134v3, primary source
+<https://arxiv.org/abs/math/0310134v3>.
+Local TeX: `references/items/arxiv/math-0310134v3/source/arxiv-source.tex`.
+
+Lines 4790–4815 define representation dimension of an abelian category
+using a single object with uniformly finite proper resolutions and proper
+coresolutions. Lines 4850–4857 invoke Iyama's finiteness theorem for module
+categories of finite-dimensional algebras. Lines 4870–4893 define weaker
+invariants without Hom-exactness. Lines 4943–4947 say that these definitions
+also make sense for exact categories.
+
+The last remark extends the definitions; it does not state finiteness for
+all exact categories, or for contravariantly finite resolving subcategories.
+The abelian claim that an endomorphism ring then has finite global
+dimension must not be silently transferred to arbitrary exact categories.
+For example, the split exact category add(k[t]/(t^2)) has a proper additive
+generator of resolution dimension zero, while its generator's endomorphism
+ring has infinite global dimension.
+
+### Conde: an actual extension of Iyama, but to abelian length categories
+
+Teresa Conde, *Gabriel–Roiter measure, representation dimension and
+rejective chains*, arXiv:1903.05555v2, primary source
+<https://arxiv.org/abs/1903.05555v2>.
+Fetched in this investigation; local TeX:
+`references/items/arxiv/1903.05555v2/source/GR_rep_dim_rej_chains.tex`.
+
+The main corollary, lines 487–493, says that every object of an abelian
+length category admits a finite enlargement with a left strongly
+quasihereditary endomorphism ring, hence finite global dimension. Its
+construction uses weighted Gabriel–Roiter measure and successive quotients
+
+    X_(n+1) = X_n / Reject(X_n, objects of measure smaller than mu(X_n)).
+
+The following details are load-bearing:
+
+* Lines 413–448 assume an abelian length category, construct intersections
+  of kernels, and identify the quotient by the reject with the largest
+  quotient cogenerated by the selected objects.
+* Lines 450–460 prove strict descent of the measure and length, hence
+  termination.
+* Lines 478–484 use the image of every nonisomorphism between
+  indecomposable objects and the monotonicity of measure under its
+  inclusion into the target to prove radical factorization through the
+  next layer.
+
+Resolving exact C need not have the needed images as admissible
+subobjects, even when the ambient image is itself an object of C. The
+example below shows that replacing ordinary subobjects by admissible
+subobjects does not preserve this descent argument.
+
+### Leads not used as theorems
+
+Wolfgang Rump, *The acyclic closure of an exact category and its
+triangulation*, J. Algebra 565 (2021), 402–440,
+DOI 10.1016/j.jalgebra.2020.09.010, discusses noncommutative resolutions
+and representation dimension of exact categories in its abstract. The
+full text was not accessible in this bounded check; the primary publisher
+page returned an access error. The author's publication list confirms the
+bibliography but supplies no matching theorem. Consequently no existence
+or nonexistence claim is attributed to this paper here.
+
+Nan Gao, *On homotopy categories of Gorenstein modules: compact generation
+and dimensions*, arXiv:1401.4204v2, introduces Gorenstein representation
+dimension under finite Cohen–Macaulay type, as explicitly stated in its
+primary abstract. This is not a theorem about an arbitrary infinite-type
+resolving C. No further claim from that paper is needed here.
+
+## Failure of literal admissible Gabriel–Roiter rejection
+
+Let k be any field, R=k[t]/(t^2), and S=R/(t). Let C=Mon(R), the category
+of monomorphisms between finite R-modules, with componentwise exact
+conflations. As a subcategory of modules over the triangular morphism
+algebra, C is the finite-type Frobenius resolving category used in the
+[relative ADR layer calculation](2026-10-21-043449-relative-adr-layer-obstruction.md). Its projective-injective core is add(b,d), where
+
+    a=(0 -> S),        b=(0 -> R),
+    c=(S --1--> S),   d=(R --1--> R),
+    e=(S --j--> R),   j(1)=t.
+
+The category and core description are retained inputs from that example;
+the following obstruction is a new argument.
+
+Let lambda(U -> V)=length_R(U)+length_R(V), the ambient module length.
+Define the admissible Gabriel–Roiter measure of an object X by taking the
+largest finite set of lambda-values obtained from a chain of nonzero
+indecomposable admissible subobjects of X. Use the usual GR order: for
+distinct finite subsets I,J, one has I<J exactly when the least element
+of their symmetric difference belongs to J. The measure is monotone under
+inflations, by composition of inflations.
+
+Both a and c are simple for the inherited exact structure. For a this is
+immediate. An ambient subrepresentation of c has source and target either
+zero or S. The only nonzero proper possibility is (0 -> S)=a, whose
+quotient is (S -> 0), outside Mon(R). Therefore a is not an admissible
+subobject of c. It follows that
+
+    mu(a)={1},       mu(c)={2},       mu(c)<mu(a).
+
+Both objects are nonprojective in C: the componentwise sequences
+0->a->b->a->0 and 0->c->d->c->0 are nonsplit conflations.
+
+There is nevertheless a nonzero ambient monomorphism
+
+    f:a -> c,       f=(0,1_S).
+
+Its ambient kernel is zero and its ambient image is a, which lies in C.
+The map is not an inflation in C, because its cokernel is (S -> 0).
+
+Now let Theta consist of the indecomposable C-objects of admissible GR
+measure strictly smaller than mu(a). It contains c. The ambient reject of
+a in Theta is zero, since its defining family of kernels includes ker(f)=0.
+Consequently the proposed next quotient is
+
+    a / Reject(a,Theta) = a.
+
+Thus the strict-descent assertion fails even though the reject and its
+quotient in this particular step both belong to C. This is not only a
+failure to construct an absent image object.
+
+The failure also affects any initial finite object X having a as a
+summand. Since a is an admissible direct summand, mu(X)>=mu(a)>mu(c), so c
+belongs to the lower-measure testing family for X. Ambient rejects commute
+with finite direct sums, directly from their definition as intersections
+of all relevant kernels. The a summand has reject zero and therefore
+survives unchanged in the next quotient. Inductively, either a proposed
+quotient leaves C, or a remains a summand at every step. In particular this
+literal procedure cannot terminate at zero when started from the
+successful dual-number ADR generator a+b+d+e.
+
+## Quotienting by the core does not erase the offending arrow
+
+The arrow f does not factor through add(b,d). Every map a->b has target
+component a multiple of j:S->R, and every map b->c has target component
+a multiple of pi:R->S. Thus every composite a->b->c is zero because
+pi j=0. The same calculation applies to a->d->c: the target components
+again compose as pi j. Hence f remains nonzero in C/[add(b,d)].
+
+So simply passing to morphisms modulo the core does not restore the
+image-factorization step in Conde's proof.
+
+## What the standard core correction actually produces
+
+The map f can be made admissible by adding a core summand, but the usual
+length descent is then lost. There is a conflation
+
+    0 -> a -> c+b -> e -> 0.
+
+On target components, its inflation is s |-> (s,-j(s)), and its deflation
+is (s,r) |-> j(s)+r. On source components it is 0->S--1-->S->0.
+Projection c+b->c recovers f.
+
+There is also the deflation correction
+
+    0 -> e -> a+d -> c -> 0.
+
+The deflation has source component pi:R->S and target component
+(s,r) |-> s+pi(r). Its kernel has source j(S), target identified with R
+by r |-> (-pi(r),r), and arrow j, hence is e.
+
+The new object e has lambda(e)=3, whereas lambda(a)=1 and lambda(c)=2.
+The first corrected target c+b contains b, and mu(b)={1,2}>mu(a).
+Neither correction is the quotient of a having strictly smaller measure
+required for the original termination argument. This does not prove that
+all possible core corrections fail; it identifies precisely why these
+standard corrections do not transport Conde's finite descent.
+
+## Scope and remaining question
+
+The example does not refute internal finite proper generators: C has only
+five indecomposables, and its full additive generator gives resolution
+dimension zero. It does not refute resolving PIC. It refutes the literal
+replacement of ambient GR subobjects by admissible subobjects in the
+reject construction, and shows that quotienting maps by the finite core
+does not remove the first offending map.
+
+The missing theorem remains existence of a finite object E inside every
+contravariantly finite resolving C with finite proper E-resolution
+dimension. A proof by GR-type enlargement would need a new invariant or a
+new correction argument that controls the additional objects introduced
+by admissibilization. The checked ambient enlargement theorems do not
+provide that control.
+
+No computation or data/ output was used. Source fetched for this note:
+`references/items/arxiv/1903.05555v2/` (gitignored source workspace).
+
+## Canonical implications
+
+The checked ambient enlargement results do not establish internal finite
+proper generators under the current hypotheses. Literal admissible
+Gabriel–Roiter rejection fails to descend, even modulo the core, in a
+finite-type Frobenius example. A corrected internal construction remains
+open; this is not a counterexample to its existence or to PIC.

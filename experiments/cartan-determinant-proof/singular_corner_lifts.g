@@ -1,0 +1,44 @@
+if LoadPackage("qpa")<>true then Error("QPA unavailable"); fi;
+spStart:=Runtime();; spQuotient:=fail;; spCoeffs:=[];;
+Read(spInputPath);;
+for spMatrix in Concatenation(scEndBasis,scDiagonalRadical,scProjectors) do ConvertToMatrixRep(spMatrix,2); od;
+spE:=AlgebraWithOne(scField,scEndBasis,"basis");;
+if Dimension(VectorSpace(scField,scEndBasis))<>242 then Error("End basis rank incorrect"); fi;
+spJ:=Subspace(spE,Concatenation(List(scOffdiagonalPositions,i->scEndBasis[i]),scDiagonalRadical),"basis");;
+if Dimension(VectorSpace(scField,Concatenation(List(scOffdiagonalPositions,i->scEndBasis[i]),scDiagonalRadical)))<>228 then Error("radical basis rank incorrect"); fi;
+spPowers:=[spE,spJ];;
+while Dimension(Last(spPowers))>0 do Add(spPowers,ProductSpace(Last(spPowers),spJ)); od;
+if List(spPowers,Dimension)<>[242,228,202,171,140,109,83,61,42,27,17,9,4,1,0] then Error("radical powers disagree"); fi;
+Print("Radical powers ready at ",Runtime()-spStart,"ms\n");
+spIdem:=Sum(scProjectors{[1..4]});;
+spTargets:=Concatenation(scProjectors,[spIdem]);;
+spObjects:=[];;
+for spTarget in spTargets do
+ spSpaces:=[];
+ for spPower in spPowers do
+  spVectors:=List(BasisVectors(Basis(spPower)),r->spIdem*r*spTarget);
+  if Length(spVectors)=0 then spVectors:=[Zero(spIdem)]; fi;
+  Add(spSpaces,VectorSpace(scField,spVectors));
+ od;
+ spQuotients:=[];spQuotientBases:=[];spLifts:=[];spDegrees:=[];spPositions:=[];
+ for spDegree in [0..13] do
+  spQuotient:=NaturalHomomorphismBySubspace(spSpaces[spDegree+1],spSpaces[spDegree+2]);
+  spQuotientBasis:=Basis(Range(spQuotient));
+  Add(spQuotients,spQuotient);Add(spQuotientBases,spQuotientBasis);
+  spLiftLayer:=List(BasisVectors(spQuotientBasis),b->PreImagesRepresentative(spQuotient,b));
+  Add(spPositions,[Length(spLifts)+1..Length(spLifts)+Length(spLiftLayer)]);
+  Append(spLifts,spLiftLayer);Append(spDegrees,List(spLiftLayer,b->spDegree));
+ od;
+ if Length(spLifts)<>Dimension(spSpaces[1]) then Error("graded dimension mismatch"); fi;
+ Add(spObjects,rec(spaces:=spSpaces,quotients:=spQuotients,quotientbases:=spQuotientBases,lifts:=spLifts,degrees:=spDegrees,positions:=spPositions));
+od;
+if List(spObjects,x->Length(x.lifts))<>[15,14,12,7,1,1,13,1,11,1,6,2,3,2,48] then Error("sharp dimensions incorrect"); fi;
+Print("Layer quotient bases ready at ",Runtime()-spStart,"ms\n");
+spB:=spObjects[15];;
+if spB.degrees{[10,11]}<>[2,2] then Error("unexpected arrow degrees"); fi;
+spOut:=OutputTextFile(spOutputPath,false);;
+SetPrintFormattingStatus(spOut,false);;
+PrintTo(spOut,"{\"degree\":2,\"a1_lift\":",List(spB.lifts[10],row->List(row,IntFFE)),",\"a3_lift\":",List(spB.lifts[11],row->List(row,IntFFE)),"}\n");
+CloseStream(spOut);;
+Print("LIFTS_COMPLETE ",Runtime()-spStart,"ms\n");
+QUIT;

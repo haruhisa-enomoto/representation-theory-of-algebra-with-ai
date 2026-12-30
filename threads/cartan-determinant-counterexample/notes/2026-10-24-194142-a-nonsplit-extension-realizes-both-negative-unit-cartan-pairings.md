@@ -1,0 +1,446 @@
+# A nonsplit inflated extension repairs both Cartan nullvector pairings
+
+Date: 2026-10-24T19:41:42+09:00
+Agent: /root/field_reductions
+Status: `proved/agent`, over Q; not independently audited or owner-checked.
+All module maps and Hom dimensions below are derived symbolically. No
+candidate enumeration or module computation is used.
+
+The starting point is the actual balanced sixteen-object generator G16
+in [2026-10-24-190733-completing-the-balanced-source-and-image-quotients-gives-a-singular-cartan-matrix.md](2026-10-24-190733-completing-the-balanced-source-and-image-quotients-gives-a-singular-cartan-matrix.md),
+constructed by `/root/geometric_orientation` with the parent's inputs.
+The parent's [2026-10-24-194142-the-radical-pairing-and-the-two-lifting-defects.md](2026-10-24-194142-the-radical-pairing-and-the-two-lifting-defects.md)
+and the geometric agent's
+[2026-10-24-194142-restriction-sequences-for-the-incoming-cartan-pairing.md](2026-10-24-194142-restriction-sequences-for-the-incoming-cartan-pairing.md)
+supply, respectively, the orientation pairs of rad P0 and Q_a. These
+are used as constructing inputs with their original provenance.
+
+We construct a split indecomposable module E in an actual nonsplit sequence
+
+```text
+0 -> Q_a^2 -> E -> rad P0 -> 0.
+```
+
+Its two Cartan nullvector pairings are both 1. Thus adjoining E gives a
+basic seventeen-object algebra of dimension 9733 and Cartan determinant
+-1. This is an eligibility result, not a finite-global-dimension claim.
+The separate resolution work of `/root/graded_realization` finds a new
+Q_a/rad Z0 cycle and proves that this particular algebra is singular.
+That conclusion is not inferred from the Hom calculations here.
+
+## 1. Conventions and the projective presentation
+
+All modules are ordinary right R-modules inflated to the balanced algebra
+B. The coefficient algebra is
+
+```text
+T=Q<x,y>/(x^2,y^2,xy+yx),  I=rad T,  z=xy.
+```
+
+The directed arrows are a,b:0->1 and a',c,d:1->2. Write z_ij(t) for
+the coefficient vector with parameter t at position (i,j). The coefficient
+ideal J_R has square zero. The two return products are
+bc=z_02(1), bd=z_02(y). Left b acts on coefficient rows by x, while
+right c,d act by right multiplication by x,y. The a and a' actions are
+the identity inclusions on the relevant coefficient rows.
+
+Set R0=rad P0 and J1=e1 J_R. The cover
+
+```text
+pi=(a,b):P1_p plus P1_q -> R0
+```
+
+has kernel L=J1 plus S2_c plus S2_d, with the following actual inclusion
+kappa. On coefficient vectors and the two displayed simple generators,
+
+```text
+kappa(z_1j(t))=(-z_1j(xt),z_1j(t)), j=0,1,2,
+kappa(c)=(-z_12(1),c),
+kappa(d)=(-z_12(y),d).                           (1)
+```
+
+Indeed a is monic, b e1 and ba' are independent of aP1, and all remaining
+vectors of P1 have their b images in aP1. This identifies the kernel with
+the displayed fourteen-dimensional module. Its J1 summand is annihilated
+by J_R; its c,d summands are the terminal simples.
+
+Let A=Q_a be the identity chain (k,k,k), with a,a' identities and
+b,c,d,J_R zero. Choose names h1,h2 for the generators of two copies of A.
+Define f:L->A^2 by
+
+```text
+f(z_1j(t))=epsilon(t) h1_j,
+f(c)=h2_2,
+f(d)=0.                                          (2)
+```
+
+The coefficient augmentation commutes with all arrow actions: right x,y
+have augmentation zero, and a,a' preserve the row. Thus (2) is an actual
+R-map.
+
+## 2. The pushout and its explicit relations
+
+Take the pushout
+
+```text
+E=(A^2 plus P1_p plus P1_q)/{(f(v),-kappa(v)):v in L}.  (3)
+```
+
+The standard pushout diagram, or the injectivity of kappa, proves
+
+```text
+0 -> A^2 -> E --eta--> R0 -> 0,                  (4)
+eta(p)=a, eta(q)=b, eta(h1)=eta(h2)=0.
+```
+
+It is nonsplit. If its class were zero, f would extend to P1^2. Every
+map P1^2->A^2 kills the coefficient vectors in (1), whereas f restricts
+to the nonzero augmentation map on J1.
+
+For explicit calculations put p_j(t)=p z_1j(t). Relations (3) are
+
+```text
+q z_1j(t)=p_j(xt)+epsilon(t)h1_j, j=0,1,2,
+q c=p_2(1)+h2_2,
+q d=p_2(y).                                      (5)
+```
+
+A basis at the three vertices is
+
+```text
+E0: p_0(T), h1_0,h2_0;
+E1: p_1(T), h1_1,h2_1,p,q;
+E2: p_2(T), h1_2,h2_2,pa',pc,pd,qa'.             (6)
+```
+
+The a map identifies the named coefficient and h vectors at vertices
+0,1; b kills E0. The a' map similarly identifies them at vertices 1,2
+and takes p,q to pa',qa'. Right c,d take p_1(t) to p_2(tx),p_2(ty)
+and kill the h vectors. The coefficient ideal kills the p_j(T) and h
+vectors, while its actions on p,q are exactly (5). These formulas,
+together with the source action on pa',qa', specify all maps. In
+particular
+
+```text
+dimvec E=(6,8,10),  dim E=24.                    (7)
+```
+
+This presentation is also the handoff for subsequent approximation work;
+no derived equivalence or termwise transport is involved.
+
+## 3. E is split indecomposable, with endomorphism dimension eleven
+
+The module is generated by p,q at vertex 1 and h2_0 at vertex 0; h1 is
+determined by the coefficient relation in (5). Write an endomorphism F as
+
+```text
+F(p)=alpha p+beta q+p_1(r)+u h1_1+v h2_1,
+F(q)=gamma p+delta q+p_1(s)+u' h1_1+v' h2_1.
+```
+
+The image of h2 is an A-chain. Hence
+
+```text
+F(h2_0)=zeta p_0(z)+mu h1_0+lambda h2_0.          (8)
+```
+
+Applying F to the coefficient relations for t in I gives
+
+```text
+gamma t+(delta-alpha)xt=0.
+```
+
+Taking t=x,y proves gamma=0 and delta=alpha. The relation at t=1 then
+gives F(h1)=alpha h1. The c and d relations give
+
+```text
+lambda=alpha,  mu=-beta,
+s x=beta x+zeta z,   s y=beta z.                 (9)
+```
+
+Writing s in the basis 1,x,y,z shows beta=0, mu=0 and
+s=-zeta y+sigma z. Conversely these equations suffice for all relations
+(5); there are no further restrictions. The free parameters are
+
+```text
+alpha; r in T; u,v; zeta,sigma; u',v',
+```
+
+eleven in total. All three top generators p,q,h2 have the same scalar
+alpha. The kernel of the algebra map End_R(E)->Q, F|->alpha, sends E
+into E rad R. A product of n such maps has image in E(rad R)^n, so this
+kernel is nilpotent. The map is split by scalar endomorphisms. Therefore
+
+```text
+dim End_R(E)=11,  End_R(E)/rad End_R(E)=Q.        (10)
+```
+
+In particular E is split indecomposable. It is distinct from every
+inflated G16 summand by dimension vector or dimension, and from every
+F_i because the F_i have nonzero evaluation action. Thus G16 plus E is
+basic.
+
+## 4. The two pairings and the connecting maps
+
+Write h(V,W)=dim Hom(V,W). For any inflated W the actual G16 pairings are
+
+```text
+alpha(W)=h(P0,W)-h(P1,W)-h(Y,W)
+         +2h(Z,W)-3h(J,W)+2h(X,W),
+beta(W)=h(W,P0)-2h(W,P1)+2h(W,S2)+h(W,X),        (11)
+```
+
+where J=(I/I^2,T/I^2,T/I^2), X=(I,T,T), Y=P0/aP1 and
+Z=rad Y. The constructing inputs cited above give
+
+```text
+(alpha(R0),beta(R0))=(-1,1),
+(alpha(A),beta(A))=(1,0).                       (12)
+```
+
+The extension is deliberately chosen so that its connecting maps do not
+alter these two weighted sums.
+
+First every map from Y,Z,J,X to R0 lifts through pi. There are no maps
+Y->R0 because a is injective on (R0)e0. The other three source modules
+have coefficient-valued images and lift through the monic a:P1->P0.
+Consequently all incoming connecting maps relevant to alpha vanish in
+(4), and
+
+```text
+alpha(E)=alpha(R0)+2alpha(A)=1.                  (13)
+```
+
+For beta, consider the outgoing boundary
+
+```text
+partial_D:Hom(A^2,D)->Ext^1(R0,D).
+```
+
+For D=P0,P1,X each A->D map is the coefficient-socle z chain. The h1
+component of (2), followed by this chain, is the map J1->D given by
+t|->epsilon(t)z. Its boundary is nonzero. More explicitly, restrictions
+of maps P1^2->P0 to J1 have coefficient multipliers in span{1,x}; the
+same is true for P1, and restrictions into X kill J1. None gives the
+nonzero z multiplier. In contrast, the h2 component has zero boundary:
+its required c image z and d image zero extend using the map from the
+second P1 with coefficient value -y, since (-y)x=z and (-y)y=0.
+Thus
+
+```text
+rank partial_P0=rank partial_P1=rank partial_X=1,
+rank partial_S2=0.                              (14)
+```
+
+Subtracting the boundary ranks in the Hom long exact sequences yields
+
+```text
+beta(E)=beta(R0)+2beta(A)-(1-2+1)=1.             (15)
+```
+
+The actual bordered-determinant identity for G16 is
+det End_B(G16 plus W)=-alpha(W)beta(W). Equations (13),(15) therefore
+prove
+
+```text
+det C(End_B(G16 plus E))=-1.                     (16)
+```
+
+The identity is being applied to an actual new split indecomposable,
+not merely to the virtual class [R0]+2[A]. Controlling the connecting
+maps was essential to this conclusion.
+
+## 5. Complete actual Hom borders
+
+Use the fixed source-row order
+
+```text
+P0,P1,P2,F1,F2,F3,F4,F5,Z,Y,Axy,Z0,S2,S0,J,X.    (17)
+```
+
+For compactness, let u_D be the incoming column h(G_i,D), v_D the
+outgoing row h(D,G_i), and q the row of ranks partial_(G_i). The exact
+tables are
+
+```text
+u_A=(1,1,1,3,7,8,8,8,1,0,2,1,1,0,1,1),
+v_A=(1,1,1,3,9,11,11,11,0,0,2,1,0,1,2,1),
+
+u_R0=(4,6,8,13,30,37,40,32,1,0,3,1,6,0,3,4),
+v_R0=(6,5,5,23,51,58,58,58,2,2,12,6,0,0,5,5),
+
+q=(1,1,1,3,9,11,11,11,0,0,2,1,0,1,4,1).        (18)
+```
+
+Here are sufficient map details to recover every entry, including the
+ones not used by the determinant.
+
+The reduced balanced Hom formulas for an inflated D are
+
+```text
+Hom_B(F_i,D)=Hom_R(O_i plus X_i plus S2^(b_i),D),
+Hom_B(D,F_i)=Hom_R(D,U_i plus K_i^o),
+K_i^o=ker(O_i->X_i),  U_i=O_i plus P2^(b_i),
+b=(1,3,3,3,3),
+
+O1=P1 plus Y^2,
+O2=P1 plus Axy plus Y,
+O3=P1 plus P0^2 plus Z0,
+O4=P1 plus P0^3,
+O5=P1 plus Axy plus Z0,
+
+X1=S0^2 plus Z,  X2=S0 plus J,  X3=X4=X5=X.      (19)
+```
+
+These are actual quotient and annihilator formulas from the balanced
+source, not exactness assertions about an arbitrary Hom functor.
+
+For A, the ordinary counts into P0,P1,P2 are all one, given by the z
+chain. The counts into Y,Axy,Z0,Z,S2,S0,J,X are respectively
+(0,2,1,0,0,1,2,1). The maps into O_i are coefficient-socle maps and
+are killed by rho_i, giving
+
+```text
+h(A,O_i)=(1,3,4,4,4),
+h(A,U_i)=(2,6,7,7,7),
+h(A,K_i^o)=(1,3,4,4,4).
+```
+
+For the reverse counts,
+h(O_i,A)=(1,3,4,4,4), h(X_i,A)=1 and h(S2,A)=1. These establish the
+five balanced entries in both A borders.
+
+For R0 the defining map equations are, for p=f(a), q'=f(b),
+
+```text
+q' j=p(xj),  q' c=p z_12(1),  q' d=p z_12(y).    (20)
+```
+
+The ordinary outgoing counts into
+P0,P1,P2,Z,Y,Axy,Z0,S2,S0,J,X are
+(6,5,5,2,2,12,6,0,0,5,5). For the projective and X targets, these
+are precisely the coefficient-row equations of the parent's radical
+calculation. In Axy and Z0 the directed maps satisfy the same equations
+after their terminal relations are imposed; respectively two and one
+P0-type coordinates give dimensions twelve and six. In Y and Z the
+two independent top images at vertex 1 give dimension two. In J the
+parameter p is arbitrary in T/I^2 and q' belongs to its two-dimensional
+socle, giving dimension five.
+
+The presentation of Axy requires source images p,q' at vertex 0 with
+px=0, q'x+py=0, q'y=0. In R0 these have dimension three. The Z0
+presentation gives the one-dimensional right socle of T. Also
+h(S2,R0)=6, from ac,ad and the four-dimensional terminal coefficient
+row. Together these give
+
+```text
+h(O_i,R0)=(6,9,15,18,10),
+h(X_i,R0)=(1,3,4,4,4),
+h(R0,O_i)=(9,19,23,23,23).
+```
+
+The ranks of the actual composites rho_i Hom(R0,O_i) are
+(0,2,3,3,3). The coefficient-row maps and the Y maps are killed. The
+remaining directed maps R0->P0-type summands have the x,y coefficient
+images in O2 and x,y,z images in O3,O4,O5. Hence
+
+```text
+h(R0,U_i)=(14,34,38,38,38),
+h(R0,K_i^o)=(9,17,20,20,20),
+```
+
+which gives the balanced R0 row in (18).
+
+The boundary ranks q in (18) can also be recovered explicitly. In
+P0,P1,P2,X and each P0-type quotient coordinate, the h1 component is
+independent modulo restrictions from P1^2, while the h2 component
+extends using -y. This gives ranks 1,1,1,1 for P0,P1,P2,X and ranks
+2,1 for Axy,Z0. There are no A maps into Y,Z,S2. For S0 the h1
+augmentation contributes rank one and the h2 terminal map contributes
+zero. For J the two possible images of h1 are its x,y socle chains;
+they give independent J1 restrictions, which no P1^2 map can realize.
+The two h2 images give two more independent c-simple restrictions:
+in T/I^2 an equation q'y=0 forces the scalar coefficient of q' to
+vanish and therefore q'x=0, so a nonzero c-only image cannot extend.
+Thus the J rank is four. Finally, every A map into the annihilator
+U_i plus K_i^o is a coefficient-socle map. The h1 boundaries are
+independent in these coefficient rows, and the h2 extension by -y
+has rho_i zero, so it remains inside K_i^o when necessary. This gives
+q_(F_i)=h(A,F_i), as displayed.
+
+Every incoming map G_i->R0 lifts through P1^2. For inflated constituents
+this follows directly from their presentations: Y contributes zero;
+Z,J,X,Axy,Z0 maps are coefficient-valued and lift through a; S2 maps
+lift by c,d and the terminal coefficient row; S0 contributes zero.
+Projectives lift by projectivity. Formula (19) then gives the same
+statement for F_i. The pushout (3) supplies a lift into E, so all
+incoming boundaries vanish. Consequently
+
+```text
+u_E=u_R0+2u_A
+   =(6,8,10,19,44,53,56,48,3,0,7,3,8,0,5,6),
+
+v_E=v_R0+2v_A-q
+   =(7,6,6,26,60,69,69,69,2,2,14,7,0,1,5,6).   (21)
+```
+
+Their entry sums are 276 and 349. Together with (10) and the old algebra
+dimension 9097, the actual full algebra has dimension
+
+```text
+9097+276+349+11=9733.                            (22)
+```
+
+Equations (10),(21), together with the fixed H16, specify its complete
+Cartan matrix, up to the harmless global transpose between source-row
+Hom and the chosen Cartan convention.
+
+## 6. Scope and the separate homological continuation
+
+The operation is a pushout along two different kernel channels. The
+augmentation channel prevents splitting of the extension and changes
+alpha by two. The c-simple channel forces the endomorphism scalars of
+the two identity-chain copies to agree with the radical quotient's
+scalar, while its outgoing boundary is absorbed by the actual -y map.
+This produces the same-sign unit without replacing actual modules by
+their Grothendieck classes.
+
+It does not remove all resolution tails. In the continuation
+[2026-10-24-194142-the-negative-unit-extension-has-a-two-copy-chain-return.md](2026-10-24-194142-the-negative-unit-extension-has-a-two-copy-chain-return.md),
+constructed by `/root/graded_realization`, the composite E->R0->rad Z0 is a new full
+approximation with kernel Q_a^2 plus S2^2. Together with the full
+Z0 plus Z approximation of Q_a this gives a nonprojective Q_a return.
+That separate construction proves infinite global dimension. The maps
+(3)--(6) are the source data supplied to that proof; this note does not
+independently recheck it or infer ordinary syzygies from an equivalence.
+
+## 7. Two cross terms for the parent's simultaneous construction
+
+The parent's other operation uses the inflated target
+Nstar=J1 plus X^4 plus Z^2 plus S2^2. For the actual cross-Hom comparison
+with that operation, the present extension gives
+
+```text
+h(E,J1)=6, h(E,X)=6, h(E,Z)=2, h(E,S2)=0,
+h(E,Nstar)=34,  h(R0,E)=9.                       (23)
+```
+
+Only the first and last entries require anything beyond (21). Into J1,
+h(R0,J1)=5 and h(A,J1)=1. The h1 boundary is nonzero since J1 is
+annihilated by J_R, whereas the h2 boundary again extends by -y.
+Thus h(E,J1)=5+2-1=6.
+
+For the last entry apply Hom(R0,-) to (4). There are four maps
+R0->A^2. The identity of R0 has the nonzero extension boundary. Every
+radical endomorphism of R0 has the form a|->z_01(t), b|->zeta z_01(z),
+and lifts to E by
+
+```text
+a |-> p_1(t),  b |-> zeta p_1(z).
+```
+
+Both relations involving the coefficient ideal and the c,d relations
+vanish on these lifts. Hence the boundary from End(R0) has rank exactly
+one, giving h(R0,E)=4+6-1=9. These are actual Hom counts; no assertion
+about the other operation's endomorphism algebra follows without its
+separate Hom identification.

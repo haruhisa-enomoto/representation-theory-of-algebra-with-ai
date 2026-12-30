@@ -1,0 +1,54 @@
+# An explicit ordinary algebra for the signed connective cutoff
+
+Date: 2026-12-08T16:11:01+09:00
+Agent: Codex subagent geometric_idealizer
+Status: proved/agent, without independent or owner check.
+
+Let R be a finite directed dg algebra over k, given with closed scalar vertex idempotents, no off-diagonal arrows backwards, and just k on each diagonal. Let D=per R and G a finite perfect object with a finite dg model, with Q=RHom_R(G,G). These hypotheses apply to the actual smooth proper arrow ambient: it glues two ordinary finite directed windows along a perfect finite bimodule, and hence is itself presented by a directed dg algebra. The cohomological differential need not vanish. Let S be the ambient Serre functor. Fix any positive even N. Use O=k[u] with |u|=−N, and K=k[u,u⁻¹]. Put
+
+    Ω=τ_(≤0)(Q⊗K),      B=Ω/uΩ,      C=τ_(≤0)Q.
+
+The literal good truncation makes u regular on Ω. If N exceeds the absolute cochain support of a finite strict model of Q, then B=C⋉(Q/C)[N]. In that case the Laurent-weight-zero component gives C and the weight-one component gives its quotient layer. All larger weights are multiples of u from inside Ω. For arbitrary N the cohomology of Ω is free of finite rank over O, since it consists of all nonpositive degrees of H*(Q)⊗K. The same facts hold for the corresponding truncation of the Hom from G to any bounded compact target and for the finite periodic objects obtained below.
+
+## The ordinary ambient and its marked algebra
+
+Let Λ be the finite ordinary algebra representing Z/N-graded dg R-modules. It is the cyclic cover of the differential envelope: add to the underlying graded algebra an operator δ of degree one, impose δ²=0 and δa−(−1)^|a|aδ=d_R(a), then take degree-zero maps in all N residue labels. Right-module conventions can equivalently be built using the corresponding opposite and the usual right differential signs. A module over the underlying cyclic cover R♯ is a cyclically graded module over R with the differential forgotten. This cover is finite directed, hence has finite global dimension.
+
+Here are the details needed about Λ. The forgetful functor from dg modules to graded R-modules has a left adjoint given by the differential disk. It has a right adjoint given by the same disk with a degree/sign shift. This follows directly from the normal forms a+bδ (or a+δb) in the differential envelope: the coefficient of δ gives the Frobenius dual basis, with the sign automorphism and a cyclic shift on the graded cover. Equivalently the free differential over a graded map is determined by its values on the initial copy, while a map into the cofree differential is determined by its values on the terminal copy, the differential determining the other component. In particular Λ is projective on both sides over R♯, and its coinduction of the R♯ regulars is projective up to permutation/shift. Coinducing an injective resolution over R♯ gives finite regular injective dimension of Λ on either side. This is also seen from the normal form and exactness of coinduction.
+
+The Gorenstein-projectives of Λ are exactly the dg modules which are projective over R♯. For these modules the disk map onto the module is graded-split, with kernel its shifted copy (the usual cone-of-identity sequence), and the dual disk embedding works on the other side. Its iterates form a totally acyclic resolution by projective disks, as Hom into a projective disk is a graded Hom by the cofree adjunction and is exact on graded-split sequences. Conversely restrict a totally acyclic projective resolution to R♯. It remains an acyclic complex of projectives, which has projective cycles since R♯ has finite global dimension. Maps factoring through projective disks are exactly null-homotopic maps: use the cone of the identity for one implication and its contracting homotopy for the other.
+
+The resulting stable category is the homotopy category of finite cyclic dg R-modules projective over R♯, and it identifies with per(R⊗K). Indeed use a decomposition of a graded projective as a finite sum of residue shifts of vertex representables. Filter the complex by directed vertices. The differential on the multiplicity spaces at a fixed vertex is a finite cyclic k-complex squaring to zero; off-diagonal terms go in one direction. Each level is homotopy equivalent to a finite sum of shifts of its representable, since the remaining k-vector complex splits into cohomology and contractibles. The finite vertex filtration is split before differential. This proves both homotopical projectivity over R⊗K and generation by the representables; the same argument handles retracts, or use the stable category's idempotent completeness. Thus the stable category has its intrinsic Serre pairing from S over K, taking ordinary degree zero over the N residues. Its Auslander–Reiten translate on folded objects is τ=S[−1].
+
+Fold G to a finite Λ-module G_N, which is Gorenstein-projective, and set A_N=End_Λ(Λ⊕G_N), with ordinary composition. [the marked approximation criterion](2026-12-02-075313-primitive-injectives-after-marking-gorenstein-projectives.md) applies. On the right-module side it computes finite pd of the right injectives, equivalently finite left regular injective dimension, by right marked approximations of τG_N in this stable category. The opposite criterion uses left approximations to τ⁻¹G_N.
+
+## The two exact conditions
+
+Write L(Y)=τ_(≤0)RHom_(R⊗K)(G_N,Y), a right Ω-module. A stable right add(G_N)-approximation U→Y surjects on H⁰ Hom from G_N. For its triangle Y′→U→Y→, smart truncation therefore gives a triangle L(Y′)→L(U)→L(Y)→. Choose U by a projective cover of H⁰L(Y) over H⁰Ω; the projective cover is realized by a stable map, since H⁰L is ordinary Hom. Contractible projectives can be added when lifting this tower to surjective ordinary approximations, by [the marked approximation criterion](2026-12-02-075313-primitive-injectives-after-marking-gorenstein-projectives.md).
+
+This tower terminates if and only if L(Y) is Ω-perfect and Y belongs to thick(G_N). Necessity follows by applying L to the finite tower. For sufficiency, Ω is connective with finite-dimensional H⁰, and L(Y) is bounded above and degreewise cohomologically finite. Put S₀=H⁰Ω/rad H⁰Ω. If L(Y) is perfect, L(Y)⊗ᴸ_Ω S₀ has finite total cohomology. At a nonzero top-degree step the minimal covering is an isomorphism on the semisimple H⁰ of the reduction. The next kernel has one fewer collection of these simple generators, and the negative-degree terms shift by one. A zero H⁰ step simply shifts the remaining degrees in the same direction. Thus after finitely many steps the reduced module is zero. For a nonzero bounded-above module whose top cohomology is finite, derived tensor with S₀ detects its top by right t-exactness and ordinary Nakayama. The final L is zero. Periodicity now gives RHom(G_N,Y_final)=0 in every degree. The final object still belongs to thick(G_N), so it is zero. This proves sufficiency. The same argument proves the connective test used here in its other direction: finite total reduced cohomology implies perfectness by reconstructing the finite tower.
+
+Periodizing membership also reflects it:
+
+    Y⊗K ∈ thick_(R⊗K)(G⊗K)  iff  Y∈thick_R(G)
+
+for bounded compact Y. To see this, Yoneda on G gives a module M=RHom_R(G,Y); G compact identifies its Laurent extension with the corresponding periodic module. When Y⊗K is in the indicated thick category, M⊗K is perfect over Q⊗K and the evaluation (M⊗ᴸ_Q G)⊗K→Y⊗K is an isomorphism. Compactness descends by the finite-stage Laurent-weight-zero section argument in [the connective specialization](2026-12-08-151322-a-connective-specialization-preserving-the-infinite-regular-side.md), and the evaluation is already an isomorphism before extension since k→K is faithful on complexes. This proves the assertion.
+
+For Y=τG_N, stable Serre gives the Ω-linear comparison
+
+    L(τG_N) ≅ RHom_O(Ω,O)[N−1].
+
+In detail the composed Serre trace pairs RHom(G_N,G_N) with RHom(G_N,SG_N[−1]) into K[−1]. On the two good nonpositive truncations the trace lies in O[N−1], the largest nonpositive lattice in K[−1]. Pairing in each residue is perfect over the ground field: the top representatives d and d′ of dual residue spaces satisfy d+d′=1−N for d,d′∈[1−N,0]. The same assertion holds for complexes by a chain representative of the Serre functional and composition, and the comparison is a quasi-isomorphism by the cohomology calculation, since the finite O-lattices have free cohomology. If several objects occur this is the simultaneous row comparison.
+
+Finally O-dual perfection of Ω on either side is equivalent to k-dual perfection of B=Ω/uΩ on that side. The O-dual commutes with reduction modulo u because Ω is finite free as a graded O-complex in a finite object model. For the reverse implication, test the O-dual M over Ω on S₀; since u has negative degree, this is also the semisimple quotient of H⁰B here. Hence M⊗ᴸ_Ω S₀=(M⊗ᴸ_Ω B)⊗ᴸ_B S₀, and its finite total cohomology follows from B-perfection after reduction. The preceding connective test makes M Ω-perfect. Forward base change is immediate.
+
+Together these results prove the exact right-injective condition
+
+    id(_(A_N) A_N)<∞
+       iff DB is right B-perfect and SG∈thick_R(G).
+
+The left-injective condition exchanges “right” with “left” and uses S⁻¹G∈thick_R(G). Apply the entire argument to the opposite for the orientation, or dualize the approximation tower. In the signed example the forward ambient membership holds and the reverse one fails. For every such marking the ordinary algebra therefore has infinite right regular dimension, and finite left regular dimension is exactly the finite-side condition on the explicit connective specialization B.
+
+## Optional direct derived quotient
+
+The ordinary marked idempotent quotient also recovers Ω itself. In the case of an ordinary finite-global-dimension R, the projective disks D_i R have identities, the same-residue R maps, and one consecutive off-diagonal R space, with products of two latter arrows zero. The normalized relative bar for factoring through the full disk block, over the product of the residue copies of R, is projective/flat where required because all terms of G are R-projective. In degree −n on G it is the sum of Hom_R(G^(i+n),G^i) over residues; the two end differentials give exactly d_G h−(−1)ⁿh d_G and the internal radical products vanish. Degree zero consists of chain maps. Composing with the disk contracting homotopies defines the comparison to τ_(≤0)RHom_periodic(G,G), compatible with products and inducing the displayed isomorphism of complexes. The finite noncyclic version for an interval of disks gives τ_(≤0)RHom_R(G,G) instead. This direct presentation is not needed for the ordinary regular-dimension criterion and no relative-bar normal form is asserted here for general nonzero d_R.

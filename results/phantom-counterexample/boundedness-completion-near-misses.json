@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "status": "verified-computationally",
+  "engine": {
+    "name": "qpa Python binding to the source-faithful Rust QPA port",
+    "package": "qpa-rust",
+    "version": "0.1.0",
+    "python": "3.12.11"
+  },
+  "conventions": {
+    "field": "GF(2)",
+    "module_side": "right",
+    "path_products": "left to right"
+  },
+  "cases": {
+    "tilting": {
+      "presentation": "GF(2)Q/(aa,dcdc,dc-dac), with a:1->1, c:1->2, d:2->1",
+      "host_dimension": 20,
+      "module_dimension_vectors": [[2, 0], [6, 2]],
+      "projective_dimensions": [1, 1],
+      "injective_dimensions": [1, 1],
+      "ext1_matrix": [[0, 0], [0, 0]],
+      "tilting": true,
+      "endomorphism_algebra_dimension": 10
+    },
+    "singular": {
+      "presentation": "GF(2)Q/(aa,dc-dac,cdcdc,dcdcd)",
+      "host_dimension": 21,
+      "projective_injective_flags": [false, true],
+      "ext_profiles_degrees_1_through_4": {
+        "M1_to_M1": [0, 0, 4, 4],
+        "M1_to_M2": [0, 0, 2, 2],
+        "M2_to_M1": [0, 0, 2, 2],
+        "M2_to_M2": [0, 0, 1, 1]
+      },
+      "first_failure_degree": 3,
+      "ext_N_N_degrees_1_and_2": [0, 1]
+    },
+    "gendo": {
+      "construction": "End_Lambda(Lambda direct-sum S1), where Lambda is the trivial extension of End_A(M1 direct-sum M2)",
+      "host_dimension": 23,
+      "projective_injective_flags": [true, true, false],
+      "Y_projective_dimension": 1,
+      "tilting_baseline": "P1 direct-sum P2 direct-sum Y",
+      "Y_self_ext_degrees_1_through_5": [0, 0, 0, 0, 0],
+      "universal_extension_near_misses": [
+        {
+          "dimension_vector": [5, 6, 0],
+          "self_ext_degrees_1_and_2": [0, 3],
+          "ext_to_Y_degrees_1_and_2": [0, 2],
+          "ext_from_Y_degrees_1_through_5": [0, 0, 0, 0, 0]
+        },
+        {
+          "dimension_vector": [7, 10, 0],
+          "self_ext_degrees_1_and_2": [0, 7],
+          "ext_to_Y_degrees_1_and_2": [0, 4],
+          "ext_from_Y_degrees_1_through_5": [0, 0, 0, 0, 0]
+        }
+      ],
+      "first_failure_degree": 2
+    }
+  },
+  "verification_program": "experiments/phantom-counterexample/verify_boundedness_completion_near_misses.py",
+  "command": "UV_CACHE_DIR=/tmp/homological-uv-cache uv run python experiments/phantom-counterexample/verify_boundedness_completion_near_misses.py"
+}

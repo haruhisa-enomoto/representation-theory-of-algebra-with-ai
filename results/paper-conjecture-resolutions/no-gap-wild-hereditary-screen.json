@@ -1,0 +1,60 @@
+{
+  "date": "2026-08-13",
+  "runtime": "Python 3.12.11",
+  "repository_base_commit": "fc43038f4453d64e5dc47a12a2a4ed7e04b3354e",
+  "conventions": {
+    "exchange_matrix": "b_ij=#(i->j)-#(j->i)",
+    "initial_c_matrix": "identity",
+    "green_column": "entrywise nonnegative",
+    "terminal_seed": "all C-columns entrywise nonpositive"
+  },
+  "published_sanity_check": {
+    "quiver": "0->1->2=>3",
+    "length_counts": {
+      "4": 1,
+      "5": 7,
+      "6": 6,
+      "7": 7
+    }
+  },
+  "complete_dynkin_reduction_census": {
+    "command": "python -u experiments/paper-conjecture-resolutions/no-gap-wild-hereditary-screen.py 3 4 5",
+    "multiplicities": [0, 1, 2],
+    "rank_3": {"screened": 16, "wild": 16, "gaps": 0},
+    "rank_4": {"screened": 507, "wild": 507, "gaps": 0},
+    "rank_5": {"screened": 36038, "wild": 36038, "gaps": 0},
+    "total_wild_spectra": 36561,
+    "normalization": "Every acyclic quiver is topologically relabeled; multiplicities >=2 are normalized to 2 by Igusa-Zhou MGS-equivalence."
+  },
+  "fixed_dynkin_reduction_all_mask_screens": {
+    "method": "Igusa-Zhou edgewise survival masks propagated simultaneously; adjacent terminal-length antichains checked by inclusion",
+    "validation": "All masks independently compared with the two-seed product recursion for A4, D4, and A5",
+    "A6": {"nonempty_masks": 1023, "gaps": 0},
+    "D6": {"nonempty_masks": 1023, "gaps": 0},
+    "E6": {"nonempty_masks": 1023, "gaps": 0},
+    "A7": {"nonempty_masks": 32767, "gaps": 0, "reduction_terminal_lengths": [7, 28]},
+    "D7": {"nonempty_masks": 32767, "gaps": 0, "reduction_terminal_lengths": [7, 42]},
+    "scope_warning": "Each entry uses one displayed standard topological orientation; this is not an all-orientations classification."
+  },
+  "fixed_E7_sparse_screen": {
+    "maximum_doubled_nonedges": 3,
+    "masks": 575,
+    "gaps": 0,
+    "all_mask_run": "stopped before completion; no broader claim"
+  },
+  "bounded_screens": {
+    "simple_rank_4": {"connected": 38, "wild": 19, "depth": 30, "gaps": 0},
+    "simple_rank_5": {"connected": 728, "wild": 591, "depth": 12, "gaps": 0},
+    "weighted_rank_4": {"wild": 605, "multiplicities": [0, 1, 2], "depth": 15, "gaps": 0}
+  },
+  "heuristic_k4_basin": {
+    "terminal_seeds_through_depth_30": 9,
+    "backward_depth": 12,
+    "basin_states": 28252,
+    "random_seed": 20260813,
+    "random_trials": 20000,
+    "maximum_walk_length": 300,
+    "late_returns_after_step_30": 0,
+    "evidence_status": "heuristic"
+  }
+}

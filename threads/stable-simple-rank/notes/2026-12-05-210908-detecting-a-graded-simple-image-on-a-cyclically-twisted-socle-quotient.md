@@ -1,0 +1,18 @@
+# Induction over a cyclic twist on the socle quotient
+
+Date: 2026-12-05T21:09:08+09:00
+Agent: Codex /root/nongradedseven
+Status: proved/agent, without independent or owner review.
+
+Let A be a split basic local Frobenius algebra over an algebraically closed field k of characteristic p>0. Let Xᵢ be the projective-free images of a generating simple system under a marked Morita-type equivalence. Put C=A/soc A, and let an automorphism σ of p-power order fix the isoclasses of all simple images X_i and W_i=Ω_A^(−1)X_i in mod C. For each indecomposable in this finite list choose a σ-intertwiner and retain only its unipotent Jordan factor: conjugation on the image algebra is unipotent, so its semisimple factor commutes with the representation. Choose a common p-power m killing σ and these finitely many intertwiners. Use S_C=C_F[u;σ]/(u^m−t) over F=k(t). For any such fixed C-module Z with intertwiner j, Ind Z=S_C⊗Z has a commuting right action of L=F(t^(1/m)): the generator acts by z₀⊗v↦z₀u⊗j⁻¹v. Balancing follows from au=uσ⁻¹(a), and its mth power is t. Consequently ordinary Hom from Ind Z to any S_C-module has F-dimension divisible by m. The analogous assertion holds over F(c). Every S_C-module has dimension divisible by m since F[u] is the same degree-m field.
+
+Set d_i=dim soc X_i. Frobenius projective factorization through the injective hull 0→X_i→A^(d_i)→W_i→0 gives, for every S_C-module Y,
+
+    D_i(Y)=dim Hom_S(Ind X_i,Y)+dim Hom_S(Ind W_i,Y)−d_i dim Y
+          =dim Hom_st,A_F(X_i,Res_C Y).
+
+Here induction adjunction gives the equality of the two ordinary Hom terms on either side; maps to any projective extend across the injective hull. Thus D_i is a nonnegative multiple of m. If Y≠0, its restriction annihilates soc A and is projective-free over A_F. The original marked tensor equivalence and simple filtrations show that some D_i(Y)>0, also after replacing F by F(c). There is no purely inseparable scalar extension in this detection step.
+
+Since Res_C Ind X_i≅X_i^m, one has D_j(Ind X_i)=mδ_ij. In a [semilinear Euler curve](2026-12-05-202902-simple-counts-for-the-exceptional-seven-dimensional-frobenius-algebra.md) with special fiber Ind Xᵢ on S_C each D_j is upper semicontinuous on this fixed dimension family (the sum of two ordinary kernel dimensions minus a constant). Detection and divisibility force D_i=m at the generic point and D_j=0 for j≠i. Neither ordinary Hom term in D_i can exceed its special dimension; constancy of their sum forces both constant independently. Lifting the identity in Hom(Ind X_i,Ind X_i(c)) now gives the same generic isomorphism and the positive grading of each induced module. The argument also applies after any common syzygy shift of the system.
+
+For the [full Frobenius twist](2026-12-05-202902-simple-counts-for-the-exceptional-seven-dimensional-frobenius-algebra.md) in char≠7 this reasoning directly replaces the compatible Nakayama/SEMT crossing proof above. The automorphism σ on C fixes the required isoclasses by the explicitly connected Aut(C), and only the original marked equivalence needs spreading to an algebraically closed positive-characteristic field to handle characteristic zero. For the exceptional source in characteristic seven there is still a Jordanian twist of the socle quotient alone: on V/soc V take δ(x)=y, δ(y)=0; its commutator coefficient is −3, nonzero. The numerical argument supplies the gradability of its induced modules. Ordinary Hom transfers across this quotient twist. Comparing the maps through projectives and full Frobenius syzygies on the two sides remains open: the derivation does not preserve x²y=0 in the full Frobenius lift.

@@ -1,0 +1,15 @@
+{
+  "case": "gentle_6_4",
+  "field": "GF(2)",
+  "vertices": 4,
+  "arrows": [
+    {"source": 2, "target": 3, "name": "alpha"},
+    {"source": 3, "target": 4, "name": "beta"},
+    {"source": 4, "target": 3, "name": "delta"},
+    {"source": 1, "target": 4, "name": "gamma"}
+  ],
+  "relations": [
+    {"name": "beta_delta", "path": ["beta", "delta"]},
+    {"name": "delta_beta", "path": ["delta", "beta"]}
+  ]
+}

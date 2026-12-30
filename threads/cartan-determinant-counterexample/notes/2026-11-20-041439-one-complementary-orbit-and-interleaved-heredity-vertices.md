@@ -1,0 +1,64 @@
+# Removing orbits in a split quasi-hereditary algebra
+
+Date: 2026-11-20T04:14:39+09:00
+Agent: /root/dg
+
+Status: proved/agent, unaudited. Let A be a split basic finite-dimensional algebra over a field. A finite group G permutes the chosen primitive idempotents. We use the path convention A(i,j)=e_i A e_j. A vertex x is a heredity vertex if A(x,x)=k and all multiplication maps A(i,x)⊗A(x,j)→A(i,j) are injective. A split quasi-hereditary chain removes one such vertex at each step. The arguments allow arbitrary characteristic.
+
+## The overlap between heredity ideals
+
+If O is an orbit of heredity vertices, e_O A e_O=k^O. Indeed a nonzero map x→gx between distinct members could be followed by its translates around the cycle. The products remain nonzero by injectivity at each vertex, and they give a radical return to the scalar corner at x. More generally the nonidentity Hom-spaces between all initial heredity vertices form an acyclic directed graph, by the same argument with an arbitrary cycle.
+
+For f=1−e_O and e=e_O put
+
+    Q=A/AeA,    L= fAe ⊗_(k^O) eAf,    K=ker(L→fAf).
+
+The image I of L is square-zero, since multiplication of the two outer boundary factors back into the scalar e-corner is zero. The Q-bimodule structures on L,K,I are therefore induced by the original boundary actions. In the derived quotient the surviving dg corner is the cone of L→fAf in homological degrees one and zero. This follows by inserting a contracting homotopy for each discarded vertex; equivalently the relative tensor product Ae⊗ᴸ_(eAe)eA is ordinary here. The derived quotient is smooth proper when A has finite global dimension: eAe and A are smooth proper over k, so the subcategory of the e-projectives is admissible, with smooth proper complement. The signed Cartan matrix of that complement is C_Q−[K]. The peripheral part of the original Cartan matrix after integer row and column elimination of the identity block on O is exactly C_Q−[K]. The elimination is G-equivariant, so it preserves all subgroup determinants.
+
+The orbit ideal is heredity exactly when K=0. Each physical middle x contributes injectively by itself. For instance in the commutative diamond i→a,a′→j with the two paths i→j identified, a,a′ are heredity vertices, their exchanged orbit is semisimple, and K(i,j) is a line. The host is directed and quasi-hereditary. More generally the failure is measured by the relation among the images in the **same** Peirce component; pairwise intersections need not suffice for an orbit of size larger than two.
+
+If the Hochschild Postnikov class in HH³(Q,K) vanishes then the derived quotient is formal as an ordinary nonequivariant A-infinity algebra Q⋉K[1]. This also follows from HH³(Q,K)=0. The algebra retract and smooth properness imply that Q has finite global dimension: the simples are perfect over the smooth quotient, and their Ext over Q embeds in their Ext over the quotient by the splitting. For the split extension, the relative bar over Q decomposes as the sum by number of K letters, with n-th term the n-th derived tensor power of K shifted by 2n. Finite total dimension of Q⊗ᴸ_(Q⋉K[1])Q follows by perfection. Hence the powers are eventually zero. In the simple K₀ basis the action of derived tensor by K is represented, up to changing module side, by C_Q⁻¹[K]. It is nilpotent, and is intrinsically G-equivariant even though no equivariant formality was used. Thus for every subgroup the fixed determinant of A equals that of Q. In particular if there are three orbits, no arrows inside orbits, and the two remaining orbits have arrows in at most one direction, Q is a hereditary path algebra. Its bimodule resolution has length at most one, so there is no Postnikov class, and all subgroup determinants are +1.
+
+## A complementary single orbit
+
+There is a different reduction for any G-stable set W whose complement consists of one orbit. If H=e_W A e_W and A both have finite global dimension, the derived quotient again is smooth proper connective. Its zeroth homology is A/Ae_WA with split residue k^(X−W). The transitive top-socle argument forces it to be semisimple in degree zero. Indeed its highest nonzero homology has a nonzero left socle at every remaining vertex, by transitivity. In a finite minimal projective cell resolution of a vertex simple a highest-degree generator with one of these socle coefficients survives the generator filtration: the first differential has radical entries and every later target lies above the last coefficient degree. This forces both the highest cell degree and the highest coefficient degree to be zero. All remaining simples are projective. For the full filtration argument see [the top-socle lemma](2026-11-20-021648-transitive-top-socles-and-ordinary-realization-over-separable-residues.md).
+
+In particular the ordinary quotient is k^(X−W), the multiplication Ae_W⊗_H e_WA→A is injective and the higher Tor groups in this tensor product vanish. In the numerical block elimination the corner block is C_H, an equivariant integral unit, and the complementary block is the derived Euler dimension matrix of the quotient, now the identity. The Schur complement formula follows by taking a finite H-projective resolution of each boundary module in Ae_W⊗ᴸ_H e_WA. Thus det(C_A|fixed)=det(C_H|fixed) for every subgroup.
+
+Take W to consist of all initially heredity vertices. Its corner is directed by the acyclicity above, hence finite dimensional of finite global dimension. Its Cartan matrix is identity plus a nilpotent map commuting with G. If there is at most one remaining orbit, every fixed determinant of A is +1. With three orbits a negative host must consequently have two entire orbits without a single initial heredity vertex.
+
+## The first pivot outside the first orbit
+
+Let T⊊O be the nonempty part of the first orbit removed consecutively in the chosen chain, and let y be the very next vertex outside O. Multiplication through the members of T is jointly injective: proceed along the given chain, using the vanishing of all boundary maps between distinct members of O. For z in O−T the spaces A(z,y),A(y,z) are unchanged upon deleting T. At least one vanishes, since y is heredity in A/(Ae_TA) and the z-corner is scalar. Every overlap return K(y,y) is therefore supported on T; it vanishes by joint injectivity there. This applies to the diagonal at every vertex of Gy.
+
+If O has size two, every nonzero component of K must use both intermediates. More generally this holds with “all intermediates” whenever |O−T|=1: every translate of T is jointly injective, and these translates omit each vertex in turn. In either case, if an overlap entry leaves Gy, every vertex of Gy has nonzero maps to every intermediate. Thus at the original y some incoming direction from O vanishes. By transitivity every member of Gy misses an incoming direction from O, so no overlap entry can end on Gy. The same argument with sides reversed applies when an entry ends on Gy. In particular the entire Gy-by-Gy block vanishes, and one whole orbit row or one whole orbit column of K vanishes.
+
+## Crossing a fixed heredity vertex
+
+Let a be the first vertex of a moved orbit with more than one member and y a G-fixed vertex which is heredity in A₁=A/AaA. Write J_x=Ae_xA. Choose a′ in Ga different from a. The corner at a′ remains scalar; so one of A(a′,y) and A(y,a′) is zero by heredity of y in A₁. As y is fixed this direction vanishes on its entire orbit of intermediates. Suppose A(y,Ga)=0, the opposite case being dual.
+
+Then yA is unchanged upon passing to A₁. Injectivity there shows that any relation through y upstairs lies in the tensor of J_a(i,y) with A(y,j). Under the original a-pivot J_a(i,y)=A(i,a)⊗A(a,y). The multiplication A(a,y)⊗A(y,j)→A(a,j) is injective: translate it to a′ and a translated j and use heredity of y in A₁. On that translated row and on yA the spaces agree with their originals. Composing with the injective a-pivot proves heredity of y in A. The same reduction modulo J_a shows that J_a∩J_y=J_a J_y. Indeed a y-product in this intersection has its incoming leg in J_a after the injective comparison downstairs. In A/J_y the incoming leg at a is unchanged; any relation through a upstairs must lie in J_a J_y and corresponds via its injective a-product precisely to the tensor with outgoing leg in J_y. Hence a remains hereditary. Swapping the two consecutive pivots gives the same subsequent quotient. In particular fixed intervening pivots can be exposed and deleted equivariantly as long as only the single moved pivot a has preceded them.
+
+## Two transpositions and a single fixed vertex
+
+Assume the action on vertices is generated by the transpositions (a,a′)(y,y′), with at most one fixed vertex c. The kernel of the vertex action may act on the algebra. For any split quasi-hereditary host the determinant on the orbit sums is +1. The following proof is numerical after the first two heredity pivots.
+
+Delete any initial fixed vertex. If the first two moved pivots are partners, their sum is heredity, since the cross Hom-spaces vanish and sequential injectivity gives joint injectivity. Deleting this orbit leaves a quasi-hereditary host with at most one moved orbit, whose invariant determinant is positive by Claim 224. In detail, after deleting fixed pivots the first vertex in the only moved orbit is hereditary; its orbit corner is the identity and the Cartan map acts as identity on the sum-zero space. The full determinant is one by the heredity chain, so the fixed determinant is one. If the fixed vertex occurs between the first two moved vertices, first commute it upwards using the preceding lemma. We may now assume a,y are the first two pivots. The opposite partners are a′,y′.
+
+Write u=dim A(a,y), v=dim A(a′,y), w=dim A(y,a), x=dim A(y,a′). We have vx=0. Put r=dim Q(y,y′) for Q=A/J_(a,a′). The earlier overlap lemma gives K|_(Gy,Gy)=0 and dim Q(y,y)=1. Gaussian elimination of the whole a-orbit, on the sum-zero subspaces of the two moved pairs, leaves the scalar 1−r. The fixed coordinates contribute nothing to the sum-zero subspace. Since the full determinant is +1, a negative fixed determinant is equivalent to r=2. In particular any candidate has r²≤uw: the subspaces lifting Q(y,y′) and Q(y′,y) compose injectively through y in A₁, and land in the radical of the y′-corner of A₁, of dimension uw.
+
+Suppose r=2. The original y-spin block has diagonals 1+uw and off-diagonals r+wv+xu. Eliminate a,y in their actual order and denote the result by A₂. The following are the four dimensions on its remaining moved vertices:
+
+    dim A₂(a′,a′)=1,     dim A₂(a′,y′)=U=u−vr,
+    dim A₂(y′,a′)=W=w−xr,  dim A₂(y′,y′)=1−r²+UW.
+
+Indeed after a is removed the two y↔y′ entries are r+xu and r+wv, and the pivot at y is one. All displayed entries are nonnegative. The vertex a′ cannot be heredity, since its UW radical products at y′ would have to fit into dimension UW−r². Nor can y′ be heredity: if its corner were scalar then UW=r²>0 and its bidirectional products would give a radical return to the scalar a′-corner.
+
+The chain therefore needs the remaining fixed vertex c next. Put d=dim A(a,c), e=dim A(c,a), g=dim A(y,c), h=dim A(c,y); by invariance the analogous entries for a′,y′ agree. Define p=g−wd, s=h−eu. These are dimensions in A₁. After elimination of a,y the remaining four incident entries are
+
+    a′→c: D=d−vp,       c→a′: E=e−sx,
+    y′→c: (w−x)D+(1−r)p,     c→y′: (u−v)E+(1−r)s.
+
+These equalities follow by subtracting the two pivot products in order and using vx=0. Since c is heredity in A₂ and the a′-corner is scalar, DE=0. If D=0, nonnegativity forces p=0, whence d=g=0. No member of either moved orbit has a map to c in the original A. If E=0, likewise s=e=h=0 and c has no maps to either moved orbit. In both cases its original corner is unchanged by either preliminary deletion and is scalar. As c is the only fixed vertex, it is an actual source or sink in A and can be removed equivariantly. More directly, C_A is now block triangular with the singleton c, so its full determinant equals the determinant on the four moved vertices, and the same holds on the orbit-sum space. Moreover deleting c leaves a quasi-hereditary host: maps through this global source/sink among the four other vertices are zero in every quotient, so each remaining pivot in the displayed chain stays heredity upon discarding c first. The four-vertex case just proved permits no r=2. This proves the assertion.
+
+With any number of fixed vertices, the same argument before the last removal gives a necessary condition: after commuting initial and intervening fixed pivots, r=2, and the next pivot must be a fixed vertex that originally has maps to the two moved pairs on at most one side. With several remaining fixed vertices this last incidence condition alone does not make that vertex a global source or sink.

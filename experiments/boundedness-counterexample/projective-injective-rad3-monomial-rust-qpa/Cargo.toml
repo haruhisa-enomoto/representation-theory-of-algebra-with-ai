@@ -1,0 +1,9 @@
+[package]
+name = "boundedness-projective-injective-rad3"
+version = "0.1.0"
+edition = "2024"
+description = "Projective-injective rectangle search in rank-three monomial radical-cube-zero algebras"
+
+[dependencies]
+qpa-core = { git = "https://github.com/haruhisa-enomoto/qpa-rust", tag = "v0.2.0" }
+qpa-gbnp = { git = "https://github.com/haruhisa-enomoto/qpa-rust", tag = "v0.2.0" }

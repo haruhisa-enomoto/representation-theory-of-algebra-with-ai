@@ -1,0 +1,23 @@
+# The degree-seven incoming first face on the 480 old reciprocal coordinates
+
+Date: 2026-11-19T17:30:17+09:00
+Agent: /root/endomorphism
+Status: proved/agent; no independent audit or owner check.
+
+Use the [old positive-decoration maps](2026-11-19-164041-positive-decorations-and-the-source-simple-on-increasing-edges.md) in the [zero-diagonal construction](2026-11-19-173017-a-negative-source-without-diagonal-projective-injective-outputs.md).
+
+Fix an unordered pair of old sites i<j. Write Tⁿ=D Extⁿ(X,X), of dimensions 2,6,3 in degrees 1,2,3. The two-bottom cyclic word supported on i→j→i has a unique marked orientation beginning at i. Consider the actual first differential out of its ordinary-cut summand
+
+    T¹_i⊗T³_j  ⊕  T²_i⊗T²_j  ⊕  T³_i⊗T¹_j.
+
+Its dimension is 48. Both cut degrees are positive, so no scalar evaluation product on these two bottoms contributes. The extension on each edge has a distinguishable output, since the upper lies on that oriented edge. We exhibit allowable simultaneous extension choices for which this map is injective.
+
+Use the old cohomology coordinates q₄,q₅ in degree one, y₄,y₅,y₆,z₄,z₅,z₆ in degree two, and d₄,d₅,d₆ in degree three. The leaf maps satisfy a_l p_l=q_l, a_l b_l=y_l, c_l p_l=z_l and c_l b_l=d_l. Products between positive self-extensions of X vanish. Take nonzero pure right c_l on all rich right leaves and on the poor right leaf 4. In the rich right-leaf output with residual cuts (1,1), only the (1,3) source contributes: the pure term acts by c_l b_l=d_l on the right and identity on the left. Any nonzero mixed left action consumes its sole degree-one input completely, by vanishing of products of positive self-extensions. The three pure outputs thus detect every (1,3) input independently of the other distributions.
+
+On (2,2), each parallel P upper gives separate residual distributions (0,2) and (2,0) for its pure left and right second coordinates; the other source distributions cannot enter either. The two opposite P slots therefore impose two constraints at each site. The pure right leaves impose at i the additional functional z₄, and at j all three z_l. These pure evaluations have the unchanged side in degree two and the leaf side in degree zero, so no other bidegree or mixed coordinate interferes. Hence the (2,2) part of a joint kernel vector lies in K_i⊗H_j, where K_i is the common annihilator of its two incident P coordinates and z₄, and H_j is the common annihilator of the two incident P coordinates and all three z_l.
+
+For explicit simultaneous choices at every old site use the pure right and left P coordinates y₄−y₅+z₅ and y₅−y₆+z₆, respectively, in their own endpoint spaces on each oriented edge. The evaluations of y₄,y₅,y₆ give an injective map on K_i: if these vanish, the defining equations force z₄,z₅,z₆ to vanish as well. At j the line H_j consists of functionals killing all z and taking equal values on the three y's. The map on T²_i dual to precomposition by the source quotient π_i:X_i→S_i detects all three y_l, by the three lifts c'_lπ_i=y_l. On the rich source upper choose π_i⊗y₄. Its restriction on K_i⊗H_j is injective, because its left factor is injective on K_i and y₄ is nonzero on H_j. It only receives (2,2) in the residual distribution (2,0). In particular it does not mix with (3,1) or (1,3).
+
+The only remaining source is (3,1). At each rich left leaf l use the two available copies for independent mixed terms b_l⊗q₄ and b_l⊗q₅. In residual degree (2,0) these evaluate d_l=c_l b_l on the left and q₄ or q₅ on the right. The six tensors give all functionals on T³_i⊗T¹_j. Any pure right component on those copies could only have contributed from the already eliminated (2,2) input. This proves injectivity on the full 48-dimensional sum.
+
+All assignments on distinct unordered pairs may be made simultaneously. Their one-top reciprocal outputs are disjoint, hence the restriction to the 480-dimensional sum is injective. The rank-48 conditions at all ten pairs are nonempty Zariski open in the allowed coefficients, so they can be imposed simultaneously with the previously established open rank conditions over ℚ. The argument uses only the rich left multiplicities (2,2,2), the old P upper in each direction, the rich and poor right leaves, and the rich source upper. It applies unchanged at the single swapped poor edge and after the satellite modifications. Three-bottom words can have product faces in these same reciprocal targets. The restriction does not determine whether they cancel part of this image. Four-bottom words can interact with the extension faces of those three-bottom words in the length-three targets.

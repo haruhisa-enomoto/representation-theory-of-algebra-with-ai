@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Representation-directed OP: complete proof audit</title>
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['\\(', '\\)']],
+    displayMath: [['\\[', '\\]']],
+    macros: {
+      Hom: '\\operatorname{Hom}',
+      End: '\\operatorname{End}',
+      Fac: '\\operatorname{Fac}',
+      add: '\\operatorname{add}',
+      ind: '\\operatorname{ind}',
+      rad: '\\operatorname{rad}'
+    }
+  },
+  chtml: { scale: 1 }
+};
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+<style>
+  :root {
+    --paper: #fbfaf6;
+    --ink: #20242b;
+    --muted: #5d6470;
+    --line: #d8d3c7;
+    --blue: #304f7b;
+    --blue-pale: #edf2f8;
+    --green: #286348;
+    --green-pale: #e8f3ec;
+    --gold: #815d12;
+    --gold-pale: #f7f0df;
+    --red: #8f3d35;
+    --red-pale: #f8eae7;
+    --slate-pale: #f0f2f3;
+    --mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    color: var(--ink);
+    background: var(--paper);
+    font: 17px/1.66 Georgia, "Times New Roman", serif;
+  }
+  a { color: #245087; text-underline-offset: 2px; }
+  a:hover { color: #143760; }
+  a:focus-visible {
+    outline: 3px solid #dfaa32;
+    outline-offset: 3px;
+  }
+  .skip {
+    position: absolute;
+    left: -9999px;
+    top: 8px;
+    padding: 8px 12px;
+    color: var(--ink);
+    background: white;
+    z-index: 10;
+    font: 700 14px system-ui, sans-serif;
+  }
+  .skip:focus { left: 8px; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 30px 80px; }
+  header {
+    padding: 52px 0 30px;
+    border-bottom: 3px double var(--line);
+  }
+  .eyebrow {
+    margin: 0 0 13px;
+    color: var(--blue);
+    font: 750 11px/1.2 system-ui, sans-serif;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+  }
+  h1 {
+    max-width: 880px;
+    margin: 0;
+    font-size: 39px;
+    line-height: 1.15;
+    letter-spacing: -.02em;
+  }
+  .subtitle {
+    max-width: 850px;
+    margin: 14px 0 0;
+    color: var(--muted);
+    font-size: 18px;
+    font-style: italic;
+  }
+  .meta {
+    margin-top: 17px;
+    color: var(--muted);
+    font: 13px/1.6 system-ui, sans-serif;
+  }
+  .verdict {
+    margin: 28px 0 0;
+    padding: 18px 21px;
+    border: 1px solid #b8d2c2;
+    border-left: 6px solid var(--green);
+    border-radius: 0 7px 7px 0;
+    background: var(--green-pale);
+  }
+  .verdict .label,
+  .box .label {
+    display: block;
+    margin-bottom: 5px;
+    color: var(--muted);
+    font: 750 11px/1.2 system-ui, sans-serif;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+  }
+  nav {
+    margin: 28px 0 10px;
+    padding: 17px 22px;
+    border: 1px solid #ccd6e5;
+    border-radius: 7px;
+    background: var(--blue-pale);
+    font: 14px/1.75 system-ui, sans-serif;
+  }
+  nav strong {
+    color: var(--blue);
+    font-size: 12px;
+    letter-spacing: .09em;
+    text-transform: uppercase;
+  }
+  nav ol {
+    margin: 7px 0 0;
+    padding-left: 21px;
+    columns: 2;
+    column-gap: 38px;
+  }
+  nav li { break-inside: avoid; }
+  nav a { color: var(--ink); text-decoration: none; border-bottom: 1px dotted #8798b4; }
+  section { scroll-margin-top: 18px; }
+  h2 {
+    margin: 52px 0 9px;
+    padding-top: 17px;
+    border-top: 1px solid var(--line);
+    font-size: 26px;
+    line-height: 1.28;
+  }
+  h3 { margin: 29px 0 6px; font-size: 20px; line-height: 1.35; }
+  p { margin: 12px 0; }
+  code {
+    padding: .06em .3em;
+    border-radius: 3px;
+    background: var(--slate-pale);
+    font: .86em var(--mono);
+  }
+  .box {
+    margin: 19px 0;
+    padding: 16px 20px;
+    border: 1px solid var(--line);
+    border-left: 5px solid var(--blue);
+    border-radius: 0 7px 7px 0;
+    background: white;
+  }
+  .box.scope { border-left-color: var(--gold); background: var(--gold-pale); }
+  .box.correction { border-left-color: var(--red); background: var(--red-pale); }
+  .theorem {
+    margin: 21px 0;
+    padding: 19px 22px;
+    border: 1px solid #b8d2c2;
+    border-radius: 7px;
+    background: var(--green-pale);
+  }
+  .theorem h3 { margin: 0 0 8px; color: var(--green); font-size: 18px; }
+  .flow {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+    margin: 24px 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: flow;
+    font: 13.5px/1.5 system-ui, sans-serif;
+  }
+  .flow li {
+    position: relative;
+    min-height: 155px;
+    padding: 15px;
+    border: 1px solid #ccd4e0;
+    border-radius: 7px;
+    background: white;
+    counter-increment: flow;
+  }
+  .flow li::before {
+    content: counter(flow);
+    display: inline-grid;
+    place-items: center;
+    width: 25px;
+    height: 25px;
+    margin-bottom: 8px;
+    border-radius: 50%;
+    color: white;
+    background: var(--blue);
+    font-weight: 750;
+  }
+  .flow li:not(:last-child)::after {
+    content: "→";
+    position: absolute;
+    right: -14px;
+    top: 50%;
+    z-index: 2;
+    color: var(--blue);
+    font-size: 19px;
+    font-weight: 750;
+  }
+  .flow b { display: block; margin-bottom: 4px; color: var(--blue); }
+  .table-wrap { overflow-x: auto; margin: 19px 0; }
+  table { width: 100%; border-collapse: collapse; font-size: 15px; }
+  th, td {
+    padding: 10px 12px;
+    border: 1px solid var(--line);
+    text-align: left;
+    vertical-align: top;
+  }
+  th {
+    background: var(--slate-pale);
+    font: 750 12px/1.4 system-ui, sans-serif;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+  }
+  tbody tr:nth-child(even) td { background: #f8f7f2; }
+  ul, ol { padding-left: 1.4em; }
+  li { margin: 6px 0; }
+  .sources {
+    font: 14px/1.65 system-ui, sans-serif;
+  }
+  footer {
+    margin-top: 52px;
+    padding-top: 18px;
+    border-top: 2px solid var(--line);
+    color: var(--muted);
+    font: 13px/1.65 system-ui, sans-serif;
+  }
+  @media (max-width: 820px) {
+    .flow { grid-template-columns: 1fr 1fr; }
+    .flow li:not(:last-child)::after { display: none; }
+  }
+  @media (max-width: 600px) {
+    .wrap { padding: 0 18px 55px; }
+    h1 { font-size: 32px; }
+    nav ol { columns: 1; }
+    .flow { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to report</a>
+<div class="wrap">
+<header>
+  <p class="eyebrow">Independent mathematical audit</p>
+  <h1>Graded OP for representation-directed algebras</h1>
+  <p class="subtitle">A self-contained account of the theorem, the four load-bearing arguments, the two incorporated corrections, and the exact limits of the result.</p>
+  <p class="meta">Prepared 2026-07-17 at 18:56 JST. Assumed background: finite-dimensional algebras, Auslander&ndash;Reiten theory, and elementary Coxeter/Bruhat theory.</p>
+
+  <div class="verdict">
+    <span class="label">Audit verdict</span>
+    <strong>The proof is valid at agent level.</strong> The complete independent audit found no unresolved logical gap. The canonical status remains <code>proved/agent</code>; it is neither owner-checked nor a literature theorem.
+  </div>
+</header>
+
+<nav aria-label="Contents">
+  <strong>Contents</strong>
+  <ol>
+    <li><a href="#statement">Exact theorem and scope</a></li>
+    <li><a href="#architecture">Proof architecture</a></li>
+    <li><a href="#closure">Hom matrices and closure</a></li>
+    <li><a href="#word">The AR Coxeter word</a></li>
+    <li><a href="#mesh">Interval-alternating meshes</a></li>
+    <li><a href="#transport">Complementary-inverse row transport</a></li>
+    <li><a href="#bruhat">Bruhat formula and bijection</a></li>
+    <li><a href="#findings">Audit findings and limits</a></li>
+    <li><a href="#records">Permanent records</a></li>
+  </ol>
+</nav>
+
+<main id="main">
+<section id="statement">
+  <h2>1. Exact theorem and scope</h2>
+
+  <p>Work with finite-dimensional right modules. Let (A) be representation-directed: it is representation-finite and its Auslander&ndash;Reiten quiver has no oriented cycle. Write (Omega=ind A) and (N=|Omega|). A subset (mathcal CsubseteqOmega) is quotient-closed when</p>
+
+  \[
+    \ind\Fac(\add\mathcal C)=\mathcal C,
+  \]
+
+  <p>where quotients of arbitrary finite direct sums are included. Submodule closure is dual. Define</p>
+
+  \[
+    R_Q(A;q)=\sum_{\mathcal C\text{ quotient-closed}}q^{|\mathcal C|},
+    \qquad
+    R_S(A;q)=\sum_{\mathcal C\text{ submodule-closed}}q^{|\mathcal C|}.
+  \]
+
+  <div class="theorem">
+    <h3>Audited theorem</h3>
+    <p>Let (A) be basic, finite-dimensional, representation-directed, and defined over an algebraically closed field. There are a finite simple graph (Delta), its Coxeter system (W(\Delta)), and a reduced word (R) of length (N), spelling (w_A), such that</p>
+    \[
+      R_Q(A;q)=R_S(A;q)=\sum_{u\leq w_A}q^{N-\ell(u)}.
+    \]
+    <p>Quotient-closed subcategories are the complements of the greedy-left reduced supports of (u) in (R); submodule-closed subcategories are the complements of the greedy-right supports.</p>
+  </div>
+
+  <div class="box scope">
+    <span class="label">Scope boundary</span>
+    <p>The Coxeter group may be infinite, but the principal interval ([e,w_A]) is finite. The theorem does <strong>not</strong> settle OP for arbitrary representation-finite algebras or arbitrary fields. The word “basic” is only a Morita normalization.</p>
+  </div>
+</section>
+
+<section id="architecture">
+  <h2>2. Proof architecture</h2>
+
+  <p>The result is not inferred from the earlier finite classifications. Four theorems form a complete chain:</p>
+
+  <ol class="flow" aria-label="Four-stage proof dependency">
+    <li><b>Closure criterion</b>The inverse Hom matrix detects quotient and submodule closure, including direct-sum quotients.</li>
+    <li><b>Orbit ladders</b>Adjacent (	au)-orbits form one intrinsic alternating ladder, giving a simple orbit graph.</li>
+    <li><b>Mesh positivity</b>Reduced interval-alternating words have nonnegative inverse mesh matrices, and conversely.</li>
+    <li><b>Greedy supports</b>The remaining off-diagonal signs are exactly the greedy-left/greedy-right conditions.</li>
+  </ol>
+
+  <p>The Coxeter subword theorem then converts these two support descriptions into one Bruhat interval and a rank-preserving bijection.</p>
+</section>
+
+<section id="closure">
+  <h2>3. Hom matrices and actual closure</h2>
+
+  <p>Let (H_{X,Y}=dim_kHom_A(X,Y)) and (K=H^{-1}). Almost-split sequences show that the nonprojective (Y)-column of (K) is</p>
+
+  \[
+    [\tau Y]-[\operatorname{middle}(Y)]+[Y],
+  \]
+
+  <p>while the projective boundary column is ([P]-[\rad P]). Thus (K) is the actual AR mesh matrix.</p>
+
+  <p>For a kept set (E) and complement (D), write</p>
+
+  \[
+    H=\begin{bmatrix}A&B\\ C&F\end{bmatrix},
+    \qquad S=F-CA^{-1}B.
+  \]
+
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>Closure condition</th><th>Equivalent matrix signs</th><th>Why the converse is categorical</th></tr></thead>
+    <tbody>
+      <tr><td>(E) quotient-closed</td><td>(A^{-1}B\geq0) and (S\geq0)</td><td>A failed old-projective boundary gives (T\in\add E) below (Y\notin E) in Hom order, with the same dimension vector. Zwara degeneration and orbit dimensions force (T\cong Y), impossible.</td></tr>
+      <tr><td>(E) submodule-closed</td><td>(CA^{-1}\geq0) and (S\geq0)</td><td>The dual argument uses old injectives.</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <p>The forward quotient argument uses the full trace (t_E(Y)), a quotient of a finite direct sum of objects of (E). This is where the proof explicitly handles the direct-sum convention.</p>
+
+  <p>For deleted (D), put</p>
+
+  \[
+    G_D=K_{D,D}^{-1},\qquad N_D=K_{D^c,D}G_D.
+  \]
+
+  <p>The exact closure predicate becomes</p>
+
+  \[
+    D^c\text{ quotient-closed}
+    \quad\Longleftrightarrow\quad
+    G_D\geq0\ \text{ and }\ N_D\leq0. \tag{3.1}
+  \]
+
+  <p>Transposing gives the submodule predicate. This categorical converse is essential: without it, the matrix statement would merely rename OP.</p>
+</section>
+
+<section id="word">
+  <h2>4. The Auslander&ndash;Reiten Coxeter word</h2>
+
+  <p>Successive modules in one (	au)-orbit are joined by a path through a nonzero almost-split middle, so each orbit is path-totally ordered. Translation pairs arrows into alternating ladders.</p>
+
+  <p>There is exactly one ladder between two adjacent orbits. Parallel ladders would close a directed cycle after translating the earlier boundary arrow. Oppositely oriented ladders would combine with the two orbit paths into</p>
+
+  \[
+    p_X\longrightarrow\cdots\longrightarrow x
+    \longrightarrow p_Y\longrightarrow\cdots\longrightarrow y
+    \longrightarrow p_X.
+  \]
+
+  <p>Thus the orbit graph (Delta) is simple. Two adjacent orbits have the local form</p>
+
+  \[
+    a_r\longrightarrow b_r\longrightarrow a_{r+1},
+  \]
+
+  <p>so their labels alternate except possibly in initial and terminal runs.</p>
+
+  <p>Read the orbit labels in any linear extension of the AR arrow order. This is the word (R). Incomparable vertices have nonadjacent labels; changing the extension only commutes commuting generators.</p>
+</section>
+
+<section id="mesh">
+  <h2>5. Interval-alternating mesh positivity</h2>
+
+  <p>Given a selected support (D), split each old (	au)-orbit at omitted vertices. The maximal selected runs become new Coxeter labels. If the old (D)-subword is reduced, this split word is reduced, is interval-alternating on every edge, and has local mesh matrix exactly (K_{D,D}).</p>
+
+  <p>For an interval-alternating word (Q=(i_1,\ldots,i_m)), set</p>
+
+  \[
+    \beta_r=s_{i_1}\cdots s_{i_{r-1}}(\alpha_{i_r}).
+  \]
+
+  <p>When (Q) is reduced, all (eta_r) are positive roots. Consecutive occurrences (p&lt;q) of one label satisfy the exact mesh identity</p>
+
+  \[
+    \beta_p+\beta_q=\sum_{p&lt;r&lt;q,\ i_r\sim i_q}\beta_r.
+  \]
+
+  <p>Root height is therefore a positive right additive function on the finite word-mesh category. Iyama’s theorem makes the category strict; its homogeneous mesh resolutions identify the inverse mesh matrix with a graded Hom matrix. Conversely, the first nonreduced position creates a negative inverse entry at a first-occurrence row. Hence</p>
+
+  \[
+    Q\text{ reduced}
+    \quad\Longleftrightarrow\quad K_Q(1)^{-1}\geq0
+    \quad\Longleftrightarrow\quad K_Q(t)^{-1}\text{ is coefficientwise nonnegative}. \tag{5.1}
+  \]
+
+  <p>For the full AR word, (K_R(1)^{-1}=H\geq0), so (R) is reduced. For every reduced support (D), the forward direction gives (G_D\geq0).</p>
+</section>
+
+<section id="transport">
+  <h2>6. Complementary-inverse row transport</h2>
+
+  <p>The remaining question in (3.1) is when (N_D\leq0). Triangular solution of (N_DK_{D,D}=K_{D^c,D}) gives a root automaton: deleted positions apply their mesh reflections, kept positions zero their coordinate, and an adjacent coordinate is omitted when its orbit misses the current mesh interval.</p>
+
+  <p>Compare this pruned walk with the honest Coxeter root walk. A difference-of-products expansion expresses the pruned output as the honest output minus positive multiples of walks started at each zeroing or omission event. At a first cancellation, all omission terms vanish: the two-orbit theorem puts a missing adjacent orbit wholly on one side, so a nonzero omitted coordinate would be frozen and could not end in a simple root.</p>
+
+  <p>The corrected cancellation identity is</p>
+
+  \[
+    \phi_u(x)=-1-\sum_e c_e\phi_e(x),\qquad c_e&gt;0. \tag{6.1}
+  \]
+
+  <p>It has three consequences:</p>
+
+  <ol>
+    <li>A reduced support that is not greedy-left forces a positive entry of (N_D).</li>
+    <li>A nonreduced support with (G_D\geq0) also forces a positive entry of (N_D).</li>
+    <li>A greedy-left reduced support has (N_D\leq0), by applying mesh positivity to every unused-position suffix and using block inversion.</li>
+  </ol>
+
+  <p>Therefore</p>
+
+  \[
+    D^c\text{ quotient-closed}
+    \quad\Longleftrightarrow\quad
+    D\text{ is the greedy-left reduced support of its element}. \tag{6.2}
+  \]
+
+  <p>Passing to (A^{\mathrm{op}}) reverses the word and transposes the mesh matrix. Greedy-left becomes greedy-right, yielding the dual characterization of submodule closure.</p>
+</section>
+
+<section id="bruhat">
+  <h2>7. Bruhat formula and explicit bijection</h2>
+
+  <p>The Coxeter subword theorem says that the elements with reduced supports in (R) are precisely (u\leq w_A). Each has one greedy-left and one greedy-right support, both of cardinality (ell(u)). Taking complements changes deleted length into kept rank (N-\ell(u)), proving</p>
+
+  \[
+    R_Q(A;q)=R_S(A;q)=\sum_{u\leq w_A}q^{N-\ell(u)}.
+  \]
+
+  <p>The bijection is explicit:</p>
+
+  \[
+    \Omega\setminus\operatorname{left}_R(u)
+    \longmapsto
+    \Omega\setminus\operatorname{right}_R(u).
+  \]
+
+  <p>Disconnected algebras follow by products.</p>
+</section>
+
+<section id="findings">
+  <h2>8. Audit findings and exact limits</h2>
+
+  <div class="box correction">
+    <span class="label">Two incorporated corrections</span>
+    <ol>
+      <li>The initial ladder proof explicitly excluded parallel ladders but needed the antiparallel exclusion as well. The filed cycle argument supplies it.</li>
+      <li>The scalar event expansion omitted the mask born at the output position. The correct formula contains (-d_x). At every cancellation used in the proof, (d_x=0), so the downstream sign argument is unchanged.</li>
+    </ol>
+  </div>
+
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>Audit question</th><th>Finding</th></tr></thead>
+    <tbody>
+      <tr><td>Quotients of direct sums?</td><td>Yes. The proof uses the full trace and rejective-subcategory criterion.</td></tr>
+      <tr><td>Hidden global repetition-quiver embedding?</td><td>No. Pairwise intrinsic ladders supply every local fact used.</td></tr>
+      <tr><td>Equivalent-strength unproved matrix lemma?</td><td>No. Hom-order degeneration proves the categorical converse.</td></tr>
+      <tr><td>Valuations or synthetic meshes silently discarded?</td><td>No. Algebraic closedness and ASS IV.4.9 give the actual unvalued AR mesh. The proof is not asserted for arbitrary synthetic meshes.</td></tr>
+      <tr><td>Boundary and grading reversal?</td><td>Explicitly retained: projective radical columns, first occurrences, and (N-\ell(u)).</td></tr>
+      <tr><td>Finite-control dependence?</td><td>None. The nonhereditary (D_5) calculation was rerun only as a regression check.</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <div class="box scope">
+    <span class="label">What remains open</span>
+    <p>OP for general representation-finite algebras remains open. The present proof also does not cover non-algebraically-closed fields, where valuations and division-ring weights must be retained. No claim is upgraded beyond <code>proved/agent</code>.</p>
+  </div>
+
+  <p><strong>Evidence hygiene.</strong> Several intermediate phase notes referred to an ignored scratch directory that is no longer present. The complete audit independently reconstructs those steps, so this is a documentation issue rather than a mathematical gap. The permanent audit note should be used instead of the vanished scratch paths.</p>
+
+  <p><strong>Regression check.</strong> The exact fifteen-object nonhereditary (D_5) script reran successfully and left the repository unchanged. It again produced 492 compatible reduced words and 840 closed states on each side.</p>
+</section>
+
+<section id="records">
+  <h2>9. Permanent records and checked sources</h2>
+
+  <div class="sources">
+  <h3>Proof records</h3>
+  <ul>
+    <li><a href="notes/2026-07-17-185208-representation-directed-graded-op-complete-proof-audit.md">Complete independent audit and reproof</a></li>
+    <li><a href="notes/2026-07-17-185435-representation-directed-graded-op-self-contained-summary.md">Self-contained Markdown summary</a></li>
+    <li><a href="notes/2026-07-17-170538-representation-directed-graded-op-proof-synthesis.md">Original proof synthesis</a></li>
+    <li><a href="notes/2026-07-17-170853-opposite-orbit-ladders-exclusion-correction.md">Antiparallel-ladder correction</a></li>
+    <li><a href="notes/2026-07-17-171410-event-expansion-output-index-correction.md">Event-expansion correction</a></li>
+    <li><a href="CLAIMS.md">Canonical claim catalog</a>, claim 124</li>
+    <li><a href="LEDGER.md">OP thread ledger</a></li>
+  </ul>
+
+  <h3>Exact finite check</h3>
+  <ul>
+    <li><a href="../../results/op-invariance/representation_directed_d5_bruhat_control.md">D5 Bruhat-control result</a></li>
+    <li><a href="../../experiments/op-invariance/representation_directed_d5_bruhat_control.py">Reverification script</a></li>
+  </ul>
+
+  <h3>Imported results checked locally</h3>
+  <ul>
+    <li>ASS, <em>Elements I</em>, Proposition IV.4.9: no multiple arrows for representation-finite algebras.</li>
+    <li>Iyama: mesh categories of (	au)-species and the equivalence between a right additive function and strictness in the finite projective setting.</li>
+    <li>Zwara: Hom order equals degeneration order for representation-finite algebras.</li>
+    <li>Bj&ouml;rner&ndash;Brenti: strong exchange and the Bruhat subword property.</li>
+  </ul>
+  </div>
+</section>
+</main>
+
+<footer>
+  <p>Report generated from the independently audited proof package on 2026-07-17. Mathematical status: <code>proved/agent</code>, independently reproved by codex; not owner-checked.</p>
+</footer>
+</div>
+</body>
+</html>

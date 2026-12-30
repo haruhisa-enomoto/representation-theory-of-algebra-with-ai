@@ -1,0 +1,85 @@
+schema_version = 1
+mode = "replay"
+run_name = "cartan-runner-benchmark-p2"
+
+[resources]
+workers = 1
+job_timeout_seconds = 600
+memory_budget_gib = 16
+per_job_memory_gib = 8
+min_free_disk_gib = 20
+poll_seconds = 0.05
+stop_on_candidate = true
+
+[[profiles]]
+id = "d25-p2"
+label = "D25-S12-(2,2)-P2"
+field = "GF(2)"
+global_dimension_bound = 5
+cartan = [[5, 4], [9, 7]]
+arrows = [[0, 2], [2, 0]]
+layers = [
+  [[0, 2], [2, 0]],
+  [[2, 0], [0, 2]],
+  [[0, 1], [3, 0]],
+  [[2, 0], [0, 2]],
+  [[0, 1], [4, 0]],
+  [[0, 0], [0, 2]],
+]
+terminal_degrees = [[5, 4, 5, 4]]
+terminal_degree_scope = "exhaustive-for-profile"
+terminal_degree_provenance = "profile-universal"
+terminal_degree_field_scope = "any field"
+terminal_degree_evidence = "cartan-determinant-counterexample:171"
+
+[[profiles.bound_providers]]
+id = "p2-supplied-relations"
+kind = "bipartite-relation-layers"
+role = "cut"
+provenance = "finite-field-cover"
+field_scope = "GF(2), complete P2 homogeneous normal-form cover"
+evidence = "cartan-determinant-counterexample:175 and 2026-07-25 P2 method pilot"
+relation_layers = [
+  [0, 0],
+  [2, 2],
+  [1, 1],
+  [0, 0],
+  [0, 0],
+  [2, 0],
+  [0, 0],
+]
+
+[[cases]]
+id = "method0-presentation-first"
+description = "Complete P2 presentation-first fallback"
+[[cases.stages]]
+kind = "replay-adapter"
+adapter = "d25-p2-method0"
+
+[[cases]]
+id = "route1a-full-projection"
+description = "Exact 16-coordinate P2 Betti projection then certified cuts"
+[[cases.stages]]
+kind = "route1"
+profile = "d25-p2"
+variant = "projection"
+projection_degrees = [2, 3, 4, 5]
+expected_projection_count = 261
+
+[[cases]]
+id = "route1b-direct"
+description = "All certified P2 bounds before one feasibility solve"
+[[cases.stages]]
+kind = "route1"
+profile = "d25-p2"
+variant = "direct"
+solver = "glpk"
+
+[[cases]]
+id = "route1c-lazy"
+description = "Incremental P2 witness/certified-cut loop"
+[[cases.stages]]
+kind = "route1"
+profile = "d25-p2"
+variant = "lazy"
+solver = "glpk"

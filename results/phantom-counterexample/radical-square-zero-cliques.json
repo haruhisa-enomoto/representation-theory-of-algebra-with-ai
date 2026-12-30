@@ -1,0 +1,63 @@
+{
+  "conventions": {
+    "field": "GF(1009)",
+    "module_side": "right",
+    "path_products": "left to right"
+  },
+  "engine": {
+    "name": "qpa Python binding to the source-faithful Rust QPA port",
+    "package": "qpa-rust",
+    "python": "3.12.11",
+    "version": "0.1.0"
+  },
+  "schema_version": 1,
+  "star_cliques": {
+    "k1": {
+      "algebra_dimension": 4,
+      "clique_size": 2,
+      "ext1_I1_P1": 0,
+      "failures": [],
+      "i1_blocked_as_predicted": true,
+      "k1_collapse_N_equals_I1": true,
+      "letters_indecomposable": true,
+      "n": 2,
+      "profile_depth": 12,
+      "profiles_checked": 2,
+      "verified": true
+    },
+    "k2": {
+      "algebra_dimension": 6,
+      "clique_size": 3,
+      "ext1_I1_P1": 1,
+      "failures": [],
+      "i1_blocked_as_predicted": true,
+      "k1_collapse_N_equals_I1": null,
+      "letters_indecomposable": true,
+      "n": 3,
+      "profile_depth": 12,
+      "profiles_checked": 6,
+      "verified": true
+    },
+    "k3": {
+      "algebra_dimension": 8,
+      "clique_size": 4,
+      "ext1_I1_P1": 2,
+      "failures": [],
+      "i1_blocked_as_predicted": true,
+      "k1_collapse_N_equals_I1": null,
+      "letters_indecomposable": true,
+      "n": 4,
+      "profile_depth": 12,
+      "profiles_checked": 12,
+      "verified": true
+    }
+  },
+  "theta_family": {
+    "algebra_dimension": 5,
+    "cross_all_zero": true,
+    "diagonal_is_wall": true,
+    "scope": "all ordered pairs of M(theta), theta in {0..5}, depth 12",
+    "verified": true
+  },
+  "verified": true
+}

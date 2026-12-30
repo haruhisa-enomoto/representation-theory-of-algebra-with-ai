@@ -1,0 +1,132 @@
+{
+  "conventions": {
+    "field": "GF(1009)",
+    "module_side": "right",
+    "path_products": "left to right"
+  },
+  "engine": {
+    "name": "qpa Python binding to the source-faithful Rust QPA port",
+    "package": "qpa-rust",
+    "python": "3.12.11",
+    "version": "0.1.0"
+  },
+  "pagoda_one_sided_slices": [
+    {
+      "N": 2,
+      "algebra_dimension": 20,
+      "extras": [
+        "bs",
+        "ta"
+      ],
+      "growth_bound_exceeded_at": 7,
+      "n": 2,
+      "never_vanishing": true,
+      "vertex2_top_multiplicities": [
+        1,
+        1,
+        3,
+        7,
+        7,
+        15,
+        31,
+        31
+      ]
+    },
+    {
+      "N": 3,
+      "algebra_dimension": 28,
+      "extras": [
+        "bs",
+        "ta"
+      ],
+      "growth_bound_exceeded_at": 6,
+      "n": 2,
+      "never_vanishing": true,
+      "vertex2_top_multiplicities": [
+        1,
+        1,
+        3,
+        7,
+        8,
+        17,
+        42
+      ]
+    },
+    {
+      "N": 3,
+      "algebra_dimension": 28,
+      "extras": [
+        "bs",
+        "at"
+      ],
+      "growth_bound_exceeded_at": 7,
+      "n": 2,
+      "never_vanishing": true,
+      "vertex2_top_multiplicities": [
+        1,
+        1,
+        2,
+        5,
+        7,
+        12,
+        25,
+        41
+      ]
+    },
+    {
+      "N": 4,
+      "algebra_dimension": 36,
+      "extras": [
+        "bs",
+        "ta"
+      ],
+      "growth_bound_exceeded_at": 6,
+      "n": 2,
+      "never_vanishing": true,
+      "vertex2_top_multiplicities": [
+        1,
+        1,
+        3,
+        7,
+        8,
+        17,
+        42
+      ]
+    },
+    {
+      "N": 4,
+      "algebra_dimension": 38,
+      "extras": [
+        "bs",
+        "ta"
+      ],
+      "growth_bound_exceeded_at": 6,
+      "n": 3,
+      "never_vanishing": true,
+      "vertex2_top_multiplicities": [
+        1,
+        1,
+        3,
+        7,
+        8,
+        17,
+        42
+      ]
+    }
+  ],
+  "schema_version": 1,
+  "single_bridge_drift_funnel": {
+    "growth_t": [
+      367
+    ],
+    "mf_periodic_t": [
+      1
+    ],
+    "other": [],
+    "period_four_count": 1006,
+    "q": 11,
+    "scope": "all 1008 values of t in GF(1009)^*",
+    "verified": true
+  },
+  "verified": true
+}

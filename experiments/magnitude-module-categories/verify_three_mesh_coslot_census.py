@@ -1,0 +1,94 @@
+#!/usr/bin/env python3
+"""At (3,3) meshes: injective middles ('co-slots') in the mesh ending at A = tau X and in the meshes
+ending at T_j = tau B_j (B_j nonprojective); and whether the arm tau A -> T_j is surjective when
+the mesh at T_j is one-middle."""
+from __future__ import annotations
+import sys, json
+from collections import Counter, defaultdict
+from pathlib import Path
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "lib")); sys.path.insert(0, str(ROOT / "experiments/magnitude-module-categories"))
+import importlib.util
+def load(name, path):
+    spec = importlib.util.spec_from_file_location(name, path); m = importlib.util.module_from_spec(spec)
+    sys.modules[name] = m; spec.loader.exec_module(m); return m
+import qpa
+from ar_knitting_qpa import knit_indecomposables
+from verify_nonstandard_magnitude import build, value
+from verify_twist3_crown import build_crown, mesh_arms
+exceptional = load("exc17", ROOT / "experiments/magnitude-module-categories/verify_exceptional_support_hall_diagnostics.py")
+audit = load("audit17", ROOT / "experiments/magnitude-module-categories/verify_double_radeq_slotfree_audit.py")
+def dv(m): return tuple(int(x) for x in m.dimension_vector)
+def scan(tag, algebra, counts, cap=1500):
+    result = knit_indecomposables(algebra, cap=cap)
+    if not result.exhausted: counts["not_exhausted"] += 1; return
+    mods = list(result.modules)
+    by_dimvec = defaultdict(list)
+    for idx, mod in enumerate(mods): by_dimvec[dv(mod)].append(idx)
+    def identify(module):
+        for idx in by_dimvec[dv(module)]:
+            if module.isomorphism_to(mods[idx]) is not None: return idx
+        raise RuntimeError("unidentified")
+    proj = {i for i,m in enumerate(mods) if bool(value(m.is_projective))}
+    inj = {i for i,m in enumerate(mods) if bool(value(m.is_injective))}
+    meshinfo, alpha, tau, middles = {}, {}, {}, {}
+    for i, mod in enumerate(mods):
+        if i in proj: continue
+        left, right = value(mod.almost_split_sequence)
+        meshinfo[i] = (left, right); summ = value(right.source).decompose()
+        alpha[i] = len(summ); middles[i] = [identify(s) for s in summ]; tau[i] = identify(value(left.source))
+    def topdv(z): return tuple(a-b for a,b in zip(dv(mods[z]), dv(value(mods[z].radical))))
+    for i, (left, right) in meshinfo.items():
+        if alpha[i] != 3: continue
+        lowers, uppers = mesh_arms(left, right)
+        p = sum(1 for a in uppers if value(a.is_injective)); q = sum(1 for b in lowers if value(b.is_injective))
+        if (p, q) != (3, 3): continue
+        A = tau[i]
+        if A in proj:
+            counts[("A projective",)] += 1; continue
+        midsA = middles[A]
+        coslA = sum(1 for m in midsA if m in inj)
+        key = [f"alpha(A)={alpha[A]}", f"coslots(A)={coslA}", f"|topA|={sum(topdv(A))}", f"|top tauA|={sum(topdv(tau[A]))}"]
+        info = []
+        for b, a in zip(lowers, uppers):
+            B = identify(value(b.source))
+            if B in proj: info.append("Bproj"); continue
+            T = tau[B]
+            if T in proj: info.append(f"T=proj(|top|={sum(topdv(T))})"); continue
+            midsT = middles[T]; coslT = sum(1 for m in midsT if m in inj)
+            # surjectivity of tau A -> T when present
+            lo2, up2 = mesh_arms(*meshinfo[T]); surj = None
+            for bb in lo2:
+                if identify(value(bb.source)) == tau[A]:
+                    surj = bool(value(bb.is_surjective)) if hasattr(bb, "is_surjective") else (int(value(value(bb.cokernel_projection().range).dimension)) == 0)
+            info.append(f"alpha(T)={alpha[T]},cosl={coslT},tauA->T_surj={surj},|topT|={sum(topdv(T))}")
+        key.append("cols=" + ";".join(sorted(info)))
+        counts[tuple(key)] += 1
+def main():
+    counts = Counter()
+    if "--hered" in sys.argv:
+        fx = {"D4": audit.hereditary(["0","1","2","3"], [("1","0","a1"),("2","0","a2"),("3","0","a3")]),
+              "D5": audit.hereditary(["0","1","2","3","4"], [("1","0","a1"),("2","0","a2"),("3","0","a3"),("4","3","a4")]),
+              "D6": audit.hereditary(list("123456"), [("1","3","a1"),("2","3","a2"),("4","3","a3"),("5","4","a4"),("6","5","a5")]),
+              "E6": audit.hereditary(list("123456"), [("1","2","a1"),("2","3","a2"),("4","3","a3"),("5","4","a4"),("6","3","a5")]),
+              "E7": audit.hereditary(list("1234567"), [("1","2","a1"),("2","3","a2"),("4","3","a3"),("5","4","a4"),("6","5","a5"),("7","3","a6")]),
+              "D7": audit.hereditary(list("1234567"), [("1","3","a1"),("2","3","a2"),("4","3","a3"),("5","4","a4"),("6","5","a5"),("7","6","a6")]),
+              "crown1": build_crown(1), "crown2": build_crown(2), "nonstd3": build(3, True), "nonstd4": build(4, True)}
+        for tag, alg in fx.items(): scan(tag, alg, counts)
+    if "--inc4" in sys.argv:
+        for number, relation in enumerate(exceptional.connected_posets(4)):
+            if exceptional.positive_definite_tits(4, relation): scan(f"inc4_{number}", exceptional.incidence_algebra(4, relation), counts)
+    for size in (5, 6):
+        flag = f"--inc{size}"
+        if flag not in sys.argv: continue
+        pos = sys.argv.index(flag); lo, hi = int(sys.argv[pos+1]), int(sys.argv[pos+2])
+        posets = [r for r in exceptional.connected_posets(size) if exceptional.positive_definite_tits(size, r)]
+        for number in range(lo, min(hi, len(posets))): scan(f"inc{size}_{number}", exceptional.incidence_algebra(size, posets[number]), counts)
+    if "--poset7" in sys.argv:
+        pos = sys.argv.index("--poset7"); lo, hi = int(sys.argv[pos+1]), int(sys.argv[pos+2])
+        lines = (ROOT / "data/magnitude-module-categories/poset7-pd-classes.jsonl").read_text().splitlines()
+        for number in range(lo, min(hi, len(lines))):
+            relation = [tuple(p) for p in json.loads(lines[number])]
+            scan(f"poset7_{number}", exceptional.incidence_algebra(7, relation), counts)
+    for k, c in sorted(counts.items(), key=str): print(f"  {c:4d}  {' '.join(k)}")
+if __name__ == "__main__": main()

@@ -1,0 +1,408 @@
+# One complex on a fixed poset for different input algebras
+
+Date: 2026-12-25T19:53:10+09:00
+Agent: OpenAI Codex /root
+Status: proved/agent. No independent audit or owner check.
+
+One can choose the diagram and its extension class
+**before choosing any input algebra**. The diagram
+is an ordinary bounded complex of representations
+of a finite poset. Its two nonzero cohomology modules
+are constant on complementary parts of the poset.
+Their values there are one-dimensional.
+
+The construction uses a change of coefficients T.
+At a vertex with l positions replace a space U by
+
+    M^{⊠l} ⊗ₖ U,
+
+where M is a module over the chosen input algebra R.
+Keep some positions on an arrow, take a specified
+vertex space on those lost and insert M on the new
+ones. The theorem below gives a poset and two
+representations on which this operation preserves
+**all** graded derived maps, for every input M with
+a line. We give also an obstruction to achieving
+the desired vanishing by this operation. It applies
+to arbitrary complexes, allowing any number of
+nonzero cohomology groups.
+
+Use finite left modules over finite-dimensional
+k-algebras for k any field. Write [V,W] for all
+graded derived maps, with a shift [s] lowering
+cochain degrees by s. The repository results
+used here have status proved/agent.
+
+## 1. The statement
+
+There are a finite poset P, two representations X,Y
+and a class w∈Ext⁴_{kP}(X,Y) with the following
+properties. For every r≥2 there is an assignment of
+finite sets to P and partial injections to its
+comparisons, respecting composition. Each set has
+between r and 3r elements. Every comparison matches
+at least r−1 positions. Only this assignment uses r.
+
+For **any** finite R-module M with eM=k at an
+idempotent, take Γ and the exact functor T for these
+[partial injections](2026-12-25-182111-a-diagram-of-partial-injections-computes-the-maps-between-high-syzygies.md#1-the-algebra).
+Explicitly modules over Γ are diagrams over P. The
+vertex algebra for l positions is R^{⊗l}. For a
+comparison f use the exact functor F_f carrying the
+matched actions forward, applying e on the lost
+positions and inserting M on the new ones. Use
+compatible maps F_f U_i→U_j. The bimodule in block
+(j,i) is F_f applied to the regular module, with
+multiplication from composition and eM=k. The
+functor T is as above, with the original linear
+maps under the resulting identifications.
+
+**Preservation of maps.** T induces a fully faithful
+functor on the thick subcategory of Dᵇ(kP) generated
+by X,Y. This means closing under finite sums, shifts,
+cones and summands. In particular if
+
+    Y → V → X[−3] → Y[1]                                                 (1)
+
+is the triangle given by w, the self-maps of V and
+T(V) have exactly the same dimensions
+
+    degree        −2    −1     0
+    dimension      1     2     1
+
+and vanish in all other degrees. This assertion needs
+no hypothesis on the self or regular Ext of M.
+
+**An ARC counterexample.** Now suppose also that
+[M,M] and [M,R] are bounded and
+
+    p = top(RHom_R(M,R)⊗ᴸ_R M) < 0,
+
+where top is the highest degree of cohomology or −∞.
+For all sufficiently large r, the module obtained
+by taking a high syzygy of T(V) has infinite pd and
+zero positive self and regular Ext. This violates
+the Auslander–Reiten conjecture (ARC). If p=−∞,
+every r≥2 works and the same full faithfulness holds
+into the singularity category on the indicated
+subcategory. Precise bounds are in §4.
+
+## 2. A poset and the class
+
+We give the poset in two steps. Throughout, a fork
+is the three-element poset with relations
+
+    left < middle > right.
+
+### First draw the seven vertices and the forks
+
+Draw
+
+    0 → 1 ← 2 → 3 ← 4 → 5 ← 6.
+
+At 0,6 use one point. At 1,2,4,5 use a fork A.
+At 3 use A×D, where D is another fork. Use the
+orders within these pieces. From 0,6 compare to
+every point of the adjacent fork. On every other
+arrow compare two points if the A coordinate
+weakly increases. These prescriptions give a
+poset P₀.
+
+Assign the following positions. In A use {a} on
+the left, {b} on the right and {a,b} in the middle.
+Besides the A positions use one c at every point
+away from vertex 3, including 0 and 6. At vertex
+3 use instead one c on each side of D and none
+in its middle. Keep a,b whenever they exist at
+both ends. Keep c wherever it exists at both
+ends, with the following convention on arrows into
+3. From 2 keep c only on the left of D, and from 4
+only on the right. The rules respect composition.
+Every comparison retains some position. Indeed
+the arrows out of 0 and 6 retain c, while those
+into 3 retain at least one A position.
+
+### Replace each position by a point on a circle
+
+Take C to be a square with its arrows directed from
+the two opposite sources to the two sinks. This is
+a poset. Fix a source o and mark one edge d. Its
+constant representation H₀ has
+
+    [H₀,H₀] = k in degrees zero and one only.
+
+The four equations on four vertex scalars have just
+the common scalars in the kernel. The cokernel is
+generated by a change on the single edge d, since
+the other three edges make a spanning tree. Write
+x₀ for this class. One can use the two-by-two
+unipotent Jordan block on d and identity matrices
+on the other edges.
+
+For i∈P₀ with set of positions I_i, the points
+above i in P are all functions α:I_i→C. For i≤j
+in P₀ write f for the partial injection. Declare
+(i,α)≤(j,β) precisely when
+
+    α(s) ≤ β(f(s))    if s is matched,
+    α(s) ≤ o          if s is lost.
+
+There is no condition at an inserted position in β.
+These rules include the internal product orders.
+They are transitive since on a position matched and
+then lost the last inequality is the one with o.
+Antisymmetry follows by projection to P₀ and the
+product orders.
+
+This is the **fixed poset P**. Take X constant k
+on the part over 0,1,2 and zero elsewhere. Take Y
+constant k on the part over 3,4,5,6 and zero
+elsewhere. All internal maps on each support are
+identities.
+
+### The assignment depending on r
+
+On C put the set {1,…,r} everywhere. Use the identity
+on every edge except d, where the partial injection is
+
+    1 ↦ 2,   2 ↦ 3,   …,   r−1 ↦ r.
+
+There is no image of r. For P replace each of its
+old positions by this set. Match only within a pair
+of old positions matched by f, using the indicated
+map for their comparison on C. This respects
+composition by the product orders and the composition
+rule on P₀. Every old match gives at least r−1
+matches.
+
+## 3. Why the change of coefficients preserves the maps
+
+First consider a single square. Applying the change
+of coefficients to H₀ gives H with M^{⊠r} at all
+vertices, identity comparisons off d and the same
+identification on d after applying the functor of
+[two Kronecker arrows](2026-12-25-194938-two-arrows-give-the-same-first-extension-for-any-bounded-self-ext.md#1-the-two-arrows).
+The proof there works verbatim after the three tree
+equations have been eliminated. In every degree
+these equations are differences of vertex values.
+They are surjective and leave one common value.
+The last equation is 1−φ up to sign. Thus [H,H]
+is again k in degrees zero and one, and x₀ maps
+to its generator in degree one.
+
+We describe the iteration carefully. On P take
+first the ordinary scalar case R=M=k. Group all
+entries over i∈P₀ into one representation of
+C^{I_i}. Then a comparison in P₀ keeps the matched
+C actions, evaluates at o on each lost position and
+inserts H₀ on each new one. To see the equivalence
+on diagrams, a structure map into the target at β
+uses as its source the entry with coordinates
+β(f(s)) on matched positions and o on lost ones.
+Every smaller α factors through that entry by a
+unique comparison in the product poset. Compatibility
+on the target is exactly naturality of the
+structure map. Under composition a position created
+and then removed gives H₀(o)=k. This proves the
+description, including all relations.
+
+With R,M arbitrary the same grouping works, using
+on each C the algebra of diagrams on the square
+just described and H in place of H₀. Evaluation on
+a lost position now means the e^{⊗r}-space at o.
+Indeed in the preceding factorization of a comparison,
+evaluating every position at e after using a partial
+injection on it gives precisely evaluation at all
+the original e's, since eM=k. At a new position
+the target comparisons are the structure maps of H.
+Thus the grouped description also uses exactly the
+multiplication in Γ.
+
+The [identification of P₀ with the three quiver
+diagrams](2026-12-25-182111-a-diagram-of-partial-injections-computes-the-maps-between-high-syzygies.md#8-how-the-three-quivers-fit-the-rule)
+applies both before and after this grouping. It
+uses only the indicated evaluation, insertion and
+tensor product operations. The self calculation
+of H₀ or H is the only numerical input to
+[the calculation of maps between the supports](2026-12-25-181147-three-quiver-diagrams-and-one-nonsplit-extension.md#4-the-three-ext-lists-that-matter).
+Consequently on either side we get
+
+    [X,X]=[Y,Y]=k in degrees zero and one,        [Y,X]=0,
+    degree of [X,Y]          1   2   4   5
+    dimension                1   2   1   2
+
+with no other degrees, writing X,Y also for their
+images. For clarity, the two copies of the degree
+one class in the first fork give x₀⊗x₀ modulo
+the two coordinate images. Its connecting class
+in degree three times the identity on the second
+fork gives by the cut 2→3 the class w in degree
+four. The two degree-one end actions on w give
+a basis in degree five. This defines w over k
+without reference to M.
+
+In fact the maps on these groups are injective.
+There is an exact left inverse to T on diagrams.
+Take e on every position. Under this operation
+all the F_f become the original comparisons of
+vector spaces, using the identifications eM=k.
+Thus equality of dimensions gives full faithfulness
+on X,Y and their shifts. The long exact sequences
+and splitting of summands give it on the claimed
+subcategory.
+
+Finally maps from (1) to itself are computed by
+the fibre of the difference of end actions
+
+    RHom(X,X) ⊕ RHom(Y,Y) → RHom(X,Y)[4].
+
+Indeed take a cone representative. The subcomplex
+of triangular endomorphisms suffices since the
+quotient is a shift of the acyclic reverse maps.
+The diagonal maps have differential into the
+off-diagonal complex by the displayed difference.
+It is surjective in degree zero and invertible in
+degree one on cohomology. The negative entries
+of the target occur in degrees −3 and −2.
+The claimed table follows.
+## 4. Passing to the syzygy
+
+The estimates and proof of [the construction with
+two arrows](2026-12-25-194938-two-arrows-give-the-same-first-extension-for-any-bounded-self-ext.md#2-two-estimates) apply
+also to the square, since it has no composable
+strict arrows. In the induction sequence the
+two types of arrow are still the identity and F,
+and there are only the two shifts zero and one.
+With a=top [M,M], h≥0 an upper bound for [M,R],
+use
+
+    1+(r−1)p+a ≤ −10,        b=1+max(rh,(r−1)h+a),       n≥3b+4.
+
+Section 3 there gives the assertion for the n-th
+syzygy of the middle term of the extension of
+Ω³T(X) by T(Y) corresponding to T(w). Equivalently
+one may take the cokernel in position n of a
+bounded-above projective representative of T(V),
+counting to the left from degree zero, as in
+[the finite cone criterion](2026-12-25-182111-a-diagram-of-partial-injections-computes-the-maps-between-high-syzygies.md#6-producing-ordinary-counterexamples).
+
+If p=−∞ the same calculation of finite-component
+maps as in [the rule for a partial injection](2026-12-25-182111-a-diagram-of-partial-injections-computes-the-maps-between-high-syzygies.md#4-what-changes-on-high-syzygies)
+gives an acyclic complex between any two vertex
+inductions of the assigned modules. Indeed each
+term has a tensor factor I from a matched position.
+The factorization there applies also without any
+condition on the size of the self-Ext algebra.
+The acyclicity passes to T of all bounded complexes
+over kP, using their finite projective resolutions.
+Ordinary derived maps therefore agree with singular
+maps on the images. This proves the asserted full
+faithfulness into the singularity category.
+
+## 5. An obstruction from marking one position
+
+We close with a limitation of the simpler operation
+of applying T to **scalar complexes**. It does not
+require the poset above. Use any directed algebra
+B with partial injections as in the [general rule](2026-12-25-182111-a-diagram-of-partial-injections-computes-the-maps-between-high-syzygies.md#1-the-algebra).
+Suppose every comparison used as a basis element
+matches at least one position. Products may be zero.
+Suppose also that every set of positions has size
+at most two. Let L denote the spaces with bases the
+positions, with transitions given by the partial
+injections. For the version with zero products,
+only V⊗Λ^q L is needed, defined on homogeneous arrows
+by using their actions on both factors.
+
+**Obstruction.** For any nonzero bounded derived
+object V over B, at least one of
+
+    [V,V]^1,             [V,V⊗L]^0,             [V,V⊗Λ² L]^1
+
+is nonzero.
+
+In particular, with self-Ext of the input k in
+degrees zero and one only, T(V) has a positive
+self-map. Under the singular comparison of the
+general rule this also excludes ARC from such a
+complex by high syzygy. This does not address cones
+whose differentials use the positive self-extensions
+of the input.
+
+### Proof
+
+Take a minimal bounded projective complex representing
+V. Write D^q for the complex of maps from this complex
+to its tensor with Λ^q L. An entry corresponding to a
+homogeneous arrow f:i→j of B has coefficient Λ^q L_j,
+as in the [exterior algebra rule](2026-12-25-182111-a-diagram-of-partial-injections-computes-the-maps-between-high-syzygies.md#2-the-exterior-algebra-rule).
+The differential is composition with the projective
+differential at both ends. On adding an arrow after
+f, transport the coefficient by the partial injection
+on that arrow. On adding one before f leave the
+coefficient unchanged. Denote by K_f the nonempty
+set of positions retained by f, viewed in its target.
+
+Form O^q by also **marking one member of K_f** in
+each entry. Under composition keep a mark only if
+it is retained all the way, carrying it forward to
+the new target. In other words, if the image of a
+position has no predecessor through the added arrow
+on the source side, its marked copy is sent to zero.
+Use the corresponding rule for a position killed
+on the target side. This is compatible with successive
+products, since the intermediate places are unique
+and a lost match cannot reappear. Distribute the
+structure constants for linear products. Thus these
+are complexes. There is a short exact sequence
+
+    0 → D^q → O^q → T^q → 0.                                           (2)
+
+The first map is the diagonal sum over the possible
+marks. It is a chain map by the rule for lost marks.
+The quotient T^q uses only full matches of two
+positions, with coefficient Λ^q L_j times the sign
+line of the permutation on the two positions. This
+is the quotient of the two marked copies by their
+diagonal. It works in characteristic two as well.
+A composite can be a full match of two positions
+only if both arrows were full matches of two.
+
+There are two useful elementary identities.
+
+* O¹≃O⁰⊕O². Split according as the exterior variable
+  is the marked one or the other one. In the second
+  case wedge the marked variable on the left. This
+  respects transport, including when the other
+  variable is lost.
+* There is an exact sequence 0→T⁰→T¹→T²→0. On the
+  pair of positions use the inclusion by their sum,
+  followed by wedging with that sum. Tensor the
+  resulting sequence by the sign line. All the
+  remaining comparisons are permutations, which
+  preserve the sum.
+
+For a complex C write h(C)=dim H⁰(C). Suppose the
+three groups in the statement vanish.
+From (2) we have
+
+    h(O⁰) > h(T⁰),          h(O¹) ≤ h(T¹),         h(O²) ≥ h(T²).
+
+For the strict inequality, the map in degree-zero
+cohomology is onto because H¹(D⁰)=0. Its kernel
+contains the marked image of the identity of V.
+This is nonzero since on an identity entry it has
+one copy per position, and no boundary can have a
+nonzero identity entry. Indeed the differential of
+the minimal complex uses only strict arrows.
+The second inequality uses H⁰(D¹)=0 for injectivity
+and the third uses H¹(D²)=0 for surjectivity in
+(2). We get
+
+    h(T¹) ≥ h(O¹) = h(O⁰)+h(O²) > h(T⁰)+h(T²) ≥ h(T¹),
+
+where the last inequality uses the second identity.
+This contradiction proves the obstruction. Indeed
+the [exterior rule](2026-12-25-182111-a-diagram-of-partial-injections-computes-the-maps-between-high-syzygies.md#2-the-exterior-algebra-rule)
+places the three groups in degrees one, one and
+three of the self-maps of T(V), respectively.

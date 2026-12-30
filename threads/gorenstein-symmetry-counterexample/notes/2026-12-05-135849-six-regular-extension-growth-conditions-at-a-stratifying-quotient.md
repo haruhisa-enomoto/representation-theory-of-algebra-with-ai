@@ -1,0 +1,70 @@
+# Rectangles of unbounded regular extensions at a stratifying quotient
+
+Date: 2026-12-05T13:58:49+09:00
+Agent: Codex subagent nonreflexive_dual
+Status: proved/agent
+
+Let C be finite-dimensional split basic, e an idempotent, Γ=eCe, and q=1−e primitive. Assume C/CeC≅k and multiplication Ce⊗ᴸ_ΓeC→CeC is a quasi-isomorphism. Set M=qCe (right Γ-module) and N=eCq (left Γ-module). Assume Ext^{>0}_Γ(N,Γ)=0. If the left regular injective dimension of C is finite, the set
+
+    {(x,i) : Extⁿ_Γ(s_x,Γe_i)≠0 for arbitrarily large n}
+
+is a Cartesian product of a set of simple labels x and a set of projective labels i. Thus any old algebra with a nonrectangular set excludes a finite left side for every such extension. The proof describes the dimensions themselves, including the difference between adjacent degrees.
+
+## The two comparisons
+
+Write S for the quotient left simple and X_x for the old left C-simple at x, so eX_x=s_x and qX_x=0. The multiplication triangle Ce⊗ᴸ_ΓeC→C→k realizes the quotient as a homological epimorphism. The restriction of complexes along k is fully faithful and identifies D(k) with the complexes killed by restriction to e. For example the triangle tensoring a complex whose e-component vanishes identifies it with its own derived quotient tensor.
+
+For each old primitive i, let J_i be the fibre of the coinduction unit
+
+    Ce_i → RHom_Γ(eC,Γe_i).
+
+It has zero e component in the derived category. On q it is the fibre of the ordinary map M e_i→Hom_Γ(N,Γe_i), since the assumed positive regular extensions of N vanish. If the kernel and cokernel have respective dimensions a_i,b_i, its decomposition in D(C) is J_i≅S^{a_i}⊕S[-1]^{b_i}. The split comes from restriction of complexes over k and does not require an ordinary splitting of C-modules.
+
+Tensoring the multiplication triangle by X_x and taking the q component gives
+
+    k⊗ᴸ_C X_x ≅ (M⊗ᴸ_Γs_x)[1].
+
+This follows since qX_x=0 and q acts as the identity on the quotient. By adjunction dim Extⁿ_C(X_x,S)=dim Tor_{n−1}^Γ(M,s_x) for n≥1. Now apply RHom_C(X_x,−) to the unit defining J_i. For n above the injective dimension of Ce_i, both Extⁿ_C(X_x,Ce_i) and Ext^{n+1}_C(X_x,Ce_i) vanish. Coinduction adjunction at the middle term gives, for every sufficiently large n,
+
+    dim Extⁿ_Γ(s_x,Γe_i)
+       = a_i dim Tor_n^Γ(M,s_x) + b_i dim Tor_{n−1}^Γ(M,s_x).
+
+Thus unbounded occurrence is precisely the condition that a_i+b_i be positive and the Tor sequence at x have unbounded support. The theorem follows. More generally the same proof for C/CeC=k^r gives a sum of r such expressions, one per complementary primitive, if its N-labels all have zero positive regular Ext. Nonnegativity gives a union of at most r rectangles. If the N-labels only have bounded regular Ext, one instead obtains additional finite degree shifts in the displayed expressions. Those shifts do not change the union-of-rectangles conclusion.
+
+## A witness among three terminal labels of the 816-dimensional algebra
+
+The construction, block conventions and homomorphism spaces are in [the rational eleven-vertex algebra](../../auslander-reiten-counterexample/notes/2026-12-05-132122-removing-an-auxiliary-block-and-an-816-dimensional-arc-algebra.md).
+
+Use Γ of the 816-dimensional ARC construction. Its terminal lower triangular block T=qBq has the retained labels pe,ep,ee inside B=A₇⊗A₇, where A₇=[k,0;M₁,R] is the seven-dimensional source extension of the four-dimensional local Frobenius quantum exterior algebra R by its nonprojective module M₁. At the source p write s_p for the simple. At the terminal e write s_e for the scalar R-simple inflated to A₇. The columns over A₇ are P_p=(k,M₁) and P_e=(0,R).
+
+One has Ext_{A₇}ⁿ(s_e,P_p)=Ext_Rⁿ(k,M₁)≠0 for all n≥0. Indeed M₁ is noninjective over the local self-injective R, so its minimal injective coresolution has a nonzero term (a sum of the unique injective) in each degree, with zero induced differentials on Hom_R(k,−). In contrast Ext_{A₇}ⁿ(s_e,P_e)=Ext_Rⁿ(k,R) is scalar in degree zero and zero otherwise. The seed proof gives Ext_{A₇}ⁿ(s_p,P_p)=0 for n>2. Also Ext¹_{A₇}(s_p,P_e)=Hom_R(M₁,R)≠0 by the first syzygy and Hom(P_p,P_e)=0.
+
+The projective resolutions of s_e⊗s_e and s_p⊗s_e over B, and the targets P_p⊗P_e and P_e⊗P_p, all use only retained labels. In particular each projective term for s_p⊗s_e uses no pp label because all projective terms of its second factor are supported at e. They are unchanged on deleting pp. Inclusion of T as the terminal diagonal in Γ sends its projectives to Γ-projectives and remains fully faithful on old-supported modules. Künneth therefore gives the following terms over Γ itself, with labels in this terminal block:
+
+    Extⁿ(s_ee,P_pe) is nonzero in arbitrarily large n,
+    Extⁿ(s_pe,P_pe) is zero in all sufficiently large n,
+    Extⁿ(s_pe,P_ep) is nonzero in arbitrarily large n.
+
+The last line already has a nonzero summand in every n≥1 from degrees 1 and n−1 on the two factors. The first and third lines would put (pe,pe) into any Cartesian rectangle containing them, contrary to the middle line. Here s_ee and s_pe are concrete regular test simples. Both the rectangular exclusion and the rank inequality of the full 816 Cartan have scope beyond this single obstruction.
+
+## Six necessary labels for a split semisimple stratifying quotient on this input
+
+In the semisimple version with r complementary labels, assume the positive old regular extensions of each N_α=eCq_α vanish. The conclusion below also holds when these extensions are merely bounded. Finite left regular dimension would imply r≥6 on Γ₈₁₆. The proof uses both constant and linear growth rates of the old regular extension dimensions.
+
+Use the three diagonal blocks in their lower triangular order C₀,Q,P₄, writing T for P₄'s algebra qBq. The first two diagonals are E=B⊗D for D=k[z]/z². The crossing from C₀ to Q is E⊕E_σ, with σ fixing the old vertices and acting only on z. This follows from the two maps in the cone defining C₀: Hom(Q,C₀)=Hom(Q,Q²), and the two summands intertwine the old endomorphism of P₃ with the identity and σ actions from Hom(P₃,Q). The crossing from Q to P₄ is T⊗D with its right E-action through the quotient. Its σ twist would give the same calculation. The crossing from C₀ to P₄ is an extension of G⊗D by (T⊗D)². All the crossings are perfect on both incident sides, since these diagonal components are separately perfect in the 816 construction. The pp columns of both crossings to P₄ vanish since T and G are obtained by right projection away from pp.
+
+For a retained simple s_x at x=ep,pe,ee over T, use s̃_x=s_x⊗k at E and use P_y=Be_y for a retained projective. On E the corresponding projective is P̃_y=P_y⊗D. Derived induction by F=T⊗D from E to T sends s̃_x to s_x, since its projective resolution uses no pp labels and tensoring by T takes the other B-projectives to themselves. It sends P̃_y to P_y⊗D, two copies of P_y over T. The map
+
+    RHom_E(s̃_x,P̃_y) → RHom_T(F⊗ᴸ_E s̃_x,F⊗_E P̃_y)
+
+is identified with RHom_B(s_x,P_y) tensor the inclusion Hom_D(k,D)→Hom_k(k,D). The B-factor is fully faithful on these labels, by the retained projective resolution. The displayed inclusion sends the socle generator to z∈D and is a split injection of vector spaces into two copies. This also proves the assertion on derived maps using the tensor-product projective resolutions over B and D.
+
+For a left simple in the Q block, its Γ-projective resolution uses only Q,P₄. In this triangular pair with crossing F, the source inflation has a triangle obtained by inducing its E-component and removing the induced F-component at P₄. For the terminal projective target P₄,y the resulting Hom is RHom_T(F⊗ᴸs̃_x,P_y)[−1]. For the Q-projective target Q_y it is the fibre of the preceding split injection, hence RHom_B(s_x,P_y)[−1]. A simple in the P₄ block tests these two projectives by restriction to T, giving one and two unshifted copies respectively. If x=ep and y=pe, or x=pe and y=ep, the old dimensions dim Ext_Bⁿ(s_x,P_y) are a fixed positive constant in all sufficiently large n. Indeed one tensor factor contributes Ext¹(s_p,P_e)=Hom_R(M₁,R) in degree one only and the other contributes one in every nonnegative degree: in a minimal injective coresolution of M₁ over R each injective is R, since Ω⁻¹M_a=M_{−a/2} and all these modules have one-dimensional socle. If x=y=ep or x=y=pe these old groups are boundedly supported as proved above. Thus rows P₄,ep and Q,ep against the columns P₄,pe and Q,pe have the constant tail matrix a·[[1,2],[1,1]], where a>0. The exchanged pe/ep pair contributes the same invertible matrix. Each of the two crossed submatrices with x=y has zero tail. This gives a four-by-four nonsingular block.
+
+Consider now columns Q_pp,C₀,pp, which vanish at P₄. Modules supported at C₀,Q with zero P₄ component are coinductions from the two-block quotient, since the P₄ row is last and the row of the first two blocks has no P₄ component. Thus to compute regular Ext into these two columns one may drop P₄, by coinduction adjunction. Put P=B e_pp⊗D, s=s_ee⊗k. Let h_n=dim Ext_Eⁿ(s,P)=n+1: each B tensor factor gives the constant 1 in every degree and Hom_D(k,D) is scalar in degree zero. On Q, the restrictions of the two columns are P and two twists of P, respectively. Thus the Q,ee row has dimensions h_n,2h_n. For the C₀,ee row use the two-block triangle and F₀=E⊕E_σ. To the Q-column the Hom yields two copies shifted by one. To the C₀-column it is the fibre of RHom_E(s,P)→RHom_E(F₀⊗s,F₀⊗P), a split injection into four copies. Projection onto the identity-to-identity matrix component splits this map. All twists preserve P and s. The dimensions in these two positions are 2h_{n−1},3h_{n−1}. The linear leading coefficient matrix of the two ee rows against the pp columns is therefore [[1,2],[2,3]], which is nonsingular. For the four previous rows P₄,ep; Q,ep; P₄,pe; Q,pe the two pp column entries are bounded as n varies: they are zero on P₄ and bounded on Q by the tensor product of the bounded Ext(s_p,P_p) factor and the constant sequence Ext(s_e,P_p).
+
+For completeness the four previous columns P₄,pe; Q,pe; P₄,ep; Q,ep have bounded Bass numbers for every Γ-simple, including both ee rows. Over A₇ the left projective P_p has a minimal injective coresolution with uniformly bounded term dimensions. Its Bass numbers at s_p vanish above two and those at s_e are one in each degree. The left projective P_e has finite injective dimension by the same two source calculations. Therefore the B-injectives in the tensor-product coresolutions of P_pe and P_ep have uniformly bounded term dimensions, and so do the E-injectives on tensoring by the injective D. Over T the assertion still holds by testing the three simple modules on their unchanged retained B-projective resolutions. Each of the four Γ-projectives in question has diagonal components either zero or finite sums of the indicated E- and T-projectives.
+
+We use here an elementary growth observation for triangular algebras with separately perfect crossings. A finite module whose diagonal components admit injective coresolutions with uniformly bounded term dimensions admits such a coresolution over the full triangular algebra. For the dual projective statement on two blocks take the induction triangle of a bounded-rank projective resolution over the first diagonal. Its induction already has bounded ranks. In the other coordinate, tensoring that resolution with the crossing admits another resolution with bounded ranks over the receiving diagonal. To see this take the one-sided right bar resolution of the crossing, retaining its commuting action of the first diagonal. Terminate it at a fixed right projective syzygy given by finite right projective dimension. The resulting bounded bimodule complex has finite-dimensional right projective terms and resolves the crossing. Tensoring it with the bounded-rank projective resolution gives the assertion by totalization. The remaining component of the cone has bounded-rank projective resolution by the triangle axiom and the resolution of the other original diagonal component. Inclusion from the terminal diagonal is projective induction and preserves bounded ranks. For three blocks group the first two, treating their crossing to the terminal block as a one-sided perfect module (or apply the preceding argument twice through the three-step diagonal filtration). This last condition follows from the same induction triangle for the block crossing: its diagonal components are separately perfect and the connecting bimodule is separately perfect. Applying the argument to opposite algebras and taking field duals gives the injective version.
+
+Finally, write b_{xi}(n)=dim Ext_Γⁿ(s_x,Γe_i). For each of the four constant rows sum through n and divide by n. For each of the two ee rows sum through n and divide by n². These operations give a limiting matrix with nonsingular diagonal blocks of orders four and two and zero lower-left block. The upper-right block has a well-defined limit by the same calculations (and taking a convergent subsequence would suffice). The lower-right block has half the linear coefficient matrix and thus still rank two. In the formula from the semisimple quotient let t_{xα}(n)=dim Tor_n(M_α,s_x). Ignore any α whose cohomology coefficients for all six chosen columns are zero. In each row x the nonnegativity of all coefficients bounds every remaining t_{xα}(n) by O(1) in a constant row and by O(n) in a linear row, since some chosen shifted term has positive coefficient. A finite shift of t has the same normalized partial-sum limit whenever a subsequence limit exists. Pass to a common subsequence for the finitely many normalized sums. The limiting six-by-six matrix then factors as a six-by-r matrix of those limits times the r-by-six matrix of sums of the cohomology multiplicities a_{αi}+b_{αi}. Its rank cannot exceed r. The case of bounded positive Ext for the eCq_α adds finitely many shifts, and the same limit proof uses the sum of all their multiplicities. This proves r≥6.

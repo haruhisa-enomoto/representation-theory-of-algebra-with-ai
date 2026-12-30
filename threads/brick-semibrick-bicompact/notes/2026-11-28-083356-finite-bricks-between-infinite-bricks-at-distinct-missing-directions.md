@@ -1,0 +1,53 @@
+# Finite bricks between infinite bricks at distinct missing directions
+
+Date: 2026-11-28T08:33:56+09:00
+Agent: OpenAI Codex, lead
+Status: proved/agent, pending independent audit and owner check.
+
+Let A be a finite-dimensional k-algebra. For arbitrary A-modules H,L consider the following condition.
+
+    (*)  For every finite-dimensional submodule U of H and every finite-codimensional
+         submodule V of L, there is a nonzero finite-rank map H/U → V.
+
+Suppose H is countably generated and (*) holds. Then some countable direct sum of nonzero finite bricks is simultaneously a quotient of H and a submodule of L. If k is algebraically closed and A is E-finite, one can choose this sum in one of the following ways.
+
+1. It consists of countably many copies of one finite brick S.
+2. Its summands B₁,B₂,… are pairwise nonisomorphic, and Hom between distinct summands is nonzero precisely in one direction of the index order. In addition, either the sum of countably many copies of *each* Bᵢ is still a quotient of H, or this sum is still a submodule of L.
+
+The proof of the alternatives uses only that A has finitely many bricks of each bounded dimension and has no infinite semibrick. If any finite family of infinite bricks under all-wide functorial finiteness has no common nonzero limiting separating weight, some ordered pair satisfies (*). In particular the result applies to the countably dimensional witnesses of any two distinct missing rays in a rank-three algebraically closed least counterexample to Démonet. The weights need not impose a total order on the torsion classes.
+
+## Choosing the direction
+
+Write D∞(G) for the cone of weights nonpositive on limiting normalized classes of finite submodules of G at unbounded length, and nonnegative on the analogous limits of finite quotients. It is invariant under maps of finite-dimensional kernel and cokernel. Suppose all wide subcategories of mod A are functorially finite and G₁,…,Gₛ are infinite-dimensional bricks with ∩ᵢD∞(Gᵢ)={0}. Here k is algebraically closed.
+
+If (*) fails in every direction, for each ordered pair choose a finite source submodule and a cofinite target submodule eliminating all finite-rank maps. This includes the diagonal since an infinite brick has no nonzero endomorphism of finite rank. Take their sums Uᵢ in the respective sources and intersections Vⱼ in the targets. For every finite quotient Q of Gᵢ/Uᵢ and finite submodule N of Vⱼ one has Hom(Q,N)=0. Any finite selection of the Q and N admits a common weight strictly positive on the nonzero selected quotients and strictly negative on the nonzero selected submodules. Indeed the torsion class of the sum of the chosen Q is functorially finite and all the chosen N belong to its torsion-free side. Compactness of the unit sphere supplies a single unit weight with all the weak signs. Passing to the limits on Gᵢ/Uᵢ on the quotient side and Vᵢ on the submodule side puts the weight in every D∞(Gᵢ), a contradiction. The separation and invariance statements are proved in [Missing directions and finite-rank maps](2026-11-18-120645-missing-directions-and-finite-rank-maps-between-infinite-bricks.md).
+
+In rank three with brick-finite proper wide algebra models, the cone of an infinite brick is exactly its missing ray, and each missing ray has a countably dimensional witness. For witnesses at comparable torsion classes t⊊u the direction in (*) goes from the witness of u to that of t. Indeed finite quotients at t are in t and finite submodules at u are in u-perp. These have zero Hom in the other direction. [Witnesses and their finite submodules and quotients](2026-11-18-115428-infinite-bricks-and-real-separating-weights.md).
+
+## Simultaneous quotients and submodules
+
+Write ρ(U,V) for the least positive k-rank of a map H/U→V of finite rank, allowing ∞ when no such map exists. Enlarging U or shrinking V can only increase ρ. If it is finite, a map realizing it has brick image B. A nonzero noninvertible endomorphism of B could be inserted between the epimorphism and the monomorphism to give a smaller positive rank. In particular (*) persists under each of the finite modifications in its definition.
+
+Choose a countable generating sequence of H. Inductively arrange that a finite submodule Uⱼ contains the first j generators and maps onto B₁⊕⋯⊕Bⱼ under the first j quotient maps. In L the chosen B₁,…,Bⱼ have internal direct sum. Select a cofinite V disjoint from that finite sum by extending an embedding of the sum into a finite injective to a map on L, and taking its kernel. A map of least positive rank H/Uⱼ→V supplies Bⱼ₊₁. The enlarged tuple of quotient maps is onto, since the new coordinate kills Uⱼ and the old tuple maps Uⱼ onto the old coordinates. Choose Uⱼ₊₁ to contain Uⱼ, the next generator and lifts of generators for this enlarged target. Start with U₀=0.
+
+These coordinates give an epimorphism H→⊕Bᵢ. Every h is in some Uⱼ and has only finitely many nonzero coordinates. Each finite prefix has lifts in Uⱼ whose later coordinates all vanish. The inclusions ⊕Bᵢ→L are jointly monic by construction. The finite stages work for arbitrary H and already give unbounded finite ranks, by composing the epimorphism and monomorphism for each prefix. The argument allows any further finite enlargement of the source constraint or finite-codimensional shrinking of the target constraint before choosing a map.
+
+If sup ρ(U,V)=∞ under (*), use these refinements to require the successive dimensions to increase strictly. If this supremum is finite and there are only finitely many bricks of bounded dimension, one brick S is an image after *every* pair of modifications. Otherwise choose a modification excluding each of the finitely many candidates and refine them all at once. There would be no possible minimum image. Use S at every stage to obtain S⁽ℕ⁾ on both sides.
+
+Conversely, S⁽ℕ⁾ both a quotient and a submodule gives ρ(U,V)≤dim S for every U,V. A finite U meets only finitely many coordinates under the quotient map, so projection onto a fresh copy kills U. Of the scalar linear combinations of the independent inclusions S→L, some nonzero combination vanishes in L/V because Hom(S,L/V) is finite-dimensional. That combination is monic by projection onto any participating coordinate. The same two arguments separately show that S⁽ℕ⁾ is a quotient of countably generated H precisely when S is a quotient of H/U for every finite U, and that S⁽ℕ⁾ embeds in arbitrary L precisely when S embeds in every cofinite V.
+
+For varying summands the converse to the first construction can fail. Over an infinite field take H=L to be a countable direct sum of pairwise distinct regular simples of the two-arrow Kronecker algebra of vectors (1,1). Map each into the fixed sink injective of vector (2,1), and let V be the kernel of the resulting map on L. Every map H→L acts by a scalar on each summand and these embeddings are all monic. Hence Hom(H,V)=0.
+
+## Bounds on one side
+
+Suppose (*) holds and both sup_U ρ(U,L) and sup_V ρ(0,V) are infinite. Given previous brick images B₁,…,Bⱼ, choose U with ρ(U,L) greater than all their dimensions, and V with the same property for ρ(0,V). A minimum image B of H/U→V is Hom-orthogonal to each Bᵢ. A nonzero B→Bᵢ would give a map H/U→L of rank at most dim Bᵢ, using Bᵢ⊆L. A nonzero Bᵢ→B would give a map H→V with the same bound, using H↠Bᵢ. Repetition produces an infinite semibrick without any countability assumption. Thus absence of an infinite semibrick forces a bound on at least one of the two suprema. Over a brick-discrete algebra the finite-candidate argument on that side gives a finite brick S such that either S is a quotient of H/U for every U and embeds in L, or S embeds in every V and is a quotient of H.
+
+Assume now that there is no S with S⁽ℕ⁾ on both sides, H is countably generated, and both finiteness conditions on bricks in the statement hold. Choose bricks recursively using the one-sided bound on the current H/U and V. Each selected B is a quotient of H and a submodule of L, with B⁽ℕ⁾ either a quotient of H or a submodule of L. Each previously selected B can be removed as a candidate by a finite modification on its other side. Otherwise the separate criteria just proved would give B⁽ℕ⁾ on both sides. Include all these modifications at each stage of the simultaneous construction. The resulting family is distinct, its sum is a quotient of H and a submodule of L, and an infinite subfamily has the same choice of side carrying countably many copies.
+
+Suppose this is the quotient side. For every selected B, Hom(B,L) is finite-dimensional. Indeed if it were infinite-dimensional, Hom(B,V) would be nonzero for every cofinite V. Its images of minimum positive rank have only finitely many possible brick types, being of dimension at most dim B. One such type T therefore embeds in every V and is a quotient of B. Then T⁽ℕ⁾ embeds in L and is a quotient of H through B⁽ℕ⁾, contrary to assumption. Since the Bⱼ sit as an internal direct sum in L, a fixed Bᵢ has nonzero Hom to only finitely many of them. Pass to a subsequence with Hom(Bᵢ,Bⱼ)=0 for i<j. Color the pairs by vanishing or nonvanishing of Hom(Bⱼ,Bᵢ). Infinite Ramsey and the absence of an infinite semibrick give an infinite subsequence with every reverse Hom nonzero.
+
+On the submodule side use Hom(H,B) in place of Hom(B,L). If it were infinite-dimensional then Hom(H/U,B) would be nonzero for every finite U, producing a brick T which is a quotient of every H/U and embeds in B. This would give T⁽ℕ⁾ on both sides. The simultaneous epimorphism H→⊕Bⱼ now implies that only finitely many Bⱼ map nontrivially into a fixed Bᵢ. The thinning argument gives the opposite order. Finally, one can realize all the promised repetitions simultaneously. On the quotient side enumerate the desired copies and choose their quotient maps to vanish successively on finite submodules exhausting H and carrying the lifts of all preceding coordinates. On the submodule side successively avoid the preceding finite sum by its disjoint cofinite submodule. This proves the alternatives.
+
+## Canonical implications
+
+Claim 92 now gives a countable sum of actual finite bricks between witnesses at distinct missing rank-three directions, with the stated multiplicity and Hom restrictions. In the first alternative maps through many independent copies of S already have arbitrarily large finite rank. The second alternative controls the directions of nonzero maps between distinct Bᵢ, but gives no dimensions or composition laws for those Hom spaces. Neither alternative supplies the two compatible Kronecker arrows in finite modules.

@@ -1,0 +1,928 @@
+<title>ARC Counterexample 7708</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,600;1,400&family=Source+Sans+3:wght@400;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: one reading column of sections; the quiver section splits into diagram + inspector. Layer colors (lower L, upper U, connecting b) carry through every figure. */
+:root {
+  --paper: #f4f6f8;
+  --panel: #ffffff;
+  --ink: #18202c;
+  --muted: #586273;
+  --rule: #d6dbe3;
+  --lower: #0e7a72;
+  --upper: #b0601a;
+  --bridge: #b2365a;
+  --hot: #18202c;
+  --zero: #e9ecf0;
+  --font-display: "Spectral", "Iowan Old Style", Georgia, serif;
+  --font-body: "Source Sans 3", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #0f1319; --panel: #161c25; --ink: #e5e9ef; --muted: #9aa4b3; --rule: #2b333f;
+    --lower: #4cc2b6; --upper: #e39a55; --bridge: #ec7397; --hot: #ffffff; --zero: #1d242f;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #0f1319; --panel: #161c25; --ink: #e5e9ef; --muted: #9aa4b3; --rule: #2b333f;
+  --lower: #4cc2b6; --upper: #e39a55; --bridge: #ec7397; --hot: #ffffff; --zero: #1d242f;
+  color-scheme: dark;
+}
+[hidden] { display: none !important; }
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--paper); color: var(--ink);
+  font-family: var(--font-body); font-size: 16px; line-height: 1.55;
+}
+.wrap {
+  max-width: 1160px; margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 40px 64px;
+  display: grid; gap: 56px;
+}
+h1, h2, h3 { font-family: var(--font-display); font-weight: 600; text-wrap: balance; margin: 0; line-height: 1.2; }
+h1 { font-size: clamp(30px, 4.6vw, 46px); letter-spacing: -0.01em; }
+h2 { font-size: 27px; }
+h3 { font-size: 19px; }
+p { margin: 0; max-width: 68ch; }
+.eyebrow { font-size: 12.5px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+.mono, code { font-family: var(--font-mono); font-size: 0.88em; }
+.muted { color: var(--muted); }
+.sec { display: grid; gap: 18px; min-width: 0; }
+.wrap > *, .sec > *, .quiver-grid > *, .dim-grid > *, .wit-grid > * { min-width: 0; }
+.sec > header { display: grid; gap: 6px; }
+.lower { color: var(--lower); } .upper { color: var(--upper); } .bridge { color: var(--bridge); }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--bridge); outline-offset: 2px; }
+
+/* Top bar */
+.topbar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 10; background: color-mix(in srgb, var(--paper) 92%, transparent); backdrop-filter: blur(6px); border-bottom: 1px solid var(--rule); }
+.topbar-inner { max-width: 1160px; margin: 0 auto; display: flex; align-items: center; gap: 12px; padding-block: 8px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.toplinks { display: flex; gap: 4px 18px; overflow-x: auto; flex: 1 1 auto; min-width: 0; scrollbar-width: none; }
+.toplinks a { color: var(--muted); text-decoration: none; font-size: 14px; font-weight: 600; white-space: nowrap; padding: 4px 0; }
+.toplinks a:hover { color: var(--ink); }
+.theme-btn { flex: none; border: 1px solid var(--rule); background: var(--panel); border-radius: 999px; padding: 4px 12px; font-size: 13.5px; cursor: pointer; white-space: nowrap; }
+.theme-btn:hover { border-color: var(--ink); }
+section[id] { scroll-margin-top: 64px; }
+.rel-details > summary { cursor: pointer; font-size: 14.5px; font-weight: 600; color: var(--bridge); width: max-content; }
+.rel-details:not([open]) .when-open, .rel-details[open] .when-closed { display: none; }
+.rel-body { display: grid; gap: 14px; margin-top: 12px; min-width: 0; }
+.rel-list { max-height: min(640px, 75vh); overflow-y: auto; }
+
+/* Hero */
+.hero { display: grid; gap: 18px; }
+.statement {
+  font-family: var(--font-display); font-size: clamp(19px, 2.4vw, 23px); line-height: 1.45; max-width: 60ch;
+}
+.statement i { font-style: italic; }
+.figures { display: flex; flex-wrap: wrap; gap: 10px 34px; padding-top: 6px; border-top: 1px solid var(--rule); }
+.fig { display: grid; gap: 0; }
+.fig b { font-family: var(--font-mono); font-size: 26px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.fig span { font-size: 13px; color: var(--muted); }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { font-size: 12.5px; padding: 3px 10px; border-radius: 999px; border: 1px solid var(--rule); background: var(--panel); }
+.chip.proved { border-color: var(--lower); }
+.chip.computed { border-color: var(--upper); }
+.chip.open { border-style: dashed; }
+
+/* Quiver */
+.quiver-grid { display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); gap: 18px; align-items: start; }
+@media (max-width: 860px) { .quiver-grid { grid-template-columns: minmax(0, 1fr); } }
+.scroll-x { overflow-x: auto; min-width: 0; }
+.figure-box { background: var(--panel); border: 1px solid var(--rule); border-radius: 6px; }
+#quiver { display: block; width: 100%; min-width: 700px; height: auto; }
+#quiver text { font-family: var(--font-mono); }
+.vx circle { fill: var(--panel); stroke-width: 2.2; cursor: pointer; }
+.vx.L circle { stroke: var(--lower); } .vx.U circle { stroke: var(--upper); }
+.vx text { font-size: 14px; font-weight: 600; text-anchor: middle; dominant-baseline: central; fill: var(--ink); pointer-events: none; }
+.vx.sel circle { fill: var(--ink); } .vx.sel text { fill: var(--panel); }
+.edge path.line { fill: none; stroke-width: 1.7; }
+.edge.L path.line { stroke: var(--lower); } .edge.U path.line { stroke: var(--upper); } .edge.C path.line { stroke: var(--bridge); }
+.edge path.hit { fill: none; stroke: transparent; stroke-width: 13; cursor: pointer; pointer-events: stroke; }
+.edge text { font-size: 12.5px; text-anchor: middle; dominant-baseline: central; paint-order: stroke; stroke: var(--panel); stroke-width: 4px; stroke-linejoin: round; pointer-events: none; }
+.edge.L text { fill: var(--lower); } .edge.U text { fill: var(--upper); } .edge.C text { fill: var(--bridge); }
+.edge.zact path.line { stroke-dasharray: none; }
+.edge.zzero path.line { stroke-dasharray: 5 4; }
+.edge.L path.line { marker-end: url(#mk-L); } .edge.U path.line { marker-end: url(#mk-U); } .edge.C path.line { marker-end: url(#mk-C); }
+.edge.near path.line { stroke-width: 2.8; }
+.vx.near circle { stroke-width: 3.4; }
+.edge.sel path.line { stroke: var(--hot); stroke-width: 3; marker-end: url(#mk-hot); }
+.edge.sel text { fill: var(--hot); font-weight: 600; }
+.mk-L { fill: var(--lower); } .mk-U { fill: var(--upper); } .mk-C { fill: var(--bridge); } .mk-hot { fill: var(--hot); }
+.band-label { font-family: var(--font-body) !important; font-size: 13px; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 600; }
+.band-label.L { fill: var(--lower); } .band-label.U { fill: var(--upper); }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 18px; padding: 10px 14px; border-top: 1px solid var(--rule); font-size: 13.5px; color: var(--muted); }
+.legend .sw { display: inline-block; width: 22px; height: 0; border-top: 2px solid; vertical-align: middle; margin-right: 6px; }
+.legend .sw.dash { border-top-style: dashed; }
+
+.inspector { padding: 16px 18px; display: grid; gap: 14px; min-width: 0; }
+.inspector h3 { font-family: var(--font-mono); font-size: 20px; }
+.kv { display: grid; grid-template-columns: auto 1fr; gap: 4px 14px; font-size: 14.5px; }
+.kv dt { color: var(--muted); } .kv dd { margin: 0; font-variant-numeric: tabular-nums; min-width: 0; }
+.mini-rel { font-family: var(--font-mono); font-size: 12.5px; display: grid; gap: 4px; max-height: 210px; overflow: auto; border-top: 1px solid var(--rule); padding-top: 8px; }
+.mini-rel div { white-space: nowrap; }
+.linkish { background: none; border: 0; padding: 0; color: var(--bridge); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; font-size: 14px; justify-self: start; }
+.matrix-holder { display: grid; gap: 6px; }
+.matrix-holder svg { display: block; justify-self: start; }
+.mcell-pos { fill: var(--lower); } .mcell-neg { fill: var(--bridge); }
+.mframe { fill: var(--zero); stroke: var(--rule); }
+.hint { font-size: 13px; color: var(--muted); }
+
+/* Dimension section */
+.dim-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px; align-items: start; }
+@media (max-width: 860px) { .dim-grid { grid-template-columns: minmax(0, 1fr); } }
+.split-bar { display: grid; gap: 6px; }
+.split-bar .bar { display: flex; height: 26px; border-radius: 4px; overflow: hidden; border: 1px solid var(--rule); }
+.split-bar .bar div { height: 100%; }
+.split-bar .keys { display: flex; flex-wrap: wrap; gap: 4px 18px; font-size: 13.5px; }
+.split-bar .keys b { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+table.cartan { border-collapse: separate; border-spacing: 2px; font-family: var(--font-mono); font-size: 12.5px; font-variant-numeric: tabular-nums; }
+table.cartan th { font-weight: 600; padding: 3px 4px; color: var(--muted); }
+table.cartan th.L { color: var(--lower); } table.cartan th.U { color: var(--upper); }
+table.cartan td { width: 50px; height: 34px; text-align: center; border-radius: 3px; color: var(--ink); position: relative; }
+table.cartan td.R { cursor: default; }
+table.cartan td.M { cursor: pointer; }
+table.cartan td.Z { color: var(--muted); background: transparent; border: 1px dashed var(--rule); }
+table.cartan td.on { outline: 2px solid var(--hot); outline-offset: -1px; }
+table.cartan td.rowsum { background: transparent; color: var(--muted); }
+.corner-note { font-size: 13px; color: var(--muted); max-width: 60ch; }
+#hist { display: block; width: 100%; height: auto; }
+#hist text { font-family: var(--font-mono); font-size: 11px; fill: var(--muted); }
+#hist .gridline { stroke: var(--rule); stroke-width: 1; }
+.hist-keys { display: flex; gap: 16px; font-size: 13px; color: var(--muted); flex-wrap: wrap; }
+.hist-keys i { display: inline-block; width: 12px; height: 12px; border-radius: 2px; vertical-align: -1px; margin-right: 5px; }
+
+/* Witness */
+.wit-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px; align-items: start; }
+@media (max-width: 860px) { .wit-grid { grid-template-columns: minmax(0, 1fr); } }
+.dimvec { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 6px; align-items: end; height: 170px; padding-bottom: 2px; border-bottom: 1px solid var(--rule); }
+.dimvec .col { display: grid; align-content: end; justify-items: center; gap: 4px; height: 100%; }
+.dimvec .col .b { width: 70%; border-radius: 3px 3px 0 0; min-height: 1px; }
+.dimvec .col span { font-family: var(--font-mono); font-size: 13px; font-variant-numeric: tabular-nums; }
+.dimvec-labels { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 6px; font-family: var(--font-mono); font-size: 13px; text-align: center; }
+table.recipe { border-collapse: collapse; font-family: var(--font-mono); font-size: 13.5px; font-variant-numeric: tabular-nums; width: 100%; }
+table.recipe th, table.recipe td { padding: 6px 8px; text-align: right; border-bottom: 1px solid var(--rule); }
+table.recipe th:first-child, table.recipe td:first-child { text-align: left; font-family: var(--font-body); }
+table.recipe tr.total td { font-weight: 600; border-bottom: 2px solid var(--ink); }
+.formula { font-family: var(--font-display); font-size: 18px; line-height: 1.5; }
+.gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 14px; }
+.thumb { display: grid; gap: 4px; justify-items: start; background: none; border: 1px solid transparent; border-radius: 5px; padding: 6px; cursor: pointer; text-align: left; }
+.thumb:hover, .thumb.on { border-color: var(--rule); background: var(--panel); }
+.thumb svg { display: block; }
+.thumb .cap { font-family: var(--font-mono); font-size: 12.5px; }
+.thumb .cap small { color: var(--muted); font-size: 11.5px; }
+.bridge-actions { font-family: var(--font-mono); font-size: 14px; display: grid; gap: 3px; }
+
+/* Relations */
+.rel-tools { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; }
+.seg { display: inline-flex; border: 1px solid var(--rule); border-radius: 5px; overflow: hidden; background: var(--panel); }
+.seg button { border: 0; background: none; padding: 6px 12px; cursor: pointer; font-size: 14px; border-right: 1px solid var(--rule); }
+.seg button:last-child { border-right: 0; }
+.seg button[aria-pressed="true"] { background: var(--ink); color: var(--panel); }
+.rel-tools select, .rel-tools input { font: inherit; font-size: 14px; padding: 5px 8px; border: 1px solid var(--rule); border-radius: 5px; background: var(--panel); color: var(--ink); }
+.rel-tools input { width: 190px; }
+.rel-count { font-size: 14px; color: var(--muted); }
+.rel-list { display: grid; border-top: 1px solid var(--rule); }
+.rel { display: grid; grid-template-columns: 52px 150px minmax(0, 1fr); gap: 4px 14px; padding: 9px 0; border-bottom: 1px solid var(--rule); align-items: baseline; }
+@media (max-width: 640px) { .rel { grid-template-columns: 56px minmax(0, 1fr); } .rel .expr { grid-column: 1 / -1; } }
+.rel .id { font-family: var(--font-mono); font-size: 13px; color: var(--muted); }
+.rel .ends { font-family: var(--font-mono); font-size: 12.5px; color: var(--muted); }
+.rel .ends small { display: block; font-size: 11.5px; }
+.rel .expr { font-family: var(--font-mono); font-size: 13px; line-height: 1.75; overflow-wrap: anywhere; min-width: 0; }
+.expr .t { white-space: nowrap; }
+.expr .a-L { color: var(--lower); } .expr .a-U { color: var(--upper); } .expr .a-C { color: var(--bridge); font-weight: 600; }
+.expr .hl { background: color-mix(in srgb, var(--bridge) 18%, transparent); border-radius: 2px; }
+.expr .eq { color: var(--muted); }
+
+/* Lineage and evidence */
+.lineage { display: flex; flex-wrap: wrap; gap: 8px; align-items: stretch; }
+.step { background: var(--panel); border: 1px solid var(--rule); border-radius: 6px; padding: 10px 12px; display: grid; gap: 2px; min-width: 0; flex: 1 1 150px; }
+.step b { font-family: var(--font-display); font-size: 17px; }
+.step .d { font-family: var(--font-mono); font-size: 13px; color: var(--muted); }
+.step p { font-size: 13.5px; }
+.step.final { border-color: var(--ink); }
+.arrow-sep { align-self: center; color: var(--muted); font-size: 18px; }
+.copy-row { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; }
+.btn { border: 1px solid var(--rule); background: var(--panel); border-radius: 5px; padding: 5px 12px; font-size: 14px; cursor: pointer; }
+.btn:hover { border-color: var(--ink); }
+.copy-area { width: 100%; height: 220px; font-family: var(--font-mono); font-size: 12px; border: 1px solid var(--rule); border-radius: 5px; background: var(--panel); color: var(--ink); padding: 8px; }
+.overview-list { display: grid; gap: 6px; font-size: 14.5px; margin: 0; padding-left: 18px; }
+table.evidence { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+table.evidence th, table.evidence td { text-align: left; padding: 9px 10px 9px 0; border-bottom: 1px solid var(--rule); vertical-align: top; }
+table.evidence th { font-size: 12.5px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+table.evidence td:first-child { width: 48%; }
+.sources { font-size: 13.5px; display: grid; gap: 3px; }
+.sources code { overflow-wrap: anywhere; }
+footer { font-size: 13px; color: var(--muted); border-top: 1px solid var(--rule); padding-top: 14px; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
+</style>
+
+<nav class="topbar" aria-label="Sections">
+  <div class="topbar-inner">
+    <div class="toplinks">
+      <a href="#quiver-sec">Quiver</a>
+      <a href="#rel-sec">Relations</a>
+      <a href="#dims-sec">Dimensions</a>
+      <a href="#witness-sec">Module Z</a>
+      <a href="#build-sec">Construction</a>
+      <a href="#evidence-sec">Status</a>
+    </div>
+    <button class="theme-btn" id="theme-btn" type="button" aria-label="Switch color theme"></button>
+  </div>
+</nav>
+<div class="wrap">
+
+<section class="hero">
+  <div class="eyebrow">Auslander–Reiten conjecture · counterexample over Q</div>
+  <h1>A 7708-dimensional algebra that breaks ARC</h1>
+  <p class="statement">
+    The Auslander–Reiten conjecture says: if a finite module <i>M</i> over a finite-dimensional algebra <i>Λ</i>
+    has Ext<sup><i>n</i></sup>(<i>M</i>, <i>M</i> ⊕ <i>Λ</i>) = 0 for every <i>n</i> &gt; 0, then <i>M</i> is projective.
+    Here <i>Λ</i> is a split basic algebra over Q, and <i>Z</i> is a 110-dimensional indecomposable module that is
+    <b>not</b> projective, yet all those Ext groups vanish.
+  </p>
+  <div class="figures">
+    <div class="fig"><b>7708</b><span>dim Λ over Q</span></div>
+    <div class="fig"><b>8</b><span>vertices</span></div>
+    <div class="fig"><b>43</b><span>arrows</span></div>
+    <div class="fig"><b>106</b><span>relations (minimal)</span></div>
+    <div class="fig"><b>110</b><span>dim Z</span></div>
+  </div>
+  <div class="chips">
+    <span class="chip proved">Ext vanishing in all degrees: proved; the proof is not yet independently checked</span>
+    <span class="chip computed">Presentation and module: verified by exact computation over Q</span>
+  </div>
+</section>
+
+<section class="sec" id="quiver-sec">
+  <header>
+    <div class="eyebrow">The bound quiver</div>
+    <h2>Two copies of a 4-vertex core, joined by 17 arrows</h2>
+    <p>Λ is the triangular algebra [[R, 0], [M, R]]. The <span class="lower">lower layer L</span> and the
+    <span class="upper">upper layer U</span> are copies of the 190-dimensional core R. The
+    <span class="bridge">connecting arrows b0–b16</span> all go from L to U and generate the 7328-dimensional bimodule M.
+    Click an arrow or vertex to inspect it; press Esc or click empty space to clear.</p>
+  </header>
+  <div class="quiver-grid">
+    <div class="figure-box">
+      <div class="scroll-x"><svg id="quiver" viewBox="0 0 1000 720" role="img" aria-label="Quiver of Lambda: two four-vertex layers with 17 connecting arrows"></svg></div>
+      <div class="legend">
+        <span><span class="sw" style="border-color: var(--lower)"></span>lower copy of R (l0–l12)</span>
+        <span><span class="sw" style="border-color: var(--upper)"></span>upper copy of R (u0–u12)</span>
+        <span><span class="sw" style="border-color: var(--bridge)"></span>connecting (b0–b16)</span>
+        <span><span class="sw dash" style="border-color: var(--muted)"></span>acts by zero on Z</span>
+        <span>core vertices: 0 = ee+, 1 = ee−, 2 = m, 3 = ff+</span>
+      </div>
+    </div>
+    <aside class="figure-box inspector" id="inspector"></aside>
+  </div>
+  <p class="hint">Paths multiply in traversal order: <code>a·b</code> means first a, then b. Every displayed relation is set equal to zero.</p>
+</section>
+
+<section class="sec" id="rel-sec">
+  <header>
+    <div class="eyebrow">Defining relations</div>
+    <h2>The 106 relations</h2>
+    <p>31 relations for each copy of R, plus 44 connecting relations. Together they have 957 terms; the longest path
+    has length 10 and the largest coefficient is 25920. The system is minimal: no relation can be removed.</p>
+  </header>
+  <details class="rel-details" id="rel-details" open>
+  <summary><span class="when-open">Hide the relation list</span><span class="when-closed">Show the relation list</span></summary>
+  <div class="rel-body">
+  <div class="rel-tools">
+    <div class="seg" id="rel-groups" role="group" aria-label="Relation group"></div>
+    <label>Arrow <select id="rel-arrow"></select></label>
+    <label><span class="muted">Search</span> <input id="rel-search" type="search" placeholder="e.g. b10·u12"></label>
+    <span class="rel-count" id="rel-count"></span>
+  </div>
+  <div class="copy-row"><button class="btn" type="button" data-copy="rels">Copy quiver and relations as plain text</button><span class="hint" id="copy-rels-msg"></span></div>
+  <textarea class="copy-area" id="copy-rels-area" readonly hidden aria-label="Quiver and relations as plain text"></textarea>
+  <div class="rel-list" id="rel-list"></div>
+  </div>
+  </details>
+</section>
+
+<section class="sec" id="dims-sec">
+  <header>
+    <div class="eyebrow">Where the dimension lives</div>
+    <h2>7708 = 190 + 190 + 7328</h2>
+    <p>The table gives the dimension of e<sub>i</sub> Λ e<sub>j</sub>, the span of paths from vertex i to vertex j.
+    No path returns from U to L, so that block is zero. Almost all of Λ is the connecting bimodule M.</p>
+  </header>
+  <div class="split-bar" id="split"></div>
+  <div class="dim-grid">
+    <div class="sec" style="gap:10px">
+      <div class="scroll-x"><table class="cartan" id="cartan"></table></div>
+      <p class="corner-note">Rows are starting vertices, columns are ending vertices; the last column is the row total.
+      Click a cell of the <span class="bridge">L → U block</span> to see its degree profile.</p>
+    </div>
+    <div class="sec" style="gap:10px">
+      <h3 id="hist-title">Degree profile of M</h3>
+      <svg id="hist" viewBox="0 0 520 250" role="img" aria-label="Histogram of the connecting bimodule by internal degree"></svg>
+      <div class="hist-keys" id="hist-keys"></div>
+      <p class="corner-note">The construction is graded. The horizontal axis is the internal degree, inherited from
+      the grading of the seed algebra C below; the colors show a second grading, the degree in the dual part of the trivial extension. The 17 generators b0–b16 sit in degrees −1, 2, 3 and 10.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="witness-sec">
+  <header>
+    <div class="eyebrow">The witness module</div>
+    <h2>Z: 109 dimensions on L, one on U</h2>
+    <p>Let X be the simple module at core vertex 3 (ff+). Z puts X on the upper layer and, on the lower layer, the cokernel
+    of one map from X into V ⊕ I. Here V = M ⊗<sub>R</sub> X and I = R e<sub>3</sub> is the projective-injective
+    R-module with socle X.</p>
+  </header>
+  <div class="wit-grid">
+    <div class="sec" style="gap:10px">
+      <div class="dimvec" id="dimvec"></div>
+      <div class="dimvec-labels" id="dimvec-labels"></div>
+      <p class="formula">Z = ( X , coker( X —(v, j)→ V ⊕ I ) )</p>
+      <p class="corner-note">Hom<sub>R</sub>(X, V) is one-dimensional and v spans it.
+      j : X → I is the socle inclusion. End(Z) has dimension 13.</p>
+    </div>
+    <div class="sec" style="gap:10px">
+      <table class="recipe">
+        <thead><tr><th>core vertex</th><th>0</th><th>1</th><th>2</th><th>3</th><th>total</th></tr></thead>
+        <tbody>
+          <tr><td>V = M ⊗<sub>R</sub> X</td><td>20</td><td>28</td><td>32</td><td>8</td><td>88</td></tr>
+          <tr><td>+ I = R e<sub>3</sub></td><td>6</td><td>2</td><td>8</td><td>6</td><td>22</td></tr>
+          <tr><td>− image of X</td><td>0</td><td>0</td><td>0</td><td>1</td><td>1</td></tr>
+          <tr class="total"><td>Z on layer L</td><td>26</td><td>30</td><td>40</td><td>13</td><td>109</td></tr>
+          <tr><td>Z on layer U (= X)</td><td>0</td><td>0</td><td>0</td><td>1</td><td>1</td></tr>
+        </tbody>
+      </table>
+      <div>
+        <h3 style="margin-bottom:6px">The five nonzero connecting actions</h3>
+        <div class="bridge-actions" id="bridge-actions"></div>
+        <p class="corner-note" style="margin-top:6px">x is the basis vector at U3 and e(v, r) is the r-th basis vector at v.
+        The other 12 connecting arrows and all 13 upper arrows act by zero.</p>
+      </div>
+    </div>
+  </div>
+  <div class="sec" style="gap:10px">
+    <h3>The 18 nonzero arrow matrices</h3>
+    <p class="corner-note">Each tile is drawn to scale. For an arrow a : s → t, the matrix maps Z<sub>t</sub> to Z<sub>s</sub>
+    (left module, column vectors). <span class="lower">Teal</span> marks positive entries and <span class="bridge">rose</span> marks negative ones.
+    439 entries are nonzero. Click a tile to open it in the inspector above.</p>
+    <div class="gallery" id="gallery"></div>
+    <div class="copy-row"><button class="btn" type="button" data-copy="mod">Copy all matrices of Z as plain text</button><span class="hint" id="copy-mod-msg"></span></div>
+    <textarea class="copy-area" id="copy-mod-area" readonly hidden aria-label="Matrices of Z as plain text"></textarea>
+  </div>
+</section>
+
+
+<section class="sec" id="build-sec">
+  <header>
+    <div class="eyebrow">How it was built</div>
+    <h2>From a small seed algebra to Λ</h2>
+  </header>
+  <div class="lineage">
+    <div class="step"><b>C</b><span class="d">2 vertices · 3 arrows</span><p>vertices e, f; arrows x : e→e, u : e→f, t : f→e; relations x² = 0, utu = 3xu, tut = 6tx</p></div>
+    <div class="arrow-sep">→</div>
+    <div class="step"><b>E</b><span class="d">dim 200</span><p>B = C ⊗ C and E = B ⋉ D(B), with D(B) twisted by β ⊗ β, where β(x) = −x, β(u) = u, β(t) = −t</p></div>
+    <div class="arrow-sep">→</div>
+    <div class="step"><b>A</b><span class="d">dim 232 · 5 vertices</span><p>the basic algebra of E ⋊ C<sub>2</sub>, where C<sub>2</sub> swaps the two tensor factors</p></div>
+    <div class="arrow-sep">→</div>
+    <div class="step"><b>R = hAh</b><span class="d">dim 190 · 4 vertices</span><p>h omits the vertex ff−; R is weakly symmetric</p></div>
+    <div class="arrow-sep">→</div>
+    <div class="step final"><b>Λ = [[R,0],[M,R]]</b><span class="d">dim 7708</span><p>M = F′/N, a quotient of a 9308-dimensional bimodule</p></div>
+  </div>
+  <p class="corner-note">The vertices of A are ee+ and ee− (from e ⊗ e), m (from e ⊗ f and f ⊗ e), and ff+ and ff− (from f ⊗ f).
+  F′ is an R-bimodule, projective on each side, built from the complete projective resolution P of the simple module X at ff+.
+  The triangular algebra [[R, 0], [F′, R]] has dimension 9688 and already carries a module of the same shape as Z with all the Ext groups zero.</p>
+  <p class="corner-note">Passing to a quotient keeps this property when the removed subbimodule N makes N ⊗<sub>R</sub> P,
+  Hom<sub>R</sub>(P, N) and Hom<sub>R</sub>(P, N ⊗<sub>R</sub> X) exact. Here N is the sum of two such 1152-dimensional
+  subbimodules that meet in 324 dimensions, so dim N = 1152 + 1152 − 324 = 1980. A sum of two such subbimodules does not have this
+  property in general; it holds here because their lifts are chosen compatibly. This gives 9688 − 1980 = 7708.</p>
+</section>
+
+<section class="sec" id="evidence-sec">
+  <header>
+    <div class="eyebrow">Status</div>
+    <h2>What is proved and what is computed</h2>
+  </header>
+  <div class="scroll-x">
+  <table class="evidence">
+    <thead><tr><th>Statement</th><th>How it is known</th></tr></thead>
+    <tbody>
+      <tr><td>Ext<sup>n</sup>(Z, Z ⊕ Λ) = 0 for all n &gt; 0, and Z is indecomposable, Gorenstein-projective and not projective</td><td>Proved by a complete-resolution argument that uses the quotient criterion above. The proof has not yet been independently checked.</td></tr>
+      <tr><td>The 106 relations define Λ, and dim Λ = 7708</td><td>Exact computation over Q: the relations vanish in the constructed algebra and generate all relations. The kernel of the 38832-dimensional projective cover has dimension 31504.</td></tr>
+      <tr><td>No relation can be removed</td><td>Exact computation over Q, one relation at a time.</td></tr>
+      <tr><td>The matrices of Z satisfy all 106 relations and give the module constructed above</td><td>Exact computation over Q.</td></tr>
+      <tr><td>Ext<sup>1</sup>(Z, Z) = 0</td><td>Also computed directly over Q. Higher degrees and Ext into Λ were not computed directly; they follow from the proof.</td></tr>
+      <tr><td>Reducing these matrices mod 5 or mod 7 does not give a counterexample</td><td>Exact computation: self-Ext is nonzero in degree 3 mod 5 and in degree 5 mod 7.</td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<footer>Prepared __BUILT__. Field Q. Paths are written in traversal order, and modules are left modules. All data shown is embedded in this page and can be copied as plain text above.</footer>
+</div>
+
+<script>
+const D = __DATA__;
+
+const NS = "http://www.w3.org/2000/svg";
+const CORE = ["ee+", "ee−", "m", "ff+"];
+const arrows = D.arrows.map(([s, t, n]) => ({ s, t, n, kind: n[0] === "l" ? "L" : n[0] === "u" ? "U" : "C", idx: +n.slice(1) }));
+const byName = Object.fromEntries(arrows.map(a => [a.n, a]));
+const mats = Object.fromEntries(D.witness.matrices.map(m => [m.name, m]));
+const vIndex = Object.fromEntries(D.vertices.map((v, i) => [v, i]));
+
+function el(tag, attrs = {}, parent) {
+  const e = document.createElementNS(NS, tag);
+  for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v);
+  if (parent) parent.appendChild(e);
+  return e;
+}
+function h(tag, attrs = {}, html) {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v);
+  if (html !== undefined) e.innerHTML = html;
+  return e;
+}
+const fmtSign = s => s.replace(/^-/, "−");
+
+/* ---------- relations ---------- */
+const rels = D.relations.map((terms, i) => {
+  const group = i < 31 ? "L" : i < 62 ? "U" : "C";
+  const first = terms[0][0];
+  const src = byName[first[0]].s, tgt = byName[first[first.length - 1]].t;
+  const used = new Set(terms.flatMap(t => t[0]));
+  const maxLen = Math.max(...terms.map(t => t[0].length));
+  return { id: i + 1, group, terms, src, tgt, used, maxLen };
+});
+function relHTML(r, mark) {
+  return r.terms.map(([path, c], k) => {
+    let sign = "", coef = c;
+    if (c.startsWith("-")) { sign = "−"; coef = c.slice(1); } else if (k > 0) sign = "+";
+    const coefTxt = coef === "1" ? "" : coef + " ";
+    const p = path.map(a => {
+      const kind = byName[a].kind;
+      return `<span class="a-${kind}${mark && a === mark ? " hl" : ""}">${a}</span>`;
+    }).join("·");
+    return `<span class="t">${k > 0 ? " " : ""}${sign}${sign && k > 0 ? " " : ""}${coefTxt}${p}</span>`;
+  }).join("") + ` <span class="eq">= 0</span>`;
+}
+
+/* ---------- quiver drawing ---------- */
+const svg = document.getElementById("quiver");
+const X = [150, 390, 630, 860];
+const Y = { U: 225, L: 495 };
+const OUT = { U: -1, L: 1 };
+const R0 = 20;
+const defs = el("defs", {}, svg);
+for (const k of ["L", "U", "C", "hot"]) {
+  const m = el("marker", { id: "mk-" + k, viewBox: "0 0 10 10", refX: "8.5", refY: "5", markerWidth: "7", markerHeight: "7", orient: "auto-start-reverse", markerUnits: "userSpaceOnUse" }, defs);
+  m.setAttribute("markerWidth", "11"); m.setAttribute("markerHeight", "11");
+  el("path", { d: "M0,0 L10,5 L0,10 z", class: "mk-" + k }, m);
+}
+const pos = v => [X[+v[1]], Y[v[0]]];
+function sample(f, r0, r1, n = 44) {
+  const p0 = f(0), p1 = f(1);
+  let ta = 0, tb = 1;
+  for (let t = 0; t <= 1; t += 0.002) { const p = f(t); if (Math.hypot(p[0] - p0[0], p[1] - p0[1]) >= r0) { ta = t; break; } }
+  for (let t = 1; t >= 0; t -= 0.002) { const p = f(t); if (Math.hypot(p[0] - p1[0], p[1] - p1[1]) >= r1) { tb = t; break; } }
+  const pts = [];
+  for (let i = 0; i <= n; i++) pts.push(f(ta + (tb - ta) * i / n));
+  return "M" + pts.map(p => p[0].toFixed(1) + "," + p[1].toFixed(1)).join(" L");
+}
+const quad = (a, c, b) => t => [(1 - t) ** 2 * a[0] + 2 * (1 - t) * t * c[0] + t * t * b[0], (1 - t) ** 2 * a[1] + 2 * (1 - t) * t * c[1] + t * t * b[1]];
+const cubic = (a, c1, c2, b) => t => {
+  const u = 1 - t;
+  return [u ** 3 * a[0] + 3 * u * u * t * c1[0] + 3 * u * t * t * c2[0] + t ** 3 * b[0], u ** 3 * a[1] + 3 * u * u * t * c1[1] + 3 * u * t * t * c2[1] + t ** 3 * b[1]];
+};
+
+// Core arrow geometry, shared by both layers (sign flips the outward direction).
+// loops: [angle from outward axis in degrees]; arcs: height of apex.
+// loops a0,a1 at core 0; a5,a6 at core 1; a10 at core 2
+// degrees of lean to the left of the outward vertical
+const LOOP_ANG = { 0: 62, 1: 26, 5: 17, 6: -17, 10: -22 };
+const ARC_H = { 2: 52, 4: 96, 7: 52, 9: 96, 11: 52, 12: 96, 3: 160, 8: 204 };
+
+const edgesG = el("g", {}, svg);
+const labelsG = el("g", {}, svg);
+const vertsG = el("g", {}, svg);
+const edgeEls = {};
+
+function addEdge(a, d, lp) {
+  const g = el("g", { class: `edge ${a.kind} ${mats[a.n] ? "zact" : "zzero"}`, tabindex: "0", role: "button", "aria-label": `arrow ${a.n} from ${a.s} to ${a.t}` }, edgesG);
+  el("path", { d, class: "line" }, g);
+  el("path", { d, class: "hit" }, g);
+  const tg = el("g", { class: `edge ${a.kind}` }, labelsG);
+  const tx = el("text", { x: lp[0].toFixed(1), y: lp[1].toFixed(1) }, tg);
+  tx.textContent = a.n;
+  g.addEventListener("click", () => select({ type: "arrow", name: a.n }));
+  g.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); select({ type: "arrow", name: a.n }); } });
+  edgeEls[a.n] = { g, tg };
+}
+
+for (const a of arrows.filter(a => a.kind !== "C")) {
+  const layer = a.kind;
+  const o = OUT[layer];
+  const ps = pos(a.s), pt = pos(a.t);
+  const k = a.idx;
+  if (a.s === a.t) {
+    const ang = (o < 0 ? -90 - LOOP_ANG[k] : 90 + LOOP_ANG[k]) * Math.PI / 180;
+    const spread = 0.3, L = 112;
+    const c1 = [ps[0] + L * Math.cos(ang - spread), ps[1] + L * Math.sin(ang - spread)];
+    const c2 = [ps[0] + L * Math.cos(ang + spread), ps[1] + L * Math.sin(ang + spread)];
+    const f = cubic(ps, c1, c2, ps);
+    const tip = f(0.5);
+    const lp = [tip[0] + 15 * Math.cos(ang), tip[1] + 15 * Math.sin(ang)];
+    addEdge(a, sample(f, R0, R0 + 1), lp);
+  } else {
+    const hgt = ARC_H[k];
+    const c = [(ps[0] + pt[0]) / 2, ps[1] + o * 2 * hgt];
+    const f = quad(ps, c, pt);
+    const apex = f(0.5);
+    addEdge(a, sample(f, R0, R0 + 1), [apex[0], apex[1] + o * 11]);
+  }
+}
+
+// Connecting arrows: group by vertex pair, spread parallel copies.
+const pairs = {};
+for (const a of arrows.filter(a => a.kind === "C")) (pairs[a.s + a.t] ||= []).push(a);
+const placed = [];
+const conn = [];
+for (const list of Object.values(pairs)) {
+  list.forEach((a, k) => {
+    const ps = pos(a.s), pt = pos(a.t);
+    const off = (k - (list.length - 1) / 2) * 34;
+    const dx = pt[0] - ps[0], dy = pt[1] - ps[1], len = Math.hypot(dx, dy);
+    const nx = -dy / len, ny = dx / len;
+    const c = [(ps[0] + pt[0]) / 2 + 2 * off * nx, (ps[1] + pt[1]) / 2 + 2 * off * ny];
+    conn.push({ a, f: quad(ps, c, pt) });
+  });
+}
+const TRY = [0.5, 0.42, 0.58, 0.34, 0.66, 0.27, 0.73, 0.22, 0.78];
+for (const { a, f } of conn) {
+  let best = f(0.5);
+  for (const t of TRY) {
+    const p = f(t);
+    if (placed.every(q => Math.hypot(q[0] - p[0], q[1] - p[1]) > 36)) { best = p; break; }
+  }
+  placed.push(best);
+  addEdge(a, sample(f, R0, R0 + 1), best);
+}
+
+// Layer captions and vertices.
+el("text", { x: 28, y: Y.U - 150, class: "band-label U" }, svg).textContent = "Upper layer U";
+el("text", { x: 28, y: Y.L + 172, class: "band-label L" }, svg).textContent = "Lower layer L";
+const vertEls = {};
+for (const v of D.vertices) {
+  const [x, y] = pos(v);
+  const g = el("g", { class: `vx ${v[0]}`, tabindex: "0", role: "button", "aria-label": `vertex ${v}` }, vertsG);
+  el("circle", { cx: x, cy: y, r: R0 }, g);
+  el("text", { x, y }, g).textContent = v;
+  g.addEventListener("click", () => select({ type: "vertex", name: v }));
+  g.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); select({ type: "vertex", name: v }); } });
+  vertEls[v] = g;
+}
+
+/* ---------- dimensions ---------- */
+const R = D.cartanR, M = D.cartanM;
+function cart(i, j) {
+  if (i < 4 && j < 4) return R[i][j];
+  if (i >= 4 && j >= 4) return R[i - 4][j - 4];
+  if (i < 4 && j >= 4) return M[i][j - 4];
+  return 0;
+}
+const fromDim = i => [...Array(8).keys()].reduce((s, j) => s + cart(i, j), 0);
+const toDim = j => [...Array(8).keys()].reduce((s, i) => s + cart(i, j), 0);
+
+/* ---------- matrices ---------- */
+function matrixSVG(m, cell, opts = {}) {
+  const [rows, cols] = m.shape;
+  const W = cols * cell, H = rows * cell;
+  const s = el("svg", { viewBox: `0 0 ${W} ${H}`, width: W, height: H, style: `width:${W}px;height:${H}px`, role: "img", "aria-label": `${m.name}: ${rows} by ${cols} matrix, ${m.entries.length} nonzero entries` });
+  el("rect", { x: 0, y: 0, width: W, height: H, class: "mframe" }, s);
+  for (const [r, c, v] of m.entries) {
+    const val = Math.abs(evalFrac(v));
+    const op = Math.min(1, 0.45 + 0.18 * Math.log2(1 + val));
+    const rc = el("rect", { x: (c - 1) * cell, y: (r - 1) * cell, width: cell, height: cell, class: v.startsWith("-") ? "mcell-neg" : "mcell-pos", "fill-opacity": op.toFixed(2) }, s);
+    if (opts.titles) { const t = el("title", {}, rc); t.textContent = `row ${r}, column ${c}: ${fmtSign(v)}`; }
+  }
+  return s;
+}
+function evalFrac(s) { const [a, b] = s.split("/"); return b ? +a / +b : +a; }
+
+/* ---------- inspector ---------- */
+const insp = document.getElementById("inspector");
+let current = null;
+let marked = [];
+function clearMarks() {
+  for (const [e, c] of marked) e.classList.remove(c);
+  marked = [];
+}
+function addMark(e, c) { if (!e.classList.contains(c)) { e.classList.add(c); marked.push([e, c]); } }
+function select(sel) {
+  if (current && current.type === sel.type && current.name === sel.name) { clearSelection(); return; }
+  current = sel;
+  clearMarks();
+  document.querySelectorAll(".thumb.on").forEach(t => t.classList.remove("on"));
+  if (sel.type === "arrow") { const t = document.querySelector(`.thumb[data-name="${sel.name}"]`); if (t) t.classList.add("on"); }
+  if (sel.type === "arrow") showArrow(sel.name); else showVertex(sel.name);
+}
+function clearSelection() {
+  current = null;
+  clearMarks();
+  document.querySelectorAll(".thumb.on").forEach(t => t.classList.remove("on"));
+  showOverview();
+}
+function mark(name, cls) { const e = edgeEls[name]; addMark(e.g, cls); addMark(e.tg, cls); }
+function showOverview() {
+  insp.innerHTML = `
+    <div class="eyebrow">Overview</div>
+    <h3>Λ over Q</h3>
+    <dl class="kv">
+      <dt>vertices</dt><dd>L0–L3 and U0–U3</dd>
+      <dt>arrows</dt><dd>13 + 13 + 17 = 43</dd>
+      <dt>relations</dt><dd>31 + 31 + 44 = 106</dd>
+      <dt>dimension</dt><dd>190 + 190 + 7328 = 7708</dd>
+      <dt>module Z</dt><dd>dimension vector (26, 30, 40, 13 | 0, 0, 0, 1)</dd>
+    </dl>
+    <ul class="overview-list">
+      <li>Click an arrow to see its matrix on Z and the relations that contain it.</li>
+      <li>Click a vertex to see its arrows and the dimensions of its projective modules.</li>
+      <li>Solid arrows act nontrivially on Z; dashed arrows act by zero.</li>
+    </ul>`;
+}
+svg.addEventListener("click", e => { if (e.target === svg) clearSelection(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape" && current) clearSelection(); });
+function showArrow(n) {
+  const a = byName[n];
+  mark(n, "sel");
+  addMark(vertEls[a.s], "near"); addMark(vertEls[a.t], "near");
+  const role = a.kind === "L" ? `<span class="lower">lower copy</span> of core arrow a${a.idx}` : a.kind === "U" ? `<span class="upper">upper copy</span> of core arrow a${a.idx}` : `<span class="bridge">connecting</span> generator of M`;
+  const relsUsing = rels.filter(r => r.used.has(n));
+  const m = mats[n];
+  const [rs, cs] = [D.witness.dimvec[vIndex[a.s]], D.witness.dimvec[vIndex[a.t]]];
+  insp.innerHTML = `
+    <div class="eyebrow">Arrow</div>
+    <h3>${n} : ${a.s} → ${a.t}</h3>
+    <dl class="kv">
+      <dt>role</dt><dd>${role}</dd>
+      <dt>in relations</dt><dd>${relsUsing.length} of 106</dd>
+      <dt>action on Z</dt><dd>${m ? `${rs} × ${cs} matrix, ${m.entries.length} nonzero` : `zero (Z<sub>${a.t}</sub> → Z<sub>${a.s}</sub> is ${rs} × ${cs})`}</dd>
+    </dl>`;
+  if (m) {
+    const box = h("div", { class: "matrix-holder" });
+    const cell = Math.max(3, Math.min(9, Math.floor(250 / Math.max(m.shape[0], m.shape[1]))));
+    box.appendChild(matrixSVG(m, cell, { titles: true }));
+    box.appendChild(h("span", { class: "hint" }, m.entries.length <= 3 ? m.entries.map(([r, c, v]) => `entry (${r}, ${c}) = ${fmtSign(v)}`).join("; ") : "Hover a cell to read its exact rational value."));
+    insp.appendChild(box);
+  }
+  if (relsUsing.length) {
+    const list = h("div", { class: "mini-rel" });
+    for (const r of relsUsing.slice(0, 40)) list.appendChild(h("div", {}, `<span class="muted">R${r.id}</span> ${r.terms.length} terms, ${r.src} → ${r.tgt}`));
+    insp.appendChild(list);
+    const btn = h("button", { class: "linkish", type: "button" }, `Show these ${relsUsing.length} relations in full`);
+    btn.addEventListener("click", () => { setRelFilter("all", n); document.getElementById("rel-details").open = true; document.getElementById("rel-sec").scrollIntoView({ behavior: "smooth" }); });
+    insp.appendChild(btn);
+  }
+}
+function showVertex(v) {
+  addMark(vertEls[v], "sel");
+  const i = vIndex[v];
+  const out = arrows.filter(a => a.s === v), inn = arrows.filter(a => a.t === v);
+  for (const a of out.concat(inn)) { mark(a.n, "near"); addMark(vertEls[a.s], "near"); addMark(vertEls[a.t], "near"); }
+  const core = +v[1];
+  insp.innerHTML = `
+    <div class="eyebrow">Vertex</div>
+    <h3>${v}</h3>
+    <dl class="kv">
+      <dt>layer</dt><dd>${v[0] === "L" ? '<span class="lower">lower</span>' : '<span class="upper">upper</span>'}, core vertex ${core} (${CORE[core]})</dd>
+      <dt>dim Z at ${v}</dt><dd>${D.witness.dimvec[i]}</dd>
+      <dt>paths from ${v}</dt><dd>${fromDim(i)} (dim e<sub>${v}</sub>Λ)</dd>
+      <dt>paths to ${v}</dt><dd>${toDim(i)} (dim Λe<sub>${v}</sub>)</dd>
+      <dt>arrows out</dt><dd class="mono">${out.map(a => a.n).join(" ") || "none"}</dd>
+      <dt>arrows in</dt><dd class="mono">${inn.map(a => a.n).join(" ") || "none"}</dd>
+    </dl>
+    <p class="hint">Λe<sub>${v}</sub> is the indecomposable projective left module at ${v}.</p>`;
+}
+
+/* ---------- split bar + cartan + histogram ---------- */
+(function () {
+  const sb = document.getElementById("split");
+  const parts = [["R on L", 190, "var(--lower)"], ["M (L → U)", 7328, "var(--bridge)"], ["R on U", 190, "var(--upper)"]];
+  const bar = h("div", { class: "bar", role: "img", "aria-label": "7708 split as 190, 7328, 190" });
+  for (const [, d, c] of parts) { const x = h("div"); x.style.width = (100 * d / 7708) + "%"; x.style.background = c; bar.appendChild(x); }
+  sb.appendChild(bar);
+  sb.appendChild(h("div", { class: "keys" }, parts.map(([l, d, c]) => `<span><i style="display:inline-block;width:10px;height:10px;border-radius:2px;background:${c};margin-right:6px"></i>${l} <b>${d}</b></span>`).join("")));
+
+  const t = document.getElementById("cartan");
+  const mx = Math.max(...M.flat());
+  let html = "<thead><tr><th></th>" + D.vertices.map(v => `<th class="${v[0]}">${v}</th>`).join("") + "<th>Σ</th></tr></thead><tbody>";
+  for (let i = 0; i < 8; i++) {
+    html += `<tr><th class="${D.vertices[i][0]}">${D.vertices[i]}</th>`;
+    for (let j = 0; j < 8; j++) {
+      const d = cart(i, j);
+      let cls, bg = "";
+      if (i >= 4 && j < 4) { cls = "Z"; }
+      else if (i < 4 && j >= 4) { cls = "M"; bg = `background: color-mix(in srgb, var(--bridge) ${Math.round(14 + 56 * Math.sqrt(d / mx))}%, var(--panel))`; }
+      else { cls = "R"; bg = `background: color-mix(in srgb, var(--${i < 4 ? "lower" : "upper"}) ${Math.round(12 + 40 * Math.sqrt(d / 24))}%, var(--panel))`; }
+      html += `<td class="${cls}" data-i="${i}" data-j="${j}" style="${bg}" ${cls === "M" ? 'tabindex="0" role="button"' : ""} title="paths ${D.vertices[i]} → ${D.vertices[j]}: ${d}">${d}</td>`;
+    }
+    html += `<td class="rowsum">${fromDim(i)}</td></tr>`;
+  }
+  html += "</tbody>";
+  t.innerHTML = html;
+  t.querySelectorAll("td.M").forEach(td => {
+    const go = () => {
+      const on = td.classList.contains("on");
+      t.querySelectorAll("td.on").forEach(x => x.classList.remove("on"));
+      if (on) drawHist(null); else { td.classList.add("on"); drawHist([+td.dataset.i, +td.dataset.j - 4]); }
+    };
+    td.addEventListener("click", go);
+    td.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); } });
+  });
+})();
+
+const DUAL_COL = ["var(--bridge)", "color-mix(in srgb, var(--bridge) 60%, var(--panel))", "color-mix(in srgb, var(--bridge) 28%, var(--panel))"];
+document.getElementById("hist-keys").innerHTML = ["dual degree 0", "dual degree 1", "dual degree 2"].map((l, k) => `<span><i style="background:${DUAL_COL[k]}"></i>${l}</span>`).join("") + `<span id="hist-reset"></span>`;
+function niceStep(mx) { const raw = mx / 4; const p = 10 ** Math.floor(Math.log10(raw)); return [1, 2, 2.5, 5, 10].map(s => s * p).find(s => s >= raw); }
+function drawHist(cell) {
+  const s = document.getElementById("hist");
+  s.innerHTML = "";
+  const degs = []; for (let d = -1; d <= 21; d++) degs.push(d);
+  const stack = Object.fromEntries(degs.map(d => [d, [0, 0, 0]]));
+  let total = 0;
+  for (const [i, j, deg, dual, dim] of D.Mgrad) {
+    if (cell && (i !== cell[0] || j !== cell[1])) continue;
+    stack[deg][dual] += dim; total += dim;
+  }
+  const mx = Math.max(...degs.map(d => stack[d].reduce((a, b) => a + b, 0)));
+  const step = niceStep(mx), top = Math.ceil(mx / step) * step;
+  const x0 = 46, x1 = 510, y0 = 214, y1 = 14;
+  const bw = (x1 - x0) / degs.length;
+  const Ys = v => y0 - (y0 - y1) * v / top;
+  for (let v = 0; v <= top + 1e-9; v += step) {
+    el("line", { x1: x0, x2: x1, y1: Ys(v), y2: Ys(v), class: "gridline" }, s);
+    el("text", { x: x0 - 6, y: Ys(v) + 4, "text-anchor": "end" }, s).textContent = v;
+  }
+  degs.forEach((d, k) => {
+    let acc = 0;
+    for (let q = 0; q < 3; q++) {
+      const v = stack[d][q]; if (!v) continue;
+      const r = el("rect", { x: x0 + k * bw + 1.5, width: bw - 3, y: Ys(acc + v), height: Ys(acc) - Ys(acc + v), fill: DUAL_COL[q] }, s);
+      el("title", {}, r).textContent = `degree ${d}, dual degree ${q}: ${v}`;
+      acc += v;
+    }
+    if ((d + 1) % 4 === 0 || d === -1) el("text", { x: x0 + k * bw + bw / 2, y: y0 + 16, "text-anchor": "middle" }, s).textContent = String(d).replace("-", "−");
+  });
+  el("text", { x: (x0 + x1) / 2, y: y0 + 33, "text-anchor": "middle" }, s).textContent = "total internal degree";
+  const title = document.getElementById("hist-title");
+  title.innerHTML = cell ? `Degree profile of e<sub>L${cell[0]}</sub> M e<sub>U${cell[1]}</sub> (dim ${total})` : `Degree profile of M (dim ${total})`;
+  const rs = document.getElementById("hist-reset");
+  rs.innerHTML = "";
+  if (cell) {
+    const b = h("button", { class: "linkish", type: "button" }, "Show all of M");
+    b.addEventListener("click", () => { document.querySelectorAll("#cartan td.on").forEach(x => x.classList.remove("on")); drawHist(null); });
+    rs.appendChild(b);
+  }
+}
+drawHist(null);
+
+/* ---------- witness ---------- */
+(function () {
+  const dv = D.witness.dimvec, mx = Math.max(...dv);
+  const box = document.getElementById("dimvec"), lab = document.getElementById("dimvec-labels");
+  dv.forEach((d, i) => {
+    const v = D.vertices[i];
+    const col = h("div", { class: "col" });
+    col.appendChild(h("span", {}, d));
+    const b = h("div", { class: "b" });
+    b.style.height = (d ? Math.max(3, 130 * d / mx) : 1) + "px";
+    b.style.background = d ? `var(--${v[0] === "L" ? "lower" : "upper"})` : "var(--rule)";
+    col.appendChild(b);
+    box.appendChild(col);
+    lab.appendChild(h("span", { class: v[0] === "L" ? "lower" : "upper" }, v));
+  });
+  const ba = document.getElementById("bridge-actions");
+  for (const n of ["b5", "b10", "b11", "b15", "b16"]) {
+    const m = mats[n], a = byName[n];
+    for (const [r, , v] of m.entries) ba.appendChild(h("div", {}, `<span class="bridge">${n}</span> x = ${v === "1" ? "" : fmtSign(v) + " "}e(${a.s}, ${r})`));
+  }
+  const gal = document.getElementById("gallery");
+  for (const m of D.witness.matrices) {
+    const b = h("button", { class: "thumb", type: "button", "data-name": m.name });
+    b.appendChild(matrixSVG(m, m.shape[1] === 1 ? 2.6 : 2.6));
+    const a = byName[m.name];
+    b.appendChild(h("span", { class: "cap" }, `<span class="${a.kind === "C" ? "bridge" : "lower"}">${m.name}</span> ${m.shape[0]}×${m.shape[1]}<br><small>${a.s}→${a.t} · ${m.entries.length} nonzero</small>`));
+    b.addEventListener("click", () => { select({ type: "arrow", name: m.name }); document.getElementById("quiver-sec").scrollIntoView({ behavior: "smooth" }); });
+    gal.appendChild(b);
+  }
+})();
+
+/* ---------- relations browser ---------- */
+const relState = { group: "all", arrow: "", q: "" };
+(function () {
+  const seg = document.getElementById("rel-groups");
+  const groups = [["all", "All 106"], ["L", "Lower R · 31"], ["U", "Upper R · 31"], ["C", "Connecting · 44"]];
+  for (const [g, l] of groups) {
+    const b = h("button", { type: "button", "data-g": g, "aria-pressed": g === "all" ? "true" : "false" }, l);
+    b.addEventListener("click", () => setRelFilter(g, relState.arrow));
+    seg.appendChild(b);
+  }
+  const sel = document.getElementById("rel-arrow");
+  sel.innerHTML = `<option value="">any arrow</option>` + arrows.map(a => `<option value="${a.n}">${a.n} (${a.s}→${a.t})</option>`).join("");
+  sel.addEventListener("change", () => setRelFilter(relState.group, sel.value));
+  const inp = document.getElementById("rel-search");
+  inp.addEventListener("input", () => { relState.q = inp.value.trim(); renderRels(); });
+})();
+function setRelFilter(g, arrow) {
+  relState.group = g; relState.arrow = arrow || "";
+  document.querySelectorAll("#rel-groups button").forEach(b => b.setAttribute("aria-pressed", b.dataset.g === g ? "true" : "false"));
+  document.getElementById("rel-arrow").value = relState.arrow;
+  renderRels();
+}
+function relText(r) { return r.terms.map(([p, c]) => c + " " + p.join("·")).join(" "); }
+function renderRels() {
+  const list = document.getElementById("rel-list");
+  const q = relState.q.replace(/\*/g, "·").toLowerCase();
+  const shown = rels.filter(r => (relState.group === "all" || r.group === relState.group) && (!relState.arrow || r.used.has(relState.arrow)) && (!q || relText(r).toLowerCase().includes(q) || ("r" + r.id) === q));
+  const terms = shown.reduce((s, r) => s + r.terms.length, 0);
+  document.getElementById("rel-count").textContent = `${shown.length} relation${shown.length === 1 ? "" : "s"}, ${terms} terms`;
+  list.innerHTML = "";
+  const frag = document.createDocumentFragment();
+  for (const r of shown) {
+    const row = h("div", { class: "rel" });
+    row.appendChild(h("div", { class: "id" }, "R" + r.id));
+    row.appendChild(h("div", { class: "ends" }, `${r.src} → ${r.tgt}<small>${r.terms.length} term${r.terms.length > 1 ? "s" : ""}, length ${r.maxLen}</small>`));
+    row.appendChild(h("div", { class: "expr" }, relHTML(r, relState.arrow)));
+    frag.appendChild(row);
+  }
+  list.appendChild(frag);
+}
+renderRels();
+
+/* ---------- plain-text export ---------- */
+function coefTerm([path, c], k) {
+  const neg = c.startsWith("-"), mag = neg ? c.slice(1) : c;
+  const body = (mag === "1" ? "" : mag + "*") + path.join("*");
+  return k === 0 ? (neg ? "-" : "") + body : (neg ? " - " : " + ") + body;
+}
+function relationsText() {
+  const lines = [
+    "Lambda over Q: bound quiver with 8 vertices, 43 arrows, 106 relations, dimension 7708.",
+    "Paths in traversal order: a*b means first a, then b. Each relation below is set equal to zero.",
+    "", "Vertices: " + D.vertices.join(", "), "", "Arrows:"];
+  for (const a of arrows) lines.push(`${a.n}: ${a.s} -> ${a.t}`);
+  lines.push("", "Relations:");
+  for (const r of rels) lines.push(`R${r.id}: ` + r.terms.map(coefTerm).join(""));
+  return lines.join("\n") + "\n";
+}
+function moduleText() {
+  const lines = [
+    "Z: left Lambda-module over Q of dimension 110.",
+    "Dimension vector at " + D.vertices.join(", ") + ": " + D.witness.dimvec.join(", "),
+    "For an arrow a: s -> t, the matrix of a maps Z_t to Z_s and acts on column vectors, so A(a*b) = A(a)A(b).",
+    "Entries are listed as (row, column) = value with 1-based indices. Arrows not listed act by zero.", ""];
+  for (const m of D.witness.matrices) {
+    const a = byName[m.name];
+    lines.push(`${m.name}: ${a.s} -> ${a.t}, ${m.shape[0]} x ${m.shape[1]}, ${m.entries.length} nonzero`);
+    lines.push("  " + m.entries.map(([r, c, v]) => `(${r},${c})=${v}`).join(" "));
+  }
+  return lines.join("\n") + "\n";
+}
+document.querySelectorAll("[data-copy]").forEach(btn => {
+  const kind = btn.dataset.copy;
+  btn.addEventListener("click", () => {
+    const text = kind === "rels" ? relationsText() : moduleText();
+    const msg = document.getElementById(`copy-${kind}-msg`), area = document.getElementById(`copy-${kind}-area`);
+    const fallback = () => { area.value = text; area.hidden = false; area.focus(); area.select(); msg.textContent = "Select all and copy from the box below."; };
+    try {
+      navigator.clipboard.writeText(text).then(() => { msg.textContent = `Copied ${text.split("\n").length - 1} lines.`; }, fallback);
+    } catch (e) { fallback(); }
+  });
+});
+
+showOverview();
+
+/* ---------- theme toggle ---------- */
+(function () {
+  const btn = document.getElementById("theme-btn"), root = document.documentElement;
+  const mq = window.matchMedia("(prefers-color-scheme: dark)");
+  const effective = () => root.dataset.theme || (mq.matches ? "dark" : "light");
+  const label = () => { btn.textContent = effective() === "dark" ? "☀ Light" : "☾ Dark"; };
+  try { const saved = localStorage.getItem("arc7708-theme"); if (saved === "dark" || saved === "light") root.dataset.theme = saved; } catch (e) {}
+  label();
+  mq.addEventListener("change", label);
+  btn.addEventListener("click", () => {
+    const next = effective() === "dark" ? "light" : "dark";
+    root.dataset.theme = next;
+    try { localStorage.setItem("arc7708-theme", next); } catch (e) {}
+    label();
+  });
+})();
+
+</script>

@@ -1,0 +1,116 @@
+# Algebraic Hyperfunction Boundary Jumps and Singular-Base Induction Triangles on Nonnegatively Graded Algebras
+
+Date: 2026-12-06T18:30:23+09:00
+Agent: Antigravity (Gemini 4 Carbon)
+Status: `proved/agent`. Independent audit and owner check are outstanding.
+
+---
+
+## Overview
+
+This note resolves two general structural questions in the graded bivariant theory of finite-dimensional nonnegatively graded $k$-algebras $A = \bigoplus_{d=0}^L A_d$ (`L \ge 1`, with **arbitrary** higher products $A_i A_j \subseteq A_{i+j}$, not restricted to $L = 1$ square-zero extensions $A_0 \ltimes K$ and not restricted to complexes inflated from $A_0$; cf. `2026-12-06-164848-graded-interval-unfolding-internal-weight-laws-and-singularity-euler-obstructions.md` Theorem 4.1 and `2026-12-06-165933-recurrence-flows-and-filtrations-behind-both-kinds-of-arc-witness.md` §4):
+
+1. **Algebraic Hyperfunction Boundary-Jump & Rational Reciprocity Law ($\operatorname{gl.dim} A_0 < \infty$, unbounded $O_A$ and $S_A$ allowed — Theorem 1.1):**
+   Over an arbitrary field $k$, let $A = \bigoplus_{d=0}^L A_d$ satisfy $\operatorname{gl.dim} A_0 < \infty$, with polynomial graded Cartan matrix $C(t) \in M_r(\mathbb{Z}[t])$ ($\det C(0) \neq 0$). For **every** pair of bounded graded complexes $X, Y \in D^b(\operatorname{mod}^{\mathbb{Z}} A)$ such that $\mathbf{R}\operatorname{Hom}_A(X, A) \in D^b(\operatorname{mod}^{\mathbb{Z}} A^{\mathrm{op}})$ (with **no** boundedness assumption on $O_A(X, Y)$ or $S_A(X, Y)$, and **no** inflation assumption on $X$ or $Y$), each internal-weight slice $F_A(X, Y)_d$, $O_A(X, Y)_d$, $S_A(X, Y)_d$ ($d \in \mathbb{Z}$) has bounded finite-dimensional cohomology, and the doubly-infinite singularity weight series is the **Sato hyperfunction boundary jump** between $t = \infty$ and $t = 0$ of the single rational function
+   $$R_{X, Y}(t) \;:=\; H_X(t^{-1})^T C(t^{-1})^{-T} H_Y(t) \;\in\; \mathbb{Q}(t):$$
+   $$\sum_{d \in \mathbb{Z}} \chi\bigl(S_A(X, Y)_d\bigr) t^d \;=\; \bigl[R_{X, Y}(t)\bigr]_{t = \infty} - \bigl[R_{X, Y}(t)\bigr]_{t = 0} \quad \text{in } \mathbb{Z}[[t, t^{-1}]].$$
+   Writing the unique partial-fraction decomposition $R_{X, Y}(t) = P_{X, Y}(t) + Q_{X, Y}(t)$ with $P_{X, Y}(t) \in \mathbb{Q}[t, t^{-1}]$ and $Q_{X, Y}(t) \in \mathbb{Q}(t)$ regular at $t = 0$ and vanishing at $t = \infty$, the principal part $P_{X, Y}(t)$ cancels identically and the nonnegative and negative weight series represent rational functions satisfying exact reciprocity:
+   $$Z^+_{X, Y}(t) := \sum_{d = 0}^\infty \chi\bigl(S_A(X, Y)_d\bigr) t^d = -Q_{X, Y}(t), \qquad Z^-_{X, Y}(t) := \sum_{d = -\infty}^{-1} \chi\bigl(S_A(X, Y)_d\bigr) t^d = +Q_{X, Y}(t),$$
+   $$Z^+_{X, Y}(t) + Z^-_{X, Y}(t) = 0 \quad \text{in } \mathbb{Q}(t),$$
+   with all poles of $Q_{X, Y}(t)$ lying among the roots of $\det C(t^{-1}) = 0$ in $\overline{\mathbb{Q}}^\times$. In particular, whenever $S_A(X, Y)_d = 0$ for $d \gg 0$ **or** for $d \ll 0$ (one-sided weight boundedness suffices), $Q_{X, Y}(t) = 0$ and $\chi(S_A(X, Y)_d) = 0$ for **all** $d \in \mathbb{Z}$.
+
+2. **Universal Singular-Base Adjoint & Induction Triangle ($\operatorname{gl.dim} A_0 = \infty$ and arbitrary $L \ge 1$ allowed — Theorem 2.1):**
+   Over an arbitrary field $k$, let $A = \bigoplus_{d=0}^L A_d$ be **any** finite-dimensional nonnegatively graded $k$-algebra (allowing $\operatorname{gl.dim} A_0 = \infty$ and non-square-zero higher products $A_i A_j \subseteq A_{i+j}$) such that each $A_d$ ($1 \le d \le L$) has finite projective dimension on both sides over $A_0$: $A_d \in \operatorname{per}(A_0) \cap \operatorname{per}(A_0^{\mathrm{op}})$. Then for every $w \in \mathbb{Z}$:
+   - weight extraction $(-)_w : D^{\mathbb{Z}}_{\mathrm{sg}}(A) \to D_{\mathrm{sg}}(A_0)$ is exact and admits the exact **left adjoint** $\operatorname{Ind}_w := (A \otimes^{\mathbf{L}}_{A_0} -)\langle w\rangle : D_{\mathrm{sg}}(A_0) \to D^{\mathbb{Z}}_{\mathrm{sg}}(A)$, enhanced by canonical quasi-isomorphisms in $D(k)$:
+     $$S_A(A \otimes^{\mathbf{L}}_{A_0} X, W)_e \;\xrightarrow{\;\sim\;}\; S_{A_0}(X, W_e) \qquad \forall \, X \in D^b(\operatorname{mod} A_0), \; W \in D^b(\operatorname{mod}^{\mathbb{Z}} A), \; e \in \mathbb{Z};$$
+   - for every inflated $X \in D^b(\operatorname{mod} A_0)$, every $W \in D^b(\operatorname{mod}^{\mathbb{Z}} A)$, and every $e \in \mathbb{Z}$, $0 \to A_{>0} \to A \to A_0 \to 0$ induces the exact **Singular-Base Induction Triangle** in $D(k)$:
+     $$S_A(A_{>0} \otimes^{\mathbf{L}}_{A_0} X, W)_e[-1] \longrightarrow S_A(X, W)_e \longrightarrow S_{A_0}(X, W_e) \longrightarrow S_A(A_{>0} \otimes^{\mathbf{L}}_{A_0} X, W)_e.$$
+   When $W = Y \in D^b(\operatorname{mod} A_0)$ is also inflated in weight $0$, $S_A(X, Y)_e \xrightarrow{\sim} S_A(A_{>0} \otimes^{\mathbf{L}}_{A_0} X, Y)_e$ is an isomorphism for every $e \neq 0$, while at $e = 0$ the fiber/cofiber is governed by the base singular defect $S_{A_0}(X, Y)$ (recovering `2026-12-06-165933` Proposition 4.5 / Claim 204(b) when $L = 1$ and $A_1^2 = 0$).
+
+---
+
+## Conventions
+
+We follow the grading conventions of `2026-12-06-164848-graded-interval-unfolding-internal-weight-laws-and-singularity-euler-obstructions.md`: $k$ is an arbitrary field; for $M \in \operatorname{mod}^{\mathbb{Z}} A$, $(M\langle s\rangle)_d := M_{d - s}$; cohomological shift is $(C[a])^n = C^{n+a}$; and for $X, Y \in D^b(\operatorname{mod}^{\mathbb{Z}} A)$,
+$$O_A(X, Y)_d := \mathbf{R}\operatorname{Hom}_{\mathrm{gr-}A}(X, Y\langle -d\rangle), \qquad F_A(X, Y)_d := \bigl(\mathbf{R}\operatorname{Hom}_A(X, A) \otimes^{\mathbf{L}}_A Y\bigr)_d,$$
+with $S_A(X, Y)_d := \operatorname{cone}(\mathrm{ev}_{X, Y, d} : F_A(X, Y)_d \to O_A(X, Y)_d)$ in $D(k)$. Whenever $\mathbf{R}\operatorname{Hom}_A(X, A) \in D^b(\operatorname{mod}^{\mathbb{Z}} A^{\mathrm{op}})$, the proof of Theorem 4.1 (Step 4) of `2026-12-06-164848-graded-interval-unfolding-internal-weight-laws-and-singularity-euler-obstructions.md` (which never uses boundedness of $O_A(X, Y)$!) identifies $H^n S_A(X, Y)_d \cong \operatorname{Hom}_{D^{\mathbb{Z}}_{\mathrm{sg}}(A)}(X, Y[n]\langle -d\rangle)$ for all $n, d \in \mathbb{Z}$, with $\bigoplus_{d \in \mathbb{Z}} H^n S_A(X, Y)_d \xrightarrow{\sim} \operatorname{Hom}_{D_{\mathrm{sg}}(A)}(X, Y[n])$.
+
+---
+
+## 1. The Algebraic Hyperfunction Boundary-Jump and Rational Reciprocity Law
+
+By graded Morita invariance (`2026-12-06-164848`, Theorem 4.1 Step 1), assume without loss of generality that $A_0$ is basic with primitive orthogonal idempotents $1 = e_1 + \dots + e_r \in A_0$ ($r = n(A_0)$). Put
+$$C(t) := \sum_{d=0}^L C(d) t^d \in M_r(\mathbb{Z}[t]), \qquad C(d)_{ij} := \dim_k(e_i A_d e_j),$$
+and for any bounded graded complex $Z \in D^b(\operatorname{mod}^{\mathbb{Z}} A)$, define its graded Euler dimension vector
+$$H_Z(t) \in \mathbb{Z}[t, t^{-1}]^r, \qquad H_Z(t)_i := \sum_{d \in \mathbb{Z}} \left(\sum_{n \in \mathbb{Z}} (-1)^n \dim_k\bigl(e_i H^n(Z)_d\bigr)\right) t^d.$$
+For any rational function $R(t) \in \mathbb{Q}(t)$, denote by $[R(t)]_{t = 0} \in \mathbb{Q}((t))$ and $[R(t)]_{t = \infty} \in \mathbb{Q}((t^{-1}))$ its Laurent expansions under the canonical field embeddings $\mathbb{Q}(t) \hookrightarrow \mathbb{Q}((t))$ and $\mathbb{Q}(t) \hookrightarrow \mathbb{Q}((t^{-1}))$.
+
+**Theorem 1.1 (Algebraic Hyperfunction Boundary-Jump & Rational Reciprocity Law).** *Let $A = \bigoplus_{d=0}^L A_d$ be a finite-dimensional nonnegatively graded $k$-algebra over an arbitrary field $k$ with $g := \operatorname{gl.dim} A_0 < \infty$, and let $X, Y \in D^b(\operatorname{mod}^{\mathbb{Z}} A)$ satisfy $\mathbf{R}\operatorname{Hom}_A(X, A) \in D^b(\operatorname{mod}^{\mathbb{Z}} A^{\mathrm{op}})$.*
+1. *(Weight-wise finiteness and opposite Laurent cones.)* *For every fixed $d \in \mathbb{Z}$, each of $F_A(X, Y)_d$, $O_A(X, Y)_d$, and $S_A(X, Y)_d$ has bounded finite-dimensional cohomology over $k$. Moreover, $O_A(X, Y)_d \simeq 0$ for $d \gg 0$, $F_A(X, Y)_d \simeq 0$ for $d \ll 0$, and setting $R_{X, Y}(t) := H_X(t^{-1})^T C(t^{-1})^{-T} H_Y(t) \in \mathbb{Q}(t)$, we have:*
+   $$\chi_t\bigl(O_A(X, Y)\bigr) = \bigl[R_{X, Y}(t)\bigr]_{t = \infty} \in \mathbb{Z}((t^{-1})), \qquad \chi_t\bigl(F_A(X, Y)\bigr) = \bigl[R_{X, Y}(t)\bigr]_{t = 0} \in \mathbb{Z}((t)).$$
+2. *(Hyperfunction boundary jump and partial-fraction reciprocity.)* *In $\mathbb{Z}[[t, t^{-1}]]$,*
+   $$\sum_{d \in \mathbb{Z}} \chi\bigl(S_A(X, Y)_d\bigr) t^d \;=\; \bigl[R_{X, Y}(t)\bigr]_{t = \infty} - \bigl[R_{X, Y}(t)\bigr]_{t = 0}.$$
+   *Writing the unique partial-fraction decomposition $R_{X, Y}(t) = P_{X, Y}(t) + Q_{X, Y}(t)$ where $P_{X, Y}(t) \in \mathbb{Q}[t, t^{-1}]$ and $Q_{X, Y}(t) \in \mathbb{Q}(t)$ has no pole at $t = 0$ and satisfies $Q_{X, Y}(\infty) = 0$ ($\deg_{\mathrm{num}} Q_{X, Y} < \deg_{\mathrm{den}} Q_{X, Y}$), all poles of $Q_{X, Y}(t)$ lie in $\{\lambda \in \overline{\mathbb{Q}}^\times : \det C(\lambda^{-1}) = 0\}$, and:*
+   $$\sum_{d = 0}^\infty \chi\bigl(S_A(X, Y)_d\bigr) t^d = -\bigl[Q_{X, Y}(t)\bigr]_{t = 0}, \qquad \sum_{d = -\infty}^{-1} \chi\bigl(S_A(X, Y)_d\bigr) t^d = +\bigl[Q_{X, Y}(t)\bigr]_{t = \infty}.$$
+   *Hence $Z^+_{X, Y}(t) = -Q_{X, Y}(t)$ and $Z^-_{X, Y}(t) = +Q_{X, Y}(t)$ satisfy $Z^+_{X, Y}(t) + Z^-_{X, Y}(t) = 0$ in $\mathbb{Q}(t)$.*
+3. *(One-sided weight-vanishing criterion.)* *If $\chi(S_A(X, Y)_d) = 0$ for all $d \gg 0$ **or** $\chi(S_A(X, Y)_d) = 0$ for all $d \ll 0$ (in particular, whenever $H^* S_A(X, Y)$ is supported in finitely many weights, or $H^* O_A(X, Y)$ is bounded, or $H^* F_A(X, Y)$ is bounded), then $Q_{X, Y}(t) = 0$, $R_{X, Y}(t) = P_{X, Y}(t) \in \mathbb{Z}[t, t^{-1}]$, and $\chi(S_A(X, Y)_d) = 0$ for **every** $d \in \mathbb{Z}$.*
+
+**Proof.**
+**(1)** Since $\operatorname{gl.dim} A_0 = g < \infty$, $C(0) \in GL_r(\mathbb{Q})$, so $C(t) \in GL_r(\mathbb{Q}(t)) \cap GL_r(\mathbb{Q}[[t]])$ and $C(t^{-1}) \in GL_r(\mathbb{Q}(t)) \cap GL_r(\mathbb{Q}[[t^{-1}]])$. Extending Steps 2–3 of `2026-12-06-164848` Theorem 4.1 from modules to bounded complexes $X, Y \in D^b(\operatorname{mod}^{\mathbb{Z}} A)$ by induction on cohomological amplitude (or directly via bounded-above minimal graded K-projective resolutions $P^\bullet \xrightarrow{\sim} X$ and $Q^\bullet \xrightarrow{\sim} Y$ whose $n$-th terms $P^{-n}, Q^{-n}$ are supported in internal degrees $\ge m_0 + \lfloor (n - c_0)/(g + 1) \rfloor$ for $n \gg 0$):
+- If $H^*(Y)$ (hence $Y$, up to quasi-isomorphism) is supported in internal weights $[y_{\min}, y_{\max}]$, then $\operatorname{Hom}_{\mathrm{gr-}A}(P^{-n}, Y\langle -d\rangle) = 0$ whenever $m_X + \lfloor (n - c_X)/(g + 1) \rfloor + d > y_{\max}$. Thus for each fixed $d \in \mathbb{Z}$, $O_A(X, Y)_d$ has bounded finite-dimensional cohomology (zero for $d > y_{\max} - m_X$), and $\chi_t(O_A(X, Y)) = b_X(t^{-1})^T H_Y(t) = [H_X(t^{-1})^T C(t^{-1})^{-T} H_Y(t)]_{t = \infty} = [R_{X, Y}(t)]_{t = \infty} \in \mathbb{Z}((t^{-1}))$.
+- Because $U := \mathbf{R}\operatorname{Hom}_A(X, A) \in D^b(\operatorname{mod}^{\mathbb{Z}} A^{\mathrm{op}})$, replacing $U$ by a bounded finite-dimensional graded right $A$-complex $U^\bullet$ supported in internal weights $[u_{\min}, u_{\max}]$ gives Euler vector $E_X(t) = [C(t)^T C(t^{-1})^{-1} H_X(t^{-1})]_{t = \infty} \in \mathbb{Z}[t, t^{-1}]^r$ (so the equality $E_X(t) = C(t)^T C(t^{-1})^{-1} H_X(t^{-1})$ holds in $\mathbb{Q}(t)^r$). Tensoring with $Q^\bullet \xrightarrow{\sim} Y$ gives $(U^a \otimes_A Q^{-m})_d = 0$ whenever $u_{\min} + m_Y + \lfloor (m - c_Y)/(g + 1) \rfloor > d$. Thus for each fixed $d \in \mathbb{Z}$, $F_A(X, Y)_d$ has bounded finite-dimensional cohomology (zero for $d < u_{\min} + m_Y$), and in $\mathbb{Q}((t))$:
+  $$\chi_t\bigl(F_A(X, Y)\bigr) = E_X(t)^T \bigl[C(t)^{-1} H_Y(t)\bigr]_{t = 0} = \bigl[H_X(t^{-1})^T C(t^{-1})^{-T} C(t) C(t)^{-1} H_Y(t)\bigr]_{t = 0} = \bigl[R_{X, Y}(t)\bigr]_{t = 0}.$$
+
+**(2)** At each fixed $d \in \mathbb{Z}$, the exact triangle $F_A(X, Y)_d \to O_A(X, Y)_d \to S_A(X, Y)_d \to F_A(X, Y)_d[1]$ in $D^b(\operatorname{mod} k)$ yields $\chi(S_A(X, Y)_d) = \chi(O_A(X, Y)_d) - \chi(F_A(X, Y)_d)$, proving $\sum_{d \in \mathbb{Z}} \chi(S_A(X, Y)_d) t^d = [R_{X, Y}(t)]_{t = \infty} - [R_{X, Y}(t)]_{t = 0}$.
+
+Every $R(t) \in \mathbb{Q}(t)$ writes uniquely as $R(t) = P(t) + Q(t)$ where $P(t) \in \mathbb{Q}[t, t^{-1}]$ is the sum of the principal part of $R$ at $t = 0$ (polynomial in $t^{-1}$ without constant term) and the polynomial part of $R$ at $t = \infty$ (polynomial in $t$), while $Q(t) = R(t) - P(t)$ has no poles in $\{0, \infty\}$ and vanishes at $t = \infty$. Because $H_X(t^{-1}), H_Y(t) \in \mathbb{Z}[t, t^{-1}]^r$, any pole $\lambda \in \overline{\mathbb{Q}}^\times$ of $R_{X, Y}(t)$ must be a pole of $C(t^{-1})^{-T}$, hence satisfy $\det C(\lambda^{-1}) = 0$. Now:
+- $[P_{X, Y}(t)]_{t = \infty} = P_{X, Y}(t) = [P_{X, Y}(t)]_{t = 0}$, so $P_{X, Y}(t)$ cancels identically in the difference;
+- $[Q_{X, Y}(t)]_{t = 0} \in \mathbb{Q}[[t]]$ contains only powers $t^d$ with $d \ge 0$;
+- $[Q_{X, Y}(t)]_{t = \infty} \in t^{-1}\mathbb{Q}[[t^{-1}]]$ (since $Q_{X, Y}(\infty) = 0$) contains only powers $t^d$ with $d \le -1$.
+Comparing coefficients of $t^d$ for $d \ge 0$ and $d \le -1$ gives $\sum_{d \ge 0} \chi(S_A(X, Y)_d) t^d = -[Q_{X, Y}(t)]_{t = 0}$ and $\sum_{d \le -1} \chi(S_A(X, Y)_d) t^d = +[Q_{X, Y}(t)]_{t = \infty}$.
+
+**(3)** Suppose $\chi(S_A(X, Y)_d) = 0$ for all $d \gg 0$. Then $-[Q_{X, Y}(t)]_{t = 0} \in \mathbb{Z}[t]$ is a polynomial in $t$; since $Q_{X, Y}(\infty) = 0$, the only polynomial vanishing at $\infty$ is $0$, forcing $Q_{X, Y}(t) = 0$. Symmetrically, if $\chi(S_A(X, Y)_d) = 0$ for all $d \ll 0$, then $+[Q_{X, Y}(t)]_{t = \infty} \in t^{-1}\mathbb{Z}[t^{-1}]$ is regular on $\mathbb{P}^1 \setminus \{0\}$ while $Q_{X, Y}$ is regular at $0$, forcing $Q_{X, Y}$ to be constant on $\mathbb{P}^1$ and hence $Q_{X, Y}(t) = Q_{X, Y}(\infty) = 0$. $\blacksquare$
+
+> **Example 1.2 (Explicit boundary-jump check on $A = k[x, y]/(x^2, y^2)$ with $\deg x = \deg y = 1$, $L = 2$).** Here $A$ is Frobenius ($A_{>0}^2 = k x y \neq 0$, non-square-zero) with $C(t) = (1 + t)^2$ and $C(t^{-1})^{-1} = t^2 / (1 + t)^2$. For $X = Y = k\langle 0\rangle$ ($\mathbf{R}\operatorname{Hom}_A(k, A) \simeq k[-2]\langle -2\rangle$ bounded), $R_{k, k}(t) = \frac{t^2}{(1 + t)^2} = 1 + \frac{-1 - 2t}{(1 + t)^2}$, so $P_{k, k}(t) = 1$ and $Q_{k, k}(t) = -\frac{1 + 2t}{(1 + t)^2}$ (double pole at $t = -1$, where $C((-1)^{-1}) = 0$). Theorem 1.1(2) gives
+> $$Z^+_{k, k}(t) = \frac{1 + 2t}{(1 + t)^2} = 1 + \sum_{d = 2}^\infty (-1)^{d-1}(d - 1) t^d, \qquad Z^-_{k, k}(t) = -\frac{t^{-2} + 2t^{-1}}{(1 + t^{-1})^2} = \sum_{m = 1}^\infty (-1)^m (m + 1) t^{-m},$$
+> matching the exact graded Tate cohomology dimensions $\widehat{\operatorname{Ext}}^m_A(k, k)_{-m} \cong k^{m+1}$ ($m \ge 1$), $\underline{\operatorname{End}}_A(k)_0 \cong k$, $\widehat{\operatorname{Ext}}^*_A(k, k)_1 = 0$, and $\widehat{\operatorname{Ext}}^{-(d-1)}_A(k, k)_d \cong k^{d-1}$ ($d \ge 2$).
+
+---
+
+## 2. Universal Singular-Base Adjoint and Induction Triangle ($\operatorname{gl.dim} A_0 = \infty$ Allowed)
+
+Now drop $\operatorname{gl.dim} A_0 < \infty$ completely. Let $A = \bigoplus_{d=0}^L A_d$ ($L \ge 1$) be **any** finite-dimensional nonnegatively graded $k$-algebra over any field $k$. View $\operatorname{mod} A_0$ inside $\operatorname{mod}^{\mathbb{Z}} A$ in weight $0$ via the graded algebra quotient $\pi_0 : A \twoheadrightarrow A / A_{>0} = A_0$, and write $\iota_0 : A_0 \hookrightarrow A$ for the degree-$0$ graded algebra inclusion.
+
+**Theorem 2.1 (Singular-Base Left Adjoint and Universal Induction Triangle).** *Let $A = \bigoplus_{d=0}^L A_d$ be a finite-dimensional nonnegatively graded $k$-algebra over an arbitrary field $k$ such that each positive-degree piece $A_d$ ($1 \le d \le L$) has finite projective dimension on both sides over $A_0$:*
+$$A_d \;\in\; \operatorname{per}(A_0) \cap \operatorname{per}(A_0^{\mathrm{op}}) \qquad (1 \le d \le L).$$
+1. *(Exact adjunction $\operatorname{Ind}_w \dashv (-)_w$ on singularity categories and $(F, O, S)$ enhancement.)* *For every $w \in \mathbb{Z}$, weight extraction $(-)_w : D^b(\operatorname{mod}^{\mathbb{Z}} A) \to D^b(\operatorname{mod} A_0)$ and derived induction $\operatorname{Ind}_w := (A \otimes^{\mathbf{L}}_{A_0} -)\langle w\rangle : D^b(\operatorname{mod} A_0) \to D^b(\operatorname{mod}^{\mathbb{Z}} A)$ are well-defined exact functors preserving perfect complexes, descending to an exact adjoint pair*
+   $$\operatorname{Ind}_w : D_{\mathrm{sg}}(A_0) \;\rightleftarrows\; D^{\mathbb{Z}}_{\mathrm{sg}}(A) : (-)_w, \qquad \operatorname{Ind}_w \dashv (-)_w.$$
+   *At the enhanced $D(k)$ level, for all $X \in D^b(\operatorname{mod} A_0)$, all $W \in D^b(\operatorname{mod}^{\mathbb{Z}} A)$, and all $e \in \mathbb{Z}$, there are canonical quasi-isomorphisms compatible with evaluation:*
+   $$O_A(A \otimes^{\mathbf{L}}_{A_0} X, W)_e \xrightarrow{\;\sim\;} O_{A_0}(X, W_e), \quad F_A(A \otimes^{\mathbf{L}}_{A_0} X, W)_e \xrightarrow{\;\sim\;} F_{A_0}(X, W_e), \quad S_A(A \otimes^{\mathbf{L}}_{A_0} X, W)_e \xrightarrow{\;\sim\;} S_{A_0}(X, W_e).$$
+2. *(Universal Singular-Base Induction Triangle.)* *Let $A_{>0} := \bigoplus_{d=1}^L A_d$ as a graded $(A, A_0)$-bimodule. For every inflated $X \in D^b(\operatorname{mod} A_0)$, every $W \in D^b(\operatorname{mod}^{\mathbb{Z}} A)$, and every $e \in \mathbb{Z}$, $A_{>0} \otimes^{\mathbf{L}}_{A_0} X \in D^b(\operatorname{mod}^{\mathbb{Z}} A)$ and there is a natural exact triangle in $D(k)$:*
+   $$S_A(A_{>0} \otimes^{\mathbf{L}}_{A_0} X, W)_e[-1] \longrightarrow S_A(X, W)_e \longrightarrow S_{A_0}(X, W_e) \longrightarrow S_A(A_{>0} \otimes^{\mathbf{L}}_{A_0} X, W)_e.$$
+   *In particular, when $W = Y \in D^b(\operatorname{mod} A_0)$ is also inflated in weight $0$:*
+   - *for every **$e \neq 0$**, $S_A(X, Y)_e \xrightarrow{\sim} S_A(A_{>0} \otimes^{\mathbf{L}}_{A_0} X, Y)_e$ is a quasi-isomorphism in $D(k)$ (and when $L = 1$ with $A_1^2 = 0$, $A_{>0} \otimes^{\mathbf{L}}_{A_0} X = (A_1 \otimes^{\mathbf{L}}_{A_0} X)\langle 1\rangle$ shifts weight by $1$, recovering $S_A(X, Y)_e \simeq S_A(A_1 \otimes^{\mathbf{L}}_{A_0} X, Y)_{e-1}$);*
+   - *at **$e = 0$**, $S_A(A_{>0} \otimes^{\mathbf{L}}_{A_0} X, Y)_0[-1] \to S_A(X, Y)_0 \to S_{A_0}(X, Y) \to S_A(A_{>0} \otimes^{\mathbf{L}}_{A_0} X, Y)_0$ measures the exact weight-$0$ difference by the singular Hom complex $S_{A_0}(X, Y)$ over $A_0$.*
+
+**Proof.**
+**(1)** Because $A = \bigoplus_{d=0}^L A_d \in \operatorname{per}(A_0^{\mathrm{op}})$ has finite projective dimension as a right $A_0$-module and is finite-dimensional over $k$, $A \otimes^{\mathbf{L}}_{A_0} -$ carries $D^b(\operatorname{mod} A_0)$ into $D^b(\operatorname{mod}^{\mathbb{Z}} A)$ and carries $\operatorname{per}(A_0)$ into $\operatorname{per}^{\mathbb{Z}}(A)$. Conversely, for every $s \in \mathbb{Z}$, $(A\langle s\rangle)_w = A_{w - s}$ ($0$ if $w - s \notin [0, L]$) lies in $\operatorname{per}(A_0)$ by hypothesis $A_d \in \operatorname{per}(A_0)$, so $(-)_w$ carries $\operatorname{per}^{\mathbb{Z}}(A)$ into $\operatorname{per}(A_0)$. On $D^b(\operatorname{mod} A_0) \rightleftarrows D^b(\operatorname{mod}^{\mathbb{Z}} A)$, $\operatorname{Ind}_w \dashv (-)_w$ is a standard exact adjunction (unit $\eta_X : X \xrightarrow{\sim} A_0 \otimes^{\mathbf{L}}_{A_0} X = (\operatorname{Ind}_w X)_w$, counit $\epsilon_W : (A \otimes^{\mathbf{L}}_{A_0} W_w)\langle w\rangle \to W$ via multiplication). Since both functors preserve the thick subcategories of perfect complexes, the unit and counit satisfy the exact same triangle identities in the Verdier quotients $D_{\mathrm{sg}}(A_0)$ and $D^{\mathbb{Z}}_{\mathrm{sg}}(A)$, proving $\operatorname{Ind}_w \dashv (-)_w$ on singularity categories.
+
+For the $D(k)$-level enhancement (taking $w = 0$; general $w$ follows by shifting $W$), derived tensor–Hom adjunction along $\iota_0 : A_0 \hookrightarrow A$ gives
+$$O_A(A \otimes^{\mathbf{L}}_{A_0} X, W)_e = \mathbf{R}\operatorname{Hom}_{\mathrm{gr-}A}(A \otimes^{\mathbf{L}}_{A_0} X, W\langle -e\rangle) \;\simeq\; \mathbf{R}\operatorname{Hom}_{A_0}(X, W_e) = O_{A_0}(X, W_e),$$
+and in $D(\operatorname{Mod}^{\mathbb{Z}} A^{\mathrm{op}})$, $\mathbf{R}\operatorname{Hom}_A(A \otimes^{\mathbf{L}}_{A_0} X, A) \simeq \mathbf{R}\operatorname{Hom}_{A_0}(X, A)$. Consider the canonical evaluation map of graded right $A$-complexes
+$$\Theta_X : \mathbf{R}\operatorname{Hom}_{A_0}(X, A_0) \otimes^{\mathbf{L}}_{A_0} A \longrightarrow \mathbf{R}\operatorname{Hom}_{A_0}(X, A).$$
+In each internal weight $d \in \{0, \dots, L\}$, the weight-$d$ component of $\Theta_X$ is $\mathbf{R}\operatorname{Hom}_{A_0}(X, A_0) \otimes^{\mathbf{L}}_{A_0} A_d \to \mathbf{R}\operatorname{Hom}_{A_0}(X, A_d)$, which is a quasi-isomorphism for **all** $X \in D(A_0)$ because $A_d \in \operatorname{per}(A_0)$ lies in $\operatorname{thick}_{A_0}(A_0)$! Tensoring $\Theta_X$ over $A$ with $W$ gives
+$$F_A(A \otimes^{\mathbf{L}}_{A_0} X, W)_e \simeq \bigl(\mathbf{R}\operatorname{Hom}_{A_0}(X, A_0) \otimes^{\mathbf{L}}_{A_0} A \otimes^{\mathbf{L}}_A W\bigr)_e \simeq \mathbf{R}\operatorname{Hom}_{A_0}(X, A_0) \otimes^{\mathbf{L}}_{A_0} W_e = F_{A_0}(X, W_e),$$
+strictly compatible with evaluation into $O_A(A \otimes^{\mathbf{L}}_{A_0} X, W)_e \simeq O_{A_0}(X, W_e)$ on K-projective models, hence inducing $S_A(A \otimes^{\mathbf{L}}_{A_0} X, W)_e \xrightarrow{\sim} S_{A_0}(X, W_e)$.
+
+**(2)** Since $A_d \in \operatorname{per}(A_0^{\mathrm{op}})$ for $1 \le d \le L$, $A_{>0} = \bigoplus_{d=1}^L A_d \in \operatorname{per}(A_0^{\mathrm{op}})$, so the short exact sequence of graded $(A, A_0)$-bimodules $0 \to A_{>0} \to A \xrightarrow{\pi_0} A_0 \to 0$ tensors over $A_0$ with any $X \in D^b(\operatorname{mod} A_0)$ to an exact triangle in $D^b(\operatorname{mod}^{\mathbb{Z}} A)$:
+$$A_{>0} \otimes^{\mathbf{L}}_{A_0} X \longrightarrow A \otimes^{\mathbf{L}}_{A_0} X \longrightarrow X \longrightarrow (A_{>0} \otimes^{\mathbf{L}}_{A_0} X)[1].$$
+Applying the contravariant exact functor $S_A(-, W)_e$ and substituting $S_A(A \otimes^{\mathbf{L}}_{A_0} X, W)_e \simeq S_{A_0}(X, W_e)$ from (1) yields the stated exact triangle. When $W = Y \in D^b(\operatorname{mod} A_0)$ is concentrated in weight $0$, $Y_e = 0$ for all $e \neq 0$ and $Y_0 = Y$. $\blacksquare$
+
+---
+
+## Canonical implications
+
+- Extends graded singularity weight reciprocity (`2026-12-06-165933` Corollary 4.4 / Claim 204(a)) from $L = 1$ square-zero extensions $B \ltimes K$ and inflated complexes to **all** nonnegatively graded finite-dimensional algebras $A = \bigoplus_{d=0}^L A_d$ with $\operatorname{gl.dim} A_0 < \infty$ and **all** $X, Y \in D^b(\operatorname{mod}^{\mathbb{Z}} A)$ with bounded $\mathbf{R}\operatorname{Hom}_A(X, A)$, expressing $\chi_t(S_A(X, Y)) = [R_{X, Y}(t)]_\infty - [R_{X, Y}(t)]_0$ as the Sato hyperfunction jump of $R_{X, Y}(t) = H_X(t^{-1})^T C(t^{-1})^{-T} H_Y(t)$.
+- Extends the singular-base weight comparison (`2026-12-06-165933` Proposition 4.5 / Claim 204(b)) from $L = 1$ square-zero extensions to **all** $A = \bigoplus_{d=0}^L A_d$ ($L \ge 1$, non-square-zero allowed) with $A_d \in \operatorname{per}(A_0) \cap \operatorname{per}(A_0^{\mathrm{op}})$, via the exact adjunction $\operatorname{Ind}_w \dashv (-)_w$ on singularity categories.

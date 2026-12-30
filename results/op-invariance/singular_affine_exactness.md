@@ -1,0 +1,104 @@
+# Singular-case exact affine verdicts (U = 0)
+
+- ['A3', 6, 'flip'] [A-Moebius (A3, s, 2), r=3s]: DEAD at U=0
+    - y=[1, 2]: NO_NONNEG_POINTQ-infeasible
+    - y=[3, 2]: NO_NONNEG_POINTQ-infeasible
+    - y=[5, 2]: NO_NONNEG_POINTQ-infeasible
+- ['A5', 10, 'flip'] [A-Moebius (A5, s, 2), r=5s]: DEAD at U=0
+    - y=[0, 2]: NO_NONNEG_POINTQ-infeasible
+    - y=[2, 4]: NO_NONNEG_POINTQ-infeasible
+    - y=[3, 2]: NO_NONNEG_POINTQ-infeasible
+    - y=[5, 4]: NO_NONNEG_POINTQ-infeasible
+    - y=[6, 2]: NO_NONNEG_POINTQ-infeasible
+    - y=[8, 4]: NO_NONNEG_POINTQ-infeasible
+    - y=[9, 2]: NO_NONNEG_POINTQ-infeasible
+- ['D4', 10, 'id'] [(D4, s, 1), r=5s]: DEAD at U=0
+    - y=[0, 2]: NO_NONNEG_POINTQ-infeasible
+    - y=[1, 2]: NO_NONNEG_POINTQ-infeasible
+    - y=[2, 2]: NO_NONNEG_POINTQ-infeasible
+    - y=[3, 2]: NO_NONNEG_POINTQ-infeasible
+    - y=[4, 2]: NO_NONNEG_POINTQ-infeasible
+    - y=[5, 2]: NO_NONNEG_POINTQ-infeasible
+    - y=[6, 2]: NO_NONNEG_POINTQ-infeasible
+    - y=[7, 2]: NO_NONNEG_POINTQ-infeasible
+    - y=[8, 2]: NO_NONNEG_POINTQ-infeasible
+    - y=[9, 2]: NO_NONNEG_POINTQ-infeasible
+- ['D4', 5, 'swap'] [(D4, s, 2), r=5s]: DEAD at U=0
+    - y=[0, 1]: NO_NONNEG_POINTQ-infeasible
+    - y=[0, 2]: NO_NONNEG_POINTQ-infeasible
+    - y=[1, 1]: NO_NONNEG_POINTQ-infeasible
+    - y=[1, 2]: NO_NONNEG_POINTQ-infeasible
+    - y=[2, 1]: NO_NONNEG_POINTQ-infeasible
+    - y=[2, 2]: NO_NONNEG_POINTQ-infeasible
+    - y=[3, 1]: NO_NONNEG_POINTQ-infeasible
+    - y=[3, 2]: NO_NONNEG_POINTQ-infeasible
+    - y=[4, 1]: NO_NONNEG_POINTQ-infeasible
+    - y=[4, 2]: NO_NONNEG_POINTQ-infeasible
+- ['D4', 10, 'swap'] [(D4, s, 2), r=5s]: DEAD at U=0
+    - y=[0, 2]: NO_NONNEG_POINTQ-infeasible
+    - y=[1, 2]: NO_NONNEG_POINTQ-infeasible
+    - y=[2, 2]: NO_NONNEG_POINTQ-infeasible
+    - y=[3, 2]: NO_NONNEG_POINTQ-infeasible
+    - y=[4, 2]: NO_NONNEG_POINTQ-infeasible
+    - y=[5, 2]: NO_NONNEG_POINTQ-infeasible
+    - y=[6, 2]: NO_NONNEG_POINTQ-infeasible
+    - y=[7, 2]: NO_NONNEG_POINTQ-infeasible
+    - y=[8, 2]: NO_NONNEG_POINTQ-infeasible
+    - y=[9, 2]: NO_NONNEG_POINTQ-infeasible
+- ['D5', 14, 'id'] [(D5, s, 1), r=7s]: DEAD at U=0
+    - y=[0, 2]: NO_NONNEG_POINTQ-infeasible
+    - y=[1, 2]: NO_NONNEG_POINTQ-infeasible
+    - y=[2, 2]: NO_NONNEG_POINTQ-infeasible
+    - y=[3, 2]: NO_NONNEG_POINTQ-infeasible
+    - y=[4, 2]: NO_NONNEG_POINTQ-infeasible
+    - y=[5, 2]: NO_NONNEG_POINTQ-infeasible
+    - y=[6, 2]: NO_NONNEG_POINTQ-infeasible
+    - y=[7, 2]: NO_NONNEG_POINTQ-infeasible
+    - y=[8, 2]: NO_NONNEG_POINTQ-infeasible
+    - y=[9, 2]: NO_NONNEG_POINTQ-infeasible
+    - y=[10, 2]: NO_NONNEG_POINTQ-infeasible
+    - y=[11, 2]: NO_NONNEG_POINTQ-infeasible
+    - y=[12, 2]: NO_NONNEG_POINTQ-infeasible
+    - y=[13, 2]: NO_NONNEG_POINTQ-infeasible
+- ['D5', 7, 'swap'] [(D5, s, 2), r=7s]: DEAD at U=0
+    - y=[0, 1]: NO_NONNEG_POINTQ-infeasible
+    - y=[0, 2]: NO_NONNEG_POINTQ-infeasible
+    - y=[0, 3]: NO_NONNEG_POINTQ-infeasible
+    - y=[1, 1]: NO_NONNEG_POINTQ-infeasible
+    - y=[1, 2]: NO_NONNEG_POINTQ-infeasible
+    - y=[1, 3]: NO_NONNEG_POINTQ-infeasible
+    - y=[2, 1]: NO_NONNEG_POINTQ-infeasible
+    - y=[2, 2]: NO_NONNEG_POINTQ-infeasible
+    - y=[2, 3]: NO_NONNEG_POINTQ-infeasible
+    - y=[3, 1]: NO_NONNEG_POINTQ-infeasible
+    - y=[3, 2]: NO_NONNEG_POINTQ-infeasible
+    - y=[3, 3]: NO_NONNEG_POINTQ-infeasible
+    - y=[4, 1]: NO_NONNEG_POINTQ-infeasible
+    - y=[4, 2]: NO_NONNEG_POINTQ-infeasible
+    - y=[4, 3]: NO_NONNEG_POINTQ-infeasible
+    - y=[5, 1]: NO_NONNEG_POINTQ-infeasible
+    - y=[5, 2]: NO_NONNEG_POINTQ-infeasible
+    - y=[5, 3]: NO_NONNEG_POINTQ-infeasible
+    - y=[6, 1]: NO_NONNEG_POINTQ-infeasible
+    - y=[6, 2]: NO_NONNEG_POINTQ-infeasible
+    - y=[6, 3]: NO_NONNEG_POINTQ-infeasible
+- ['D6', 6, 'id'] [(D6, s/3, 1) 3!|s + nonstd, r=3s]: DEAD at U=0
+    - y=[0, 2]: NO_NONNEG_POINTQ-infeasible
+    - y=[0, 4]: NO_NONNEG_POINTQ-infeasible
+    - y=[1, 2]: NO_NONNEG_POINTQ-infeasible
+    - y=[1, 4]: NO_NONNEG_POINTQ-infeasible
+    - y=[2, 2]: NO_NONNEG_POINTQ-infeasible
+    - y=[2, 4]: NO_NONNEG_POINTQ-infeasible
+    - y=[3, 2]: NO_NONNEG_POINTQ-infeasible
+    - y=[3, 4]: NO_NONNEG_POINTQ-infeasible
+    - y=[4, 2]: NO_NONNEG_POINTQ-infeasible
+    - y=[4, 4]: NO_NONNEG_POINTQ-infeasible
+    - y=[5, 2]: NO_NONNEG_POINTQ-infeasible
+    - y=[5, 4]: NO_NONNEG_POINTQ-infeasible
+- ['E6', 11, 'flip'] [(E6, s, 2), r=11s]: DEAD at U=0
+    - y=[1, 4]: NO_NONNEG_POINTQ-infeasible
+    - y=[1, 6]: NO_NONNEG_POINTQ-infeasible
+    - y=[2, 2]: NO_NONNEG_POINTQ-infeasible
+    - y=[7, 4]: NO_NONNEG_POINTQ-infeasible
+    - y=[7, 6]: NO_NONNEG_POINTQ-infeasible
+    - y=[8, 2]: NO_NONNEG_POINTQ-infeasible

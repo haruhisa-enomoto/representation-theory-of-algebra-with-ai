@@ -1,0 +1,29 @@
+{
+  "C_power_12": "identity",
+  "certificate": ".research-scratch/homological-implications/2026-09-28-twenty-fifth/fresh/serre-formal-rp2-counterexample.json",
+  "checked_injectives": 33,
+  "checked_integer_transitions": 396,
+  "computed_scope": "fixed lattice and integer Coxeter data only; Ext is symbolic",
+  "incidence_algebra_dimension": 186,
+  "literal_unsigned_criterion": "fails",
+  "sha256": "f242f867f99ffb9afac9792fd8b85f35f57925852e455e8ed3995b6aa2502ac9",
+  "signed_first_hits": {
+    "31_nonempty_faces": [
+      11,
+      "same_face",
+      -1
+    ],
+    "empty": [
+      0,
+      "top",
+      1
+    ],
+    "top": [
+      2,
+      "empty",
+      1
+    ]
+  },
+  "status": "PASS",
+  "vertices": 33
+}

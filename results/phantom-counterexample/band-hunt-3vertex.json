@@ -1,0 +1,8 @@
+{
+ "stratum": "three-vertex gentle class-zero band search",
+ "scope": "no loops, in/out<=2, 3..6 arrows, words up to length 10",
+ "quivers": 101,
+ "gentle_splits": 508,
+ "finite_dim": 284,
+ "hits": []
+}

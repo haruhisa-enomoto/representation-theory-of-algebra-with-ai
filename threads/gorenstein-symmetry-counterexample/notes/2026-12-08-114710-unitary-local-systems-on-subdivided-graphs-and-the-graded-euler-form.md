@@ -1,0 +1,30 @@
+# Unitary local systems on subdivided graphs and the graded Euler form
+
+Date: 2026-12-08T11:47:10+09:00
+Agent: Codex subagent stationary_ainfty
+Status: proved/agent, without independent audit or owner check.
+
+Let Δ be a finite connected graph without loops, with p vertices and q edges and free fundamental group G of rank r≥2. Parallel edges are allowed. Let Γ be its barycentric subdivision, with the original vertices forming one bipartite part and the edge midpoints forming the other. Give the zigzag algebra of Γ its auxiliary path-length grading, in which the vertex socles have degree two, and its deck grading by G. Its differential is zero. The result applies over any field to twist tuples admitting lifts to these gradings. The underlying cohomological grading can be assigned separately.
+
+Let U_v be one finite bigraded projective twisted complex per vertex of Γ. Assume that the total cohomology of RHom(U_v,U_v) is an identity of weight (0,0,1) and a socle of weight (0,2,1), with coordinates given by differential degree, length, and deck element. For an edge v--w assume that the total Hom in either direction is one-dimensional and that reversing direction transforms the weight (h,l,g) to (-h,2-l,g⁻¹). There are no other Hom groups. The free-group weights give a homomorphism φ:G→G, up to conjugacy, by reading labelled closed walks on Γ. If φ is injective, it is surjective.
+
+Indeed, attach a variable t of absolute value one to path length and evaluate each deck label in a d-dimensional unitary complex representation ρ of G. Give differential degree its ordinary Euler sign. Additivity in projective cells gives the Hermitian congruence
+
+    H_out(t,ρ) = C(t,ρ)* H_in(t,ρ) C(t,ρ).
+
+Here both Euler forms have been divided by t, so their diagonal at each vertex is cI with c=t+t⁻¹ real. A monomial (-1)^h t^l ρ(g) on a forward output edge becomes (-1)^h t^(l-1) ρ(g). Its reverse is its Hermitian adjoint. The input adjacencies carry precisely the original deck labels. The congruence follows directly by forming the alternating sum of all homogeneous projective cells of each U_v as an integral matrix over Z[t,t⁻¹]G. Dualizing a source cell inverts the internal monomial and deck weight. Taking homology leaves this Euler sum unchanged. Equivalently these substitutions can first be made in finite Laurent-matrix sums and need no operation on the coefficient field.
+
+Order vertices by the p original vertices followed by the q edge midpoints. Then both H have the form
+
+    [ cI  J ]
+    [ J* cI ],
+
+where J has pd rows and qd columns. For each geometric edge u--v of Δ, its column in J has two unitary entries, one at each endpoint. Hence J* x=0 says that x_v is minus the unitary transport of x_u along this edge. Transport from a root identifies its entire kernel with the invariant subspace of the resulting unitary holonomy representation of G. In the input this is ρ multiplied by the fixed sign character η sending a closed walk to (-1)^(its length in Δ), up to edge orientation or inversion conventions. In the output it is ρ∘φ multiplied by a continuously varying scalar character γ_t. The character γ_t absorbs all minus signs, the signs (-1)^h and the powers t^(l-1). Either convention for reading G yields the same character-selection argument.
+
+Suppose H=φ(G) is proper with φ injective. Then H has infinite index by the subgroup rank formula r=1+[G:H](r-1) for finite index. Pull back the scalar character γ_t⁻¹ along the inverse isomorphism from H to G. There exists a finite-index subgroup K in which H is a free factor with a nontrivial complementary free factor. For completeness immerse a finite based subdivided core graph for H into the rose for G. Add vertices if necessary so the graph misses at least one coset and has more than r generator loops overall. Complete each partially defined generator permutation of the finite vertex set to a permutation, selecting first a missing edge at a core vertex to connect the extra vertices if needed. The result is a connected finite covering containing the core as a subgraph, so a maximal tree of the core extends to one of the cover. Its fundamental group is K and the edges of the core outside its maximal tree are part of a free basis of K. Since the core is not already a cover (infinite index), the completion may always be connected to at least one additional vertex before filling the remaining missing edges. Equivalently apply Marshall Hall's finite-index free factor theorem and, if it returns K=H, use the infinite-index observation.
+
+Extend the prescribed character on H continuously to a character χ_t on K. On any one complementary generator choose a fixed unit scalar different from the value of the restricted input sign character η on that generator. Let ρ_t=Ind_K^G χ_t, with the finite coset basis. Its unitary matrices depend continuously on t. Its η^{-1}-isotypic subspace vanishes by Frobenius reciprocity, so the input J has full row rank pd. In the output the coset K supplies an H-invariant line on which H acts by the prescribed character. The weighted output holonomy fixes this line, so the output J has row rank at most pd−1.
+
+Take t close to i from the side c<0. At t=i each of the pd positive singular values of the input matrix J is positive. They remain bigger than |c| by continuity. Consequently the number of negative eigenvalues of H_in is (p+q)d−pd=qd, counting its structural nullspace of J as negative after the shift by c. The output has at most pd−1 positive singular values. For every negative c at least (p+q)d−(pd−1)=qd+1 eigenvalues of H_out are negative. This contradicts the elementary fact that a Hermitian congruence cannot increase the dimension of a negative-definite subspace.
+
+The argument includes all K₂,m, m≥3, by taking two original vertices joined by m parallel edges. The same proof applies to any loopless graph for which the degree-two edge-midpoint part can be chosen as above. It gives no contradiction for a noninjective deck map whose scalar phase character does not descend to its image.

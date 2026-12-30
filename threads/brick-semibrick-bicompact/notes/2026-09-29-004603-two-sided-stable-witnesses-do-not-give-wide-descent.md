@@ -1,0 +1,227 @@
+# Two-sided stable witnesses do not give wide descent
+
+Date: 2026-09-29T00:46:03+09:00
+Agent: /root
+Status: proved/agent; not independently audited or owner-checked
+
+## Result and scope
+
+The bounded-witness theorem in
+[Claim 147](../CLAIMS.md#147-all-wide-approximation-gives-bounded-stable-witnesses-for-every-large-brick)
+puts a hypothetical infinite family of bricks into an intersection
+
+    C_(Q,R)=Q^perp intersect {}^perp R.
+
+Neither faithfulness of the source brick nor the two nonzero Ext groups
+in that theorem makes this intersection wide. This failure occurs in
+an algebra satisfying the global all-wide approximation property.
+
+More precisely, the 19-dimensional brick-finite algebra of
+[Claim 89](../CLAIMS.md#89-faithful-singular-minimum-rank-contractions-occur-over-brick-finite-algebras)
+has a faithful rigid brick B of dimension eleven, a stable brick
+submodule R of dimension one, and a stable brick quotient Q of
+dimension two such that
+
+    Ext^1(R,B)=k=Ext^1(B,Q),
+    Hom(Q,B)=0=Hom(B,R)=Hom(Q,R),
+    dim Hom(R,B)=1,             dim Hom(B,Q)=2.
+
+Every nonzero R->B is monic, and every nonzero B->Q is epic. These
+are minimum-dimensional witnesses for failure of tau-inverse-rigidity
+and tau-rigidity, respectively. Nevertheless
+
+    C_(Q,R) is not wide,
+    wide(C_(Q,R))=mod A,
+    wide(B,Q,R)=mod A.                                          (1)
+
+The module assertions hold over every field. Over an algebraically
+closed field, A is brick-finite and every wide subcategory is
+functorially finite. This is a local method obstruction, not a
+counterexample to the all-wide conjecture or to the finite-size
+semibrick criterion. It supplies neither an infinite family nor a
+brick exceeding the existential threshold N_d of Claim 147.
+
+## A general closure obstruction
+
+Let Q,R be nonzero finite modules. Suppose there are maps
+
+    R --i--> B --p-->> Q
+
+with i monic, p epic, and p i=0, and suppose
+
+    Hom(Q,B)=0=Hom(B,R),          Ext^1(Q,R)=0.                  (2)
+
+Put K=ker p and L=coker i. Then both K and L belong to
+C_(Q,R). Indeed Hom(Q,K)=0 and Hom(L,R)=0 follow directly by
+left exactness. The other two vanishings follow from
+
+    Hom(B,R) -> Hom(K,R) -> Ext^1(Q,R),
+    Hom(Q,B) -> Hom(Q,L) -> Ext^1(Q,R).
+
+The composite K->B->L has kernel R and cokernel Q, because i(R)
+is contained in K. Neither R nor Q belongs to C_(Q,R): their
+respective identity maps violate its defining vanishings. Therefore
+C_(Q,R) is closed under neither kernels nor cokernels of its maps.
+
+Moreover its wide closure contains R, Q and L, hence B by the exact
+sequence 0->R->B->L->0. Consequently
+
+    wide(B,Q,R) is contained in wide(C_(Q,R)).                   (3)
+
+In particular, vanishing of Ext^1(Q,R) can furnish an explicit
+failure of wide closure; it is not a sufficient repair of the
+Hom-perpendicular argument.
+
+## The faithful example
+
+Use finite right modules and paths in traversal order. The vertices
+are 0,1,2,3,4,5, the arrows are
+
+    a:0->2, c:0->4, u:1->0, b:2->0,
+    v:3->2, d:4->0, w:5->4,
+
+and the relations are
+
+    ab+cd=0,       ba=bc=da=dc=0.
+
+The [original construction](2026-09-05-125216-faithful-brick-finite-singular-contraction.md)
+proves that this algebra has dimension nineteen, is a quotient of the
+Dynkin E_6 preprojective algebra, and is brick-finite over every
+algebraically closed field. The associated all-wide approximation
+property follows from brick finiteness.
+
+Retain its faithful rigid brick B. Its bases are
+
+    B_0=<x,y,t>,    B_1=<p,q>,    B_2=<e_2,f_2>,
+    B_3=<l_3>,     B_4=<e_4,f_4>, B_5=<l_5>,
+
+with nonzero actions
+
+    x a=e_2,       y a=f_2,      x c=-e_4,      y c=f_4,
+    p u=x,         q u=y,
+    f_2 b=t,       f_4 d=-t,
+    l_3 v=-e_2-f_2,              l_5 w=-f_4.
+
+Let Q have one-dimensional spaces at 1 and 0, joined by u=1,
+and zero spaces elsewhere. It is the quotient called I in the
+earlier records. Those records establish
+
+    Hom(Q,B)=0,     Hom(B,Q)=k^2,     Ext^1(B,Q)=k,
+
+and prove that every nonzero B->Q is epic and that Q is a
+minimum-dimensional quotient Ext witness. Explicitly such a map sends
+
+    x |-> s z,      y |-> h z,      t |-> 0,
+    p |-> s r,      q |-> h r,
+
+where r u=z in Q, and vanishes at the other vertices. Here (s,h)
+is any nonzero pair. Q is stable for the integral weight taking
+values -1 at 0, +1 at 1, and zero elsewhere: its only nonzero
+proper submodule is S_0.
+
+Take R=S_0, embedded in B by its basis vector going to t. The
+intersection of the kernels of B(a) and B(c) is exactly <t>, so
+Hom(R,B)=k and every nonzero map is monic. The incoming images at
+0 span B_0, giving Hom(B,R)=0. The arrow u in Q similarly gives
+Hom(Q,R)=0. Every B->Q kills t, so every such epimorphism composed
+with R->B is zero. As an ordinary simple, R is stable for the zero
+integral weight.
+
+## The two new Ext calculations
+
+Write P_i=e_i A. The radical of P_0 is generated by a and c,
+with ab=-cd. A map rad P_0->B is uniquely specified by
+
+    a |-> alpha e_2 + gamma f_2,
+    c |-> beta e_4 + gamma f_4,
+    ab |-> gamma t.
+
+Thus Hom(rad P_0,B) has dimension three. Restriction from
+Hom(P_0,B)=B_0 takes x and y to the independent triples
+(1,-1,0) and (0,0,1), and takes t to zero. Its rank is two in
+every characteristic. The projective-cover sequence of R therefore
+gives
+
+    dim Ext^1(R,B)=3-2=1.                                      (4)
+
+Since R has dimension one, it is automatically a minimum-dimensional
+submodule witness. The dual of Claim 126 identifies it with a
+minimum-image witness for the inverse translate.
+
+For Q, the kernel N of P_1->Q is generated by ua at 2 and uc at
+4. Every map N->R is zero, since R is supported only at 0 and
+the two generators must both map to zero. Hence
+
+    Ext^1(Q,R)=0.                                              (5)
+
+Equations (4)--(5) and the explicit maps verify all hypotheses of
+the closure obstruction. For example choose s=1,h=0 in the
+epimorphism. Then
+
+    dimvec K=(2,1,2,1,2,1),
+    dimvec L=(2,2,2,1,2,1),
+
+and K->L has kernel R and cokernel Q. It is an explicit map
+between objects of C_(Q,R) whose kernel and cokernel leave it.
+
+Since B is rigid, Filt(B)=add B. Its intrinsic projective and
+injective generators are both B itself. Thus this example tests the
+actual two generator-based witness constructions, not just an
+unrelated pair of submodule and quotient maps. Faithful reduction
+does not alter the example, because ann_A B=0.
+
+## The wide closure has full rank
+
+The [previous wide-model proof](2026-09-09-133440-the-proper-wide-model-of-a-faithful-witness.md)
+shows that wide(B,Q) contains Q,S_2,S_4 and the brick H with
+
+    dimvec H=(1,0,1,1,1,1),       b=v=d=w=1.
+
+Specifically the evaluation epimorphism B->Q^2 has kernel
+H direct-sum S_2 direct-sum S_4. Add R=S_0 to this wide category.
+The submodule S_0 of Q gives its quotient S_1. Also S_0 embeds
+at the central vertex of H, and
+
+    H/S_0 = E_(3->2) direct-sum E_(5->4),
+
+where each E is the length-two module with its indicated arrow
+equal to one. Their quotients by S_2 and S_4 give S_3 and S_5.
+The resulting wide category contains all six ordinary simples and
+therefore equals mod A. This proves the last equality in (1).
+Equation (3) proves the middle equality as well.
+
+## Exact checks and provenance
+
+The existing explicit-example verifier now also checks (4)--(5),
+the four Hom vanishings placing K,L in C_(Q,R), and the kernel
+and cokernel of the displayed obstruction map:
+
+    uv run python experiments/brick-semibrick-bicompact/verify_e6_faithful_contraction.py
+
+The run passed over Q, F_2 and F_3 using the QPA Rust Python
+binding, qpa-rust 0.1.0, after the qpa preflight passed. The updated
+certificate is
+`data/brick-semibrick-bicompact/e6-faithful-contraction.json`.
+The [computation manifest](../../../results/brick-semibrick-bicompact/2026-09-29-two-sided-faithful-witnesses.md)
+records the exact finite scope and decisive invariants.
+
+The all-characteristic conclusions follow from the displayed arguments,
+not from finite-field sampling. The original construction, its
+brick-finiteness argument and its proper wide model remain inputs at
+their recorded evidence levels. They have not received an independent
+proof audit in this session.
+
+## Canonical implications
+
+Claim 89 gains the second minimum stable witness and the failure of
+wide descent even with faithfulness, rigidity, both Ext conditions,
+and the global all-wide hypothesis. Claim 147's detection theorem is
+unchanged. What fails is a proposed local way to finish its proof
+route: neither C_(Q,R) nor wide(B,Q,R) supplies a proper wide
+category merely from those conditions.
+
+The hypothetical counterexample would additionally supply an infinite
+family of unbounded dimension with the same R,Q. That extra information
+must enter a successful source bound or descent argument. It is absent
+from this finite example and has not been excluded. All full campaign
+targets remain open and the active goal remains unresolved.

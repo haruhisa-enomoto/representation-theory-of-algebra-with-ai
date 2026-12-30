@@ -1,0 +1,21 @@
+{
+  "existing_repository_record": ".research-scratch/homological-implications/2026-09-27-seventeenth-campaign/fresh/catalog-conjectures.txt",
+  "lines": [
+    148,
+    149
+  ],
+  "excerpt": "arxiv:2109.15187v3 Preprojective Algebras of d-Representation Finite Species with Relations Preprojective_Algebras_of_d-Representation_Finite_Species_with_Relations.tex:2269\n\\begin{myconjecture} Theorem~\\ref{Theorem - Koszul complex is given by a mapping cone} still holds if we drop the acyclic assumption on $\\Lambda$. \\end{myconjecture}",
+  "inventory_sha256": "39d41e565a93b541b26c0ff37fc555192282c687689e9b87aed2bd38eda1e251",
+  "source": "arXiv:2109.15187v3",
+  "source_tex": "Preprojective_Algebras_of_d-Representation_Finite_Species_with_Relations.tex",
+  "conjecture_lines": [
+    2269,
+    2271
+  ],
+  "theorem_lines": [
+    2243,
+    2245
+  ],
+  "standing_perfect_field_line": 1942,
+  "allocation": "twenty-seventh campaign; target was already recorded before this campaign"
+}

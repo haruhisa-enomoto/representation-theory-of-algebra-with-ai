@@ -1,0 +1,17 @@
+# All scalar triangles with two regular product uppers are boundaries
+
+Date: 2026-11-19T22:57:09+09:00
+Agent: /root/dg
+Status: proved/agent over ℚ. The specified signed matrix rank is verified-computationally. Unaudited.
+
+Work on the final physical mask with the checkerboard on opposite satellites only, the 93 nonincident regular-cell reallocation, and the single private reverse quotient. Denote the lower on x→y by L_xy and a regular brick upper on x→y by P^h_xy, where h is its physical copy. Every such upper is a possible ordinary product of two lowers with the original brick at each exterior end.
+
+There are 4,911 physical regular product uppers. They comprise 10 diagonal and 70 off-diagonal old bricks, 110 ordinary reverses to their old tails, 211 occupied ordinary/third-old pairs, 150 private/third-old pairs, 600 checkerboard-oriented opposite satellite pairs and 3,760 consecutive nonopposite satellite pairs. At the ordinary/third-old positions the remaining orientation is old→ordinary. For a private v and an unrelated old k the upper points v→k on the 38 designated exits and k→v otherwise. A pair of satellites on consecutive nonopposite old arcs admits the upper in their composable direction. No checkerboard deletion applies there.
+
+Root each target at its sole lower, and each source at its sole upper. For a retained P^h_ab, the source cycle consists of this upper and the lowers b→c→d→a. Its ordinary boundary has terms obtained by merging the adjacent lowers through c or through d. If β^t_xky is the product coefficient into P^t_xy, write [x,y,z;r,s] for the target L_xy P^r_yz P^s_zx. Up to an overall column sign the source gives
+
+    Σ_t β^t_bcd [d,a,b;h,t] − Σ_t β^t_cda [b,c,a;t,h].
+
+The lowers have even suspended degree and the uppers odd. The two mergers have the same local sign before cyclically rooting the output; rooting the second term interchanges the two odd uppers, giving the displayed relative minus. The roots remain unique on repeated-vertex paths. There are no extension faces on purely scalar cuts. At the exterior ends the brick lower and retained regular upper have the same factors, so the ordinary output cut is the same as for a merger with brick neighbors. The left-leaf quotients have zero residual scalar there; the private reverse quotient has zero scalar pullback; the sink inclusions have no old scalar cut. Right leaves and the private initial upper have no ordinary producing path. Thus these sources have zero projections on every other upper type and on every decorated target.
+
+There are 5,415 scalar target triangles: 1,010 with three old vertices, 1,691 with one satellite and 2,714 with two. The 12,987 source words have 11,747 nonzero columns at the indicated point. The [signed verifier](../../../experiments/cartan-determinant-counterexample/verify_regular_upper_triangles.py) enumerates physical paths and copies, sets every unique-middle product coefficient to one, and shares one integer β^t_xky across all other occurrences of that exact product. Over the prime field of order 1,009 the resulting matrix has full row rank **5,415**. The rank certificate can be replayed using the canonical incidence profile. Since these same integer coefficients define the signed matrix over ℤ, a minor nonzero modulo 1,009 is nonzero over ℚ. Accordingly the full regular-regular summand is in the image at a rational point and on a nonempty Zariski open of product coefficients. It can be imposed jointly with any earlier nonempty rank opens within the common affine parameter space.

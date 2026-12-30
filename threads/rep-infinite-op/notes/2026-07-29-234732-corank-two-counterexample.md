@@ -1,0 +1,252 @@
+Date: 2026-07-29T23:47:32+09:00
+Agent: Codex
+Type: refutation
+Campaign: representation-infinite OP at corank two
+
+# Corank-two cofinite OP fails in representation-infinite type
+
+## Scope
+
+Let `A` be an Artin algebra.  For a two-element subset
+`D subset ind A`, put
+
+```text
+C_D = add(ind A \ D).
+```
+
+The first part proves the corank-two classification without assuming that
+`ind A` is finite.  The second part applies it to a three-vertex algebra,
+over an arbitrary field, for which the quotient-side and submodule-side
+counts are respectively `5` and `6`.
+
+## 1. The representation-type-free local classification
+
+For indecomposables `X,Y`, write
+
+```text
+Irr_A(X,Y) = rad_A(X,Y)/rad_A^2(X,Y).
+```
+
+Let `r` be the number of simple modules, equivalently the number of
+indecomposable projectives or indecomposable injectives.  Define the finite
+AR-boundary counts
+
+```text
+beta_Q(A) =
+  #{(P,Z): P indecomposable projective, Z nonprojective,
+            Irr_A(P,Z) != 0},
+
+beta_S(A) =
+  #{(Z,I): Z noninjective, I indecomposable injective,
+            Irr_A(Z,I) != 0}.
+```
+
+### Proposition
+
+For every Artin algebra,
+
+```text
+qbar_2(A) = C(r,2) + beta_Q(A),
+sbar_2(A) = C(r,2) + beta_S(A).
+```
+
+In particular, both cofinite corank-two counts are finite, whether or not
+`A` is representation-finite.
+
+### Proof
+
+Consider first quotient closure.
+
+If both deleted indecomposables are nonprojective, the projective cover of
+either deleted module belongs to `C_D` and surjects onto it.  Thus `C_D` is
+not quotient-closed.
+
+If both deleted indecomposables are projective, neither can occur in a
+quotient of an object of `C_D`: an epimorphism onto a projective splits and
+would make it a summand of the source.  Thus `C_D` is quotient-closed.
+
+It remains to take `D={P,Z}`, with `P` projective and `Z`
+nonprojective.  If `C_D` is quotient-closed, consider the minimal right
+almost-split map
+
+```text
+E_Z ->> Z.
+```
+
+The middle term has no `Z` summand, since an irreducible endomorphism of an
+indecomposable finite-length module cannot exist.  If it also had no `P`
+summand, it would belong to `C_D` and surject onto the deleted module `Z`.
+Therefore `P` is a summand, equivalently `Irr_A(P,Z) != 0`.
+
+Conversely, let `u:P->Z` be irreducible.  If an object `M` of `C_D`
+surjected onto `Z`, projectivity of `P` would factor `u` as
+
+```text
+P -> M ->> Z.
+```
+
+Irreducibility would make the first map a section or the second a
+retraction.  This would put respectively `P` or `Z` in `add M`, both
+impossible.  An epimorphism from `C_D` onto `P` is likewise impossible
+because it would split.  Hence `C_D` is quotient-closed.
+
+This proves the quotient formula.  The submodule formula is its dual.  Each
+boundary number is finite because a minimal almost-split source or sink has
+a finite-length middle term and there are only finitely many projectives or
+injectives.  QED.
+
+## 2. A radical/co-socle boundary calculus
+
+For an indecomposable projective `P`, the inclusion
+
+```text
+rad P -> P
+```
+
+is minimal right almost split.  Mesh rotation therefore gives
+
+```text
+beta_Q(A)
+ = sum_P #{distinct indecomposable summands of rad P}.
+```
+
+Indeed, an injective summand of `rad P` would split off from the
+indecomposable `P`, which is impossible; hence every nonzero basic summand
+is automatically noninjective.
+
+Dually, for an indecomposable injective `I`, the quotient
+
+```text
+I -> I/soc I
+```
+
+is minimal left almost split, and
+
+```text
+beta_S(A)
+ = sum_I #{distinct indecomposable summands of I/soc I}.
+```
+
+A projective summand of `I/soc I` would split the quotient and hence split
+off from the indecomposable `I`, so the nonprojectivity condition is
+automatic.  Repeated isomorphic summands count once in each displayed
+support count, matching the definition by adjacent isomorphism-class pairs.
+
+These formulas use only ordinary almost-split theory.  They do not subtract
+infinite sets of AR arrows.
+
+## 3. The counterexample
+
+Let `k` be any field and
+
+```text
+Q:  1 -a-> 2 -b,c-> 3,
+A = kQ/(ac).
+```
+
+Paths are composed in traversal order.  The surviving length-two path is
+`ab`, so `dim_k A=7`.
+
+Let `S_i` denote the simple at vertex `i`.  Put
+
+```text
+M_b = (0,k,k),  with b=1 and c=0,
+M_a = (k,k,0),  with a=1.
+```
+
+The indecomposable projectives and their radicals are
+
+| module | dimension vector | radical |
+|---|---:|---|
+| `P_1` | `(1,1,1)` | `M_b` |
+| `P_2` | `(0,1,2)` | `S_3^2` |
+| `P_3` | `(0,0,1)` | `0` |
+
+Consequently the radical support count is
+
+```text
+beta_Q(A) = 1 + 1 = 2.
+```
+
+The indecomposable injectives and their co-socles are
+
+| module | dimension vector | co-socle |
+|---|---:|---|
+| `I_1` | `(1,0,0)` | `0` |
+| `I_2=M_a` | `(1,1,0)` | `S_1` |
+| `I_3` | `(1,2,1)` | `M_a direct-sum S_2` |
+
+Thus
+
+```text
+beta_S(A) = 0 + 1 + 2 = 3.
+```
+
+Since `r=3`, the proposition gives
+
+```text
+qbar_2(A) = C(3,2)+2 = 5,
+sbar_2(A) = C(3,2)+3 = 6.
+```
+
+Finally, the quotient of `A` by the two-sided ideal generated by `e_1` is
+the Kronecker path algebra
+
+```text
+k(2 -b,c-> 3).
+```
+
+It is representation-infinite, and its modules inflate fully faithfully to
+`A`-modules.  Hence `A` is representation-infinite.
+
+This refutes cofinite corank-two OP symmetry over every field, in particular
+over every algebraically closed field.
+
+## 4. Computational certificate
+
+The certificate
+
+```text
+data/rep-infinite-op/corank_two_counterexample.json
+```
+
+is rechecked by
+
+```text
+uv run python experiments/rep-infinite-op/verify_corank_two_counterexample.py
+```
+
+using the Rust QPA port.  It verifies the projective radicals, injective
+co-socles, and direct irreducible boundary adjacencies over `F_2`, `F_3`,
+and `F_5`; all three runs give `beta_Q=2`, `beta_S=3`,
+`qbar_2=5`, and `sbar_2=6`.  The arbitrary-field scope comes from the
+explicit module calculation above, not from extrapolating the computation.
+
+## 5. Final proof audit
+
+The following possible scope failures were checked.
+
+- The local classification never enumerates `ind A` and never subtracts
+  infinite cardinalities.  It uses only two deleted modules, projective
+  covers, and one almost-split source or sink.
+- Boundary counts are counts of adjacent isomorphism-class pairs, not
+  dimensions of `Irr`.  Accordingly, `rad P_2=S_3^2` contributes one,
+  whereas the two nonisomorphic summands of `I_3/soc I_3` contribute two.
+- The radical and co-socle descriptions use support under mesh rotation;
+  they remain valid with nontrivial valuations and over nonclosed fields.
+- The displayed projectives and injectives follow directly from paths
+  starting and ending at each vertex.  Their decompositions use only rank
+  zero or rank one arrow maps and therefore do not change with the field.
+- Representation-infiniteness is inherited from the Kronecker quotient, so
+  no finite census is being used to decide representation type.
+- The verifier checks direct irreducible morphisms as well as the
+  radical/co-socle decompositions, but it is corroboration inside the same
+  QPA engine.  The mathematical proof, not engine agreement, carries the
+  unrestricted result.
+
+## Canonical implications
+
+The campaign is resolved by certified refutation.  The naive
+representation-infinite extension of OP fails already at corank two.  The
+local ladder and corank-two classifications remain valid; what fails is the
+finite global boundary-arrow cancellation.

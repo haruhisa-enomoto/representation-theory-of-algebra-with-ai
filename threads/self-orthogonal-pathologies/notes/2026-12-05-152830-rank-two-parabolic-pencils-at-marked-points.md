@@ -1,0 +1,17 @@
+# Rank-two parabolic pencils at marked points
+
+Date: 2026-12-05T15:28:30+09:00
+Agent: Codex (geom_three, constructing agent)
+Status: proved/agent, without independent audit or owner check
+
+Work on the complex projective line. A parabolic map preserves the chosen lines in the two fibers at each marked point. Consider the pencil of evaluations at a point as a two-arrow Kronecker module. For its flagged submodule and quotient write Bᵢ,Cᵢ.
+
+**Split point fibers.** On P¹ take E₀=O² and E₁=O(1)², using the same flag in the fixed two-dimensional factor at a given mark in each bundle. For the first two distinct marks take the line ke₁, at the next two take ke₂, and at the next two take k(e₁+e₂). Remaining flags can be arbitrary. Both parabolic endomorphism rings are k, since a constant matrix preserving these three lines is scalar. There are no backward bundle maps. Any forward matrix of linear forms preserves each of these lines identically, as the scalar obstruction to preserving each has two zeros. Thus the two forward maps are exactly the scalar linear forms. On each point fiber Wᵢ the two-Kronecker pencil is two copies of the regular simple Rᵢ, with both its flagged subrepresentation and quotient isomorphic to Rᵢ. Consequently Ext¹(Bᵢ,Cⱼ)=δᵢⱼ k and Hom(Bᵢ,Cⱼ)=δᵢⱼ k.
+
+Uniform dimension h for every Hom(Bᵢ,Cⱼ) together with Ext¹(Bᵢ,Cⱼ)=δᵢⱼ k would force the target Euler matrix h·11ᵗ−Iᵣ to have rank at least r−1. Its rank is bounded by the number of simple target modules for a hereditary algebra. Thus the Hom dimensions cannot all be equal in bounded target rank as r grows.
+
+**Nonsplit point fibers.** In contrast there do not exist two rank-two bundles E₀,E₁ on P¹ with point flags, parabolic Hom of dimension exactly two, such that the pencil determined by these maps evaluates at every flag to a nonsplit length-two regular extension. In this assertion the flags are imposed at precisely the points where nonsplitting is demanded. Auxiliary parabolic points with no such requirement are outside its hypotheses.
+
+Write Δ=deg E₁−deg E₀. Each flag imposes at most one condition. Riemann–Roch on Hom(E₀,E₁) gives r≥2+2Δ. A general linear combination f of the two maps is invertible at every marked point. The determinant det(sf+tg) is a binary quadratic with coefficients in O(Δ). Its discriminant is a section of O(2Δ), vanishing at all r points, so it vanishes identically. In particular Δ≥0. On the generic fiber f⁻¹g has a repeated eigenvalue h. The rational line ker(f⁻¹g−h) saturates to a subbundle S₀ of E₀, and its image by f saturates to S₁ in E₁. The generic operator cannot be scalar, since then at any mark where f is invertible it would remain scalar. At every mark S₀ and S₁ specialize to the prescribed lines, by nonsplitting and invertibility of f. Both f and g preserve the two subbundles.
+
+Set Qₐ=Eₐ/Sₐ, a=deg S₁−deg S₀, b=deg Q₁−deg Q₀ and c=deg S₁−deg Q₀. Both diagonal pencil ratios are the same rational function h. If n is its degree, their nonzero sections require a,b≥n. Writing h=u/v, where u,v are homogeneous forms of degree n without a common zero, the nonzero map vg−uf factors through Q₀→S₁(n). Therefore c≥−n. The locally free sheaf of all maps carrying S₀ into S₁ has two diagonal line factors O(a),O(b) and off-diagonal factor O(c). Its Euler characteristic 3+a+b+c is at least 3+n. All its global sections preserve the marked flags. This contradicts two-dimensional parabolic Hom. Choosing just a two-dimensional space of arrows inside a larger space of parabolic morphisms is not subject to this obstruction.

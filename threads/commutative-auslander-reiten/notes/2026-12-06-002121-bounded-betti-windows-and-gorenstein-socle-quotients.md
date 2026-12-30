@@ -1,0 +1,27 @@
+# ARC, bounded Betti windows, and socle extensions of Gorenstein local rings
+
+Date: 2026-12-06T00:21:21+09:00
+Agent: Codex /root/local_detection
+Status: proved/agent. Independent audit and owner check deferred.
+
+**Theorem.** Suppose (R,m,k) is commutative Noetherian local and M is finite with Ext_R^{>0}(M,M⊕R)=0. If its Betti numbers are bounded, M is free. More strongly there is a finite s depending only on R such that if M is nonfree then for every B there are only finitely many starts n for which the entire window β_n,...,β_{n+s} is at most B.
+
+Pass to a faithfully flat local extension with complete ring and algebraically closed residue field as in Nasseh–Sather-Wagstaff, arXiv:1201.0037v4, source/vasconcelos170515.tex lines 1508–1516. Tensoring a minimal finite-rank free resolution gives a minimal resolution. Ext commutes with this flat base change. Projectivity descends. Denote the new ring again by R and let s denote its embedding dimension, K its Koszul complex on s generators of m. By the same source lines 1533–1537 K is joined by a zigzag of local DG algebra quasi-isomorphisms to a finite dimensional DG algebra U over k. The induced equivalence intertwines base change to k and preserves homology, Ext and Betti numbers. This works in mixed characteristic.
+
+Put X_n=Ω_R^n M. Each X_n is ARC-orthogonal. Indeed Ext^{>0}(X_n,R)=0 by dimension shift and Ext^i(ΩZ,ΩZ)=Ext^{i+1}(Z,ΩZ)=Ext^i(Z,Z) for i>0 whenever Ext^{>0}(Z,R)=0. For j≥i, Ext^{>0}(X_j,X_i)=0 by dimension shifting on the first argument. Write N_i=K⊗_R X_i. For any finite X,Y,
+
+  RHom_K(K⊗X,K⊗Y) ≃ K⊗_R RHom_R(X,Y).
+
+Indeed choose a degreewise finite free resolution of X and use tensor-Hom adjunction, then finite freeness and boundedness of K. Thus Ext_K^1(N_i,N_i)=0. Also H(N_i) is supported in homological degrees 0 to s. Take the corresponding object over U and a minimal semifree resolution L_i. Its graded U-basis contains β_{i+j}(M) generators of degree j≥0, since k⊗_K^L N_i ≅ k⊗_R^L X_i. Its soft truncation T_i=τ_{≤s}L_i, the quotient in top degree by boundaries, represents N_i. In each 0≤j≤s the underlying vector space of T_i has dimension at most sum_{h=0}^j β_{i+h} dim_k U_{j-h}. These facts are the same construction as lines 1549–1567 of the cited source.
+
+For any bound B there are therefore only finitely many possible graded dimensions of T_i among starts i with β_{i+h}≤B (0≤h≤s). For fixed graded space W there are only finitely many derived classes of these particular T_i. In detail, arXiv:1604.00516v1, source/arxiv-source.tex lines 1321–1325, gives YExt¹_U(T_i,T_i)=0 from Ext¹_U(L_i,L_i)=0 because L_i is semifree and s≥sup H(L_i). Apply the DG Voigt theorem via arXiv:1201.0037v4 lines 1484–1505. The graded GL(W)-orbit of each T_i is open in the finite type scheme of DG U-module structures on W. Each such orbit meets an irreducible component in a nonempty open subset, hence their number is finite. This uses the orbit proof, not a claim that a given X_i is semidualizing.
+
+If there are infinitely many bounded windows, some i<j have N_i≅N_j in D(K). The iso N_j→N_i is induced by an R-map f:X_j→X_i. Indeed, by the above comparison and ordered cross-orthogonality, H₀RHom_K(N_j,N_i)=H₀(K⊗ Hom_R(X_j,X_i))=Hom_R(X_j,X_i)/m, with the natural map induced by base change. Then K⊗cone(f)≅0 implies cone(f)≅0 by derived Nakayama (or by coker and ker for a map of modules), hence X_j≅X_i. Set p=j−i. From 0→Ω^p X_i→F_{p-1}→…→F₀→X_i→0 one has Ext^p_R(X_i,X_i)=coker[Hom(F_{p-1},X_i)→Hom(Ω^p X_i,X_i)]. Its vanishing forces an isomorphism Ω^p X_i→X_i to extend to F_{p−1}. Thus Ω^p X_i is free and M has finite projective dimension. A finite module over a local ring with positive projective dimension h has Ext^h(M,R)≠0 by its minimal resolution. Hence M is free.
+
+**Corollary.** Suppose R has a nonzero ideal H annihilated by m with S=R/H a d-dimensional Gorenstein ring. Then ARC holds over R with arbitrary finite modules. Neither a section nor any property of the localizations of S need be assumed. Put t=length H and b_n=β_n^R(M). A module orthogonal to R in all positive degrees has Ext_R^n(M,S)≅k^{t b_{n+1}} for n≥1 by 0→H→R→S→0. The same short exact sequence gives Tor_q^R(M,S)≅k^{t b_{q−1}} for q≥2. Apply the derived change-of-rings spectral sequence
+
+  E₂^{p,q}=Ext_S^p(Tor_q^R(M,S),S) ⇒ Ext_R^{p+q}(M,S).
+
+Gorensteinness gives injective dimension d and Ext_S^p(k,S)=0 for p≠d, equal to k for p=d. Thus in total degrees n≥d+2 the unique possible term is (d,n−d), of k-dimension t b_{n−d−1}. In these positions incoming differentials start in columns <d and in rows >q≥2, hence vanish, while outgoing differentials exceed the injective dimension. Consequently b_{n+1}=b_{n−d−1} for n≥d+2. Thus positive regular-target vanishing forces b_{j+d+2}=b_j for j≥1, without self-Ext assumptions. For an ARC candidate, boundedness now proves freeness.
+
+**Precedents.** The bounded rigid orbit principle in the finite-dimensional self-injective case is documented in threads/homological-implications/notes/2026-09-13-050726-one-noncyclotomic-factor-and-rigid-self-ext-detection.md. The present argument uses Koszul DG reduction in all dimensions. Celikbas–Takahashi arXiv:1112.6201v1 source/arxiv-source.tex lines 467–474 asks a stronger finite range question in another scope. The theorem here uses positive all-degree self-Ext and does not resolve that finite range question. Novelty unassessed.

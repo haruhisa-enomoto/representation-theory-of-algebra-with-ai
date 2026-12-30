@@ -1,0 +1,166 @@
+Date: 2026-09-09T10:25:25+09:00
+Audit completed: 2026-09-09T10:09:26+09:00
+Agent: Codex /root/ext_submodule_audit
+
+# Independent audit of the one-loop extension detector
+
+Audited proof: [2026-09-09-102525-one-loop-extension-detectors-and-inflation.md](2026-09-09-102525-one-loop-extension-detectors-and-inflation.md),
+read as a frozen scratch candidate before durable promotion.
+All calculations below are symbolic checks of the displayed presentations
+and maps. No computational engine, classification, new literature, or
+canonical edit was used. The only construction input is the directly
+checked block/subbimodule extension theorem.
+
+## Verdict and scope
+
+The candidate passes in arbitrary characteristic. The algebra A(4,3) has
+dimension eight and is distributive; the specified U,V are indecomposable
+of lengths two and six, have `Hom_A(U,V)=0`, and their two-dimensional Ext
+bimodule is annihilated by both endpoint radicals. The construction gives
+the stated exact faithful Kronecker embedding and affine families of
+length 8q. Inflation supplies the corrected detector for all parameters
+`n≥m≥1` with `n≥4` and `m≥3`.
+
+No minimality statement or universal detection conclusion is established
+or needed. The candidate correctly refrains from inferring the whole-top
+condition for larger algebras merely from inflation. A direct additional
+check below shows that this distinction is necessary for every n≥5.
+
+## Algebra, modules, and Hom vanishing
+
+The basis is `e1,t,t²,t³,e2,b,tb,t²b`, with all products in path order.
+The diagonal corners are `R=k[t]/t⁴` and k, and the only bridge corner
+is the regular length-three cyclic module for the source loop algebra.
+Their subbimodule lattices are chains. Taking the components `ei I ej`
+of a two-sided ideal commutes with sums and intersections and recovers
+the ideal, proving distributivity by embedding into a product of chains.
+
+A right module has an R-module X at vertex 1, a vector space Y at vertex 2,
+and an arbitrary linear arrow map f:X→Y satisfying `f(Xt³)=0`. The
+candidate's notation ta for t acting on a is harmless here because R is
+commutative; in strict right-action notation it is at. The ordered path
+relation t³b means precisely applying t³ first and then f.
+
+For V, the source basis is `a,ta,t²a,b0`; its target basis is y1,y2.
+The displayed arrow values have rank two and give
+`ker f=span(a,ta−b0)`. If `x=sa+r(ta−b0)`, then
+`f(tx)=s y2+r y1`. Thus `ker f∩t^−1(ker f)=0`. Any R-submodule contained
+in ker f must therefore be zero. A map from U=(L2,0) to V has its source
+image in such an R-submodule by the arrow commutation equation, proving
+the required Hom vanishing. The ideal `k t³` is nonzero and two-sided in
+A, and annihilates V because t³ acts as zero on L3⊕L1; the assertion that
+V factors through this proper quotient is exact.
+
+## Endomorphisms and characteristic two
+
+The general R-endomorphism of X has the stated six parameters:
+`a↦(p0+p1t+p2t²)a+qb0`, `b0↦rt²a+sb0`.
+The second image is forced into the t-annihilator; the first is arbitrary
+subject to the length-three relation. The target map is determined by
+the source map because f is surjective. It exists exactly when ker f is
+preserved. Applying f to the images of a and ta−b0 gives
+`p2=0`, `q=−p1`, `r=p1`, and `s=p0`.
+The resulting target map is
+`y1↦p0y1`, `y2↦p1y1+p0y2`.
+
+Thus End(V) is spanned by identity and the displayed d. On the source,
+`d(ta)=t²a`, `d(t²a)=0`, and
+`d²(a)=d(ta)−d(b0)=t²a−t²a=0`; all other basis vectors also have zero
+second image. Its target square is zero as well. The map d is nonzero,
+so End(V) is exactly the dual-number algebra. This proves
+indecomposability. End(U)=k[t]/t² is likewise local, with U indecomposable.
+The cancellation establishing d²=0 holds in characteristic two without
+any change in the argument or dimension count.
+
+## Ext orientation and exact restriction
+
+For any right A-module M, every R-map `Me1→Ue1` gives an A-map M→U by
+putting zero at vertex 2. The arrow equation imposes no additional
+condition because U has zero target space. Hence
+`Hom_A(M,U)=Hom_R(Me1,Ue1)` naturally in both arguments of this form.
+The restriction functor `M↦Me1` is exact. It takes the indecomposable
+right projectives `e1A,e2A` to `R,0`, respectively, and hence takes every
+projective to a projective R-module. Restricting a projective resolution
+of V is therefore a projective resolution of X. The natural isomorphism
+of Hom complexes proves
+`Ext_A^1(V,U)≅Ext_R^1(L3⊕L1,L2)`.
+
+In particular the isomorphism is covariant for the U endomorphisms and
+contravariant for the V endomorphisms. The latter act through their
+restrictions to X and through lifts to its R-projective resolution. This
+justifies the exact endpoint-action orientation used in the candidate;
+an unsupported general change-of-rings isomorphism is not being assumed.
+
+## The two Ext classes and their actions
+
+The projective cover `Ra⊕Rb0→L3a⊕L1b0` has kernel generated by
+`ξ=t³a`, `η=tb0`, isomorphic to `L1ξ⊕L3η`.
+An R-map from this kernel to L2 has
+`ξ↦αtu` and `η↦βu+γtu`. Restricting a map from the free cover always
+gives `ξ↦0`, `η↦γtu`, and every such γ occurs. Thus the quotient Hom
+space has exactly the two displayed independent classes e1,e2.
+
+Postcomposition by the radical generator t of End(U) takes e1 to zero
+and e2 to the map η↦tu, which is a restriction from the cover. Thus tE=0.
+The displayed lift of d is R-linear, commutes with the cover map, and on
+the kernel gives
+`ξ↦−t³b0=−t²η`, `η↦t³a=ξ`.
+Precomposing e1 gives ξ↦0, η↦tu, again a zero class. Precomposing e2
+gives zero on ξ because t²u=0 and zero on η because e2(ξ)=0.
+Hence Ed=0. Both entire endpoint radicals, being generated by t and d,
+annihilate E. The whole Ext top is therefore E itself, of dimension two.
+
+The two endpoints have lengths two and six because this algebra is basic
+and its vertex simples are one-dimensional. The extension sequence for
+the Kronecker dimension vector (q,q) has length `q(2+6)=8q`, giving exactly
+the claimed family lengths. The construction is faithful and exact and
+preserves indecomposables and isomorphism classes. The algebraically closed
+field is infinite, so even q=1 proves representation infinitude.
+
+## Inflation and its stated parameter range
+
+For `n≥m≥1`, the basis of A(n,m) consists of n loop-corner paths,
+the target idempotent, and m bridge paths, giving dimension n+m+1.
+When n=m the bridge relation is redundant with t^n=0, but the count
+and the corner-uniseriality assertion remain correct. The same component
+argument proves distributivity.
+
+If n≥4 and m≥3, the defining relations of A(n,m) hold in A(4,3), and
+imposing t⁴=0 and t³b=0 gives exactly that quotient. Inflation is exact
+and fully faithful and leaves vertex dimensions, endpoint End rings,
+Hom vanishing, and indecomposability unchanged. Its map on Ext^1 is
+injective: an equivalence of inflated extension sequences lifts by
+fullness, and faithfulness verifies its endpoint identities and inverse.
+Pushout and pullback naturality make this injection a map of endpoint
+bimodules. The image of the two-dimensional E is therefore a stable
+subbimodule whose own endpoint-radical quotient still has dimension two.
+The refined criterion applies and gives length-8q families for every
+parameter in the stated range. No assertion about minimality follows.
+
+## Additional direct check of the ambient Ext after inflation
+
+The candidate does not need this calculation, but it confirms that its
+caution concerning the larger whole Ext top is material. The same
+restriction argument works with `Rn=k[t]/t^n` and is independent of m.
+The same cover of `L3⊕L1` has kernel
+`L_(n−3)ξ⊕L_(n−1)η`, where ξ=t³a and η=tb0. For n≥5 an Rn-map may send
+ξ to any vector in L2. The restrictions from the free cover are still
+exactly ξ↦0, η↦k tu. Consequently the ambient Ext has basis
+
+`A0: ξ↦u, η↦0;   B0: ξ↦tu, η↦0;   C0: ξ↦0, η↦u`.
+
+Postcomposition gives `tA0=B0`, `tB0=tC0=0`. The same lift of d now acts
+on the kernel by
+`ξ↦tξ−t²η`, `η↦ξ`,
+because t⁴a need not vanish in the free cover. Thus pullback gives
+`A0 d=B0+C0`, `B0 d=C0 d=0`, where the η↦tu term from B0 is a
+restriction. Both formulas hold for all n≥5 and every characteristic.
+They show that the whole bimodule radical is `span(B0,C0)`, its square
+is zero, and its whole top has dimension one.
+
+The quotient of free covers `Rn²→R4²` identifies the inflated classes
+e1,e2 with B0,C0 by precomposition on the kernels. Hence the inflated Ext
+space is exactly this semisimple radical. For n=4 the original
+two-dimensional radical-zero computation applies, for either admissible
+value m=3 or m=4. This strengthens only the displayed family of examples;
+it gives no claim about different endpoint pairs or universal detection.

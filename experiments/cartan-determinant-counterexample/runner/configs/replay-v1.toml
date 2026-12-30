@@ -1,0 +1,161 @@
+schema_version = 1
+mode = "replay"
+run_name = "cartan-runner-replay-v1"
+
+[resources]
+workers = 4
+job_timeout_seconds = 300
+memory_budget_gib = 20
+per_job_memory_gib = 4
+min_free_disk_gib = 20
+poll_seconds = 0.1
+stop_on_candidate = true
+
+[[profiles]]
+id = "d25-p2"
+label = "D25-S12-(2,2)-P2"
+field = "GF(2)"
+global_dimension_bound = 5
+cartan = [[5, 4], [9, 7]]
+arrows = [[0, 2], [2, 0]]
+layers = [
+  [[0, 2], [2, 0]],
+  [[2, 0], [0, 2]],
+  [[0, 1], [3, 0]],
+  [[2, 0], [0, 2]],
+  [[0, 1], [4, 0]],
+  [[0, 0], [0, 2]],
+]
+terminal_degrees = [[5, 4, 5, 4]]
+terminal_degree_scope = "exhaustive-for-profile"
+terminal_degree_provenance = "profile-universal"
+terminal_degree_field_scope = "any field"
+terminal_degree_evidence = "cartan-determinant-counterexample:171"
+
+[[profiles.bound_providers]]
+id = "p2-supplied-relations"
+kind = "bipartite-relation-layers"
+role = "cut"
+provenance = "finite-field-cover"
+field_scope = "GF(2), complete P2 homogeneous normal-form cover"
+evidence = "cartan-determinant-counterexample:175 and 2026-07-25 P2 method pilot"
+relation_layers = [
+  [0, 0],
+  [2, 2],
+  [1, 1],
+  [0, 0],
+  [0, 0],
+  [2, 0],
+  [0, 0],
+]
+
+[[cases]]
+id = "control-a2-gf2"
+description = "A2 path algebra over GF(2), global dimension one"
+[[cases.stages]]
+kind = "qpa-control"
+control = "a2-path"
+prime = 2
+bound = 3
+expected = "finite_within_bound"
+
+[[cases]]
+id = "control-a2-gf3"
+description = "A2 path algebra over GF(3), field-plumbing control"
+[[cases.stages]]
+kind = "qpa-control"
+control = "a2-path"
+prime = 3
+bound = 3
+expected = "finite_within_bound"
+
+[[cases]]
+id = "control-a4-radical-square-zero-gf2"
+description = "Radical-square-zero oriented A4, global dimension three"
+[[cases.stages]]
+kind = "qpa-control"
+control = "radical-square-zero-a4"
+prime = 2
+bound = 3
+expected = "finite_within_bound"
+
+[[cases]]
+id = "control-a4-radical-square-zero-gf3"
+description = "Radical-square-zero oriented A4 over GF(3)"
+[[cases.stages]]
+kind = "qpa-control"
+control = "radical-square-zero-a4"
+prime = 3
+bound = 3
+expected = "finite_within_bound"
+
+[[cases]]
+id = "control-two-cycle-one-relation-gf2"
+description = "Two-cycle modulo ab, global dimension two"
+[[cases.stages]]
+kind = "qpa-control"
+control = "two-cycle-one-relation"
+prime = 2
+bound = 3
+expected = "finite_within_bound"
+
+[[cases]]
+id = "control-two-cycle-one-relation-gf3"
+description = "Two-cycle modulo ab over GF(3)"
+[[cases.stages]]
+kind = "qpa-control"
+control = "two-cycle-one-relation"
+prime = 3
+bound = 3
+expected = "finite_within_bound"
+
+[[cases]]
+id = "control-radical-square-zero-cycle-gf2"
+description = "Radical-square-zero two-cycle exceeds bound five"
+[[cases.stages]]
+kind = "qpa-control"
+control = "radical-square-zero-two-cycle"
+prime = 2
+bound = 5
+expected = "exceeds_bound"
+
+[[cases]]
+id = "control-radical-square-zero-cycle-gf3"
+description = "Radical-square-zero two-cycle over GF(3)"
+[[cases.stages]]
+kind = "qpa-control"
+control = "radical-square-zero-two-cycle"
+prime = 3
+bound = 5
+expected = "exceeds_bound"
+
+[[cases]]
+id = "historical-d22-numerical"
+description = "Complete D22 global-dimension-five numerical closure"
+[[cases.stages]]
+kind = "replay-adapter"
+adapter = "d22-numerical"
+
+[[cases]]
+id = "historical-d24-empty"
+description = "D24 P8 and P109 nonrealizable homogeneous covers"
+[[cases.stages]]
+kind = "replay-adapter"
+adapter = "d24-empty-p8-p109"
+
+[[cases]]
+id = "historical-d24-p142"
+description = "D24 P142 filtered cover, structural routing, and QPA residuals"
+[[cases.stages]]
+kind = "replay-adapter"
+adapter = "d24-p142"
+
+[[cases]]
+id = "historical-d25-p2-route1-direct"
+description = "P2 direct certified-bound Route 1 closure"
+[[cases.stages]]
+kind = "route1"
+profile = "d25-p2"
+variant = "direct"
+solver = "glpk"
+cross_check_solver = "cbc"

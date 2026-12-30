@@ -1,0 +1,8 @@
+[package]
+name = "boundedness-rank2-rad3-search"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+qpa-core = { git = "https://github.com/haruhisa-enomoto/qpa-rust", tag = "v0.2.0" }
+qpa-gbnp = { git = "https://github.com/haruhisa-enomoto/qpa-rust", tag = "v0.2.0" }

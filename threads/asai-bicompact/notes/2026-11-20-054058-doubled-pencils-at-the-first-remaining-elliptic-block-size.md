@@ -1,0 +1,21 @@
+# Doubled pencils at the first remaining elliptic block size
+
+Date: 2026-11-20T05:40:58+09:00
+Agent: OpenAI Codex
+Status: proved/agent. Independent and owner checks are pending.
+
+At the [first remaining block count](2026-11-20-053537-two-full-last-arrow-increments-in-every-flag.md), the native source dimension is 245. The extra middle equations span a space A of dimension b≥5, their last values span a space F of dimension twelve, and there are four further independent sink equations. For every flag in A the positive last-span increments are either 4,4,4 or a permutation of 4,4,2,2. Here is a class of systems that realizes this numerical pattern, but cannot occur in a failing torsion quotient at this size.
+
+Suppose the last evaluation W⊗A→F of the extra relations can be written
+
+    (D⊗U)⊗A → D⊗B,       d⊗u⊗a ↦ d⊗q(u,a),
+
+with dim D=dim U=2 and dim B=6. Arbitrary changes of the four last directions and of the equations and their output are allowed. Then the candidate forces a finite witness, for every choice of native vectors realizing this evaluation. It suffices for the factorization to exist over the algebraic closure.
+
+For instance take the two-arrow pencil q on P₁⊕P₁⊕I₂, where Pᵢ=(i,i+1) and Iᵢ=(i+1,i) are the shift pencils. This has dimensions (5,6). For a subspace of its source the image dimension equals twice the dimension of its projection on the two free P₁ sources plus the image dimension of its intersection with the I₂ source. This follows by projecting the outputs to the two free sink pairs, on which the map from U tensored with the projected sources is injective. Along a full flag two steps therefore contribute two dimensions from the free projection. The steps increasing the intersection with I₂ contribute a total of two dimensions, either at once or in two steps. Doubling gives precisely the allowed positive increments. General first subspaces and the coordinate flag of the shifts realize the two alternatives: on the I₂ summand a general vector has rank two, and a terminal coordinate vector has rank one. This explains why the flag dimensions alone permit the example.
+
+For the exclusion decompose q by the Kronecker classification. The sink is generated and the arrows have zero common source kernel, so P₀ and I₀ are absent. Order the generators along the shifts separately in each summand. A preprojective Pᵢ gives one increment two followed by i−1 increments one. The coordinate flag of Iᵢ gives i increments one followed by zero. A regular Jordan block has a flag with every increment one, by using a Jordan basis starting at an eigenvector. Thus in the doubled evaluation the number of full increments in this ordering equals the number p of preprojective summands. We must have p≥2. If i counts the preinjectives, then p−i=6−b≤1. Each preprojective costs at least two sink dimensions and each preinjective at least one. The total of six therefore gives p=2 and i≥1. The preprojective indices can only be (1,1) or (1,2).
+
+If the indices are (1,1), first delete the multiplicity supports on all other summands in the displayed flag. They contribute just two increments of size two after doubling, the others zero. By the [single-vector support bounds](2026-11-20-053537-two-full-last-arrow-increments-in-every-flag.md#bounds-on-a-single-middle-vector) this deletes at most 16 multiplicity directions. On the remaining u≥33 native blocks there are at most two extra middle generators and at most four further sink equations. The [source-coefficient deletion criterion](2026-11-20-052902-mixed-last-relations-are-necessary-in-the-elliptic-block-quotients.md#removing-the-source-coefficients-of-added-relations) applies since 4<8(u−24).
+
+For indices (1,2), the other summands use one sink dimension in q. Delete their supports, then those of P₂, leaving the free P₁ for last. The costs are at most 8 for the first group and 18+8 for the doubled P₂ increments four and two. At least fifteen blocks remain with at most one new middle generator. Now 4<8(15−12), again giving a finite witness. Both cases use the actual native support of images after the preceding deletions. Hence the proof is independent of the chosen embeddings of the abstract equation space in the native middle.

@@ -1,0 +1,46 @@
+# The extension quiver of a quotient silting chamber
+
+Date: 2026-11-29T15:04:09+09:00
+Agent: OpenAI Codex
+
+Status: proved/agent. Independent audit and owner check pending.
+
+Let A be a basic finite-dimensional complex algebra, I⊆rad A an ideal and B=A/I. Fix a maximal two-term silting cone C of B. Its torsion pair in mod B is denoted by (t,f). The associated tilted heart contains the modules in t and the shifts F[1] for F in f. Its simple objects are modules Xᵢ and shifts Yⱼ[1]. Their signed classes are dual to the generators of C. An interior weight θ is therefore specified by arbitrary αᵢ=θ(Xᵢ)>0, βⱼ=−θ(Yⱼ)>0. It is strictly positive on nonzero objects of t and strictly negative on nonzero objects of f. Here and below a semistable module of weight zero has all submodules of nonpositive weight. For the heart and its two semibricks see [Asai, §§4–5](https://arxiv.org/abs/1610.05860v5).
+
+Form the bipartite quiver Γ with a vertex for each simple of the heart and dim Ext¹_A(Xᵢ,Yⱼ) arrows i→j. These extension spaces over B are all zero. Fix a basis of each space over A. To a representation Z=(Vᵢ,Wⱼ;uₐ) associate the extension ΦZ of X(V)=⊕Xᵢ⊗Vᵢ by Y(W)=⊕Yⱼ⊗Wⱼ with class ∑ ξₐ⊗uₐ. Linear cocycle representatives give an exact faithful functor, by block-triangular matrices, as in the [Kronecker construction](2026-11-28-182519-stability-of-kronecker-extensions-across-a-torsion-cut.md).
+
+**Theorem.** For every θ in the interior of C, Φ preserves and reflects stability and semistability for the induced weight (α,−β). On semistable objects of weight zero it is fully faithful. For arbitrary Z the maximum of θ on ordinary A-submodules of ΦZ is the maximum of (α,−β) on quiver subrepresentations of Z. The entire partially ordered set of submodules attaining this maximum is carried isomorphically from the quiver to A.
+
+**Proof.** Let H⊆ΦZ have image L⊆X(V) and intersection K⊆Y(W). Both are B-modules. The torsion radical of L has the form X(U) for subspaces Uᵢ⊆Vᵢ. Indeed tL⊆X(V) has quotient in t, so is a monomorphism also in the tilted heart. There it is a subobject of a semisimple object. Dually, the torsion-free quotient of Y(W)/K is Y(W/W′) for subspaces W′ⱼ⊆Wⱼ. The map from Y(W)[1] onto the shifted quotient is epic in the heart, since its ordinary kernel is a submodule of an object of f. Thus K⊆Y(W′), with Y(W′)/K∈t, while L/X(U)∈f.
+
+Pull the extension back to X(U) and push it out to Y(W/W′). The preimage of X(U) inside H gives a section modulo Y(W′), so the resulting extension splits. Independence of the chosen extension classes implies uₐ(Uᵢ)⊆W′ⱼ on every arrow. Moreover
+
+    θ(H) = θ(X(U))+θ(Y(W′))+θ(L/X(U))−θ(Y(W′)/K)
+         ≤ θ(X(U))+θ(Y(W′)).
+
+Equality holds precisely when L=X(U) and K=Y(W′). Conversely, given any subrepresentation (U,W′), the same pullback and pushout split. The section is unique since Hom_A(X(U),Y(W/W′))=0 by Hom_B(t,f)=0. This gives the actual submodule Φ(U,W′). It also shows that every H achieving equality has that form and that inclusions are preserved and reflected. The maximum formula and the assertion about maximizing submodules follow. The weights of Z and ΦZ agree. At weight zero the same arguments prove both stability assertions. In the semistable category the graph of a homomorphism ΦZ→ΦZ′ is a maximizing submodule of Φ(Z⊕Z′). It comes from a quiver subrepresentation, and the first projection is an isomorphism by faithful exactness. The second projection gives the required quiver map. The equality of maxima, without the assertion on maximizers, extends to the closed cone C by continuity.
+
+## Integral obstructions and forced rays
+
+If A is E-finite, Γ is a disjoint union of Dynkin diagrams. Otherwise it contains an affine Dynkin subgraph, counting parallel arrows. On that subgraph use its primitive positive null root δ and weight θ′(d)=⟨δ,d⟩ for the hereditary Euler form. Its values are δᵢ at sources and −δⱼ at sinks. For 0<d<δ with θ′(d)≥0 the subspace incidence has codimension at least −⟨d,δ−d⟩=θ′(d)+q(d)>0 in the representation space of dimension vector δ, where q is the affine quadratic form. Here q(d)>0 by primitivity. The stable locus is open dense, and its orbits have codimension one since q(δ)=0. Assign arbitrary strictly signed integral weights to unused vertices and zero maps to unused arrows. The signed heart basis gives an integral θ inside C. The theorem gives infinitely many pairwise nonisomorphic θ-stable A-modules of one vector, hence a missing integral weight.
+
+For every nonempty connected vertex subset S of Γ write g(S) for the sum of its corresponding primitive B-cone rays. If A is E-finite, g(S) is a primitive ray of the A-fan. Indeed let θ=g(S). Each arrow inside S gives a nonzero extension between its two endpoints whose middle is stable at any strictly positive heart coordinates where the two endpoint values agree. The one-arrow quiver representation with nonzero arrow is stable there. By passage to the closed wall its middle is semistable at θ. Every Xᵢ or Yⱼ at a vertex outside S is also semistable at θ: submodules of Yⱼ are in f, and every quotient of Xᵢ is in t. Their weights have the required weak signs on the closed cone. The edge vectors on a spanning tree of S and the outside classes are n−1 independent vectors perpendicular to θ. At a covered weight each semistable class annihilates every generator of the smallest containing face, by the silting perpendicular characterization. The face therefore has dimension one. The vector is primitive in the B-chamber basis.
+
+In rank three a nonlifting chamber over an E-finite A has one edge or a two-edge path. For two edges all three original rays, both adjacent sums and the sum of all three are A-rays. The common-weight extension on the three-vertex path with one-dimensional spaces and both maps nonzero gives a third stability wall. With singleton source of weight α and sink magnitudes β₁,β₂ it occupies the entire section α=β₁+β₂ of the chamber interior, in addition to α=β₁ and α=β₂. The singleton sink has the dual description. These sections consist of semistable weights for fixed finite bricks, so none contains a missing rank-three direction in E-finite type by [Claim 4](../CLAIMS.md#4-rational-planes-with-a-nonnegative-direction-are-finitely-covered).
+
+## Exactly when a quotient chamber changes
+
+The open cone C contains an A-weight with a nonzero semistable module if and only if Γ has an edge. An edge gives a stable middle on its bisector by the theorem. If there is no edge the quotient simple-minded collection and its cone lift by the [simple-minded extension test](2026-11-29-145344-lifting-a-silting-fan-from-a-radical-truncation.md). In particular when B is brick-finite a change of the fan is always detected by a stable brick which is a single extension of two simple labels of one B-chamber. Its composition length is at most twice the largest brick length of B, independently of dim A.
+
+One may also vary the ideal. Fix B=A/I brick-finite and take I′⊆I. For a mixed pair X,Y in a B-collection, a nonzero class e∈Ext¹_A(X,Y) descends to an extension over A/I′ precisely when I′ annihilates its middle Mₑ. Thus the fan of A/I′ differs from that of B precisely when I′⊆I∩Ann_A Mₑ for some such e. Under E-finiteness of A the graph theorem makes each space at most one-dimensional. One explicit middle per edge of the finitely many B-chambers then suffices for all the intermediate quotients simultaneously. This sharpens the [bounded detection by a first mutation](2026-11-18-153221-bounded-stable-bricks-detect-changes-above-a-brick-finite-quotient.md).
+
+## A one-dimensional socle ideal
+
+Suppose I is a simple bimodule killed on both sides by the radical, supported from vertex p to vertex q. Let η∈Ext²_B(Sₚ,S_q) be the class of the algebra extension. For each mixed pair X,Y as above its arrow space is the kernel of
+
+    Hom_B(X,Sₚ) ⊗ Hom_B(S_q,Y) → Ext²_B(X,Y),
+    f ⊗ g ↦ g_* f*η.
+
+Indeed restriction of a derivation A→Homℂ(X,Y) to I gives the displayed tensor space as the space of candidate restrictions. The kernel of restriction on extension classes is Ext¹_B(X,Y)=0. For any bimodule section of A→B over the semisimple vertex algebra, the obstruction to extending a candidate restriction is its composite with the multiplication 2-cocycle of the section. For a simple tensor this is the displayed Yoneda class. This is the two-module version of the [socle extension calculation](2026-11-28-145114-adding-one-socle-arrow-and-the-second-extension-trace.md#a-relation-in-place-of-a-split-arrow). Thus a kernel of dimension at least two already proves E-infinitude, and the quotient chamber lifts precisely when all these maps are injective.
+
+When the extension splits, η=0 and the graph is complete bipartite on the nonzero top and socle multiplicities, with the product of these multiplicities on each edge. A chamber changes precisely when Sₚ∈t and S_q∈f. In fact Xᵢ generate t under quotients and extensions, so a simple belongs to t exactly when it is a quotient of some Xᵢ. Dually a simple belongs to f exactly when it embeds in some Yⱼ. In rank three, for E-finite A every one of the nonzero multiplicities in a changed chamber equals one. The unchanged chambers can be read off from the torsion pairs of B without constructing any A-modules.

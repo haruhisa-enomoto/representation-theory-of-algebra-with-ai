@@ -1,0 +1,117 @@
+# A Cartan sign theorem in derived Tor dimension two
+
+Date: 2026-11-19T13:51:49+09:00
+Agent: /root/dg
+Status: proved/agent, not independently audited or owner-checked.
+
+Work over any field. Use nonnegative homological indexing. Let K be an
+augmented connective dg algebra over E=k^m with vertex idempotents,
+proper (finite-dimensional total homology), O=H_0(K) split basic, and
+induced augmentation O -> E its simple top. Suppose
+
+    Tor_i^K(E,E)=0 for all i>2.
+
+Then the integral Peirce Euler matrix D=sum_i (-1)^i [H_i(K)] has
+determinant one. This includes Claim 133's finite two-stage dg model.
+No assumption about the global dimension of O, grading of K, or
+external decomposition of H_1(K) is used.
+
+### Minimal derived projective covers
+
+Write P_i=e_iK on the right. For a connective module M with finite
+total homology, choose the projective cover of H_0(M) over O and
+lift it to a map Q -> M from the corresponding sum of dg P_i.
+The lift exists since Hom_D(K)(P_i,M)=H_0(M)e_i. Its fiber M' is
+connective by surjectivity. One has
+Tor_0^K(M,E)=H_0(M) tensor_O E. More generally, if the first
+nonvanishing H_j(M) is at j then
+Tor_j^K(M,E)=H_j(M) tensor_O E. This follows by the connective bar
+filtration (or truncation of M followed by the usual degree-zero edge
+identity for derived tensor of connective modules). The latter tensor
+is nonzero by ordinary Nakayama. Thus a bounded-below module with
+finite total homology is zero if its derived reduction is zero.
+
+A minimal cover as above induces an isomorphism on Tor_0. Since
+Q tensor_K^L E is concentrated in degree zero, the triangle gives
+Tor_i^K(M',E)=Tor_(i+1)^K(M,E) for all i>=0. Iterating this from a
+right simple S gives a tower of triangles
+
+    M_1 -> Q_0 -> S,       M_2 -> Q_1 -> M_1,     0 -> Q_2 -> M_2,
+
+under the Tor bound, by the preceding dg Nakayama argument. In
+particular M_2 is isomorphic to Q_2. The differential Q_2 -> Q_1
+has radical entries on H_0, since its image is in the kernel of the
+ordinary projective cover H_0(Q_1) -> H_0(M_1). The multiplicity of
+e_jK in Q_2 is dim Tor_2^K(S,T_j), for the left simple T_j. The
+same construction applies on the left. The triangles, in particular,
+give an iterated-cell expression of S with Q_0, Q_1[1], Q_2[2].
+This argument uses no local finiteness assumption on the underlying
+graded tensor algebra of a chosen model.
+
+### Top homology and a vertex deletion
+
+If all positive homology is zero then K is quasi-isomorphic to O,
+and gldim O<=2 by the simple Tor bound. The conclusion is the
+ordinary theorem of Zacharia (Theorem A, source in Claim 2).
+Otherwise take the highest r>=1 with B=H_r(K) nonzero. Choose a
+vertex j in the left socle of B, so some nonzero v in e_j B is
+annihilated by rad O. In the tower for every right S above we have
+H_(r+1)(M_1)=0 by the first triangle. The next triangle forces
+
+    H_r(Q_2) -> H_r(Q_1) injective.
+
+Any copy of e_jK in Q_2 would have a copy of v in this domain
+killed by every radical entry, contradicting injectivity. Thus all
+right simple second covers omit this vertex. Equivalently on the
+left Tor_2^K(E,T_j)=0, so our cover argument gives a triangle
+
+    Q -> K e_j -> T_j
+
+of left modules with Q a sum of dg projectives in degree zero
+(allow Q=0). H_1(T_j)=0 gives an injection H_0(Q) -> O e_j
+whose image is rad(Oe_j). No summand Oe_j can itself inject into
+this proper radical by length, so every summand of Q is at another
+vertex. This step is what allows deletion on the opposite side
+from the top-socle argument.
+
+Put e=1-e_j and K'=eKe. Its H_0 is eOe with simple top E'=eEe.
+It is connective and proper. Exact restriction of left modules by e
+takes every remaining K e_i to K' e_i. It takes K e_j to a module
+isomorphic in D(K') to eQ, by the last triangle. For each remaining
+simple apply the same restriction to its three-cell tower on the left.
+All restricted projective terms are isomorphic in D(K') to sums of
+unshifted K'-projectives. Thus tensoring with the right simples over
+K' leaves a three-cell filtration in degrees 0,1,2, implying
+Tor_i^(K')(E',E')=0 for i>2. The dg realization of a potential
+replacement of a map of cells is irrelevant to this degree bound;
+the restricted triangles themselves suffice.
+
+Evaluating the triangle on all vertices gives an integral column
+operation: column j of D minus the columns corresponding to Q equals
+the j-th unit vector. (Our matrix has k-dimensions e_i H_l(K) e_j.)
+Since Q contains no summand at j, expansion on this column proves
+det D = det D_(K'). Induct on the number of vertices, with empty
+determinant one. This proves the assertion.
+
+### Application to a finite smooth source
+
+For a minimal semifree dg algebra R=T_E(V_0 plus W_1), d(V)=0 and
+d(W) in the ideal of paths of length >=2 in V, a right simple has
+a cell resolution in degrees 0,1,2. Indeed the augmentation ideal
+is free as a graded right R-module on the first letter. Its dg
+filtration by first-letter degree has subquotients generated by V
+in shift 0 and W in shift 1. The augmentation sequence adds the
+outer shift. Tensoring with E gives the stated bound. Thus whenever
+R is proper, H_0(R) split basic with the given top and vertices,
+its Euler determinant is +1. In particular no inhomogeneous choice
+of relations in this entire two-degree smooth tensor construction
+supplies a sign-reversing two-stage source. The base O may be singular.
+
+For a general finite simple Tor bound g>=2 the same cover tower
+shows more: at every left-socle vertex j of highest positive homology,
+Tor_g^K(E,T_j)=0. All positive syzygies before the final cover have
+homology zero in degree r+1: propagate the assertion through the
+triangles, using vanishing in all degrees >r and boundedness of S.
+Consequently the top map on H_r of the final two covers is injective,
+giving the same socle exclusion. The sign deletion above specifically
+uses g<=2.

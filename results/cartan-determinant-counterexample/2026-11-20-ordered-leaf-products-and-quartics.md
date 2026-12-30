@@ -1,0 +1,7 @@
+# Leaf products and quartic constraints at the ordered algebra
+
+Date: 2026-11-20. Exact path-count and integer-minor calculation by /root/transport. Replayed by /root with SageMath 9.5. The [proof and normal-path conventions](../../threads/cartan-determinant-counterexample/notes/2026-11-20-055228-leaf-products-forced-on-any-stable-component-of-the-ordered-algebra.md) give the 2,503-dimensional ordered algebra, the fixed labels 2,3 and the exchanged leaves 0,1.
+
+    uv run sage -python experiments/cartan-determinant-counterexample/ordered_leaf_products_and_quartics.py > data/cartan-determinant-counterexample/2026-11-20-ordered-leaf-products-and-quartics.json
+
+The [verifier](../../experiments/cartan-determinant-counterexample/ordered_leaf_products_and_quartics.py) builds all 2,503 normal paths. The four top dimensions are 24,8,16,32 and the associated multiplication ranks are 12,4,2,20 in the order (0,2),(1,2),(0,3),(1,3). Two fixed left factors attain ranks 12 and 18. All positive paths between the two leaves must factor generically through 3, and the generic radical-square dimension at each leaf is at least four. The program also checks the exact protected quadratic, cubic and quartic supports. Using deterministic integer samples for the common quadratic rank profile, its maximal-rank minors have gcd one at all sixteen endpoints. This gives the stated generic cubic upper ranks in every characteristic. None of these counts decides existence of the stable component.

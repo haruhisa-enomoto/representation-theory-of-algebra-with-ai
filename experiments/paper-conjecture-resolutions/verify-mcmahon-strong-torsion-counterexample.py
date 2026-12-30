@@ -1,0 +1,400 @@
+#!/usr/bin/env python3
+"""Verify the finite count behind McMahon's strong-torsion counterexample.
+
+The paper uses left modules.  QPA uses right modules, so the verifier works
+over the opposite of the displayed bound quiver.  Its ten named modules then
+have exactly the dimension vectors displayed in the paper's type-A3 example.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+from collections import Counter
+from pathlib import Path
+from typing import Any
+
+import qpa
+
+
+DEFAULT_OUTPUT = Path(
+    "data/paper-conjecture-resolutions/mcmahon-strong-torsion-counterexample.json"
+)
+
+ARROWS = [
+    (1, 0, "a"),
+    (3, 1, "b"),
+    (2, 1, "c"),
+    (4, 3, "d"),
+    (4, 2, "e"),
+    (5, 4, "f"),
+]
+
+# Each functional is nonnegative on all ten dimension vectors.  Intersections
+# of their zero sets therefore expose faces of the dimension-vector cone.
+EXPOSING_FUNCTIONALS = [
+    (1, -1, 1, 1, -1, 1),
+    (0, 0, 0, 1, -1, 1),
+    (0, 0, 0, 1, 0, 0),
+    (1, -1, 0, 1, 0, 0),
+    (0, 0, 0, 0, 0, 1),
+    (0, 1, -1, 0, 0, 1),
+    (0, 0, 0, 0, 1, 0),
+    (0, 1, -1, 0, 1, 0),
+    (1, 0, -1, 0, 1, 0),
+    (0, 0, 1, 0, 0, 0),
+    (0, 1, 0, 0, 0, 0),
+    (1, 0, 0, 0, 0, 0),
+]
+
+
+def require(condition: bool, message: str) -> None:
+    if not condition:
+        raise AssertionError(message)
+
+
+def direct_sum(modules: list[Any]):
+    require(bool(modules), "empty direct sum")
+    if len(modules) == 1:
+        return modules[0]
+    answer = qpa.MatrixModule.direct_sum(modules)
+    require(answer is not None, "QPA direct sum failed")
+    return answer
+
+
+def build_pair():
+    field = qpa.Field.prime(2)
+    quiver = qpa.Quiver(
+        [f"v{i}" for i in range(1, 7)],
+        [
+            ("v2", "v1", "a"),
+            ("v4", "v2", "b"),
+            ("v3", "v2", "c"),
+            ("v5", "v4", "d"),
+            ("v5", "v3", "e"),
+            ("v6", "v5", "f"),
+        ],
+    )
+    parent = qpa.PathAlgebra(field, quiver)
+    arrow = {name: parent.generator(name) for name in "abcdef"}
+    algebra_op = parent.quotient(
+        [
+            arrow["b"] * arrow["a"],
+            arrow["f"] * arrow["d"],
+            arrow["d"] * arrow["b"] - arrow["e"] * arrow["c"],
+        ]
+    )
+    projectives = algebra_op.indecomposable_projectives()
+    injectives = algebra_op.indecomposable_injectives()
+    simples = algebra_op.simple_modules()
+    labels = [f"P{i}" for i in range(1, 7)] + ["I4", "I5", "I6", "S4"]
+    modules = projectives + [injectives[3], injectives[4], injectives[5], simples[3]]
+    return algebra_op, labels, modules
+
+
+def build_support_quotient(vertex_mask: int, modules: list[Any], supports: list[int]):
+    """Build A/<e> and the objects of C supported on its surviving vertices."""
+
+    vertices = [vertex for vertex in range(6) if vertex_mask >> vertex & 1]
+    arrows = [
+        (f"v{source + 1}", f"v{target + 1}", name)
+        for source, target, name in ARROWS
+        if source in vertices and target in vertices
+    ]
+    parent = qpa.PathAlgebra(
+        qpa.Field.prime(2),
+        qpa.Quiver([f"v{vertex + 1}" for vertex in vertices], arrows),
+    )
+    generator = {name: parent.generator(name) for _source, _target, name in arrows}
+    relations = []
+    if "b" in generator and "a" in generator:
+        relations.append(generator["b"] * generator["a"])
+    if "f" in generator and "d" in generator:
+        relations.append(generator["f"] * generator["d"])
+    left = (
+        generator["d"] * generator["b"]
+        if "d" in generator and "b" in generator
+        else None
+    )
+    right = (
+        generator["e"] * generator["c"]
+        if "e" in generator and "c" in generator
+        else None
+    )
+    if left is not None and right is not None:
+        relations.append(left - right)
+    elif left is not None:
+        relations.append(left)
+    elif right is not None:
+        relations.append(right)
+    quotient = parent.quotient(relations)
+
+    quotient_modules = {}
+    for module_index, module in enumerate(modules):
+        if supports[module_index] & ~vertex_mask:
+            continue
+        dimensions = [int(module.dimension_vector[vertex]) for vertex in vertices]
+        actions = [
+            (name, [[1]])
+            for arrow_index, (source, target, name) in enumerate(ARROWS)
+            if source in vertices
+            and target in vertices
+            and not module.arrow_matrices[arrow_index][0][0].is_zero
+        ]
+        quotient_modules[module_index] = quotient.module_from_integer_matrices(
+            dimensions, actions
+        )
+    return quotient, quotient_modules
+
+
+def support_mask(module: Any) -> int:
+    return sum(
+        1 << vertex
+        for vertex, dimension in enumerate(module.dimension_vector)
+        if int(dimension) != 0
+    )
+
+
+def fac_contains(mask: int, target: Any, modules: list[Any]) -> bool:
+    """Test whether target is generated by the selected indecomposables."""
+
+    homomorphisms = []
+    for index, source in enumerate(modules):
+        if mask >> index & 1:
+            homomorphisms.extend(source.hom_basis_to(target) or [])
+    if not homomorphisms:
+        return False
+    if len(homomorphisms) == 1:
+        return homomorphisms[0].is_surjective
+
+    sources = direct_sum([mapping.source for mapping in homomorphisms])
+    components = [
+        projection.compose(mapping)
+        for projection, mapping in zip(
+            sources.direct_sum_projections(), homomorphisms, strict=True
+        )
+    ]
+    evaluation = components[0]
+    for component in components[1:]:
+        evaluation = evaluation.add(component)
+    return evaluation.is_surjective
+
+
+def labels_of(mask: int, labels: list[str]) -> list[str]:
+    return [label for index, label in enumerate(labels) if mask >> index & 1]
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--output", type=Path, default=DEFAULT_OUTPUT)
+    args = parser.parse_args()
+
+    algebra, labels, modules = build_pair()
+    require(len(algebra.canonical_basis() or []) == 15, "algebra dimension")
+    simple_pds = [simple.projective_dimension(4) for simple in algebra.simple_modules()]
+    require(max(simple_pds) == 2, "global dimension")
+
+    expected_vectors = [
+        (1, 0, 0, 0, 0, 0),
+        (1, 1, 0, 0, 0, 0),
+        (1, 1, 1, 0, 0, 0),
+        (0, 1, 0, 1, 0, 0),
+        (0, 1, 1, 1, 1, 0),
+        (0, 0, 1, 0, 1, 1),
+        (0, 0, 0, 1, 1, 0),
+        (0, 0, 0, 0, 1, 1),
+        (0, 0, 0, 0, 0, 1),
+        (0, 0, 0, 1, 0, 0),
+    ]
+    vectors = [
+        tuple(int(value) for value in module.dimension_vector) for module in modules
+    ]
+    require(vectors == expected_vectors, "paper module catalog")
+
+    ext1 = []
+    ext2 = []
+    for left_index, left in enumerate(modules):
+        syzygy = left.first_syzygy()
+        for right_index, right in enumerate(modules):
+            degree_one = left.ext1(right).dimension
+            degree_two = syzygy.ext1(right).dimension
+            if degree_one:
+                ext1.append((left_index, right_index, degree_one))
+            if degree_two:
+                ext2.append((left_index, right_index, degree_two))
+    require(not ext1, "Ext^1 must vanish within the 2-cluster-tilting category")
+    expected_ext2 = {
+        ("I4", "P1", 1),
+        ("I4", "P2", 1),
+        ("I5", "P2", 1),
+        ("I5", "P4", 1),
+        ("I6", "P4", 1),
+        ("I6", "S4", 1),
+        ("S4", "P1", 1),
+    }
+    named_ext2 = {(labels[i], labels[j], dimension) for i, j, dimension in ext2}
+    require(named_ext2 == expected_ext2, "Ext^2 incompatibility list")
+
+    forbidden = {(left, right) for left, right, _dimension in ext2}
+    rigid_masks = [
+        mask
+        for mask in range(1 << len(modules))
+        if all(
+            not (mask >> left & 1 and mask >> right & 1) for left, right in forbidden
+        )
+    ]
+    require(len(rigid_masks) == 232, "pre-2-tilting subset count")
+
+    supports = [support_mask(module) for module in modules]
+    support_maximal = []
+    for mask in rigid_masks:
+        total_support = 0
+        for index in range(len(modules)):
+            if mask >> index & 1:
+                total_support |= supports[index]
+        extendible = any(
+            not (mask >> candidate & 1)
+            and supports[candidate] & ~total_support == 0
+            and all(
+                (candidate, selected) not in forbidden
+                and (selected, candidate) not in forbidden
+                for selected in range(len(modules))
+                if mask >> selected & 1
+            )
+            for candidate in range(len(modules))
+        )
+        if not extendible:
+            support_maximal.append(mask)
+    require(len(support_maximal) == 40, "support-maximal pre-2-tilting upper bound")
+
+    zero_masks = []
+    for functional in EXPOSING_FUNCTIONALS:
+        values = [
+            sum(
+                coefficient * coordinate
+                for coefficient, coordinate in zip(functional, vector)
+            )
+            for vector in vectors
+        ]
+        require(all(value >= 0 for value in values), "exposing functional")
+        zero_masks.append(
+            sum(1 << index for index, value in enumerate(values) if value == 0)
+        )
+    exposed_faces = {(1 << len(modules)) - 1}
+    for zero_mask in zero_masks:
+        exposed_faces |= {face & zero_mask for face in list(exposed_faces)}
+    require(len(exposed_faces) == 154, "generated exposed faces")
+
+    fac_closures = {}
+    certified_strong = set()
+    for mask in exposed_faces:
+        closure = sum(
+            1 << target
+            for target, module in enumerate(modules)
+            if fac_contains(mask, module, modules)
+        )
+        fac_closures[mask] = closure
+        if closure & ~mask == 0:
+            certified_strong.add(mask)
+    require(len(certified_strong) == 64, "quotient-closed exposed faces")
+
+    support_quotient_cache = {}
+    quotient_support_pre = []
+    for mask in range(1 << len(modules)):
+        if mask == 0:
+            quotient_support_pre.append(mask)
+            continue
+        total_support = 0
+        for module_index in range(len(modules)):
+            if mask >> module_index & 1:
+                total_support |= supports[module_index]
+        if total_support not in support_quotient_cache:
+            support_quotient_cache[total_support] = build_support_quotient(
+                total_support, modules, supports
+            )
+        _quotient, quotient_modules = support_quotient_cache[total_support]
+        module_sum = direct_sum(
+            [
+                quotient_modules[index]
+                for index in range(len(modules))
+                if mask >> index & 1
+            ]
+        )
+        projective_dimension = module_sum.projective_dimension(5)
+        if (
+            not module_sum.annihilator()
+            and projective_dimension is not None
+            and projective_dimension <= 2
+            and module_sum.ext1(module_sum).dimension == 0
+            and module_sum.first_syzygy().ext1(module_sum).dimension == 0
+        ):
+            quotient_support_pre.append(mask)
+    require(len(quotient_support_pre) == 171, "support-quotient pre-2-tilting count")
+
+    quotient_support_pre_set = set(quotient_support_pre)
+    quotient_support_maximal = []
+    for mask in quotient_support_pre:
+        total_support = 0
+        for module_index in range(len(modules)):
+            if mask >> module_index & 1:
+                total_support |= supports[module_index]
+        if not any(
+            (mask | 1 << candidate) in quotient_support_pre_set
+            and supports[candidate] & ~total_support == 0
+            for candidate in range(len(modules))
+            if not (mask >> candidate & 1)
+        ):
+            quotient_support_maximal.append(mask)
+    require(len(quotient_support_maximal) == 59, "support-quotient maximal upper bound")
+
+    maximal_by_support = Counter()
+    for mask in support_maximal:
+        total_support = 0
+        for module_index in range(len(modules)):
+            if mask >> module_index & 1:
+                total_support |= supports[module_index]
+        maximal_by_support[total_support] += 1
+
+    result = {
+        "field": "GF(2)",
+        "handedness": "right modules over the opposite of the paper's left-module algebra",
+        "algebra_dimension": 15,
+        "simple_projective_dimensions": simple_pds,
+        "module_labels": labels,
+        "dimension_vectors": {
+            label: list(vector) for label, vector in zip(labels, vectors)
+        },
+        "ext1_nonzero": [],
+        "ext2_nonzero": sorted([list(item) for item in named_ext2]),
+        "pre_2_tilting_subsets_in_C": len(rigid_masks),
+        "support_maximal_pre_2_tilting_upper_bound": len(support_maximal),
+        "support_maximal_by_vertex_support": {
+            ",".join(
+                str(vertex + 1) for vertex in range(6) if support >> vertex & 1
+            ): count
+            for support, count in sorted(maximal_by_support.items())
+        },
+        "nonnegative_exposing_functionals": [list(row) for row in EXPOSING_FUNCTIONALS],
+        "exposing_zero_sets": [labels_of(mask, labels) for mask in zero_masks],
+        "generated_exposed_dimension_faces": len(exposed_faces),
+        "certified_strong_class_lower_bound": len(certified_strong),
+        "certified_strong_classes": [
+            labels_of(mask, labels) for mask in sorted(certified_strong)
+        ],
+        "quotient_closure_checked_for_all_certified_classes": True,
+        "support_quotient_pre_2_tilting_subsets_in_C": len(quotient_support_pre),
+        "support_quotient_maximal_pre_2_tilting_upper_bound": len(
+            quotient_support_maximal
+        ),
+        "support_quotient_maximal_candidates": [
+            labels_of(mask, labels) for mask in quotient_support_maximal
+        ],
+    }
+    args.output.parent.mkdir(parents=True, exist_ok=True)
+    args.output.write_text(json.dumps(result, indent=2, sort_keys=True) + "\n")
+    print(json.dumps(result, indent=2, sort_keys=True))
+    print(f"wrote {args.output}")
+
+
+if __name__ == "__main__":
+    main()

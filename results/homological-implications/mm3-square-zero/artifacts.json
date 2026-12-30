@@ -1,0 +1,44 @@
+{
+  "recorded_at": "2026-09-28T10:38:14+09:00",
+  "status": "proved/agent, restricted conjecture scope",
+  "author": "/root/fresh_candidates",
+  "audit": "independent and lead proof rechecks deferred by owner",
+  "note": "threads/homological-implications/notes/2026-09-28-103814-nonsplit-square-zero-silting-lifting.md",
+  "files": [
+    {
+      "path": "results/homological-implications/mm3-square-zero/authored-proof.md",
+      "origin": ".research-scratch/homological-implications/2026-09-28-twenty-eighth/fresh/mm3-square-zero-lifting.md",
+      "sha256": "3104fade4de93fcf711667185d73391a924e7ae796b7dd42ea7ad8771f7b207b"
+    },
+    {
+      "path": "results/homological-implications/mm3-square-zero/nilpotent-tor-boundary.md",
+      "origin": ".research-scratch/homological-implications/2026-09-28-twenty-eighth/fresh/mm3-nilpotent-tor-boundary.md",
+      "sha256": "58dd190b7b0eb6b026a2f945e48872c3976dd95614e14510802077c1b291b5fa"
+    },
+    {
+      "path": "results/homological-implications/mm3-square-zero/top-layer-descent-boundary.md",
+      "origin": ".research-scratch/homological-implications/2026-09-28-twenty-eighth/fresh/mm3-top-layer-descent-boundary.md",
+      "sha256": "98f2314aa09ea6593b0634414f79ecba6348840c1aaa8b7a5e34a91ac0c00410"
+    },
+    {
+      "path": "results/homological-implications/mm3-square-zero/source-status.md",
+      "origin": ".research-scratch/homological-implications/2026-09-28-twenty-eighth/root/mm3-source-status.md",
+      "sha256": "805a8f2d1791e333ea186e0682264a81fe7c5719c61faf02d1e3db3666ec0d11"
+    },
+    {
+      "path": "results/homological-implications/mm3-square-zero/lifting-literature-boundary.md",
+      "origin": ".research-scratch/homological-implications/2026-09-28-twenty-eighth/homological/nilpotent-silting-lifting-source-boundary.md",
+      "sha256": "6db0fa564967dc1471b2d6734921e2791582fcfe1a4379103b62f2f949c8c02f"
+    }
+  ],
+  "data_files": [
+    {
+      "path": "data/homological-implications/mm3-square-zero/arxiv-citations.json",
+      "sha256": "0815b30fdf655292bee14f780ce946f09700888ce1292718c41961cf52b1f654"
+    },
+    {
+      "path": "data/homological-implications/mm3-square-zero/journal-citations.json",
+      "sha256": "b4c21583987b1f889873285f163db9db038e678e53008fd5526fd259e0bd6d3f"
+    }
+  ]
+}

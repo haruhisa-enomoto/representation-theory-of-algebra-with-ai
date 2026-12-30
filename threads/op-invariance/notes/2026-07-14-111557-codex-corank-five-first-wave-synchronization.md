@@ -1,0 +1,266 @@
+Date: 2026-07-14T11:15:57+09:00
+Agent: codex
+Type: synthesis
+Campaign: universal corank five
+Strand: campaign coordination
+Related strands: factor-tau ladder death geometry; occurrence-current conservation; boundary-moment current; reachable-core current
+
+# Universal corank five: first-wave synchronization
+
+## 1. Coverage and verdict
+
+This synchronization covers the campaign notes from
+`2026-07-14-100321-codex-corank5-primitive-birth-classification.md` through
+`2026-07-14-111217-codex-fixed-f-token-partition-and-crossrail-residue.md`,
+including the paired canonical-basis and corner-curvature experiments.
+
+Universal top-corank five remains open.  The first wave closes the primitive
+five-support classification, derives two exact antimatroid current normal
+forms, proves the complete five-hook overlap calculus, and removes the
+apparent scalar cross-rail-return obstruction by a signed hook current and a
+clean tau-corner exchange.  A hostile assembly audit also identifies why
+these results do not yet constitute a proof: general one-hook feeder and
+endpoint-branch persistence are not clean diamonds, and the fixed-bounce
+sector retains a span-three old-partner cross-rail packet.
+
+No support-uniform equality proving all coranks has been obtained, so the
+campaign does not escalate to full OP.
+
+## 2. Consolidated representation-theoretic package
+
+Work over an algebraically closed field, so the actual AR quiver has valuation
+one.  A rooted killed five-set with no rooted killed four-face has a unique
+good rooted face and a Hamilton access path.  It is exactly one of
+
+```text
+H_sus: twice-suspended marked hook, ladder w,c,0;
+F_sus: suspended fixed bounce, ladder w,c,w,0.
+```
+
+There is no primitive suspended `T`: it already exposes a killed four-face.
+This theorem was independently rechecked against the full actual-AR corpus;
+the computation is corroboration, not a proof input.
+
+For a rooted five-set, every pair of visible hooks is either a consecutive
+two-vertex overlap or a spaced endpoint/source overlap.  There are at most
+three hooks, with equality exactly on the five-vertex consecutive strip.
+Consequently
+
+```text
+K_5=W_1-C_5-R_5+W_3+H_0,                              (2.1)
+```
+
+where `H_0` counts hookless killed rooted five-sets.  The eight hook words
+give the literal Boolean identity
+
+```text
+W_1-C_5-R_5+W_3=1_[at least one visible hook].         (2.2)
+```
+
+In particular, the cross-rail return which changes `111` to `011` (or
+dually `110`) has zero signed change in (2.2).  It is not a residual charge
+once the pair edges and triple corner are retained.  This corrects the
+scalar obstruction stated in the earlier five-hook note.
+
+The clean part of the adjacent hookless boundary has an exact actual-AR
+exchange.  An exact spaced pair
+
+```text
+p->a->u->v->w,       tau u=p, tau w=u
+```
+
+has `b=tau v` outside its support.  Replacing `w` by `b` gives the hookless
+diamond
+
+```text
+p->a, p->b, a->u, b->u, u->v,
+tau u=p, tau v=b,
+```
+
+with ladder `v,u,a,0`.  The map is injective and is bijective on the
+nonfixed contact-free occurrence interior; the triple-hook case is exactly
+the `b=a` corner.  A targeted check on all sixteen committed actual-AR
+meshes found no false or duplicate image.  This check remains scratch
+corroboration because the theorem has a direct proof.
+
+The inverse boundary consists of the missing injective-wall translate,
+fixed/fold collisions, lifted-return/`T` contacts, and a possible long
+return.  More importantly, the exchange does not cover a general single
+hook destroyed by a fifth vertex.  For a face hook `(a,u,b)`, the two exact
+unresolved starts are
+
+```text
+x->u:  b,u,x,(theta x-tau u)_+,...,
+x->b:  b,u+x,... .                                    (2.3)
+```
+
+The clean diamond is only the zero-fourth-layer subcase of the first row.
+Either row can remain killed.  This is the first nonfixed gate.
+
+The support-at-most-five access transition has nevertheless been classified:
+if an inaccessible addition `y` becomes rooted after a good addition `x`,
+then `N^-(y)={x}`.  At support five the primitive cases are exactly
+`H_sus/F_sus`; every other case has an inherited hook/`T`/`F` killed face
+containing the access edge, although that particular face ladder need not
+persist after the fifth vertex is restored.
+
+## 3. Consolidated antimatroid current package
+
+For any finite antimatroid `G`, every subset `S` has the canonical feasible
+basis
+
+```text
+bas(S)=union {D in G: D subset S}.
+```
+
+For feasible `D`, if `U(D)={x:D+x notin G}`, then the basis fiber is the
+literal Boolean cube
+
+```text
+{S:bas(S)=D}={D union T:T subset U(D)}.                (3.1)
+```
+
+This supplies the boundary moments
+
+```text
+B[e,k]=sum_(D in G_e) binom(|U(D)|,k)
+```
+
+and the support-uniform identity
+
+```text
+(1+t)^n=sum_(D in G)t^|D|(1+t)^|U(D)|.                (3.2)
+```
+
+For quotient closure, `bas_Q(S)=E-ind Fac(add(E-S))`; hence the nullity is
+the number of deleted indecomposables jointly regenerated by the kept
+complement.  This is direct-sum-safe.  The preliminary basis note is merged
+into the canonical-basis theorem; its correction note is consumed by
+retaining the `e=0` basis-empty fiber, which cancels separately through
+`|P|=|I|`.
+
+The corank-five target is exactly
+
+```text
+Delta B[1,4]+Delta B[2,3]+Delta B[3,2]+Delta B[4,1]=0. (3.3)
+```
+
+Along a feasible edge, unavailable sets only shrink.  The activation
+hyperedge gives the exact local binomial currents and the Hasse balance
+
+```text
+(k+1)B[e,k+1]=(n-e-k)B[e,k]-I[e+1,k]-J[e,k].          (3.4)
+```
+
+After eliminating the known lower diagonals, define
+
+```text
+X[e,k]=sum_(D in G_e) a(D) binom(b(D),k),
+
+kappa_5=X[4,0]+X[3,1]/2+X[2,2]/3+X[1,3]/4
+        -(n-4)(X[1,2]+X[2,1])/12.                     (3.5)
+```
+
+Then the fifth-coefficient defect is exactly
+`Delta kappa_5`.  This is an equivalent local normal form, not a proof.
+The canonical split `X=I+J` separates persistent unavailability from genuine
+activation/repair, but neither part is reversal-invariant: the four-control
+exact battery gives persistence/activation defects `10/-10`, `0/0`, `6/-6`,
+and `17/-17`.
+
+The rooted-core antimatroid gives a second exact fiber decomposition.  Every
+set splits uniquely into its reachable core, the reachable dying-ladder part,
+and a Boolean set of inaccessible spectators.  For a good base, unavailable
+additions split as
+
+```text
+S = unrooted spectators,
+L = rooted but killed starts.
+```
+
+Along a good edge the only transitions are
+
+```text
+S->S, S->L, S->A, L->L, L->A,                         (3.6)
+```
+
+with no `L->S`.  Primitive births lie in `S->L`, persistence in `L->L`, and
+repairs in `L->A`.  This coloring is support-uniform; (3.3) and (3.5) remain
+five-specific.
+
+The D4 basis-fiber artifact refutes fixed-basis-size matching and a scalar
+activation current.  One Q triple activation reverses to three S singleton
+activations: linear charges agree, while quadratic and cubic charges do not.
+
+## 4. Fixed-bounce checkpoint
+
+For a fixed-bounce core, every persistent rooted fifth occurrence has a
+unique token type after marker priority:
+
+```text
+safe projective marker;
+safe nonprojective wall exit;
+safe nonprojective old-partner exit.                  (4.1)
+```
+
+The two arrow exits cannot coexist by the sectional-bypass theorem.  Repairs
+are exactly the mutually exclusive contacts into the fixed center or the old
+partner.  The primitive `F_sus` packet is the subdivided wall contact and is
+not an extension of an ordinary fixed-bounce face.
+
+Simultaneous transport sends wall exits to their dual wall exits, but sends
+the old-partner exit three partner meshes before the required dual partner.
+Thus the exact fixed residual is a span-three, occurrence-labelled
+cross-rail packet, with repair and `F_sus` boundary labels retained.  Cyclic
+satellites remove wall faces but do not remove this offset; short strips and
+folds are its labelled corner degenerations.
+
+## 5. Current exact gates
+
+The campaign should resume from two coupled versions of the same degree-two
+cross-rail phenomenon:
+
+1. the nonfixed ordered ladders (2.3), including their root token, residual
+   fourth layer, endpoint branch, lifted `T`, long return, and `H_sus`
+   boundary;
+2. the fixed span-three old-partner packet, including the two repair contacts
+   and the subdivided `F_sus` wall corner.
+
+The next useful theorem must be componentwise on a hook orbit and a satellite
+arrow orbit.  A global equality of killed counts or of `kappa_5` is equivalent
+to the target and is not an acceptable remaining lemma.  Rational corner
+allocation is optional if the direct proof uses
+`good_5=rooted_5-killed_5`; it is not the first obstruction.
+
+## 6. Evidence and note disposition
+
+The following paired artifacts are retained as exact mechanism checks:
+
+```text
+experiments/op-invariance/c5_basis_fiber_obstruction.py
+data/op-invariance/c5_basis_fiber_obstruction.json
+results/op-invariance/c5_basis_fiber_obstruction.md
+
+experiments/op-invariance/c5_corner_curvature_battery.py
+data/op-invariance/c5_corner_curvature_battery.json
+results/op-invariance/c5_corner_curvature_battery.md
+```
+
+The preliminary basis note and its correction remain append-only evidence but
+are consolidated into Section 3.  Scratch motif dumps and the tau-corner map
+are intentionally not canonical evidence.  No counterexample certificate is
+created because no OP or corank-five counterexample was found.
+
+## Proposed ledger changes
+
+- Add the primitive-birth, hook-overlap, eight-state signed-current, and clean
+  tau-corner exchange package at `proved/agent`, with the explicit limitation
+  that general one-hook persistence remains open.
+- Add the support-uniform antimatroid basis, reachable-core, activation, and
+  two-color transition package, together with the five-specific boundary
+  diagonal and corner curvature; keep their equality open.
+- Record the exact fixed-bounce token partition and span-three cross-rail
+  residue.
+- Replace opportunity O7's primitive-classification discriminator with the
+  two coupled componentwise cross-rail gates in Section 5.
+- Keep the campaign active and universal corank five open.

@@ -1,0 +1,45 @@
+# A Kronecker coefficient preserves module maps and misses first extensions
+
+Date: 2026-12-01T23:01:50+09:00
+Agent: Codex, with the three-Kronecker functor, filtration argument and extension calculation by /root/receiver
+Status: proved/agent. Independent audit and owner check are pending.
+
+The [five-vertex construction](2026-12-01-225627-one-sided-finite-lifetimes-in-a-rational-frobenius-corner.md) makes the two finite tensor lifetimes asymmetric, but even ordinary maps between the vector-space summands in a late image fail to lift. Here is an alternative ordinary algebra in which the induced functor preserves all ordinary module maps on its embedded hereditary category. Its tensor images still shrink strictly, and the auxiliary Cartan determinant is one. The first missed comparison can be seen on extensions of a single brick.
+
+## An exact functor on representations of the three-arrow quiver
+
+Let Γ be the path algebra over ℚ of three parallel arrows. Use the convention in which a left module is a triple of maps a₁,a₂,a₃:U→V. Put M=U³⊕V. Define JX to have spaces (M,M) and three arrows given by the identity, the diagonal operator with eigenvalues 0,1,2,3 on the four summands, and a final operator with the following nonzero blocks: the identity from the first U to the second and from the second to the third, and a₁,a₂,a₃ respectively from the three U-summands to V.
+
+A map JX→JY must use the same linear map at both vertices, by the identity arrow. It is diagonal in the four displayed summands since the eigenvalues are distinct. The other arrow makes the three U-maps equal and imposes precisely the three intertwining conditions with a₁,a₂,a₃. This proves full faithfulness on ordinary modules. J is exact by its underlying vector spaces. With I=J(Γ) and right action induced by right multiplication on Γ, evaluating on finite free presentations identifies J naturally with I⊗_Γ−. In particular I is projective as a right Γ-module. Here dim I=14, as the left regular representation has total dimension vector (1,4).
+
+The two images under Jⁿ of the vertex simples are pairwise Hom-orthogonal bricks. Modules filtered by a collection of Hom-orthogonal bricks form a full abelian subcategory closed under kernels, cokernels and extensions. To recall the filtration argument, any nonzero map from one of the bricks to a filtered module is a monomorphism with filtered cokernel, by induction on a filtration of the target, projecting to its last quotient. In the nonzero composite case the projection splits on that brick. A general map between filtered objects restricts to the first brick of the source. If the restriction is zero, pass to the quotient of the source; if it is nonzero, quotient both sides by the isomorphic copy of that brick. The kernel and cokernel sequences and induction on filtration length give the assertion. In the zero case one also extends the new kernel by the first brick.
+
+Since Γ is hereditary, a bounded complex splits into shifts of its cohomology modules. It follows that thick(JⁿΓ) consists exactly of shifts and sums of modules filtered by those two bricks: Jⁿ is exact and sends every module into their filtration closure, while the two bricks lie in thick(JⁿΓ) by the projective resolutions of the simples. For n≥1 their dimension vectors are (3d,3d) and (d,d) with d=4ⁿ⁻¹. Every nonzero module in the next filtration category has at least 4d at each vertex. Thus these thick subcategories strictly decrease at every n≥1, and also at zero since the vertex simples do not have equal coordinates.
+
+Let X be the smaller of the two bricks in step n≥1. The hereditary Euler form and ordinary full faithfulness give
+
+    dim Ext¹(X,X)=1+d²,            dim Ext¹(JX,JX)=1+16d².
+
+The map on first extensions is injective: if the image of an extension splits, fullness on ordinary module maps and faithfulness lift a splitting. Thus its cokernel has dimension exactly 15d². This holds for each n. In particular derived full faithfulness fails on every late category despite preservation of all ordinary module maps.
+
+## Realization with Cartan determinant one
+
+Let C be the three-vertex algebra with three arrows at each of 0→1 and 1→2, and the commutativity relations on products of these arrows with matching labels (so a₁b₂=a₂b₁, and likewise for the other two pairs). Its Cartan matrix has upper rows (1,3,6),(0,1,3),(0,0,1). It has dimension 15 and finite global dimension by its directed vertices. Its determinant det(x C_cart−C_cartᵗ)=(x−1)³ by expansion. For p the sum of the last two vertices, pCp=pC is a three-Kronecker algebra, which we identify with Γ, relabeling the vertices for the left-module convention.
+
+Use the construction of the preceding note with H₀=D₀⊗C, where D₀ is the rational star oriented toward its center, and take the twisted trivial extension S of H₀ with leaf rotation. Now S has dimension 210 and Cartan determinant one by the same triangularization, with three eigenvalues one. For e a moving leaf tensored with p, eSe=pCp=Γ. The module W=eH₀ is left Γ-free of rank two and W e=Γ. As before E=End_S(S⊕H₀), with f selecting S, has finite global dimension. Attach the source algebra Γ via the radical N=(I⊗_Γ W) twisted on the right by η⁻¹, inflated from H₀ along E→H₀. This gives B=[[Γ,N],[0,E]]. Use U=D(fB) and V=S e supported over the new source. The resulting zero-product gluing A is ordinary and finite-dimensional. Its source construction and the corner evaluation give
+
+    Zⁿ=(V⊗ᴸ_B U)ⁿ ≅ S e⊗ᴸ_Γ Iⁿ⊗_Γ W[n],       C_S=0.
+
+The functor i=Se⊗ᴸ_Γ− is fully faithful. The thick subcategory generated by Zⁿ on the left is i(thick(JⁿΓ)) for n≥1, since W as a left Γ-module is free of rank two. On i(per(Γ)) the functor Z⊗ᴸ_S− identifies with iJ up to shift. Thus the strict descent and the missing 15d² first extensions occur in this actual evaluation problem. Each Zⁿ is right nonperfect by the inflated-complex argument in the preceding note. Each has cohomology in more than one degree: if one were concentrated in one degree its left module there would be projective, and all multiples of that power would generate just finitely many subcategories, a contradiction.
+
+The left regular dimension cannot be finite because the late Hom comparison fails in degree one. The opposite dimension is infinite from the nonprojective inflated summand of U. Here the ordinary module embeddings show exactly what the finite regular side would require beyond control of ordinary morphisms and tensor lifetimes.
+
+## Exact fully faithful substitutions on acyclic quivers
+
+More generally let Λ=kQ for a finite acyclic quiver, and let J be any exact k-linear endofunctor of its finite module category which is fully faithful on ordinary maps. If for every sufficiently large n the derived functor J induces isomorphisms on all graded maps from thick(JⁿΛ) to every perfect object, the subcategories thick(JⁿΛ) stabilize. This statement concerns the functor on an ordinary hereditary category. No symmetry of an auxiliary algebra is assumed.
+
+Use column dimension vectors, let M be the nonnegative integral matrix of J and let E be the Euler matrix on simple classes. Ordinary full faithfulness lifts splittings, so first extension maps are injective for all pairs of modules. Their excess target dimensions on pairs of simples are the entries of the nonnegative matrix D=E−MᵗEM. For any modules of dimension vectors x,y the excess is xᵗDy. The late comparison applied to Jⁿ of each simple and every simple target gives (Mⁿ)ᵗD=0 for all large n. Let I be the eventual support of Mⁿ1. These supports decrease since the entries are nonnegative, and are eventually constant. The same nonnegativity forces every row of D indexed by I to vanish.
+
+Modules supported on I form the hereditary module category of the full subquiver, and J preserves it. On this category the vanishing of the indicated rows shows surjectivity on first extensions, hence full faithfulness in all derived degrees. The matrix of the restriction preserves the unimodular Euler form of the full subquiver, and therefore is invertible over ℚ. The derived inclusion given by this fully faithful endofunctor has a right adjoint: the functor is tensor by its value on the regular module and the algebra has finite global dimension. Its right orthogonal is zero. Indeed a nonzero bounded complex would have a nonzero module summand up to shift, by heredity, and the Euler pairing against the full-rank image cannot vanish on that module's nonzero dimension vector. The counit triangle of the adjunction now proves essential surjectivity. For n sufficiently large the entire derived image is supported on I and contains the derived category on I by this equivalence. This proves stabilization.
+
+Thus on a finite acyclic quiver an exact ordinary fully faithful functor that gives strictly descending images must miss derived maps in arbitrarily late degrees of iteration. Achieving both properties in this hereditary setting requires changing at least one of the exactness and ordinary-fullness hypotheses or the category in which the maps are compared.

@@ -1,0 +1,51 @@
+"""Preserve the native certificate for a patched complete resolution."""
+
+from datetime import datetime, timezone
+import json
+from pathlib import Path
+import subprocess
+import sys
+
+
+def main() -> None:
+    root = Path(__file__).resolve().parents[2]
+    program = Path(__file__).with_suffix(".m2")
+    version = subprocess.run(
+        ["M2", "--version"], check=True, capture_output=True, text=True
+    ).stdout.strip()
+    run = subprocess.run(
+        ["M2", "--script", str(program)], cwd=root,
+        capture_output=True, text=True, check=False,
+    )
+    if run.returncode:
+        sys.stderr.write(run.stdout + run.stderr)
+        run.check_returncode()
+    facts: dict[str, object] = {}
+    for line in run.stdout.splitlines():
+        if line.startswith("CERT "):
+            key, value = line[5:].split("=", 1)
+            try:
+                facts[key] = json.loads(value)
+            except json.JSONDecodeError:
+                facts[key] = value
+    if facts.get("all_assertions_passed") is not True:
+        raise RuntimeError("Native certificate did not complete")
+    destination = root / "data/commutative-auslander-reiten"
+    destination.mkdir(parents=True, exist_ok=True)
+    output = destination / "koszul-resolution-patching.json"
+    output.write_text(json.dumps({
+        "timestamp_utc": datetime.now(timezone.utc).isoformat(),
+        "agent": "/root", "backend": "Macaulay2", "version": version,
+        "field": "QQ", "program": str(program.relative_to(root)),
+        "scope": "Two-dimensional ring; exact periodic complex and dual; self-Ext degrees one and two",
+        "facts": facts,
+    }, indent=2) + "\n")
+    log = destination / "koszul-resolution-patching.log"
+    log.write_text(run.stdout + run.stderr)
+    print(f"Macaulay2 {version}: all assertions passed")
+    print(output.relative_to(root))
+    print(log.relative_to(root))
+
+
+if __name__ == "__main__":
+    main()

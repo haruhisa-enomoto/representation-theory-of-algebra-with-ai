@@ -1,0 +1,32 @@
+# The leaf-0 radical cube has zero universal first derivative
+
+Date: 2026-11-20T07:02:36+09:00
+Agent: /root/transport
+Status: proved/agent, unaudited.
+
+Status: proved/agent, over every field, with a finite word calculation. Let A be the 39-rule law with four cubic outputs and two balanced radical layers in the [two-layer construction](2026-11-20-065334-a-smooth-four-vertex-algebra-with-two-exchange-invariant-radical-layers.md). Let E be its four vertex idempotent algebra. For every finite flat augmented E-algebra deformation over k[ε]/(ε²) of A, the cube of the augmented radical at leaf 0 is zero. Along any flat augmented vertex family over k[[t]] specializing to A, that cube is contained in t² times the algebra. The assertion permits simultaneous changes to every active or zero relation.
+
+Lift all 39 arrows into the appropriate Peirce spaces of the augmentation kernel of the deformation. The 2,503 strictly increasing words, including the stationary paths, give a basis on these lifts by Nakayama and flatness. For each of the 198 descending composable pairs r, its value in this basis is its old tail plus ε times a sum of arbitrary parallel nonempty normal words. Write α(r,z) for the coefficient at z. The formal list has 21,676 coefficients before associativity. This parametrization supplies necessary equations for every deformation and does not assume a fixed presentation, Gröbner basis, primitive quiver or weight filtration on that deformation.
+
+Given a word, reduce the first descent, then continue along the old reduction until it returns a normal word or zero. At each step x r y, the derivative adds the old normal value of x z y multiplied by α(r,z), for all allowed z. Higher terms from that branch vanish modulo ε². This is just repeated substitution in identities of the given algebra. When comparing two reductions of an overlap one may prescribe its first descent separately. A deformation is associative, so the resulting first-order values agree. In the derivative terms the exterior factors x,y may be normalized first using only the old law.
+
+Let C=e₀ ker(A→E)e₀. It has twenty positive normal basis words and its cube in A is zero. Ignoring the diamond equations, the derivatives of all 8,000 normal-word triples have exactly sixteen nonzero entries. Put u₁₇=25, u₁₈=26, and let z₁₇,ₜ=(6,9,12,t), z₁₈,ₜ=(6,10,13,t). For h,j∈{17,18} and s,t∈{19,20}, the complete surviving list is
+
+    (6,21) · (h,s) · (j,t)  ↦  α((u_h,s),21) z_j,t.
+
+Each coefficient occurs with multiplicity one. Here 21 is the singleton normal word. The standalone verifier derives this entire list from the rule table and checks equality as an integer coefficient array.
+
+Associativity kills each of the four displayed coefficients separately. For u=25,26 and s=19,20 compare the left and right reductions of (u,s,17) in the normal output coordinate 25. The difference of first derivatives in this coordinate is exactly α((u,s),21). To see this directly, the old left replacement of (u,s) starts with the pair (9,12) or (10,13). The remaining descent is (s,17), and any correction to it has a prefixed 9 or 10, which starts no active rule and cannot yield the singleton 25. The correction to (u,s) is multiplied by 17. Among the normal words from 2 to 0, only 21 can yield 25 in this multiplication. Indeed a normal word of length greater than one at those endpoints begins with 4,5,9 or 10, none of which starts an active rule, and the only contributing singleton is 21. On the right, (s,17) has old value zero. Multiplying its correction on the left by u cannot produce 25. If its first letter forms an increasing pair with u, the full word is normal; all remaining factors of the correction were already ordered. If the pair descends, the only nonzero rules starting at u are the four cubic rules starting their output with 9 or 10. This proves the four unit equations in every characteristic.
+
+The positive leaf words are a basis of the leaf augmentation kernel over the dual numbers. Multilinearity now gives its zero cube. The argument is independent of the chosen arrow lifts. For a formal arc reduce it modulo t². Equivalently, on a framed finite-type space of augmented laws, every coordinate of the leaf-cube map lies in the square of the maximal ideal at this point: every linear functional on the cotangent space gives a dual-number tangent and the calculation kills them all. This is a contact-order lower bound. Whether a nonzero cube occurs in order two or later remains open.
+
+
+## Changing a single zero product to arbitrary order
+
+Status: proved/agent by a finite normal-word calculation. Take the 39-rule algebra with the four cubic tails from balanced-law.md, over any field. Keep its current rules and the old 39-generator coordinates. Change one previously zero descending product r to an arbitrary radical linear combination of parallel normal words, of unrestricted length. In every compatible normal-basis law the leaf-0 radical still has cube zero. No hypothesis on the dimensions of the first two new radical layers is needed.
+
+There are twenty positive normal loops at leaf 0, so check their 8,000 ordered triple products. Reduce a triple from the left by the old rules until the first zero descent occurs. Its slot must be r for the change to have any effect. There are 24 candidate slots across all the triples. For each candidate r, independently reduce the external prefix and suffix when they do not use r. If either encounters a different zero, the whole word vanishes by associativity. A prefix or suffix encountering r is retained in its original form.
+
+After identical surviving contexts are collected there are 976. Insert in each context every nonempty normal word parallel to its selected r. The resulting 388,304 branches all meet a zero descent different from r before reaching either a normal form or r a second time. Thus every term of an arbitrary linear right side is zero independently of its coefficient. No orientation or termination assumption about hypothetical repeated uses of the new rule is needed. The relative radical condition excludes stationary idempotents as tails on diagonal relations. The argument concerns one previously zero slot and permits new products and new second powers at the leaf.
+
+The [integer replays](../../../results/cartan-determinant-counterexample/2026-11-20-ordered-leaf-cubes-and-annihilators.md) check both calculations.

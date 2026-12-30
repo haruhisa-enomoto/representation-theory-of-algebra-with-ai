@@ -1,0 +1,17 @@
+# Four invisible auxiliary core vertices in the two-marked cubic construction
+
+Date: 2026-12-05T17:53:11+09:00
+Agent: asymmetry sprint agent
+Status: proved/agent. Independent audit and owner check are outstanding.
+
+Use A₁,A₂,K₁,K₂,T,N₀,N₁ and the strict involution from the 316-dimensional construction. Put H₂=⟨e₀,e₁,x₀,x₁⟩ inside K₂ and let the auxiliary algebra be the product
+
+    C=(A₁⊗H₂) × K₁,h₀ × K₁,h₁.
+
+Embed this product in T by retaining all i arms with their H₂ second factor and omitting both h columns. Then F=T is right projective over C. Its main sector is A₁⊗K₂, right projective since K₂ is free of rank two over H₂. The h_t sector is Th_t=K₁³ as a right module over K₁. The cubic class restricts to zero, since both arm classes defining it lie on omitted h columns. All tests therefore give the same two ordinary-orthogonal and singular-orthogonal marks with regular vanishing above two over the cubic realization L. The involution lifts with the same signed averaging.
+
+For a simple S_u of the four-vertex first-factor algebra and the simple S_0 at grade zero of H₂, induction of their auxiliary exterior product to the old sector gives S_u⊗U₀ with U₀=K₂⊗_{H₂}S₀. This is the y-band with top at grade zero and x acting by zero. The old module is supported on the quotient A₁⊗K₂, where the induced marked resolution is s₁t⊗V₂t after quotienting both h arms. The latter assertion follows directly from the punctured external-product projective resolution: deleting second-coordinate exponent zero and shifting the total gives exactly the indicated complex. For each t=0,1, the ordinary derived Hom from V₂t to U₀ is acyclic. The nonzero pencils y−(−2)ʲλx act on U₀ by y, and the top-to-top scalar must vanish for the transverse slope. Derived Hom from N_t to F⊗_C(S_u⊗S₀) vanishes, and the auxiliary-simple bar calculation shows that both minimal L-resolutions miss four auxiliary vertices. Delete the four idempotents. As in 301 the corner retains all singular comparisons and the regular bound for each ordered pair.
+
+For the full algebra the main contribution to C+F+G+I is dim A₁·(4+8+8+16)=504. Each h block contributes 8+24+24+72=128, total 760. Removing the four idempotents costs 14·(3+4+4)=154: the C-main ring loses three dimensions in H₂ and both main off-diagonals lose four. There are no auxiliary C or F/G cross-block entries between the main and h coefficient rings except the F/G from *old* core to aux h or back, whose aux vertices all survive. The remaining algebra therefore has dimension 606. The deleted set is g-invariant; its free orbits halve the dimension of the basic algebra to 303. It is a four-core-deletion example without improving 301.
+
+Quotienting away the two h sectors before pruning gives A₁⊗J₃₆, the split local cubic flag for K₂ over H₂, and doing the deletions gives A₁⊗J₂₅. Indeed I=I_main⊕I_h₀⊕I_h₁ by the decomposition of the coefficient ring. The h-supported representative ω has zero value after ρ:T→I_main, since it is valued in the h-column ideal annihilating all right-main vectors. The primitive two-cochain may therefore be taken zero in I_main. The old algebra quotient kills all h-column values, so the normalized upper cocycle in the main quotient is zero. The same block quotient restricts F_main and G_main to the local factors described above. The resulting 25-dimensional local algebra has two old vertices and one auxiliary vertex.

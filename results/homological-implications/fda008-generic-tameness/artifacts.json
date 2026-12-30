@@ -1,0 +1,96 @@
+{
+  "recorded_at": "2026-09-27T22:53:26+09:00",
+  "artifacts": [
+    {
+      "source": ".research-scratch/homological-implications/2026-09-27-twenty-first-campaign/papers/new-structural-pass/fda008-finite-field-counterexample.md",
+      "path": "results/homological-implications/fda008-generic-tameness/authored-proof.md",
+      "sha256": "34b894c9e4e61dd902e0897ccb1ef7123c7b0534538b7f41c83d6750aa9db47f",
+      "author": "/root/paper_candidates",
+      "bytes": 9662
+    },
+    {
+      "source": ".research-scratch/homological-implications/2026-09-27-twenty-first-campaign/fresh/fda008-source-status.md",
+      "path": "results/homological-implications/fda008-generic-tameness/source-status.md",
+      "sha256": "03f963a372a554ef782e0e60673f647f0aac5943e00999abb675c39ce3b1cb15",
+      "author": "/root/fresh_candidates",
+      "bytes": 6461
+    },
+    {
+      "source": ".research-scratch/homological-implications/2026-09-27-twenty-first-campaign/root/fda008-source-scope.md",
+      "path": "results/homological-implications/fda008-generic-tameness/source-scope.md",
+      "sha256": "e87e483a2ed2820299d325a03f15b7d1fbd9ecef2ff949f7f87ea2ab433c9866",
+      "author": "/root",
+      "bytes": 5050
+    },
+    {
+      "source": ".research-scratch/homological-implications/2026-09-27-twenty-first-campaign/papers/gnp-continuation/terminal-exact-diagram-obstruction.md",
+      "path": "results/homological-implications/broad-structural-pivot/continuation/papers/gnp-continuation/terminal-exact-diagram-obstruction.md",
+      "sha256": "edb6ea87e91b3655f52dbd9de71f39bcb3597364f133ddb323efb3a574ac2e1d",
+      "author": "/root/paper_candidates",
+      "bytes": 8039
+    },
+    {
+      "source": ".research-scratch/homological-implications/2026-09-27-twenty-first-campaign/papers/gnp-continuation/extriangulated-roof-cancellation.md",
+      "path": "results/homological-implications/broad-structural-pivot/continuation/papers/gnp-continuation/extriangulated-roof-cancellation.md",
+      "sha256": "6f5d57a3ddeaf1c4d5991f2bf17e907e6add7d0f4b66c5755668008fefa019bb",
+      "author": "/root/paper_candidates",
+      "bytes": 6351
+    },
+    {
+      "source": ".research-scratch/homological-implications/2026-09-27-twenty-first-campaign/fresh/gnp-continuation/terminality-promotion-boundary.md",
+      "path": "results/homological-implications/broad-structural-pivot/continuation/fresh/gnp-continuation/terminality-promotion-boundary.md",
+      "sha256": "1789242fd3e657f0f91ad412af1a99ba2b8dbddd5bd2735beedd5b50001676fa",
+      "author": "/root/fresh_candidates",
+      "bytes": 6224
+    },
+    {
+      "source": ".research-scratch/homological-implications/2026-09-27-twenty-first-campaign/fresh/gnp-continuation/projective-completion-gap.md",
+      "path": "results/homological-implications/broad-structural-pivot/continuation/fresh/gnp-continuation/projective-completion-gap.md",
+      "sha256": "ffd852df9b4af2222fa450f4ab87b7985d0848bc6cae658a57eaf2edf04a7158",
+      "author": "/root/fresh_candidates",
+      "bytes": 4655
+    },
+    {
+      "source": ".research-scratch/homological-implications/2026-09-27-twenty-first-campaign/homological/continuation/deng-du-author-revision.md",
+      "path": "results/homological-implications/broad-structural-pivot/continuation/homological/continuation/deng-du-author-revision.md",
+      "sha256": "0cff7005eb459bac6702261c9c3618efafb6802b9cdb4b39e1eddbb5f7cb76e4",
+      "author": "/root/homological_candidates",
+      "bytes": 4309
+    },
+    {
+      "source": ".research-scratch/homological-implications/2026-09-27-twenty-first-campaign/homological/continuation/deng-du-thin-stars.md",
+      "path": "results/homological-implications/broad-structural-pivot/continuation/homological/continuation/deng-du-thin-stars.md",
+      "sha256": "e95cd1153a526c837ee88d8d0b465174766fb2aa01ad5868e79545e39ce2a92d",
+      "author": "/root/homological_candidates",
+      "bytes": 8064
+    },
+    {
+      "source": ".research-scratch/homological-implications/2026-09-27-twenty-first-campaign/homological/derived-bimodule/handoff.md",
+      "path": "results/homological-implications/broad-structural-pivot/continuation/homological/derived-bimodule/handoff.md",
+      "sha256": "e9a0d4ba132b9ed7a26905d8b5d6a371368c5b32a9ea478ac195f98d6fca8e49",
+      "author": "/root/homological_candidates",
+      "bytes": 4850
+    },
+    {
+      "source": ".research-scratch/homological-implications/2026-09-27-twenty-first-campaign/fresh/new-structural-pass/handoff.md",
+      "path": "results/homological-implications/broad-structural-pivot/continuation/fresh/new-structural-pass/handoff.md",
+      "sha256": "41117408dda8d508be1963a19e32dbfbc10257dfd03d00d2028d4e5d908f9504",
+      "author": "/root/fresh_candidates",
+      "bytes": 4631
+    }
+  ],
+  "local_data": [
+    {
+      "path": "data/homological-implications/fda008-generic-tameness/atlas-citations.json",
+      "sha256": "b03f5d232712d5d0e79015f1810dcfccc5441652765dff2355733783621ca0fc"
+    },
+    {
+      "path": "data/homological-implications/fda008-generic-tameness/bps-generically-tame-citations.json",
+      "sha256": "6318f141ec1a8d8afc5822cddefc4c983f97cbed62395f6f9075f51f79d035f8"
+    },
+    {
+      "path": "data/homological-implications/fda008-generic-tameness/source-record.json",
+      "sha256": "6cda5c7b6b7f3d9dff300bd25c90ed6758cd843a947e4e8c4588604b61f40184"
+    }
+  ]
+}

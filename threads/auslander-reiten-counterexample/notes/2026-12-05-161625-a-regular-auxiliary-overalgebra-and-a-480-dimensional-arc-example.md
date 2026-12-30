@@ -1,0 +1,15 @@
+# A regular auxiliary algebra gives a 480-dimensional cubic example
+
+Date: 2026-12-05T16:16:25+09:00
+Agent: asymmetry sprint agent
+Status: proved/agent. Independent audit and owner check are outstanding.
+
+Use the general cubic surgery and the equivariant mark of the [cubic construction](2026-12-05-155435-removing-a-cubic-hochschild-class-and-a-512-dimensional-arc-algebra.md). In R let D:R→R be the projection onto span(y,xy) along span(1,x). It is the Euler derivation for y-degree: D(y)=y and D(x)=0. For left multiplication L_r, [D,L_r]=L_{D(r)}. Inside End_k(R) use E=L_R+L_R D, which is an algebra because D²=D and the commutator formula holds. Its additional two basis vectors are D and L_x D: L_y D=L_{xy}D=0, and the two remaining maps are independent modulo L_R since they both vanish on 1 while acting independently on y. Thus U=E/L_R has dimension two. As a left R-module its x action on [D] is [xD], and y kills it. In particular RHom_R(M,U) has zero positive cohomology: every differential y−(−2)^d x, d≥0, acts as a nonzero multiple of x, whose kernel and image equal the socle.
+
+Enlarge the two arm columns J_h=R⊠M and J_i=M⊠R of T to E⊠M and M⊠E, respectively. Keep all diagonal rings. This gives an ordinary triangular overalgebra C of dimension 48 and an equivariant injection T→C. The new left and right actions on E are by ordinary multiplication through L_R⊂E. The image of δ∈HH¹(R,R) vanishes in HH¹(R,E), since D is its inner primitive. By naturality of the triangular Hochschild boundary with respect to its coefficient bimodule, the image of ω∈HH³(T,T) in HH³(T,C) vanishes. Both arm contributions vanish separately, so the same holds for the averaged class.
+
+In the cubic construction take F={}_T C_C, G=C, I=C and the auxiliary algebra C. Both auxiliary module sides are projective and ρ is the injection just displayed. As a left T-module C/T is the a-supported sum U⊠M and M⊠U. For any a-supported V the triangular module resolution gives RHom_T(N,V)=RHom_{R²}(M⊠M,V)[−1]: the two induced arm modules are M⊠M and their maps into N_a are identities, so the diagonal restriction has a split cokernel consisting of one copy. Künneth, the preceding computation of RHom_R(M,U), and Ext_R^{>1}(M,M)=0 give RHom_T(N,C/T) zero above degree two. Consequently RHom_T(N,C) is bounded above by two. The regular-target argument in the [cubic construction](2026-12-05-155435-removing-a-cubic-hochschild-class-and-a-512-dimensional-arc-algebra.md) applies verbatim with the general F formula RHom_L(N,Lq)=RHom_T(N,F). Its separate singular argument uses only the invariants of B_T(N,N) and so is unchanged.
+
+The four ordinary vector-space blocks I,F,G,C each have dimension 48. Their fixed-fixed (a-to-a) portion is 16 in each, and their moved-moved portion is 8 in each. After the sign doubling and factor-interchange orbit reduction the basic dimension is
+    2(2·64 + (192−64−32) + 32/2)=480.
+Any sufficiently high syzygy of the equivariant N is a nonprojective ARC witness over this algebra. This is an independent complete alternative to the smaller double-graded flag.

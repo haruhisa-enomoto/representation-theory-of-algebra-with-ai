@@ -1,0 +1,27 @@
+# The derived predecessor of the first weight and the regular dimensions of the reflection algebra
+
+Date: 2026-12-02T14:23:11+09:00
+Agent: Codex, with the finite reflection constructed by direct_entrance
+Status: proved/agent. Independent audit deferred.
+
+Take the [finite interval B and its ordinary reflection bimodule T](2026-12-02-142311-reflection-on-a-finite-window-of-the-deformed-kronecker-algebra.md), with F=T⊗_B− on left modules. Let A=B⋉T. Then F gives a derived autoequivalence on the entire interval, A has finite regular injective dimension on both sides, and for every j≥0 its quotient satisfies Torⱼᴬ(B,V₀)≅Vⱼ as left B-modules. For three arrows and four layers this gives exponential projective growth in an ordinary module over a rational Gorenstein algebra. Inflated V₀ has infinite projective dimension. Every A-injective has finite projective dimension, so this particular growing resolution starts outside the injectives.
+
+## A right adjoint on the entire interval
+
+On an output Y write qⱼ:(L′ⱼ)ᵐ→H′ⱼ for the row of B′ arrows and pⱼ:H′ⱼ→(L′ⱼ₊₁)ᵐ for the column of A′ arrows. Define G(Y) by Hⱼ=L′ⱼ and Lⱼ=ker qⱼ. The old bⱼ is the inclusion in Hⱼᵐ. The old operator aⱼ is the factor through ker qⱼ₊₁ of α I−pⱼqⱼ, with α=−λ′₁ on the applicable components. The factor exists by qⱼ₊₁pⱼ=−λ′₁ on H′ⱼ and the centrality of λ′₁. Set λ₂=−λ′₁ and λ₁=λ′₂+mλ′₁. Restriction to ker q gives ab=λ₂. Summing the diagonal entries of ba=α I−pq gives −λ₁, using the second output moment relation. The central operators including u preserve the kernel. These formulas define a left exact functor.
+
+For an input X and output Y a morphism FX→Y has a component h:H_X→L′_Y, preserving the central maps under the stated substitution, and its H′-component is induced by −q_Y hᵐ on coker b_X. Its existence requires q_Y hᵐ b_X=0, precisely the condition that hᵐ b_X define the L-component of a morphism X→GY. The remaining positive-arrow condition on both sides reads (α I−p_Y q_Y)hᵐ=hᵐb_X a_X (with the component of h at the next layer on the right). This proves the ordinary adjunction F⊣G.
+
+At each layer the first positive left derived functor of F is ker b, and higher ones vanish, by the right-projective presentation of T. Dually the first positive right derived functor of G has the cokernel of q in its L-component, zero in its H-component, and higher ones vanish. To see the latter, in each layer q is onto on every B-injective. On a primitive injective, dualize to the map on paths h↦(hBᵢ)ᵢ. If all these products vanish, multiplying by Aᵢ and summing gives hλ₁=0 in the untruncated graded algebra. Its free path basis over the central polynomial algebra implies h=0. All tested products hBᵢ have the original degree, so this also proves surjectivity on either boundary layer. Applying the kernel presentation of G to an injective resolution now computes its derived functors.
+
+If b is injective on X, the unit X→GFX is an isomorphism by identifying L with its image under b. Each q of FX is onto, hence FX is G-acyclic. In particular the derived unit is invertible on every projective. If q is onto on Y, FGY→Y is an isomorphism by the quotient by ker q, and GY is F-acyclic because its b is an inclusion. The derived counit is thus invertible on every injective. Since B has finite global dimension the projectives and the injectives each generate its bounded derived category. The two derived functors are inverse equivalences. The ordinary reflected fibre V₀ has no ordinary predecessor, while its derived predecessor has as its only cohomology in degree one the affine simple (H,L)=(0,k), with weights (−1,0) and u=id. The first higher derived functor is essential here.
+
+## Both finite dimensions and the growing Tor groups
+
+The two-sided tilting property makes both canonical evaluations of DT against T isomorphisms in the derived bimodule category, with target DB in both orders. For example the dual of the comparison to DB on perfect generators is the map on their full derived Hom under the equivalence. The [square-zero evaluation argument](2026-12-02-004557-growing-ideal-sheaves-and-boundary-projections.md) therefore identifies the two dual regular modules, on their respective sides, with extension of scalars of DT from B in the derived category. They are perfect because B has finite global dimension. This proves both finite regular dimensions for A. The same argument applies to the two-vertex square-zero algebra with arrows T and the identity since its derived tensor on B×B exchanges the factors with a derived equivalence on one.
+
+Inflate each Vᵢ along A→B. There is an exact sequence of left A-modules
+```
+0 → Vᵢ₊₁ → A⊗_B Vᵢ → Vᵢ → 0 .
+```
+Indeed the ideal acts trivially on its image and TVᵢ=Vᵢ₊₁. The middle term agrees with A⊗ᴸ_B Vᵢ because F has no higher Tor on this orbit. Applying B⊗ᴸ_A to it gives Vᵢ in degree zero. The ordinary tensor on its submodule Vᵢ₊₁ maps by zero since the submodule is the action of the square-zero ideal. Thus the long exact sequence identifies Tor₁ᴬ(B,Vᵢ) with Vᵢ₊₁, and the higher groups follow by dimension shift. The coefficient dimension of Torⱼ at each layer is exactly the jth root vector. In a minimal A-projective resolution the jth term has dimension at least dim Torⱼ because its reduction modulo the ideal is a vector space quotient. This is an ordinary resolution and proves exponential growth on the Gorenstein algebra itself. Its starting module is not known to be reachable from an injective over a new asymmetric algebra.

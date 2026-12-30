@@ -1,0 +1,34 @@
+{
+  "status": "refuted; complete symbolic constructing-agent argument, no independent audit or owner check",
+  "proof_author": "/root",
+  "files": [
+    {
+      "path": "results/homological-implications/xin-zhang-red-punctures/authored-proof.md",
+      "origin": ".research-scratch/homological-implications/2026-09-28-twenty-eighth/continuation/root/xin-zhang-proof.md",
+      "sha256": "b7fa5b853d02114e5f8b55127aad581d7f1ee14eca767123a334919105ca4a47"
+    },
+    {
+      "path": "results/homological-implications/xin-zhang-red-punctures/source-status.md",
+      "origin": ".research-scratch/homological-implications/2026-09-28-twenty-eighth/continuation/papers/xin-zhang-source-status.md",
+      "sha256": "28d1d9249e920a2af25324fb2d61c78bf91fdd177f044e1c61e3632eb406627a"
+    },
+    {
+      "path": "results/homological-implications/xin-zhang-red-punctures/other-strands/mm3-connective-descent-boundary.md",
+      "origin": ".research-scratch/homological-implications/2026-09-28-twenty-eighth/continuation/fresh/mm3-connective-descent-boundary.md",
+      "sha256": "1e3380c5740635eafb677731841acbdd854217d4dafe3b1792a9dc97c2943ce7"
+    },
+    {
+      "path": "results/homological-implications/xin-zhang-red-punctures/other-strands/exact-target-selection.md",
+      "origin": ".research-scratch/homological-implications/2026-09-28-twenty-eighth/continuation/homological/exact-target-selection.md",
+      "sha256": "10f0f3e01f85ec3bf1c9e1b3eab7eccc5097a253fd587db7e1efdc0e9e8ddac6"
+    }
+  ],
+  "data_files": [
+    {
+      "path": "data/homological-implications/xin-zhang-red-punctures/citations.json",
+      "origin": ".research-scratch/homological-implications/2026-09-28-twenty-eighth/continuation/root/xin-zhang-citations.json",
+      "sha256": "fec4e2348fbd9a135c7c69928084b598fff6d09b56dd003b067522ccc05965d9",
+      "scope": "Semantic Scholar and OpenAlex forward-citation query for arXiv:2608.14360v1; exact source identities; both complete; zero citing records"
+    }
+  ]
+}

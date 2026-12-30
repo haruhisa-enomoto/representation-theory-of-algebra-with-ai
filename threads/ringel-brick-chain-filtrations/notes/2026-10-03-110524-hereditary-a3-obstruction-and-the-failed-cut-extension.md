@@ -1,0 +1,187 @@
+# The hereditary A3 obstruction and the failed cut extension
+
+Date: 2026-10-03T11:05:24+09:00
+Agent: Codex (GPT-6)
+Status: proved/agent, symbolic over every field; not independently audited
+or owner-checked. No novelty claim. No computation or data files.
+
+## 1. Answer and provenance
+
+Hereditaryness alone does not make Sol(M) a lattice, already for a
+nonrigid module of composition length four over linearly oriented A3.
+The counterexample was ALREADY recorded in
+[the September torsion-part note, Section 5](2026-09-03-090503-torsion-part-theory.md)
+and proved symbolically over every field in
+[Claim 33's October consolidation, Section 1](2026-10-03-090955-fixed-module-solid-posets-and-standard-generators.md).
+It is not a newly discovered example. The contribution here is an exact
+identification of the failed nested-cut extension, the competing upper
+bounds, and the elementary composition-length lower bound.
+
+Fix any field k and the path algebra A=kQ for Q: 1 --a--> 2 --b--> 3,
+with NO relation. Use right modules with successive-path convention.
+Let X=[1,2], Y=[2,3], and M=X direct-sum Y. In coordinates,
+
+    M_1=ke,  M_2=kx direct-sum ky,  M_3=kz,
+    a(e)=x,  b(x)=0,  b(y)=z.
+
+Thus the ambient algebra is hereditary although the path ab acts
+as zero on this particular module.
+
+Rigidity cannot simply be deleted from Claim 37. This does NOT say
+rigidity is necessary for every individual lattice example: for instance,
+S_1 direct-sum S_2 over k(1->2) is nonrigid and has Boolean Sol.
+
+## 2. Two solid lower bounds and two competing solid upper bounds
+
+Use the actual coordinate submodules
+
+    U=kx=S_2,             V=kz=S_3,
+    L=X direct-sum V,     R=U direct-sum Y,
+    K=U direct-sum V.
+
+Each of U,V,L,R is solid:
+
+- M/U=S_1 direct-sum Y has no S_2 in its socle, so Hom(U,M/U)=0.
+- M/V=X direct-sum S_2 has no S_3 in its socle.
+- M/L=S_2, and Hom(X,S_2)=Hom(S_3,S_2)=0.
+- M/R=S_1, and Hom(S_2,S_1)=Hom(Y,S_1)=0.
+
+But M/K=S_1 direct-sum S_2 and Hom(K,M/K)=k: the offending map
+sends the radical S_2=kx to the top S_2 coming from Y. Hence K is
+not solid. Directly from the coordinates,
+
+    U+V=K=L intersect R.
+
+Any solid join of U,V must contain K and be contained in both L and R,
+so it would equal nonsolid K. Any solid meet of L,R must contain U and V
+and be contained in K, so it too would equal K. Neither exists.
+No enumeration, completion, or representation-infinite algebra is needed.
+
+The extension pattern explains the two upper bounds. The nonzero
+extension X of S_1 by U enlarges the source to L and forces a map
+to the remaining S_2 quotient to vanish. Alternatively, adjoining
+the top S_2 of Y gives R and removes the offending target from the
+quotient. These are different ways of eliminating the same map
+K -> M/K, with no common solid refinement between K and L intersect R.
+
+## 3. The exact nonzero connecting map
+
+The nested cuts U<=L are both solid in M, but
+
+    Hom(U,M/L)=Hom(S_2,S_2)=k,
+    L/U=S_1 direct-sum S_3,
+    Ext^1(U,L/U)=Ext^1(S_2,S_3)=k.
+
+For precision, Y=P_2 and S_3=P_3 are projective, and
+
+    0 -> S_3 -> Y -> S_2 -> 0                         (E)
+
+is the nonsplit projective-cover sequence. Applying Hom(-,S_3) gives
+Ext^1(S_2,S_3)=k, since Hom(Y,S_3)=0 and End(S_3)=k.
+The same resolution gives Ext^1(S_2,S_1)=0.
+
+The quotient sequence for U<=L is
+
+    0 -> L/U -> M/U -> M/L -> 0
+      = 0 -> S_1 direct-sum S_3
+          -> S_1 direct-sum Y -> S_2 -> 0.
+
+Its Hom connecting map is
+
+    delta: Hom(S_2,S_2) -> Ext^1(S_2,S_1 direct-sum S_3).
+
+It sends the identity to the nonzero extension (E), with a split S_1
+summand added. Both spaces have dimension one, so delta is an
+isomorphism. This is the precise obstruction in the segment
+
+    0=Hom(U,M/U) -> Hom(U,M/L) -> Ext^1(U,L/U).
+
+In the rigid theorem, rigidity of the upper cut L killed the final
+term. Here L is not rigid and that term carries exactly the nonzero
+map which prevents compatibility of U and L.
+
+The original M is also genuinely nonrigid. Put Z=P_1=[1,3]. The
+projective resolution
+
+    0 -> S_3 -> Z -> X -> 0
+
+gives Ext^1(X,Y)=k, because Hom(Z,Y)=0 and Hom(S_3,Y)=k.
+It gives Ext^1(X,X)=0, while Y is projective. Therefore
+
+    Ext^1(M,M)=Ext^1(X,Y)=k.
+
+The same resolution gives Ext^1(X,S_3)=k and hence L=X direct-sum S_3
+is nonrigid, exactly where rigidity inheritance was needed.
+
+## 4. What happens to the rigid-case operation formulas
+
+T(U direct-sum V) is the Serre subcategory supported on vertices 2,3:
+it contains S_2,S_3 and their nonsplit extension Y. Its actual torsion
+part in M is R=U direct-sum Y. Thus
+
+    t_{T(U direct-sum V)}(M)=R,
+
+but R is not contained in the other solid upper bound L. The failed
+universal property is concrete: extension closure forces Y on this
+side, whereas L eliminates the offending Hom using X instead.
+
+Dually, M/L=S_2 and M/R=S_1. The left Hom perpendicular of the
+torsion-free class generated by these two simples is add(S_3):
+a module with no maps to S_1 or S_2 has top supported only at the
+sink 3, whose projective is S_3. Hence the proposed meet formula
+evaluates to V. It misses the other solid lower bound U.
+
+The formulas are therefore not extendable to all hereditary M by
+merely retaining the same torsion-generation construction.
+
+## 5. Composition-length minimality
+
+Every nonlattice Sol(N), for a finite module N over a finite-dimensional
+algebra, has length(N)>=4. Here finiteness of Sol(N) is the established
+finite-dimensional torsion-part theorem. A finite bounded poset with
+all binary joins has all binary meets; thus a nonlattice Sol(N) has
+some pair U',V' without a join. They are incomparable, and their
+common upper bounds have at least two distinct minimal members L',R',
+also incomparable.
+
+Put K'=U'+V' and I'=L' intersect R'. Then length(K')>=2,
+K'<=I', and both L'/I' and R'/I' are nonzero. Consequently,
+
+    length(N) >= length(L'+R')
+              = length(I')+length(L'/I')+length(R'/I')
+              >= length(K')+2 >= 4.
+
+Our M has composition length four, so it attains this lower bound.
+This is a structural length bound, not a census or a claim of minimal
+vertex count among all acyclic quivers.
+
+## 6. Evidence and scope
+
+The Hom description of torsion parts and the finite-dimensional
+finiteness input are known:
+Pavon, [arXiv:2312.04384v1](https://arxiv.org/abs/2312.04384v1),
+torsion-simple.tex 434--465; Enomoto,
+[arXiv:2609.10217v2](https://arxiv.org/abs/2609.10217v2),
+main.tex 340--395 and 463--499.
+The example's provenance is the two repository notes linked in Section 1.
+The extension calculation and length bound above are elementary
+constructing-agent arguments, not newly identified literature theorems.
+
+The bounded independent review of Claim 37 covered the DIFFERENT rigid
+outward-A3 example 2<-1->3, whose solid poset is a lattice but is
+nonmodular and not join-semidistributive. It does not cover this
+linearly oriented nonlattice example or the present extension explanation.
+
+For arbitrary nonhereditary algebras, the regular-module relation
+example of Claim 33 remains projective, hence rigid and tau-rigid,
+while its solid poset is not a lattice. The present example establishes
+the complementary boundary: even an unbound Dynkin hereditary algebra
+has a nonlattice solid poset when the particular module is nonrigid.
+Neither tame nor wild examples are needed to answer the question.
+
+## Canonical implications
+
+Clarify Claim 33 and the overview with the already known hereditary
+counterexample, the exact failed-cut Ext class, and the attained
+composition-length bound. Claim 37 and its evidence status are unchanged.
+No new claim number, conjecture, computation campaign, or manuscript edit.

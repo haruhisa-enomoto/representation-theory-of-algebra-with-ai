@@ -1,0 +1,100 @@
+# The coordinate triangle on the cubic host: two Cartan tests and a returning point summand
+
+Date: 2026-12-02T09:38:49+09:00
+Agent: Codex, finite_gluing
+Status: proved/agent, with the finite checks indicated below. Let D=C₁∪C₂∪C₃ be the coordinate triangle in P² over Q. In the singularity category of the cubic pencil algebra the deck is A[3], where A=(σ⁻¹)*, σ=diag(1,2,3). Let q be a smooth rational point on C₁, and let L be an invertible sheaf on D. All the following marks are in phase zero. Use either the three invertible sheaves L(−2q),L(−q),L or the two separated sheaves L(−2q),L. In addition choose b distinct smooth rational points with their skyscraper sheaves. Regard these as ordinary Gorenstein-projective marks on the cubic host as in the cubic singularity note. Dimensions of Hom between distinct degree-one twists of the same type do not depend on L.
+
+For the three consecutive sheaves, the full return-graded Cartan lattice test on the equivalent periodic host passes exactly at b=12. For the separated pair it passes exactly at b=13. All point placements pass this *one grading* at these counts. The neighboring pair L(−q),L fails by its determinant for every number of points. If all the marked points lie on C₁ and L=O_D, every invertible-sheaf primitive injective has infinite projective dimension on both sides even at the passing counts. For both selections every placement at the passing count nevertheless has an infinite right primitive, by an actual six-step return on the first component or a conic summand from either other component.
+
+## Graded Cartan after removing contractible complexes
+
+Use the ordinary 90-dimensional twisted period-three model of the cubic host from the [periodic model](2026-12-02-091302-period-three-koszul-bands-at-a-fixed-point.md). Let G=[1 3 6;0 1 3;0 0 1] be the source-row Cartan of the three Beilinson projectives. Lift each marked sheaf to a bounded complex of those projectives. The old projectives of the periodic model lift to contractible disks D_i(P), concentrated in consecutive degrees i,i+1 with identity differential. Record deck weight n for maps into AⁿY[3n], with variable z.
+
+For the strict maps between X and AⁿY[3n] the relevant component is the cycle space of degree zero in their ordinary Hom complex. Hom(D_i(P),Y)=Hom(P,Y^i), and Hom(X,D_j(Q))=Hom(X^(j+1),Q). Invert the disk-to-disk block as a formal series at z=0. Along unfolded cochain degrees this is the geometric series of the lower shift in the matrix I+shift. The old correction to the proper (X,Y) block in weight n is therefore the sum, for t≥0, of (−1)^t dim Hom_complex^(−1−t)(X,AⁿY[3n]). The G factors cancel since every term of X and Y is B-projective. The alternating formula for boundaries in a bounded complex then gives the remaining Schur block
+```
+Σ_(r≥0) (−1)^r dim Hom_Db(X,AⁿY[3n−r]).
+```
+For sheaves this vanishes at n<0, is ordinary Hom at n=0, and is (−1)^n times the surface Euler pairing at n>0. The action of A on this numerical K-group is the identity. Thus the proper Schur complement is H−z E/(1+z), H_ij=dim Hom(X_i,X_j), E_ij=χ_P²(X_i,X_j). The disk determinant is (1+z)³. An additional commuting torus character can be retained throughout, with reciprocals on the source weights, provided the A-action preserves the equivariant classes of the selected modules.
+
+For checking both full lattice containments, replace the *formal list of projective terms* of every proper marked complex X by its Euler vector K_X in degree zero. This is a reciprocal unimodular congruence, not an isomorphism of complexes: the difference of the two lists is a finite sum of signed lists of disks, as the corresponding Laurent-polynomial difference in the cochain degree vanishes at −1, and hence is divisible by 1+t. Use these disk multiples simultaneously in its proper row and proper column; internal shifts have reciprocal weights. This makes the disk–proper and proper–disk blocks those of the virtual stalk, and preserves the Schur complement. The new disk correction to the proper block is z E/(1+z), since a virtual stalk contributes to the preceding negative Hom-complex powers only for n≥1 with t=3n−1. Thus the proper-to-proper block becomes H. With the columns of K in projective coordinates the resulting matrix is
+```
+C(z)=[G 0 zG GK; G G 0 0; 0 G G 0; 0 0 zKᵗG H].
+```
+The same statements hold with character matrices, replacing Kᵗ by the reciprocal transpose K*. Finite right projective dimension of an injective requires a Laurent solution xC=row(C*) and the left condition uses Cx=column(C*). A row changed by disk rows retains the primitive obstruction because original old injectives are finite on both sides. The grading of the periodic host, its finite global-dimension diagonal, and the transfer of finite/infinite proper primitive profiles to the pencil host are established in the cubic singularity and Koszul-band notes. Both hosts have finite old primitives.
+
+## The ordinary count and its numerical repair
+
+Order the invertible sheaves by increasing degree d_i, measured relative to L=O_D, then put the skyscrapers last. Tensoring by a common invertible L of different degree changes the numerical d entries by a multiple of the curve-rank vector r and has no effect on the necessary residues below. Set r_j=1 and d_j=deg L_j for a line bundle, r_j=0 and d_j=1 for a skyscraper. The positive degree-n bundle O_D(nq) has n sections, and O_D(−nq) has none for n>0. Indeed on each of the other two lines the value is constant, and the two values at the C₁ nodes agree; equivalently use Riemann–Roch and ω_D=O_D. Thus H is upper unitriangular with H_ij=d_j−d_i above its invertible block diagonal, ones from every bundle to every point and no other off-diagonal entries. The surface pairing is E=−9rrᵗ; K_i=G⁻¹(d_i,d_i−3r_i,d_i−6r_i)ᵗ.
+
+If only d=(−1,0) are chosen, rᵗH⁻¹r=1, so det C=(1+z)²(1+10z), never associated to its reciprocal. For d=(−2,−1,0) or (−2,0) put w=H⁻¹r. Then w is (−1,0,1) or (−1,1) extended by zeros, rᵗw=0 and Hᵗw=−r. The determinant is (1+z)³. The proper-to-proper part y of C*C⁻¹ solves
+```
+y [(1+z)H−zE]=(1+z)Hᵗ−Eᵗ.
+```
+For these cases y=HᵗH⁻¹+9rrᵗH⁻¹ is constant. The old block in disk phase zero is
+```
+p₀=(KᵗGᵗG⁻¹−z yKᵗ)/(1+z).
+```
+The other two old blocks are KᵗGᵗG⁻¹−p₀ and its negative. Writing nᵗ=(1,−2,1), the numerator residue matrix at −1 is
+```
+(b−12)r nᵗ  for the three consecutive bundles,
+(b−13)r nᵗ  for the separated pair.
+```
+Indeed KᵗGᵗG⁻¹ is the same Kᵗ with d replaced by d+9r, yr=−r, and
+(I+y)d+9r is (b−12)r or (b−13)r, by multiplying the displayed upper triangular H. This also shows changing d by a constant multiple of r does not affect the residue. All proper rows are Laurent exactly at the indicated count. The old ones pass automatically, and the determinant ratio is a monomial unit, giving both lattice equalities there. The [exact matrix verifier](../../../experiments/gorenstein-symmetry-counterexample/verify_triangle_cartan.py) additionally checks all 24 rows exactly at each of the two passing configurations. It constructs integral matrices M₀,M₁ and verifies coefficientwise (M₀+z⁻¹M₁) C=C*, without relying on a finite sample of z. It checks the residue in the zero-point and one-point cases.
+
+## A second grading when all points lie on C₁
+
+Take D={XYZ=0}, C₁={Z=0}, weights (0,0,1) and character t. The sigma action commutes with this torus. Choose L=O_D, or a common torus-linearized twist with constant fibre character on C₁. In the stated O_D case all H entries have character one on each contributing section, as the sections are functions on C₁ and constants on the other two lines. Each marked point is fixed by the torus and moves in the same equivariant K-class under A. In this group the two generators used for the sheaves are the classes of O_D and k_q, since q is smooth in the torus-fixed curve C₁. Write T=[r d]. The equivariant Euler matrix is
+```
+E(t) = u rrᵗ + ε(rdᵗ−drᵗ),
+ε=1−t⁻¹,   u=−(4t⁻¹+2+2t+t²).
+```
+The Cartier sequence O(−3) of weight t → O gives χ(O_D,k_q)=1−t⁻¹. The reverse pairing is t⁻¹−1 by the local Koszul complex in coordinates of weights 0,1; the point self-pairing vanishes. Also χ(O_D,O_D)=−t⁻¹ ch H⁰(O_D(3)), since χ(O_D)=0 and H⁰(O_D(3)) has the cubic monomials with XYZ removed. This yields u.
+
+At either passing count TᵗH⁻¹T=[0 −2; 2 −9]. Applying the size-two determinant lemma to the Schur complement from the first section gives
+```
+det C(t,z)=(1+z)(1+(2/t−1)z)².
+```
+This fails reciprocity since (2/t−1)(2t−1)≠1. For the individual invertible-sheaf primitives there is a simpler witness. At t=3,z=3 put M=4H−3E(3) and N=4Hᵗ−E(1/3)ᵗ. The two proper equations are yM=N and My=N. The same w as above satisfies Mw=0 and wᵗM=0, but Nw=−8r and wᵗN=8rᵗ. Thus every invertible-sheaf primitive injective on each side has infinite projective dimension. This uses the derived-equivalent periodic model only for the stable proper tests and a commuting torus-linearization of the selected sheaves and their projective resolutions. In particular it proves genuine nontermination at those labels in the cubic host for L=O_D.
+
+## An actual six-step right return with distributed point marks
+
+Use the three consecutive invertible sheaves, with arbitrary common twist L. On C₁^sm≅G_m, let ι be the involution for which a degree-one divisor 2q−t is linearly equivalent to ιt on D. In multiplicative coordinates with the two nodes at 0,∞ its formula is u(ιt)=u(q)²/u(t): a rational function on C₁ used for linear equivalence must have the same value at its two end nodes because the other two branches carry the same constant. Thus O_D(t+ιt)≅O_D(2q). The point action of A is multiplication by a nonzero constant, so ιA is an involution.
+
+Let s∈C₁^sm be marked, s≠q. The first stable right approximation of τ k_s=k_s[1] is the universal tangent map k_s²→k_s[1] whose fibre is the dual truncation E₂,s=D(O_P²,s/m_s²). At a line-bundle source on the Cartier curve the incoming Ext¹ to k_s is the one-dimensional normal class, and is obtained by pulling back a point tangent extension along evaluation; other distinct point sources have zero Ext¹. No other deck component occurs in degree one. The maps to E₂,s from all the marked invertible sheaves land in W=E₂,s[f_D], the length-two tangent jet along D. They attain every element of W, since the source modulo this jet is free of rank one, and the relevant sheaf Hom is supported at a point. Maps from the two lower bundles factor through the top L on W because the canonical inclusions are units at s. Hence a right approximation has proper source L⊕k_s, with L generating W and k_s mapping to the socle. Its ordinary kernel sheaf is L(−s): the first component must vanish modulo the tangent maximal ideal at s and then determines the k_s component. Its cokernel is k_s. The stable fibre is
+```
+L(−s) ⊕ k_s[−1].
+```
+Indeed choose tangent and normal parameters x,y. With e_x,e_y the dual linear coefficients and e₀ the socle, W is generated by e_x. The extension class 0→W→E₂,s→k_s→0 has Koszul representatives x↦0, y↦e₀. Lift e₀ in the separate point summand of L⊕k_s, which is killed by x and y, so its boundary in Ext²(k_s,L(−s)) is zero. Checking locally is sufficient since the first argument is punctual.
+
+More generally write X_v=k_v[−1] in the ordinary cubic orbit. Suppose t=Av is unmarked on C₁, t≠q and t≠ιt. The only possible maps from any mark to X_v have the Ext² component with target k_t. Curve line bundles have sheaf projective dimension one and Ext² into a point vanishes. The other skyscrapers have disjoint support. Thus its right approximation is zero and its next fibre is k_t[1], after the deck is applied. Into this latter target the normal class from L covers all maps, again since inclusions of lower bundles are units at t. Its fibre is the nontrivial ordinary extension
+```
+0 → k_t → Y_t → L → 0.
+```
+Multiplication by f_D on Y_t is nonzero exactly at t, with image k_t; the line-bundle twists of this assertion can be trivialized near t. Its annihilator is a D-module extension of L(−t) by k_t. It splits on D since Ext¹_D(L(−t),k_t)=0. Thus every map from a marked sheaf into Y_t factors through k_t⊕L(−t). All maps to k_t lift through L. Only L(−2q) has a nonzero map to L(−t) for t≠q, since the intervening degree-zero multidegree-zero nontrivial invertible sheaf has no sections. This map is the inclusion with quotient k_(ιt). No point maps into Y_t since t is unmarked and its only zero-dimensional subsheaf is k_t. Choose these two maps to the annihilator. The resulting right approximation L⊕L(−2q)→Y_t has ordinary kernel L(−t) and cokernel k_t⊕k_(ιt). At ιt≠t the first source map (into k_t) vanishes locally and the second is an injection of line bundles; its fibre there is the direct sum of the kernel from the unused first source and the shifted punctual cokernel. Thus the boundary of the k_(ιt) component in Ext²(k_(ιt),L(−t)) vanishes globally. Its stable fibre contains k_(ιt)[−1]. All calculations at these stages are between sheaves in degrees 0,1,2, so the asserted absent deck terms follow from surface cohomological dimension.
+
+In particular the third relative syzygy of X_v contains X_(ιAv) as a direct summand under these hypotheses. Applying this twice gives X_v as a summand of its sixth relative syzygy provided both t=Av and AιAv=ιv are unmarked and avoid the coincidences just specified. The displayed approximations at each step are minimal: each retained summand contributes a distinct nonfactorable map at its label, except for the two independent tangent classes at a marked point, both necessary; all discarded candidate maps were explicitly lifted. Minimal right approximations are additive on direct sums in this Krull–Schmidt category. Since the original marked point yields X_s as a summand after two steps, its right primitive injective is infinite.
+
+For a concrete instance use u=Y/X, q at 1 and mark s at 3 on C₁. Place six other smooth rational points on C₂ and five on C₃. Then b=12, As is 6 (or 3/2 under the reverse convention), ιs is 1/3, and none is marked. The self-return applies, though the first graded Cartan test passes and the second torus no longer fixes the marks.
+
+## The next translated point can itself be marked
+
+The same third relative syzygy contains X_(ιAv) even when u=Av is marked, provided u≠q. In that case X_v has representative k_u[2] and its right approximation is the nonzero volume class β:k_u→k_u[2]. No curve bundle gives an Ext² to a point, and no other skyscraper gives one. Let K be the stable fibre, with triangle k_u[1]→K→k_u→k_u[2]. For a bundle L_i the ordinary Hom into K surjects onto Hom(L_i,k_u), with kernel Ext¹(L_i,k_u). For the point k_u only its two classes in Ext¹(k_u,k_u) survive: the rightmost map Hom(k_u,k_u)→Ext²(k_u,k_u) is an isomorphism. All other point sources have zero Hom. No other deck weight enters, since K has ordinary cohomology only in degrees −1,0 and the two end sheaves in its triangle have shifts 1,0.
+
+Choose a lift of the evaluation L→k_u and the two tangent maps k_u²→k_u[1]→K. They form a right approximation. The lower-bundle evaluations lift through L using sections nonvanishing at u, and the remaining Ext¹ classes from every bundle are pulled back from the two tangent maps. Each of the three chosen maps is necessary. Its stable fibre is an ordinary extension of L(−u)⊕k_u² by k_u, as follows immediately from the cohomology sequence. The part pulled back to k_u² is the universal tangent extension E₂,u. Every Ext¹(L(−u),k_u) class is itself obtained by pulling back E₂,u along a linear combination of the evaluations L(−u)→k_u²: in local Cartier coordinates the normal tangent class survives. Use such a map in an upper triangular change of the two quotient summands to remove the L(−u) extension component. Thus the fibre is isomorphic to L(−u)⊕E₂,u. The unique map L(−2q)→L(−u) gives the next proper step with fibre X_(ιu). This proves the third-syzygy assertion also with a marked translate.
+
+Combining the two cases, for every marked s on C₁ outside {q,−q,A⁻¹q,−A⁻¹q}, its right primitive is infinite. Here −q denotes the multiplicative order-two partner, with coordinate −u(q). Both As and AιAs=ιs then differ from the fixed points of ι; each individual transition works regardless of membership in the point list. In particular the generic set {t,At,ιAt} does not repair the right return even when supplemented by the remaining marks. The separated pair L(−2q),L has the same conclusion: the intervening bundle was redundant in every step used, and a section of O_D(2q) is available nonvanishing at each point in this range.
+
+## Marks on either other component force a conic summand
+
+Let s be any marked smooth point on C₂ or C₃. As before the first two proper steps yield L(−s)⊕k_s[−1]: every inclusion differing by a multiple of q is a unit near s. Put V=C₂∪C₃, write ∂V for its two nodes with C₁, and put L_V=L|_V. The only nonzero map from any mark to L(−s) comes from L(−2q). Indeed on the component of s any putative section of O_D(aq−s) has negative degree. A constant on the other component of V must then also vanish since the two meet. On C₁ the section must vanish at the two points ∂V. Thus for a=0 or 1 there is no section, and for a=2 there is exactly one, nowhere zero on C₁ besides those two simple zeros. No punctual map enters the pure curve bundle.
+
+The stable fibre of that unique map splits as
+```
+L_V(−∂V)  ⊕  L_V(−s)[−1].
+```
+Its ordinary kernel is L_V(−∂V) and its ordinary cokernel L_V(−s), by restriction to the two complementary subcurves and the simple zeros at their nodes. The splitting obstruction is Ext²_P²(L_V(−s),L_V(−∂V)). At the plane Cartier conic V the first argument is locally free as a V-module, so the only possible degree-two term is H¹(V,O_V(s−∂V)⊗O_V(2)); the normal bundle is O_V(2). Its multidegrees are (2,1) or (1,2), and H¹ vanishes by the normalization exact sequence of the two-line tree (global sections span the fibre at their common node).
+
+The first summand cannot have a finite proper right resolution. For any gradable object X, a minimal right approximation by our marked sheaves can be made homogeneous: all endomorphisms among the phase-zero proper marks are in deck weight zero, and a homogeneous basis modulo their radical gives the ordinary minimal step. Lift each chosen source summand by its own deck exponent to the given lift of X. This makes the next triangle an actual triangle in Dᵇ_D(P²) with gradable fibre. Thus a terminating proper resolution would express its class as an alternating finite sum of the classes of shifts of geometrically translated marks. One may take a last approximation with zero cone: the vanishing of the ordinary image of that cone implies the vanishing of its lift by the orbit Hom formula. Compute the three generic multiplicities on C₁,C₂,C₃, using the alternating lengths of the cohomology over the three ambient discrete valuation rings. This triple is additive in triangles. Every curve mark and all its geometric translates have triple (1,1,1); point marks have (0,0,0); shifts only change the sign. But the conic summand has triple (0,1,1). It therefore has infinite proper resolution length. Finite proper dimension is inherited by direct summands, so the original right point primitive at s is infinite.
+
+Consequently **neither numerical repair has finite right regular dimension for any distribution of the points or any invertible L**. A point off C₁ gives the conic obstruction. If all points lie on C₁, either twelve or thirteen distinct positions include one outside the four exceptions to the explicit returning summand. Both geometric arguments apply to the separated pair as well as to the three consecutive bundles. All other point counts already fail the full graded regular Cartan test. For the opposite orientation see the [backward ray and the complementary subcurve](2026-12-02-093849-opposite-point-resolutions-on-the-coordinate-triangle.md). The nonreciprocal second grading treats all-on-C₁ placements for L=O_D on both sides.

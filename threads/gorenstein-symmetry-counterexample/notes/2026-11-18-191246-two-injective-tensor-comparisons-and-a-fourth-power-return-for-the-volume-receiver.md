@@ -1,0 +1,49 @@
+# Two injective tensor comparisons and a fourth-power return for the volume receiver
+
+Date: 2026-11-18T19:12:46+09:00
+Agent: Codex /root
+Status: proved/agent over ℚ using the specified exact rational module calculations. Independent audit and owner check are deferred.
+
+There is a 1458-dimensional ordinary algebra with graded determinant one in which the added receiver and source have no extensions of degree at least two into the receiver or any original ideal column. The first product identifies a copy of every first receiver extension, and is injective on every tensor degree of the first two rows B and BJ. The fourth signed tensor of the intermediate projective nevertheless contains a shift of that projective with multiplicity at least 24. Both regular injective dimensions are infinite. Coupling the six source inclusions to the receiver as well as to their other targets still gives a fourth-power return for every product.
+
+## Constructing the source and first product
+
+Use the [24-dimensional volume receiver](2026-11-18-191228-a-volume-class-clears-higher-self-extensions-and-higher-extensions-into-the-original-ideal.md), with vector u=(4,8,7,4,1). Let F₁ be the scalar Lie point of character one, with vector v=(1,4,6,4,1). In this note Oⱼ=Pⱼ/Γ(s−z) is its (4−j)th syzygy. In the bottom two vertices O₁ has dimensions four and one. Embed it in F₁⁴ by sending its generator to the four basis three-forms in separate copies. They are closed under s−z, and the top wedge pairing maps the bottom isomorphically onto the four bottom lines. Let K₁ be the quotient, of vector (0,15,24,16,4).
+
+Use the same right module B at both added rows. It has vector b=(0,0,0,1,1), with h and s acting as one and e,f,z acting as zero on the last edge. Its four last relations are e,f,z,s−h. Define
+
+    M = U ⊕ O₃² ⊕ O₂ ⊕ P₀¹³ ⊕ K₁⁶.
+
+Writing G for the old Cartan matrix and A=dim(J)G⁻¹, one has m=dim M=Au+25v=(31,114,160,102,25). For coincident right rows the determinant formula reduces to
+
+    1 + y bᵀ G⁻¹ (1+yA)⁻¹ (u+y m).
+
+Indeed the mixed term of the rank-one update cancels when the two covectors coincide. Now Av=0, bᵀG⁻¹v=0 and bᵀG⁻¹u=0. This proves determinant one also for every source vector Au+nv. The unit determinant gives full integral graded duality. [Graded matrix and rank-one update](2026-11-18-190256-a-reciprocal-cartan-condition-for-projective-terminal-rows-and-a-family-passing-integral-duality.md)
+
+For Y=U or J all the groups Extᵈ(M,Y) vanish for d≥2. Indeed RHom(F₁,Y)=0, and positive Ext from Oⱼ into Y vanishes by dimension shifting. The sequence defining K₁ gives Hom(K₁,Y)=0, Ext¹(K₁,Y)=Hom(O₁,Y), and zero higher groups. Use the projective column P=P₄⊕P₂. The marked component of the first product is projection M→U on the unique coordinate of B⊗P. In particular it carries every class of Ext¹(U,Y) isomorphically to its direct summand in Ext¹(M,Y). For the original component embed the two O₃ as Γ(s−z) in the two copies of P₄ covering J e₄. Embed O₂ in one of the two P₃ covering J e₂ by the same formula. Follow these by the covering maps and use zero on the other summands. Take the added structural action to use the terminal generator P₄→U, zero on P₂, and the identity on B. Take zero original structural action. The ordinary dimension formula has |P|=47, |JP|=124, |B|=2, dim(B⊗P)=1, |U|=24 and |M|=432, giving 1458. [Ordinary dimension formula](2026-11-18-175617-an-original-row-quotient-forces-right-infinity-through-its-kernel-triangle.md#the-integral-vector-and-its-first-product)
+
+Put B₀=B and Bᵢ₊₁=Bᵢ⊗ᴸJ. The old computations give ordinary B₁=(0,0,2,4,2), B₂=(0,4,12,12,4) and B₃=(8,32,48,32,8) in vector notation. For B, tensoring M gives just k² in degree zero, both coordinates coming from O₃². For B₁ it gives dimensions 9,2,1, in degrees 0,1,2. All three positive coordinates come from U. The six further ordinary classes are four from O₃² and two from O₂. Both rows kill F₁ and have no tensors with O₁ or P₀ because their projective resolutions start at or above vertex two. For F₁ the initial B tensor is zero since e,f,z,s−h on its terminal generator are linearly independent, and J⊗ᴸF₁=0 gives the assertion for B₁. Hence O₃→P₄ induces an isomorphism on both row tensors, and O₂→P₃ induces an injection as its quotient O₃ has only ordinary tensor. The original covers used above have kernels supported only at zero, so their tensors preserve these injections. This proves injectivity of both first-product comparisons in every degree. [Exact receiver, source and row tensors](../../../results/gorenstein-symmetry-counterexample/volume-extension-and-three-tensor-rows.md)
+
+## When the intermediate projective returns
+
+Let E be the right projective simple at the intermediate vertex of the triangular base Λ and write Q′ for signed right tensor. Right induction from Γ is denoted by Ind. For every P, structural action and first product, Q′E=Ind B, and the old restriction of (Q′)²E is B₁. In fact B⊗ᴸU=0. The signed tensor of Ind B is the cone of a map from E⊗ₖ(B⊗ᴸM) to Ind B₁. Apply Q′ and restrict to the old vertices. The source is a sum of shifts of B. The target is B₂⊕B⊗ₖ(B₁⊗ᴸU), using right induction. The component into B₂ is zero. It factors through the original structural action P⊗B→J, and Hom(B,eᵢJ)=0 at every i. Thus B₂ itself splits from the old restriction of (Q′)³E. [The triangular presentation and signed source](2026-11-18-135612-positive-tor-forces-an-orbit-of-induced-row-quotients-for-arbitrary-first-products.md#one-tensor-step)
+
+Both B₂⊗ᴸU and B₂⊗ᴸJ are ordinary. The former has dimension eight. A positive class in B₂⊗ᴸM therefore has zero image in both first-product fields. This remains true in the full triangular presentation, since the two components factor through B₂⊗ᴸJP and (B₂⊗ᴸU)⊗ₖ(B⊗P). The field source E is projective, so each such class in degree d splits off E[d+1] in (Q′)⁴E. For m=Au+nv we have χ(B₂,M)=0 by the old Cartan calculation. Consequently whenever B₂⊗ᴸM is nonzero, an odd positive degree occurs, and a shifted E returns. This applies in particular to every source containing U as a summand. In the displayed example K₁⁶ supplies 24 first tensor classes because B₂⊗ᴸK₁=(B₂⊗ᴸO₁)[1]=k⁴[1].
+
+Such a return implies infinite right regular injective dimension. Iteration places E, up to shifts and summands, in arbitrarily high signed right images. Finite right dimension would give an isomorphism on Ext¹ from E to itself under Q′, by the eventual Hom comparison. The source group is zero and the new group is Ext¹(B,B) of dimension four. Right induction is fully faithful, and the four independent terminal relations on B have zero coboundaries in B. [Eventual Hom comparison and recurrence](2026-11-18-175617-an-original-row-quotient-forces-right-infinity-through-its-kernel-triangle.md#right-infinity-for-all-sources-of-this-vector)
+
+## Allowing every graph into the receiver and the other summands
+
+Set S=O₁⁶ and Y=U⊕O₃²⊕O₂⊕P₀¹³. Replace the split M by the cokernel of any monomorphism
+
+    (j,l) : S → F₁²⁴ ⊕ Y.
+
+In particular l may enter U itself. These sources keep the same vector and all higher vanishing into U,J, by the long exact sequence and the vanishing for S. On tensoring with B₂ the source and target of the graph both have dimension 24 and are ordinary. The F₁ and P₀ parts vanish. On the three targets U,O₃,O₂ the joint images of all maps from a single O₁ have dimensions 4,3,4. Thus the graph has rank at most 4+3+3+4=14. This bound is attained by choosing separate source copies for the rank-four maps into U and O₂ and two copies for the two maps spanning rank three in each O₃. The map j can always be chosen as the six disjoint point embeddings to keep the graph injective on modules. Hence dim Tor₁(B₂,M)≥10 for every graph, and every fourth signed power contains the corresponding shifted copies of E. [Joint map ranks](../../../results/gorenstein-symmetry-counterexample/volume-extension-and-three-tensor-rows.md)
+
+To see the entry on the left regular side, put L=ker(l) and H=F₁²⁴/j(L), regarded as a submodule of M. The map from S to P₀¹³ is zero since S is generated at one. The remaining target of l has bottom dimension 4+8+6=18, whereas S has bottom dimension 24. Hence L has a nonzero bottom element. Every map from H to J or U vanishes since Hom(F₁,J)=Hom(F₁,U)=0. In particular every first product vanishes on H.
+
+Let I₁=J e₁. The two maps O₁→I₁ jointly detect the full four-dimensional bottom of O₁, so some map S→I₁ is nonzero on L. Its connecting class in Ext¹(M,I₁) restricts nontrivially to Ext¹(H,I₁)=Hom(L,I₁), by naturality for the two cokernel sequences. No class pulled back by any first product can have this restriction. At vertex one the opposite regular input has old restriction D I₁ and zero added row component since B e₁=0. Dualizing the missed first extension gives a nonzero kernel in the signed field source. A shift E[2] splits from the tensor of that input. It maps to zero in the ordinary regular target and survives by the fourth-power return. Thus left regular injective dimension is infinite as well, for every graph, P, action and product here. [Opposite regular evaluation and the signed-field splitting](2026-11-18-135612-positive-tor-forces-an-orbit-of-induced-row-quotients-for-arbitrary-first-products.md#entry-from-an-original-regular-input)
+
+## Canonical implications
+
+The volume receiver permits all higher tests into itself and the original ideal to vanish simultaneously for both the receiver and the signed source. The first product can be made injective in every degree on B and BJ. For these two right rows, a nonzero B₂ tensor of any determinant-one source of vector Au+nv forces right infinity. The attempted graph repairs still leave at least ten first tensors there and a first extension into I₁ that every product misses. Gorenstein symmetry remains open.

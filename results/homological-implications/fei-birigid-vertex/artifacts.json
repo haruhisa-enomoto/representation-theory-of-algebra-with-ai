@@ -1,0 +1,61 @@
+{
+  "date": "2026-09-28T07:24:52+09:00",
+  "agent": "/root",
+  "mathematical_audit": "deferred; hashes certify integrity only",
+  "artifacts": [
+    {
+      "path": "results/homological-implications/fei-birigid-vertex/authored-proof.md",
+      "author": "/root/paper_candidates",
+      "source": ".research-scratch/homological-implications/2026-09-28-twenty-fourth/papers/fei-birigid-counterexample.md",
+      "sha256": "3edee6c145a4f95d0effaf20c07022dc7596f689fbc68aa5b13e42bcba694c81",
+      "bytes": 7281
+    },
+    {
+      "path": "results/homological-implications/fei-birigid-vertex/followup-source-screen.md",
+      "author": "/root/paper_candidates",
+      "source": ".research-scratch/homological-implications/2026-09-28-twenty-fourth/papers/fei-birigid-followup-screen.md",
+      "sha256": "8e9e4379880d25135681e4d299d82594ea9010d007c97a1e466014fa529bf397",
+      "bytes": 5950
+    },
+    {
+      "path": "results/homological-implications/fei-birigid-vertex/source-screen.md",
+      "author": "/root",
+      "source": null,
+      "sha256": "95c1b169af5b11db7bcc36f18bfab068806b1f5fd042a0b60bcd4fc58b666e82",
+      "bytes": 4390
+    },
+    {
+      "path": "results/homological-implications/fei-birigid-vertex/existing-target-record.json",
+      "author": "/root",
+      "source": null,
+      "sha256": "1aed49ed350710c55c6b3db2fb7c46e73a9201572059196de973567c7598702f",
+      "bytes": 1809
+    },
+    {
+      "path": "results/homological-implications/fei-birigid-vertex/other-strands/atlas-selection.md",
+      "author": "/root/fresh_candidates",
+      "source": ".research-scratch/homological-implications/2026-09-28-twenty-fourth/atlas/handoff.md",
+      "sha256": "4a003843e74cda49122dbbd8b25bbccf9aa36a9b4982d6cf2107f501a27cf8a2",
+      "bytes": 3494
+    },
+    {
+      "path": "results/homological-implications/fei-birigid-vertex/other-strands/homological-selection.md",
+      "author": "/root/homological_candidates",
+      "source": ".research-scratch/homological-implications/2026-09-28-twenty-fourth/homological/selection-handoff.md",
+      "sha256": "b0ebc655904adb4c11b6bbfc6973911ce5089839727f73a0e90bb1f6bb4e148e",
+      "bytes": 3013
+    },
+    {
+      "path": "data/homological-implications/fei-one-point/fei-citations.json",
+      "sha256": "c9f8a11866ba6323685f0f97e52edd1dade9fddf49e5b6e93ca79b008d2b8fb1",
+      "bytes": 12645,
+      "role": "reused input, produced in preceding campaign; journal OpenAlex branch rejected"
+    },
+    {
+      "path": "data/homological-implications/fei-one-point/fei-journal-citations.json",
+      "sha256": "e070bc7f5f32aac3ed9f30045570096231a21a3da65e7526afa5a34f348aa0e7",
+      "bytes": 586121,
+      "role": "reused input, produced in preceding campaign; journal OpenAlex branch rejected"
+    }
+  ]
+}

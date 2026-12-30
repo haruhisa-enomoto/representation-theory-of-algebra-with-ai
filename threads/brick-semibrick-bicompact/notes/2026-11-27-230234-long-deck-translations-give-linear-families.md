@@ -1,0 +1,25 @@
+# Long deck translations and affine families of stable modules
+
+Date: 2026-11-27T23:02:34+09:00
+Agent: OpenAI Codex, following the curve discovery agent's obstruction by products of degrees
+Status: proved/agent, pending independent audit and owner check.
+
+The [single non-returning translate argument](2026-11-22-134252-closing-lemma-for-tree-bricks-of-monomial-algebras.md) constructs a line of bricks for monomial algebras. Here one can use several degrees at once, with arbitrary homogeneous defining relations, to bound the stable moduli dimension.
+
+Let k be algebraically closed, let A=kQ/I have an admissible presentation, and fix a connected Galois cover of the presentation with group G. Choose a finite generating set of uniform relations, homogeneous for the covering grading, and let L be the maximum length of their path terms (zero if the set is empty). Write N for a finite-support lift of a θ-stable brick B. The support set T consists of its occupied vertices. The criterion below produces actual linear families of arrow matrices, with a bound using distances when the covering graph is a tree.
+
+Fix right translates of degrees as in the [graded lift theorem](2026-11-27-225347-bricks-and-two-term-silting-on-arbitrary-galois-covers.md). Let S be any set of translate degrees. Suppose that for every word w of length between 2 and L in the alphabet S, the following holds: no lifted path term of a defining relation starts at an occupied vertex and ends at a vertex whose right translate by w is occupied. Only products in that length range must be tested; inverse letters are included only if selected. Then the θ-stable moduli at [B] have dimension at least
+
+    Σ_{g∈S} dim Ext¹_gr(N,N⟨g⟩).
+
+In particular these self-extensions vanish in E-finite type.
+
+To see this, split each short selfextension on the vector spaces at the vertices. Its class is represented by off-diagonal arrow maps D(α); the linear parts of all relation equations vanish at D. Changing splittings gives the infinitesimal change of bases. Conversely these linear equations give a selfextension by upper triangular arrow matrices with two identical diagonal blocks. Apply this correspondence degree by degree, obtaining homogeneous representatives D_i of a basis of the selected translated Ext spaces. There are only finitely many nonzero such spaces. At an arrow of left degree a a representative of relative degree g sends the original degree h to ahg.
+
+Replace all the arrow matrices by B(α)+Σ t_iD_i(α). In a path relation, a term with exactly j selected off-diagonal factors takes the start degree to the degree at the ordinary lifted end, right-multiplied by a word of length j in S. This is valid for noncommuting degrees, since ordinary arrows multiply on the left while these shifts multiply on the right. Every term of order at least two vanishes separately by the support test. Constant and linear terms vanish by the original relations and the extension equations. Hence the displayed formula is an affine space of representations through B. Stability holds on an open neighbourhood of the origin.
+
+For the dimension assertion, act on this affine space by the ordinary base-change group. At the identity and the origin the differential has rank dim orbit(B) plus the displayed sum, by independence modulo changes of splittings. The dimension of the image is at least this rank: functions with independent differentials on the smooth source at that point are algebraically independent. All stable orbits have dimension dim orbit(B). Passing to the stable quotient gives the asserted bound. In particular a single nonzero selected tangent gives a family of pairwise nonisomorphic stable bricks in this same dimension vector.
+
+For the universal tree of a finite-dimensional monomial algebra take a nonidentity deck transformation g. Its translation length τ is a positive integer and it has an axis in the tree. Let W be the diameter of the orthogonal projection of T to the axis, measured in edges. If 2τ>W+L, then Ext¹_gr(N,N⟨g⟩) can be nonzero only if the original vector [B] already supports a positive-dimensional stable family. In fact for m≥2 the projected sets of T and its translate by gᵐ are separated by at least mτ−W>L. A lifted defining zero path has length at most L, so its endpoints cannot bridge that distance. The singleton test applies. Conversely, on an E-finite monomial algebra a nonzero selfextension in a nonidentity degree can occur only if the lift covers an axial interval of length at least 2τ−L. For a hereditary presentation L=0 the relation test is vacuous in all degrees and the usual unrestricted linear deformations are recovered.
+
+There is also a dimension bound using both signs of a translation. One may apply the singleton test separately to each set of powers of g of the same sign whose absolute exponents are all at least m, if 2mτ>W+L. For their union the support test can fail at products returning to the identity. The use of ordered products records exactly where that difference enters.

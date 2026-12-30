@@ -1,0 +1,67 @@
+{
+ "stratum": "punctured-triangle-split",
+ "host": "split punctured triangle: a:1->2,b:2->3,c:3->1, I={ab,bc,ca}, Sp={1,2}; sum relations; GF(1009)",
+ "shape_family": "B -> A+B -> A (class zero automatic)",
+ "solution_scope": "alpha,delta nilpotent {0,1}-grids; (beta,gamma) nullspace weight<=2 coefs {1,-1,2}",
+ "results": {
+  "P1++P1- | P1++P1-": {
+   "cases": 51,
+   "capped": false,
+   "profiles": {
+    "(4, 2, 2)": [
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      0
+     ],
+     [
+      1,
+      0
+     ],
+     [
+      0,
+      1
+     ]
+    ]
+   }
+  },
+  "P2++P2- | P2++P2-": {
+   "cases": 51,
+   "capped": false,
+   "profiles": {
+    "(4, 2, 2)": [
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      0
+     ],
+     [
+      1,
+      0
+     ],
+     [
+      0,
+      1
+     ]
+    ]
+   }
+  },
+  "P1++P1-+P2++P2- | P3+P3": {
+   "cases": 50018,
+   "capped": true,
+   "profiles": {}
+  },
+  "P1++P1-+P3 | P2++P2-+P3": {
+   "cases": 50002,
+   "capped": true,
+   "profiles": {}
+  }
+ },
+ "hits": []
+}

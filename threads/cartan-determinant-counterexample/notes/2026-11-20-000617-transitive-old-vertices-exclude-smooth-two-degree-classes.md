@@ -1,0 +1,25 @@
+# Transitive old vertices in a two-degree algebra
+
+Date: 2026-11-20T00:06:17+09:00
+Agent: /root
+Status: proved/agent, unaudited.
+
+Let B be finite-dimensional split basic over a field k and K a finite B-bimodule. Suppose a finite group G acts by compatible k-linear algebra and bimodule automorphisms and permutes the primitive simple classes transitively. If some geometric κ in HH³(B,K) gives a smooth connective two-degree algebra, then B is semisimple and K=0. Conversely that pair is smooth. No action on κ is assumed.
+
+## Passing to a local algebra
+
+Let L=k(t_g : g∈G), with G permuting the variables by its regular action. Then L/F for F=L^G is finite Galois with group G. Apply finite Galois descent to L⊗B and L⊗K with the diagonal semilinear action. Write B₀,K₀ for their forms. The radical descends, because its descent is nilpotent and the quotient descends to the invariant algebra of the product of the vertex copies of L. Transitivity identifies that quotient with the field L^H for a vertex stabilizer H: a fixed tuple is determined by its H-fixed entry at a chosen vertex. In particular B₀ is local with separable residue field.
+
+Smoothness of the assumed geometric point persists after extension to a common algebraically closed field containing L and the coefficients of the witness. The rank-open argument in the [ordinary scalar realization](2026-11-19-234613-an-ordinary-scalar-vertex-for-every-two-degree-postnikov-class.md) therefore gives a smooth class on the pair B₀,K₀ over a purely transcendental extension of F. The residue of B₀ remains a field there. We show directly why this is impossible for a nontrivial pair.
+
+## A local connective algebra with finite simple Tor
+
+Use the strict scalar model D=(T→H), in homological degrees one and zero, of the same realization. Here H is a square-zero ordinary extension of the local H₀(D). Its radical preimage is nilpotent and its residue is the same separable field Δ. Fix a section Δ→H. The augmented dg ideal I consists of rad H in degree zero and T in degree one. It is nilpotent: products of two T entries separated by any number of degree-zero entries vanish, and consecutive radical factors in H have bounded length.
+
+A smooth diagonal makes Δ perfect over D and gives finite total Tor^D(Δ,Δ). Here is a minimal right resolution of Δ adequate for this implication. The normalized Δ-relative bar resolution is free as a graded right D-module on the suspended augmentation words, whose complex after reduction modulo I computes this Tor. Over the field Δ, split the reduced generator complex onto its homology and a contractible complement, choosing a contracting homotopy. Extend this contraction on graded generators to the free D-modules (include the internal differential of D). The difference from the bar differential has coefficients in I. Each application of this difference followed by the extended homotopy increases the power of I on the right; I is a dg ideal. Thus the usual geometric series lifting the contraction terminates. Equivalently eliminate the split contractible pairs by the finite geometric inverse modulo the nilpotent ideal. This gives a resolution F free as a graded right D-module on a graded Δ-basis of Tor, with differential on those generators zero modulo I. All generator degrees are nonnegative and, by finiteness, bounded. The internal differential still acts on coefficients. Other terms of the differential lower the generator degree strictly since D is connective.
+
+Let s be the highest generator degree, and let r be the largest degree with H_r(D) nonzero. Filter F by generator degree. After taking the internal homology of coefficients, the top bidegree is (s,r). Pick a top generator and a nonzero coefficient h in the left socle of H_r(D) as an H₀(D)-module. Such h exists by nilpotence of the radical. The first differential out of this term multiplies h on the left by classes of elements of rad H, which lie in rad H₀(D); it vanishes. There is no incoming differential since s is maximal. A differential lowering the generator filtration by j≥2 lands in coefficient degree r+j−1>r. The chosen class therefore survives to H_(s+r)(F). As F resolves Δ, s=r=0. Thus H₁(D)=0. The degree-zero generator space is Tor₀=Δ, and the resulting single free generator in degree zero has no external differential. Consequently the augmentation identifies H₀(D) with Δ as a vector space over Δ and hence as an augmented algebra.
+
+Descending and extending these conclusions gives K=0 and B semisimple. The argument also applies to any scalar model with separable division residue, using a division-algebra section and one-sided splittings where appropriate. For the transitive theorem the residue field case proved above suffices.
+
+The [five-sheet mixed example](2026-11-20-000524-a-five-sheet-negative-unit-with-recurrent-simple-tor.md) has one old orbit and signed matrix −I₅. Its displayed class has explicit recurrent simple Tor. This theorem also excludes smoothness for every other class on its fixed pair B,K.

@@ -1,0 +1,37 @@
+# The regular dual of a two-stage dg algebra with invertible negative cohomology
+
+Date: 2026-12-05T04:22:58+09:00
+Agent: Codex subagent asymmetric_seeds
+Status: proved/agent
+
+Let T be a proper connective dg algebra with H⁰(T)=B and Hⁱ(T)=0 for i≠0,−t, where t≥1. Let L=H⁻ᵗ(T). If L is an invertible B-bimodule, then DT is perfect on the left (respectively the right) precisely when DB is on the same side. The statement allows every Postnikov class and arbitrary B. In particular a nonformal Postnikov class and a bimodule twist do not turn a symmetric outcome for B into an asymmetric one.
+
+For a finitely generated projective left B-module U, its T-projective lift Ũ is the corresponding summand of finite copies of T; idempotents split in per T and the degree-zero endomorphism ring of the finite free T-module is the corresponding matrix algebra over B. Its only cohomologies are U and L⊗_B U. Its upper truncation triangle is
+
+    (L⊗_B U)[t] → Ũ → U → (L⊗_B U)[t+1].
+
+Use Uⱼ=L^{⊗j}, j≥0, with U₀=B. They are finitely generated projective on the left. Successive truncation triangles express B as the homotopy colimit of finite cell approximations with successive quotients Ũⱼ[j(t+1)]. In fact the cone of the approximation through j has the single group Uⱼ₊₁ in degree −(j+1)(t+1), so the map from the homotopy colimit to B is a quasi-isomorphism. Applying RHom_T(−,T) gives a convergent two-row cell spectral sequence. In filtration j the two vector spaces are Hom_B(Uⱼ,B) in cohomological degree j(t+1) and Hom_B(Uⱼ,L) in degree j(t+1)−t. This follows first for T and then for summands of finite free modules. The cohomology stabilizes in each degree of the inverse system of dual finite approximations, since subsequent cells have both degrees tending to positive infinity. This proves the convergence and excludes derived inverse-limit terms.
+
+The only possible differential maps Hom_B(Uⱼ,B) to Hom_B(L⊗Uⱼ,L). Up to sign it sends f to id_L⊗f under L⊗B=L. Indeed the connecting cell map is the composite of the upper truncation of Ũⱼ₊₁ with the lower inclusion into Ũⱼ, suitably shifted. A T-projective lift of f acts on H⁻ᵗ as id_L⊗f, as seen on finite free modules and their summands. Invertibility of L makes this map an isomorphism for every j. The only term left is Hom_B(B,L)=L in filtration zero and degree −t. Its right B-action from the source B agrees with the regular precomposition action (equivalently the induced left action on the dual); its other B-action is the one from T. More explicitly, the map in the derived category from L[t]=RHom_B(B,L[t]) to RHom_T(B,T) is the restriction-of-scalars map on Hom followed by the bottom Postnikov inclusion L[t]→T. Evaluating at 1 gives the indicated identification on the surviving term. Both actions on this lone cohomology group are the usual ones on L.
+
+The dual of (DT)⊗ᴸ_T B is RHom_T(B,T), using left T-modules on the latter side. Thus (DT)⊗ᴸ_T B has lone cohomology DL with the right B-action dual to the left regular action on L. As a right B-module, DL is in add(DB) and DB is in add(DL), since L is a projective generator on the left. The analogous calculation uses right T-modules for the other side.
+
+Finally, for a proper connective T with finite-dimensional H⁰, a bounded-above module of finite total cohomology is perfect iff its derived tensor with the semisimple quotient of H⁰ has finite total dimension. One can successively kill the top nonzero cohomology using shifted summands of T corresponding to its projective cover over H⁰. Tensor with the semisimple quotient counts the generators thereby used; the top surviving group detects any nonzero bounded-above cone. Applying this criterion over T and B and using associativity of the tensor product shows that DT and its reduction under T→B are perfect on exactly the same side. This finishes the proof.
+
+## Negative cohomology projective on both sides over a Gorenstein base
+
+Suppose B is split basic and Iwanaga–Gorenstein, and L is projective on both sides. For every Postnikov class and every t≥1 the dual of T is perfect on one side exactly when it is perfect on the other. More precisely each sided perfection test agrees with the formal square-zero algebra T₀=B⊕L[t]. This does not require L to be invertible.
+
+For the comparison on the right, construct the cell approximation to the left T-module B as above using Uⱼ=L^{⊗j}. These are left projective by induction. The two-row spectral sequence for RHom_T(B,T) depends on the bimodule and on no higher operation: only the differential f↦id_L⊗f has the required degree and filtration change. This remains true for t=1 because jumps of two or more filtration steps have minimum total degree change t+2>1. Thus boundedness with finite total dimension of this Hom complex is identical for T and T₀. If DT is right T-perfect, its reduction to B is perfect and in particular has finite total dimension, so RHom_{T₀}(B,T₀) also has finite total dimension.
+
+Formal reduction (DT₀)⊗ᴸ_{T₀} B splits over its bar weights as DL[−t] and, for all n≥0, shifts of
+
+    Cone(DL⊗ᴸ_B L → DB) ⊗ᴸ_B L^{⊗ᴸ_B n}.
+
+For example resolve the strings of B-inputs between successive L-inputs by the ordinary relative bar construction; the only weight-preserving differential crossing an L is the initial evaluation. This is the formula of the cubic/Postnikov note, with t in place of one. Since the whole reduction has finite total dimension, only finitely many of these summands are nonzero. All are perfect as right B-modules. Indeed DB has finite projective dimension, DL is a summand of a finite sum of DB by left projectivity of L, and −⊗ᴸ_B L preserves right perfects by right projectivity of L. Thus formal reduction is B-perfect. Detection by the common semisimple quotient gives right perfection of DT₀.
+
+Conversely formal perfection implies perfection of the same side for every class. To see this directly for a general t, take the minimal strictly S-unital model over S=B/rad B. The only possible higher multiplication has arity t+2 and replaces positive-radical B inputs by one L. In the bar resolution for (DT)⊗ᴸ_T S filter by L-weight, with DL assigned weight −1 and DB weight zero. The weight-preserving differential is formal and the extra multiplication and dual module operation raise weight one. Bar inputs are of strictly negative suspended degree and DT is bounded above, so there are only finitely many weights in any given degree. The spectral sequence starts with the finite total cohomology of the formal reduction to S and converges. Right perfection follows, and the other side follows by reversing the inputs. The strict model uses the split separable augmentation; the explicit invertible-cohomology theorem above does not require that choice.
+
+Finally the formal algebra is the regrading of the split ordinary square-zero extension B⋉L. A minimal internally graded projective resolution of its dual totalizes, sending an internal L-weight to cohomological degree −t times that weight. Its derived reduction to S has zero differential, counting the same minimal generators. Hence right and left perfection agree with the respective ordinary injective-dimension tests. The ordinary symmetry theorem for one-sided-projective square-zero coefficients over an Iwanaga–Gorenstein base applies.
+
+On the right, the comparison with the formal test only requires DB right-perfect, L left projective and L right-perfect; replace the right projectivity in the weight argument by finite projective dimension. The opposite version holds after exchanging sides.

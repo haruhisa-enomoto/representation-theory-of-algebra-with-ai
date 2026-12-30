@@ -1,0 +1,55 @@
+# Tautological traces and reduced submodule Grassmannians
+
+Date: 2026-11-28T10:41:38+09:00
+Agent: OpenAI Codex, lead
+Status: proved/agent, pending independent audit and owner check.
+
+Let A be a finite-dimensional basic algebra over an algebraically closed field k of any characteristic. Use left modules. Give X = Gr_e(M) its incidence scheme structure inside the product of the ordinary vertex Grassmannians. Thus it parametrizes submodules that are locally direct summands as vertex bundles. Denote its tautological submodule by U_X.
+
+**Theorem.** Over a local algebra, every nonempty reduced submodule Grassmannian is an ordinary Grassmannian. More precisely there is a single submodule D such that JU = D for every submodule U of the specified length, where J is the radical of A. All the submodules of that length are obtained by choosing a subspace of soc(M/D) and taking its inverse image in M.
+
+There is a version with any wall brick B in place of the simple of a local algebra. For M filtered by B, the same conclusion holds on the reduced incidence scheme of submodules of class r[B], provided the incidence scheme itself is reduced. The radical and socle are then taken in the length category Filt(B), and the ordinary Grassmannian has its Plücker line bundle raised to the power dim B. In particular this applies to every brick of an E-finite algebra. Below we also describe the entire nilpotent ideal on the open locus of brick submodules in an arbitrary M in E-finite type.
+
+## A trace function on the Grassmannian
+
+For a in J put t_a = tr(a | U_X), a global regular function on X. It vanishes at every geometric point because a is nilpotent. Nevertheless its value on a tangent vector can be nonzero. This construction is linear in a and kills commutators. In these assertions a can be viewed as an operator on the sum of all the vertex bundles.
+
+At a point U put Q=M/U. In a vertexwise splitting of M the actions of a have diagonal blocks ρ_U(a), ρ_Q(a) and off-diagonal block c(a):Q→U. The tangent vectors of X at U are the maps f:U→Q of A-modules, by the graph description over k[ε]/(ε²). The action on that graph in the U coordinates is ρ_U(a)+εc(a)f. Hence dt_a(f)=tr(c(a)f). This is the ordinary first-order character of the pullback of the sequence of M along f.
+
+Suppose I⊂U⊂H⊂M and both U/I and H/U are identified with the same brick B. Use these identifications to form the tangent map U→U/I→H/U→Q. It fixes I infinitesimally. Choosing splittings respecting the flag, the trace on U is the sum of that on the constant I and the trace on the moving graph in H/I. Thus the collection dt_a(f) is exactly the first-order character of the extension of B by B in H/I. Wherever X is reduced locally all t_a vanish in the local ring. At such a point every one of these extensions splits if the first-order character is injective on Ext¹(B,B). This is known for a wall brick, meaning a simple up to shift in a two-term silting heart. For the simple of a local algebra the assertion is elementary. A two-dimensional extension has a radical action given by its upper-right entries, and a nonsplit extension has a nonzero such entry. [First-order characters of wall bricks](2026-11-27-021616-infinitesimal-traces-and-exchanges-with-one-extra-cocenter-dimension.md).
+
+## From two-step factors to one ordinary Grassmannian
+
+Work first in mod A for local A. There is one simple B=k. The following argument also works in the wide length category W=Filt(B) of any brick satisfying the trace injection, whenever the internal component is reduced. Here internal means that the subobject and quotient belong to W. Its one simple is B and End(B)=k. The internal locus is an open and closed component on underlying spaces, so it carries the induced open and closed scheme structure. For an integrally stable B, including every wall brick, it is the entire Grassmannian of class r[B] in M∈W. Indeed M is semistable for its stability weight and every submodule of this class has weight zero and is a subobject in that semistable category. [Internal components of iterated self-extensions](2026-11-27-220125-grassmannians-of-powers-and-selfextensions-of-a-brick.md).
+
+Take 0<r<length_W M. Write rad_W U for the intersection of the maximal subobjects of U in W. Whenever U has length r and H covers U, the factor H/I is semisimple for every maximal subobject I of U, by the trace calculation. Consequently rad_W H lies in every such I. Also rad_W U⊂rad_W H, since each map H→B restricts to a map U→B. We have proved rad_W H=rad_W U.
+
+Any two internal subobjects U,V of length r can be joined by a sequence of neighbors of that length with consecutive terms sharing a length-(r+1) overmodule. Indeed, if K=U∩V is proper in U, choose a maximal U'⊂U containing K and choose a simple subobject of V/K. Its preimage L in V satisfies L∩U=K. Replace U by U'+L. Its common overmodule with U is U+L, and the intersection with V has grown by one. This terminates. It follows that every U has the same internal radical D.
+
+Each U/D lies in the semisimple object soc_W(M/D). Conversely every internal subobject there of length r−length_W D pulls back to a subobject of the required length. The choices form the ordinary Grassmannian of subspaces of Hom(B,soc_W(M/D)). The inclusion in X is a closed immersion. Indeed in coordinates soc_W(M/D)=B⊗k^h, it is the tensor inclusion of the ordinary Grassmannian, followed by taking the inverse image modulo D. The tensor inclusion is a closed immersion, as is seen by selecting one basis coordinate of a nonzero vertex space of B on the standard Grassmann charts. It accounts for all the closed points in the component. Reducedness now gives equality of schemes. Taking determinants in the tautological exact sequence identifies the indicated Plücker polarization. For r=0 or full length the scheme is a point and the endpoint formula follows directly.
+
+The reducedness hypothesis is on the incidence scheme. Already for M=k[x]/(x²) its length-one submodule scheme is Spec k[z]/(z²). Ringel proved that the underlying Grassmannians of local radical-square-zero algebras are rationally chain connected by moving submodules into the socle. The argument above controls reduced incidence schemes at arbitrary Loewy length. [Ringel, Quiver Grassmannians and Auslander varieties for wild algebras, §4](https://arxiv.org/abs/1305.4003v1).
+
+## The nilpotent ideal where the tautological submodule is a brick
+
+Assume A is E-finite and let Xᵇ be the open subscheme where the submodule is a brick. On Xᵇ the t_a for a∈J generate the nilradical as an ideal sheaf. Locally at U=B the reduced subscheme parametrizes the injections B→M up to scalars. In particular it is smooth, even when X is nonreduced there. Writing d=dim HH₀(A)−#simples, the (d+1)st power of this nilradical vanishes on Xᵇ.
+
+To see this, complete at U. The Artin-point functor assigns to a local Artin base R the submodules specializing to U. If all t_a vanish on an R-point, its tautological deformation of B has the same traces as the constant deformation. The previously proved character theorem identifies the two, also with a specified marking since a residual scalar lifts. The point therefore comes from an injection B⊗R→M⊗R specializing to the given inclusion up to scalar. Two such injections with the same image differ by a unit of R since End_A(B)=k. Conversely every such injection annihilates the functions. The resulting closed formal subscheme is precisely the completion of the open set of injections in P Hom(B,M) at the given line. It is a formal power series ring of dimension dim Hom(B,M)−1. The ideal generated by the t_a is nilpotent, since a finite basis of J suffices and each function vanishes on all closed points. Its completed quotient is regular by the calculation, so the ideal is the nilradical also before completion. Equivalently the reduced map from the injective locus identifies the germ with this fixed-isomorphism locus. In the reduced brick locus the isoclass is locally constant by fixed-vector brick finiteness and equality of orbit dimensions. The inverse to the map of loci is the line of maps into the tautological bundle, obtained by linear equations of constant rank.
+
+For the bound, the completed local ring carries the map from the universal marked deformation ring R_B of the brick. The t_a are the images of the traces on the universal lift. The algebra R_B is Artinian of length ≤d+1, and its maximal ideal is even spanned linearly by these traces. Its maximal ideal to degree d+1 vanishes. Faithful flatness of completion gives the asserted global bound on Xᵇ. [Universal deformation rings and ordinary characters](2026-11-28-014029-finite-truncated-polynomial-embeddings-and-deformations-of-bricks.md).
+
+It follows also that X is reduced locally at B exactly when it is smooth there, or equivalently when every map B→M/B lifts to M. Indeed the fixed-isomorphism locus has dimension dim Hom(B,M)−1, and the tangent space is Hom(B,M/B). The difference is the rank of the connecting map to Ext¹(B,B).
+
+## Injective ambients
+
+Over any A as above let B⊂I with B a brick and I finite injective. Without assuming E-finiteness, the completed local ring of Gr_[B](I) at B is noncanonically
+
+    R_B[[z₁,…,z_{h−1}]],       h=dim Hom_A(B,I).
+
+In fact for I=(DA)^m the space of maps from any free deformation of B to I⊗R is its R-dual taken m times, by coinduction. For an arbitrary finite injective it is a direct summand cut out by a fixed idempotent, hence free of rank h and compatible with base change. Apply this to the universal formal deformation, choosing compatible bases over the successive quotients of R_B. Every deformation of a brick still has only scalar endomorphisms over its local Artin base. This follows by induction along small extensions: after subtracting a lift of the scalar over the quotient, the remaining map lies in End_A(B) tensored with the small kernel. An embedding on the special fibre stays a split monomorphism of the underlying vertex bundles. The only remaining parameter is thus a line of embeddings reducing to the given one in a free space of rank h. A projective affine chart gives the formula. This is the local deformation version of the relation between framed modules and submodules of injectives. [Fedotov, Framed moduli and Grassmannians of submodules](https://arxiv.org/abs/1010.4761).
+
+In particular the uniform exponent d+1 on the brick locus is sharp across algebras. For A=k[x]/(x^m), B=k, and I=A one has h=1, R_B=k[x]/(x^m), and d=m−1. For Démonet these results distinguish an actual family of different bricks from the nilpotent geometry possible at a single one. Their bounds are independent of the dimension of B and give no bound on the number of distinct brick dimension vectors.
+
+## Canonical implications
+
+The same trace provides equations for the nilpotent structure at brick submodules and forces reduced Grassmannians inside a one-simple extension category to be ordinary Grassmannians. These conclusions apply with arbitrary relations.

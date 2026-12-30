@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "status": "verified-computationally",
+  "engine": {
+    "name": "qpa Python binding to the source-faithful Rust QPA port",
+    "package": "qpa-rust",
+    "version": "0.1.0",
+    "python": "3.12.11"
+  },
+  "conventions": {
+    "module_side": "right",
+    "path_products": "left to right"
+  },
+  "formula": "dim Ext^(2r)(S,S)=dim Ext^(2r+1)(S,S)=(r+1)^2",
+  "cases": [
+    {
+      "field": "GF(5)",
+      "n": 2,
+      "cutoff": 3,
+      "algebra_dimension": 24,
+      "checked_through_degree": 12,
+      "vertex_two_top_multiplicities": [1, 1, 4, 4, 9, 9, 16, 16, 25, 25, 36, 36, 49],
+      "symmetric": true,
+      "selfinjective": true
+    },
+    {
+      "field": "GF(3)",
+      "n": 2,
+      "cutoff": 3,
+      "algebra_dimension": 24,
+      "checked_through_degree": 8,
+      "vertex_two_top_multiplicities": [1, 1, 4, 4, 9, 9, 16, 16, 25]
+    },
+    {
+      "field": "GF(5)",
+      "n": 3,
+      "cutoff": 3,
+      "algebra_dimension": 24,
+      "checked_through_degree": 8,
+      "vertex_two_top_multiplicities": [1, 1, 4, 4, 9, 9, 16, 16, 25]
+    }
+  ],
+  "verification_program": "experiments/phantom-counterexample/verify_pagoda_central_slices.py",
+  "command": "UV_CACHE_DIR=/tmp/homological-uv-cache uv run python experiments/phantom-counterexample/verify_pagoda_central_slices.py"
+}

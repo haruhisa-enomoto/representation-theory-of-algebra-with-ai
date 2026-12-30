@@ -1,0 +1,28 @@
+{
+  "author": "/root/fresh_candidates",
+  "python": "3.12.11",
+  "engine": "Python arbitrary-precision integers; no algebra/module backend",
+  "generation_command": "uv run python .research-scratch/homological-implications/2026-09-28-twenty-fifth/fresh/serre_formal_rp2_counterexample.py generate --certificate .research-scratch/homological-implications/2026-09-28-twenty-fifth/fresh/serre-formal-rp2-counterexample.json",
+  "verification_command": "uv run python .research-scratch/homological-implications/2026-09-28-twenty-fifth/fresh/serre_formal_rp2_counterexample.py check --certificate .research-scratch/homological-implications/2026-09-28-twenty-fifth/fresh/serre-formal-rp2-counterexample.json",
+  "author_verification": "PASS",
+  "mathematical_status": "Complete signed-criterion counterexample; no known author gap. Literal unsigned condition is explicitly not satisfied.",
+  "independent_audit": "Not performed; owner deferred",
+  "files": {
+    "proof.md": {
+      "sha256": "cffc535d38f0b4700013d99dcdbb42f7ea89ec139113fe9e6c4cf7b3a2ce7032",
+      "bytes": 13267
+    },
+    "serre_formal_rp2_counterexample.py": {
+      "sha256": "ca4f5411f7214d90159c2500a4da739fd73ed5fe22658194f31293f3fba0473c",
+      "bytes": 9028
+    },
+    "serre-formal-rp2-counterexample.json": {
+      "sha256": "f242f867f99ffb9afac9792fd8b85f35f57925852e455e8ed3995b6aa2502ac9",
+      "bytes": 226472
+    },
+    "verification-output.json": {
+      "sha256": "98525a0fc1102643c19b0e6c5808cf9e01d883f7780d5e46512472909d52f078",
+      "bytes": 713
+    }
+  }
+}

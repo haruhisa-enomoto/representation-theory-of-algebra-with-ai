@@ -1,0 +1,3875 @@
+{
+ "args": {
+  "p": [
+   2
+  ],
+  "alg": [
+   "A1",
+   "A2",
+   "A3"
+  ],
+  "M": null,
+  "n": null,
+  "seed": 20261227,
+  "scale": 1.0,
+  "litcap": 3000,
+  "dcap": 4100,
+  "crosscap": 800,
+  "skip_id1": false,
+  "skip_id2": false,
+  "id2_all": true,
+  "tag": null
+ },
+ "identity1": [
+  {
+   "identity": 1,
+   "alg": "A1",
+   "M": "AA",
+   "X": "A",
+   "p": 2,
+   "n": 1,
+   "status": "ran",
+   "mode": "lit",
+   "dimW": 4,
+   "dimWbar": 2,
+   "dimXbar": 2,
+   "dimHomToAA": 4,
+   "trials": 40,
+   "failures": 0,
+   "nonzero_f": 34,
+   "distinct_values_tT": [
+    0
+   ],
+   "modulus": 2,
+   "shuffled_pairs": 39,
+   "shuffled_pair_disagreements": 0,
+   "negative_control": {
+    "identity": {
+     "tT": 0,
+     "ttau": 0,
+     "congruence_holds": true
+    },
+    "random_bimodule_maps": {
+     "trials": 20,
+     "congruence_fails": 0,
+     "dimHom": 4
+    }
+   },
+   "seconds": 0.0
+  },
+  {
+   "identity": 1,
+   "alg": "A1",
+   "M": "AA",
+   "X": "M",
+   "p": 2,
+   "n": 1,
+   "status": "ran",
+   "mode": "lit",
+   "dimW": 8,
+   "dimWbar": 4,
+   "dimXbar": 2,
+   "dimHomToAA": 8,
+   "trials": 40,
+   "failures": 0,
+   "nonzero_f": 39,
+   "distinct_values_tT": [
+    0,
+    1
+   ],
+   "modulus": 2,
+   "shuffled_pairs": 39,
+   "shuffled_pair_disagreements": 21,
+   "negative_control": {
+    "random_bimodule_maps": {
+     "trials": 20,
+     "congruence_fails": 0,
+     "dimHom": 16
+    }
+   },
+   "seconds": 0.0
+  },
+  {
+   "identity": 1,
+   "alg": "A1",
+   "M": "AA",
+   "X": "A",
+   "p": 2,
+   "n": 2,
+   "status": "ran",
+   "mode": "lit",
+   "dimW": 8,
+   "dimWbar": 4,
+   "dimXbar": 2,
+   "dimHomToAA": 4,
+   "trials": 40,
+   "failures": 0,
+   "nonzero_f": 34,
+   "distinct_values_tT": [
+    0
+   ],
+   "modulus": 4,
+   "shuffled_pairs": 39,
+   "shuffled_pair_disagreements": 0,
+   "negative_control": {
+    "identity": {
+     "tT": 0,
+     "ttau": 0,
+     "congruence_holds": true
+    },
+    "random_bimodule_maps": {
+     "trials": 20,
+     "congruence_fails": 0,
+     "dimHom": 4
+    }
+   },
+   "seconds": 0.0
+  },
+  {
+   "identity": 1,
+   "alg": "A1",
+   "M": "AA",
+   "X": "M",
+   "p": 2,
+   "n": 2,
+   "status": "ran",
+   "mode": "lit",
+   "dimW": 16,
+   "dimWbar": 8,
+   "dimXbar": 2,
+   "dimHomToAA": 8,
+   "trials": 40,
+   "failures": 0,
+   "nonzero_f": 39,
+   "distinct_values_tT": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "modulus": 4,
+   "shuffled_pairs": 39,
+   "shuffled_pair_disagreements": 26,
+   "negative_control": {
+    "random_bimodule_maps": {
+     "trials": 20,
+     "congruence_fails": 0,
+     "dimHom": 16
+    }
+   },
+   "seconds": 0.0
+  },
+  {
+   "identity": 1,
+   "alg": "A1",
+   "M": "AA",
+   "X": "A",
+   "p": 2,
+   "n": 4,
+   "status": "ran",
+   "mode": "lit",
+   "dimW": 32,
+   "dimWbar": 16,
+   "dimXbar": 2,
+   "dimHomToAA": 4,
+   "trials": 40,
+   "failures": 0,
+   "nonzero_f": 35,
+   "distinct_values_tT": [
+    0
+   ],
+   "modulus": 8,
+   "shuffled_pairs": 39,
+   "shuffled_pair_disagreements": 0,
+   "negative_control": {
+    "identity": {
+     "tT": 0,
+     "ttau": 0,
+     "congruence_holds": true
+    },
+    "random_bimodule_maps": {
+     "trials": 20,
+     "congruence_fails": 0,
+     "dimHom": 4
+    }
+   },
+   "seconds": 0.1
+  },
+  {
+   "identity": 1,
+   "alg": "A1",
+   "M": "AA",
+   "X": "M",
+   "p": 2,
+   "n": 4,
+   "status": "ran",
+   "mode": "lit",
+   "dimW": 64,
+   "dimWbar": 32,
+   "dimXbar": 2,
+   "dimHomToAA": 8,
+   "trials": 40,
+   "failures": 0,
+   "nonzero_f": 38,
+   "distinct_values_tT": [
+    0,
+    1,
+    2,
+    7
+   ],
+   "modulus": 8,
+   "shuffled_pairs": 39,
+   "shuffled_pair_disagreements": 30,
+   "negative_control": {
+    "random_bimodule_maps": {
+     "trials": 20,
+     "congruence_fails": 0,
+     "dimHom": 16
+    }
+   },
+   "seconds": 0.2
+  },
+  {
+   "identity": 1,
+   "alg": "A1",
+   "M": "A+AA",
+   "X": "A",
+   "p": 2,
+   "n": 1,
+   "status": "ran",
+   "mode": "lit",
+   "dimW": 6,
+   "dimWbar": 4,
+   "dimXbar": 2,
+   "dimHomToAA": 6,
+   "trials": 40,
+   "failures": 0,
+   "nonzero_f": 39,
+   "distinct_values_tT": [
+    0
+   ],
+   "modulus": 2,
+   "shuffled_pairs": 39,
+   "shuffled_pair_disagreements": 0,
+   "negative_control": {
+    "identity": {
+     "tT": 0,
+     "ttau": 0,
+     "congruence_holds": true
+    },
+    "random_bimodule_maps": {
+     "trials": 20,
+     "congruence_fails": 0,
+     "dimHom": 10
+    }
+   },
+   "seconds": 0.0
+  },
+  {
+   "identity": 1,
+   "alg": "A1",
+   "M": "A+AA",
+   "X": "M",
+   "p": 2,
+   "n": 1,
+   "status": "ran",
+   "mode": "lit",
+   "dimW": 18,
+   "dimWbar": 10,
+   "dimXbar": 4,
+   "dimHomToAA": 18,
+   "trials": 40,
+   "failures": 0,
+   "nonzero_f": 38,
+   "distinct_values_tT": [
+    0,
+    1
+   ],
+   "modulus": 2,
+   "shuffled_pairs": 39,
+   "shuffled_pair_disagreements": 14,
+   "negative_control": {
+    "random_bimodule_maps": {
+     "trials": 20,
+     "congruence_fails": 0,
+     "dimHom": 82
+    }
+   },
+   "seconds": 0.1
+  },
+  {
+   "identity": 1,
+   "alg": "A1",
+   "M": "A+AA",
+   "X": "A",
+   "p": 2,
+   "n": 2,
+   "status": "ran",
+   "mode": "lit",
+   "dimW": 18,
+   "dimWbar": 10,
+   "dimXbar": 2,
+   "dimHomToAA": 6,
+   "trials": 40,
+   "failures": 0,
+   "nonzero_f": 38,
+   "distinct_values_tT": [
+    0
+   ],
+   "modulus": 4,
+   "shuffled_pairs": 39,
+   "shuffled_pair_disagreements": 0,
+   "negative_control": {
+    "identity": {
+     "tT": 2,
+     "ttau": 2,
+     "congruence_holds": true
+    },
+    "random_bimodule_maps": {
+     "trials": 20,
+     "congruence_fails": 0,
+     "dimHom": 10
+    }
+   },
+   "seconds": 0.0
+  },
+  {
+   "identity": 1,
+   "alg": "A1",
+   "M": "A+AA",
+   "X": "M",
+   "p": 2,
+   "n": 2,
+   "status": "ran",
+   "mode": "lit",
+   "dimW": 54,
+   "dimWbar": 28,
+   "dimXbar": 4,
+   "dimHomToAA": 18,
+   "trials": 40,
+   "failures": 0,
+   "nonzero_f": 40,
+   "distinct_values_tT": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "modulus": 4,
+   "shuffled_pairs": 39,
+   "shuffled_pair_disagreements": 28,
+   "negative_control": {
+    "random_bimodule_maps": {
+     "trials": 20,
+     "congruence_fails": 0,
+     "dimHom": 82
+    }
+   },
+   "seconds": 0.1
+  },
+  {
+   "identity": 1,
+   "alg": "A1",
+   "M": "A+AA",
+   "X": "A",
+   "p": 2,
+   "n": 4,
+   "status": "ran",
+   "mode": "lit",
+   "dimW": 162,
+   "dimWbar": 82,
+   "dimXbar": 2,
+   "dimHomToAA": 6,
+   "trials": 40,
+   "failures": 0,
+   "nonzero_f": 38,
+   "distinct_values_tT": [
+    0
+   ],
+   "modulus": 8,
+   "shuffled_pairs": 39,
+   "shuffled_pair_disagreements": 0,
+   "negative_control": {
+    "identity": {
+     "tT": 2,
+     "ttau": 2,
+     "congruence_holds": true
+    },
+    "random_bimodule_maps": {
+     "trials": 20,
+     "congruence_fails": 0,
+     "dimHom": 10
+    }
+   },
+   "seconds": 1.4
+  },
+  {
+   "identity": 1,
+   "alg": "A1",
+   "M": "A+AA",
+   "X": "M",
+   "p": 2,
+   "n": 4,
+   "status": "ran",
+   "mode": "lit",
+   "dimW": 486,
+   "dimWbar": 244,
+   "dimXbar": 4,
+   "dimHomToAA": 18,
+   "trials": 20,
+   "failures": 0,
+   "nonzero_f": 20,
+   "distinct_values_tT": [
+    0,
+    1,
+    2,
+    7
+   ],
+   "modulus": 8,
+   "shuffled_pairs": 19,
+   "shuffled_pair_disagreements": 14,
+   "negative_control": {
+    "random_bimodule_maps": {
+     "trials": 10,
+     "congruence_fails": 0,
+     "dimHom": 82
+    }
+   },
+   "seconds": 1.2
+  },
+  {
+   "identity": 1,
+   "alg": "A2",
+   "M": "AA",
+   "X": "A",
+   "p": 2,
+   "n": 1,
+   "status": "ran",
+   "mode": "lit",
+   "dimW": 16,
+   "dimWbar": 4,
+   "dimXbar": 2,
+   "dimHomToAA": 16,
+   "trials": 40,
+   "failures": 0,
+   "nonzero_f": 39,
+   "distinct_values_tT": [
+    0,
+    1
+   ],
+   "modulus": 2,
+   "shuffled_pairs": 39,
+   "shuffled_pair_disagreements": 18,
+   "negative_control": {
+    "identity": {
+     "tT": 0,
+     "ttau": 0,
+     "congruence_holds": true
+    },
+    "random_bimodule_maps": {
+     "trials": 20,
+     "congruence_fails": 0,
+     "dimHom": 16
+    }
+   },
+   "seconds": 0.2
+  },
+  {
+   "identity": 1,
+   "alg": "A2",
+   "M": "AA",
+   "X": "M",
+   "p": 2,
+   "n": 1,
+   "status": "ran",
+   "mode": "lit",
+   "dimW": 64,
+   "dimWbar": 16,
+   "dimXbar": 4,
+   "dimHomToAA": 64,
+   "trials": 40,
+   "failures": 0,
+   "nonzero_f": 40,
+   "distinct_values_tT": [
+    0,
+    1
+   ],
+   "modulus": 2,
+   "shuffled_pairs": 39,
+   "shuffled_pair_disagreements": 14,
+   "negative_control": {
+    "random_bimodule_maps": {
+     "trials": 20,
+     "congruence_fails": 0,
+     "dimHom": 256
+    }
+   },
+   "seconds": 5.1
+  },
+  {
+   "identity": 1,
+   "alg": "A2",
+   "M": "AA",
+   "X": "A",
+   "p": 2,
+   "n": 2,
+   "status": "ran",
+   "mode": "lit",
+   "dimW": 64,
+   "dimWbar": 16,
+   "dimXbar": 2,
+   "dimHomToAA": 16,
+   "trials": 40,
+   "failures": 0,
+   "nonzero_f": 39,
+   "distinct_values_tT": [
+    0,
+    1
+   ],
+   "modulus": 4,
+   "shuffled_pairs": 39,
+   "shuffled_pair_disagreements": 18,
+   "negative_control": {
+    "identity": {
+     "tT": 0,
+     "ttau": 0,
+     "congruence_holds": true
+    },
+    "random_bimodule_maps": {
+     "trials": 20,
+     "congruence_fails": 0,
+     "dimHom": 16
+    }
+   },
+   "seconds": 0.2
+  },
+  {
+   "identity": 1,
+   "alg": "A2",
+   "M": "AA",
+   "X": "M",
+   "p": 2,
+   "n": 2,
+   "status": "ran",
+   "mode": "lit",
+   "dimW": 256,
+   "dimWbar": 64,
+   "dimXbar": 4,
+   "dimHomToAA": 64,
+   "trials": 20,
+   "failures": 0,
+   "nonzero_f": 20,
+   "distinct_values_tT": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "modulus": 4,
+   "shuffled_pairs": 19,
+   "shuffled_pair_disagreements": 12,
+   "negative_control": {
+    "random_bimodule_maps": {
+     "trials": 10,
+     "congruence_fails": 0,
+     "dimHom": 256
+    }
+   },
+   "seconds": 1.4
+  },
+  {
+   "identity": 1,
+   "alg": "A2",
+   "M": "AA",
+   "X": "A",
+   "p": 2,
+   "n": 4,
+   "status": "ran",
+   "mode": "free",
+   "dimW": 1024,
+   "dimWbar": 256,
+   "dimXbar": 2,
+   "dimHomToAA": 16,
+   "trials": 8,
+   "failures": 0,
+   "nonzero_f": 8,
+   "distinct_values_tT": [
+    0,
+    1
+   ],
+   "modulus": 8,
+   "shuffled_pairs": 7,
+   "shuffled_pair_disagreements": 4,
+   "negative_control": {
+    "identity": {
+     "tT": 0,
+     "ttau": 0,
+     "congruence_holds": true
+    },
+    "random_bimodule_maps": {
+     "trials": 4,
+     "congruence_fails": 0,
+     "dimHom": 16
+    }
+   },
+   "seconds": 2.0
+  },
+  {
+   "identity": 1,
+   "alg": "A2",
+   "M": "AA",
+   "X": "M",
+   "p": 2,
+   "n": 4,
+   "status": "ran",
+   "mode": "free",
+   "dimW": 4096,
+   "dimWbar": 1024,
+   "dimXbar": 4,
+   "dimHomToAA": 64,
+   "trials": 5,
+   "failures": 0,
+   "nonzero_f": 5,
+   "distinct_values_tT": [
+    1,
+    2,
+    5,
+    7
+   ],
+   "modulus": 8,
+   "shuffled_pairs": 4,
+   "shuffled_pair_disagreements": 4,
+   "negative_control": {
+    "random_bimodule_maps": {
+     "trials": 2,
+     "congruence_fails": 0,
+     "dimHom": 256
+    }
+   },
+   "seconds": 21.4
+  },
+  {
+   "identity": 1,
+   "alg": "A2",
+   "M": "A+AA",
+   "X": "A",
+   "p": 2,
+   "n": 1,
+   "status": "ran",
+   "mode": "lit",
+   "dimW": 20,
+   "dimWbar": 6,
+   "dimXbar": 2,
+   "dimHomToAA": 20,
+   "trials": 40,
+   "failures": 0,
+   "nonzero_f": 39,
+   "distinct_values_tT": [
+    0,
+    1
+   ],
+   "modulus": 2,
+   "shuffled_pairs": 39,
+   "shuffled_pair_disagreements": 22,
+   "negative_control": {
+    "identity": {
+     "tT": 0,
+     "ttau": 0,
+     "congruence_holds": true
+    },
+    "random_bimodule_maps": {
+     "trials": 20,
+     "congruence_fails": 0,
+     "dimHom": 25
+    }
+   },
+   "seconds": 0.3
+  },
+  {
+   "identity": 1,
+   "alg": "A2",
+   "M": "A+AA",
+   "X": "M",
+   "p": 2,
+   "n": 1,
+   "status": "ran",
+   "mode": "lit",
+   "dimW": 100,
+   "dimWbar": 26,
+   "dimXbar": 6,
+   "dimHomToAA": 100,
+   "trials": 40,
+   "failures": 0,
+   "nonzero_f": 39,
+   "distinct_values_tT": [
+    0,
+    1
+   ],
+   "modulus": 2,
+   "shuffled_pairs": 39,
+   "shuffled_pair_disagreements": 17,
+   "negative_control": {
+    "random_bimodule_maps": "skipped (Hom space linear system too large)"
+   },
+   "seconds": 1.8
+  },
+  {
+   "identity": 1,
+   "alg": "A2",
+   "M": "A+AA",
+   "X": "A",
+   "p": 2,
+   "n": 2,
+   "status": "ran",
+   "mode": "lit",
+   "dimW": 100,
+   "dimWbar": 26,
+   "dimXbar": 2,
+   "dimHomToAA": 20,
+   "trials": 40,
+   "failures": 0,
+   "nonzero_f": 38,
+   "distinct_values_tT": [
+    0,
+    1
+   ],
+   "modulus": 4,
+   "shuffled_pairs": 39,
+   "shuffled_pair_disagreements": 17,
+   "negative_control": {
+    "identity": {
+     "tT": 2,
+     "ttau": 2,
+     "congruence_holds": true
+    },
+    "random_bimodule_maps": {
+     "trials": 20,
+     "congruence_fails": 0,
+     "dimHom": 25
+    }
+   },
+   "seconds": 0.6
+  },
+  {
+   "identity": 1,
+   "alg": "A2",
+   "M": "A+AA",
+   "X": "M",
+   "p": 2,
+   "n": 2,
+   "status": "ran",
+   "mode": "lit",
+   "dimW": 500,
+   "dimWbar": 126,
+   "dimXbar": 6,
+   "dimHomToAA": 100,
+   "trials": 20,
+   "failures": 0,
+   "nonzero_f": 19,
+   "distinct_values_tT": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "modulus": 4,
+   "shuffled_pairs": 19,
+   "shuffled_pair_disagreements": 16,
+   "negative_control": {
+    "random_bimodule_maps": "skipped (Hom space linear system too large)"
+   },
+   "seconds": 6.9
+  },
+  {
+   "identity": 1,
+   "alg": "A2",
+   "M": "A+AA",
+   "X": "A",
+   "p": 2,
+   "n": 4,
+   "status": "ran",
+   "mode": "free",
+   "dimW": 2500,
+   "dimWbar": 626,
+   "dimXbar": 2,
+   "dimHomToAA": 20,
+   "trials": 5,
+   "failures": 0,
+   "nonzero_f": 5,
+   "distinct_values_tT": [
+    0,
+    1
+   ],
+   "modulus": 8,
+   "shuffled_pairs": 4,
+   "shuffled_pair_disagreements": 3,
+   "negative_control": {
+    "identity": {
+     "tT": 2,
+     "ttau": 2,
+     "congruence_holds": true
+    },
+    "random_bimodule_maps": {
+     "trials": 2,
+     "congruence_fails": 0,
+     "dimHom": 25
+    }
+   },
+   "seconds": 10.8
+  },
+  {
+   "identity": 1,
+   "alg": "A2",
+   "M": "A+AA",
+   "X": "M",
+   "p": 2,
+   "n": 4,
+   "status": "SKIPPED (size)"
+  },
+  {
+   "identity": 1,
+   "alg": "A2",
+   "M": "A+P(e1,e1)",
+   "X": "A",
+   "p": 2,
+   "n": 1,
+   "status": "ran",
+   "mode": "lit",
+   "dimW": 8,
+   "dimWbar": 3,
+   "dimXbar": 2,
+   "dimHomToAA": 8,
+   "trials": 40,
+   "failures": 0,
+   "nonzero_f": 31,
+   "distinct_values_tT": [
+    0,
+    1
+   ],
+   "modulus": 2,
+   "shuffled_pairs": 39,
+   "shuffled_pair_disagreements": 18,
+   "negative_control": {
+    "identity": {
+     "tT": 1,
+     "ttau": 1,
+     "congruence_holds": true
+    },
+    "random_bimodule_maps": {
+     "trials": 20,
+     "congruence_fails": 0,
+     "dimHom": 4
+    }
+   },
+   "seconds": 0.1
+  },
+  {
+   "identity": 1,
+   "alg": "A2",
+   "M": "A+P(e1,e1)",
+   "X": "M",
+   "p": 2,
+   "n": 1,
+   "status": "ran",
+   "mode": "lit",
+   "dimW": 16,
+   "dimWbar": 5,
+   "dimXbar": 3,
+   "dimHomToAA": 16,
+   "trials": 40,
+   "failures": 0,
+   "nonzero_f": 39,
+   "distinct_values_tT": [
+    0,
+    1
+   ],
+   "modulus": 2,
+   "shuffled_pairs": 39,
+   "shuffled_pair_disagreements": 17,
+   "negative_control": {
+    "random_bimodule_maps": {
+     "trials": 20,
+     "congruence_fails": 0,
+     "dimHom": 16
+    }
+   },
+   "seconds": 0.2
+  },
+  {
+   "identity": 1,
+   "alg": "A2",
+   "M": "A+P(e1,e1)",
+   "X": "A",
+   "p": 2,
+   "n": 2,
+   "status": "ran",
+   "mode": "lit",
+   "dimW": 16,
+   "dimWbar": 5,
+   "dimXbar": 2,
+   "dimHomToAA": 8,
+   "trials": 40,
+   "failures": 0,
+   "nonzero_f": 33,
+   "distinct_values_tT": [
+    0,
+    1
+   ],
+   "modulus": 4,
+   "shuffled_pairs": 39,
+   "shuffled_pair_disagreements": 17,
+   "negative_control": {
+    "identity": {
+     "tT": 1,
+     "ttau": 1,
+     "congruence_holds": true
+    },
+    "random_bimodule_maps": {
+     "trials": 20,
+     "congruence_fails": 0,
+     "dimHom": 4
+    }
+   },
+   "seconds": 0.1
+  },
+  {
+   "identity": 1,
+   "alg": "A2",
+   "M": "A+P(e1,e1)",
+   "X": "M",
+   "p": 2,
+   "n": 2,
+   "status": "ran",
+   "mode": "lit",
+   "dimW": 32,
+   "dimWbar": 9,
+   "dimXbar": 3,
+   "dimHomToAA": 16,
+   "trials": 40,
+   "failures": 0,
+   "nonzero_f": 38,
+   "distinct_values_tT": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "modulus": 4,
+   "shuffled_pairs": 39,
+   "shuffled_pair_disagreements": 27,
+   "negative_control": {
+    "random_bimodule_maps": {
+     "trials": 20,
+     "congruence_fails": 0,
+     "dimHom": 16
+    }
+   },
+   "seconds": 0.1
+  },
+  {
+   "identity": 1,
+   "alg": "A2",
+   "M": "A+P(e1,e1)",
+   "X": "A",
+   "p": 2,
+   "n": 4,
+   "status": "ran",
+   "mode": "lit",
+   "dimW": 64,
+   "dimWbar": 17,
+   "dimXbar": 2,
+   "dimHomToAA": 8,
+   "trials": 40,
+   "failures": 0,
+   "nonzero_f": 36,
+   "distinct_values_tT": [
+    0,
+    1
+   ],
+   "modulus": 8,
+   "shuffled_pairs": 39,
+   "shuffled_pair_disagreements": 21,
+   "negative_control": {
+    "identity": {
+     "tT": 1,
+     "ttau": 1,
+     "congruence_holds": true
+    },
+    "random_bimodule_maps": {
+     "trials": 20,
+     "congruence_fails": 0,
+     "dimHom": 4
+    }
+   },
+   "seconds": 0.2
+  },
+  {
+   "identity": 1,
+   "alg": "A2",
+   "M": "A+P(e1,e1)",
+   "X": "M",
+   "p": 2,
+   "n": 4,
+   "status": "ran",
+   "mode": "lit",
+   "dimW": 128,
+   "dimWbar": 33,
+   "dimXbar": 3,
+   "dimHomToAA": 16,
+   "trials": 40,
+   "failures": 0,
+   "nonzero_f": 39,
+   "distinct_values_tT": [
+    0,
+    1,
+    2,
+    7
+   ],
+   "modulus": 8,
+   "shuffled_pairs": 39,
+   "shuffled_pair_disagreements": 31,
+   "negative_control": {
+    "random_bimodule_maps": {
+     "trials": 20,
+     "congruence_fails": 0,
+     "dimHom": 16
+    }
+   },
+   "seconds": 0.6
+  },
+  {
+   "identity": 1,
+   "alg": "A2",
+   "M": "A+P(e1,e2)",
+   "X": "A",
+   "p": 2,
+   "n": 1,
+   "status": "ran",
+   "mode": "lit",
+   "dimW": 8,
+   "dimWbar": 3,
+   "dimXbar": 2,
+   "dimHomToAA": 8,
+   "trials": 40,
+   "failures": 0,
+   "nonzero_f": 32,
+   "distinct_values_tT": [
+    0,
+    1
+   ],
+   "modulus": 2,
+   "shuffled_pairs": 39,
+   "shuffled_pair_disagreements": 21,
+   "negative_control": {
+    "identity": {
+     "tT": 1,
+     "ttau": 1,
+     "congruence_holds": true
+    },
+    "random_bimodule_maps": {
+     "trials": 20,
+     "congruence_fails": 0,
+     "dimHom": 4
+    }
+   },
+   "seconds": 0.1
+  },
+  {
+   "identity": 1,
+   "alg": "A2",
+   "M": "A+P(e1,e2)",
+   "X": "M",
+   "p": 2,
+   "n": 1,
+   "status": "ran",
+   "mode": "lit",
+   "dimW": 16,
+   "dimWbar": 5,
+   "dimXbar": 3,
+   "dimHomToAA": 16,
+   "trials": 40,
+   "failures": 0,
+   "nonzero_f": 39,
+   "distinct_values_tT": [
+    0,
+    1
+   ],
+   "modulus": 2,
+   "shuffled_pairs": 39,
+   "shuffled_pair_disagreements": 23,
+   "negative_control": {
+    "random_bimodule_maps": {
+     "trials": 20,
+     "congruence_fails": 0,
+     "dimHom": 16
+    }
+   },
+   "seconds": 0.1
+  },
+  {
+   "identity": 1,
+   "alg": "A2",
+   "M": "A+P(e1,e2)",
+   "X": "A",
+   "p": 2,
+   "n": 2,
+   "status": "ran",
+   "mode": "lit",
+   "dimW": 16,
+   "dimWbar": 5,
+   "dimXbar": 2,
+   "dimHomToAA": 8,
+   "trials": 40,
+   "failures": 0,
+   "nonzero_f": 29,
+   "distinct_values_tT": [
+    0,
+    1
+   ],
+   "modulus": 4,
+   "shuffled_pairs": 39,
+   "shuffled_pair_disagreements": 18,
+   "negative_control": {
+    "identity": {
+     "tT": 1,
+     "ttau": 1,
+     "congruence_holds": true
+    },
+    "random_bimodule_maps": {
+     "trials": 20,
+     "congruence_fails": 0,
+     "dimHom": 4
+    }
+   },
+   "seconds": 0.1
+  },
+  {
+   "identity": 1,
+   "alg": "A2",
+   "M": "A+P(e1,e2)",
+   "X": "M",
+   "p": 2,
+   "n": 2,
+   "status": "ran",
+   "mode": "lit",
+   "dimW": 32,
+   "dimWbar": 9,
+   "dimXbar": 3,
+   "dimHomToAA": 16,
+   "trials": 40,
+   "failures": 0,
+   "nonzero_f": 37,
+   "distinct_values_tT": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "modulus": 4,
+   "shuffled_pairs": 39,
+   "shuffled_pair_disagreements": 26,
+   "negative_control": {
+    "random_bimodule_maps": {
+     "trials": 20,
+     "congruence_fails": 0,
+     "dimHom": 16
+    }
+   },
+   "seconds": 0.1
+  },
+  {
+   "identity": 1,
+   "alg": "A2",
+   "M": "A+P(e1,e2)",
+   "X": "A",
+   "p": 2,
+   "n": 4,
+   "status": "ran",
+   "mode": "lit",
+   "dimW": 64,
+   "dimWbar": 17,
+   "dimXbar": 2,
+   "dimHomToAA": 8,
+   "trials": 40,
+   "failures": 0,
+   "nonzero_f": 31,
+   "distinct_values_tT": [
+    0,
+    1
+   ],
+   "modulus": 8,
+   "shuffled_pairs": 39,
+   "shuffled_pair_disagreements": 22,
+   "negative_control": {
+    "identity": {
+     "tT": 1,
+     "ttau": 1,
+     "congruence_holds": true
+    },
+    "random_bimodule_maps": {
+     "trials": 20,
+     "congruence_fails": 0,
+     "dimHom": 4
+    }
+   },
+   "seconds": 0.2
+  },
+  {
+   "identity": 1,
+   "alg": "A2",
+   "M": "A+P(e1,e2)",
+   "X": "M",
+   "p": 2,
+   "n": 4,
+   "status": "ran",
+   "mode": "lit",
+   "dimW": 128,
+   "dimWbar": 33,
+   "dimXbar": 3,
+   "dimHomToAA": 16,
+   "trials": 40,
+   "failures": 0,
+   "nonzero_f": 37,
+   "distinct_values_tT": [
+    0,
+    1,
+    2
+   ],
+   "modulus": 8,
+   "shuffled_pairs": 39,
+   "shuffled_pair_disagreements": 27,
+   "negative_control": {
+    "random_bimodule_maps": {
+     "trials": 20,
+     "congruence_fails": 0,
+     "dimHom": 16
+    }
+   },
+   "seconds": 0.7
+  },
+  {
+   "identity": 1,
+   "alg": "A2",
+   "M": "tw",
+   "X": "A",
+   "p": 2,
+   "n": 1,
+   "status": "ran",
+   "mode": "lit",
+   "dimW": 4,
+   "dimWbar": 1,
+   "dimXbar": 2,
+   "dimHomToAA": 4,
+   "trials": 40,
+   "failures": 0,
+   "nonzero_f": 0,
+   "distinct_values_tT": [
+    0
+   ],
+   "modulus": 2,
+   "shuffled_pairs": 39,
+   "shuffled_pair_disagreements": 0,
+   "negative_control": {
+    "identity": {
+     "tT": 0,
+     "ttau": 1,
+     "congruence_holds": false
+    },
+    "random_bimodule_maps": {
+     "trials": 20,
+     "congruence_fails": 9,
+     "dimHom": 1
+    }
+   },
+   "seconds": 0.1
+  },
+  {
+   "identity": 1,
+   "alg": "A2",
+   "M": "tw",
+   "X": "M",
+   "p": 2,
+   "n": 1,
+   "status": "ran",
+   "mode": "lit",
+   "dimW": 4,
+   "dimWbar": 2,
+   "dimXbar": 1,
+   "dimHomToAA": 4,
+   "trials": 40,
+   "failures": 0,
+   "nonzero_f": 0,
+   "distinct_values_tT": [
+    0
+   ],
+   "modulus": 2,
+   "shuffled_pairs": 39,
+   "shuffled_pair_disagreements": 0,
+   "negative_control": {
+    "random_bimodule_maps": {
+     "trials": 20,
+     "congruence_fails": 10,
+     "dimHom": 1
+    }
+   },
+   "seconds": 0.0
+  },
+  {
+   "identity": 1,
+   "alg": "A2",
+   "M": "tw",
+   "X": "A",
+   "p": 2,
+   "n": 2,
+   "status": "ran",
+   "mode": "lit",
+   "dimW": 4,
+   "dimWbar": 2,
+   "dimXbar": 2,
+   "dimHomToAA": 4,
+   "trials": 40,
+   "failures": 0,
+   "nonzero_f": 0,
+   "distinct_values_tT": [
+    0
+   ],
+   "modulus": 4,
+   "shuffled_pairs": 39,
+   "shuffled_pair_disagreements": 0,
+   "negative_control": {
+    "identity": {
+     "tT": 2,
+     "ttau": 2,
+     "congruence_holds": true
+    },
+    "random_bimodule_maps": {
+     "trials": 20,
+     "congruence_fails": 0,
+     "dimHom": 1
+    }
+   },
+   "seconds": 0.0
+  },
+  {
+   "identity": 1,
+   "alg": "A2",
+   "M": "tw",
+   "X": "M",
+   "p": 2,
+   "n": 2,
+   "status": "ran",
+   "mode": "lit",
+   "dimW": 4,
+   "dimWbar": 1,
+   "dimXbar": 1,
+   "dimHomToAA": 4,
+   "trials": 40,
+   "failures": 0,
+   "nonzero_f": 0,
+   "distinct_values_tT": [
+    0
+   ],
+   "modulus": 4,
+   "shuffled_pairs": 39,
+   "shuffled_pair_disagreements": 0,
+   "negative_control": {
+    "random_bimodule_maps": {
+     "trials": 20,
+     "congruence_fails": 0,
+     "dimHom": 1
+    }
+   },
+   "seconds": 0.0
+  },
+  {
+   "identity": 1,
+   "alg": "A2",
+   "M": "tw",
+   "X": "A",
+   "p": 2,
+   "n": 4,
+   "status": "ran",
+   "mode": "lit",
+   "dimW": 4,
+   "dimWbar": 2,
+   "dimXbar": 2,
+   "dimHomToAA": 4,
+   "trials": 40,
+   "failures": 0,
+   "nonzero_f": 0,
+   "distinct_values_tT": [
+    0
+   ],
+   "modulus": 8,
+   "shuffled_pairs": 39,
+   "shuffled_pair_disagreements": 0,
+   "negative_control": {
+    "identity": {
+     "tT": 2,
+     "ttau": 2,
+     "congruence_holds": true
+    },
+    "random_bimodule_maps": {
+     "trials": 20,
+     "congruence_fails": 0,
+     "dimHom": 1
+    }
+   },
+   "seconds": 0.0
+  },
+  {
+   "identity": 1,
+   "alg": "A2",
+   "M": "tw",
+   "X": "M",
+   "p": 2,
+   "n": 4,
+   "status": "ran",
+   "mode": "lit",
+   "dimW": 4,
+   "dimWbar": 1,
+   "dimXbar": 1,
+   "dimHomToAA": 4,
+   "trials": 40,
+   "failures": 0,
+   "nonzero_f": 0,
+   "distinct_values_tT": [
+    0
+   ],
+   "modulus": 8,
+   "shuffled_pairs": 39,
+   "shuffled_pair_disagreements": 0,
+   "negative_control": {
+    "random_bimodule_maps": {
+     "trials": 20,
+     "congruence_fails": 0,
+     "dimHom": 1
+    }
+   },
+   "seconds": 0.0
+  },
+  {
+   "identity": 1,
+   "alg": "A2",
+   "M": "tw+AA",
+   "X": "A",
+   "p": 2,
+   "n": 1,
+   "status": "ran",
+   "mode": "lit",
+   "dimW": 20,
+   "dimWbar": 5,
+   "dimXbar": 2,
+   "dimHomToAA": 20,
+   "trials": 40,
+   "failures": 0,
+   "nonzero_f": 39,
+   "distinct_values_tT": [
+    0,
+    1
+   ],
+   "modulus": 2,
+   "shuffled_pairs": 39,
+   "shuffled_pair_disagreements": 21,
+   "negative_control": {
+    "identity": {
+     "tT": 0,
+     "ttau": 1,
+     "congruence_holds": false
+    },
+    "random_bimodule_maps": {
+     "trials": 20,
+     "congruence_fails": 6,
+     "dimHom": 25
+    }
+   },
+   "seconds": 0.3
+  },
+  {
+   "identity": 1,
+   "alg": "A2",
+   "M": "tw+AA",
+   "X": "M",
+   "p": 2,
+   "n": 1,
+   "status": "ran",
+   "mode": "lit",
+   "dimW": 100,
+   "dimWbar": 26,
+   "dimXbar": 5,
+   "dimHomToAA": 100,
+   "trials": 40,
+   "failures": 0,
+   "nonzero_f": 39,
+   "distinct_values_tT": [
+    0,
+    1
+   ],
+   "modulus": 2,
+   "shuffled_pairs": 39,
+   "shuffled_pair_disagreements": 18,
+   "negative_control": {
+    "random_bimodule_maps": "skipped (Hom space linear system too large)"
+   },
+   "seconds": 1.6
+  },
+  {
+   "identity": 1,
+   "alg": "A2",
+   "M": "tw+AA",
+   "X": "A",
+   "p": 2,
+   "n": 2,
+   "status": "ran",
+   "mode": "lit",
+   "dimW": 100,
+   "dimWbar": 26,
+   "dimXbar": 2,
+   "dimHomToAA": 20,
+   "trials": 40,
+   "failures": 0,
+   "nonzero_f": 40,
+   "distinct_values_tT": [
+    0,
+    1
+   ],
+   "modulus": 4,
+   "shuffled_pairs": 39,
+   "shuffled_pair_disagreements": 16,
+   "negative_control": {
+    "identity": {
+     "tT": 2,
+     "ttau": 2,
+     "congruence_holds": true
+    },
+    "random_bimodule_maps": {
+     "trials": 20,
+     "congruence_fails": 0,
+     "dimHom": 25
+    }
+   },
+   "seconds": 0.7
+  },
+  {
+   "identity": 1,
+   "alg": "A2",
+   "M": "tw+AA",
+   "X": "M",
+   "p": 2,
+   "n": 2,
+   "status": "ran",
+   "mode": "lit",
+   "dimW": 500,
+   "dimWbar": 125,
+   "dimXbar": 5,
+   "dimHomToAA": 100,
+   "trials": 20,
+   "failures": 0,
+   "nonzero_f": 20,
+   "distinct_values_tT": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "modulus": 4,
+   "shuffled_pairs": 19,
+   "shuffled_pair_disagreements": 17,
+   "negative_control": {
+    "random_bimodule_maps": "skipped (Hom space linear system too large)"
+   },
+   "seconds": 7.3
+  },
+  {
+   "identity": 1,
+   "alg": "A2",
+   "M": "tw+AA",
+   "X": "A",
+   "p": 2,
+   "n": 4,
+   "status": "ran",
+   "mode": "free",
+   "dimW": 2500,
+   "dimWbar": 626,
+   "dimXbar": 2,
+   "dimHomToAA": 20,
+   "trials": 5,
+   "failures": 0,
+   "nonzero_f": 5,
+   "distinct_values_tT": [
+    0,
+    1
+   ],
+   "modulus": 8,
+   "shuffled_pairs": 4,
+   "shuffled_pair_disagreements": 1,
+   "negative_control": {
+    "identity": {
+     "tT": 2,
+     "ttau": 2,
+     "congruence_holds": true
+    },
+    "random_bimodule_maps": {
+     "trials": 2,
+     "congruence_fails": 0,
+     "dimHom": 25
+    }
+   },
+   "seconds": 10.9
+  },
+  {
+   "identity": 1,
+   "alg": "A2",
+   "M": "tw+AA",
+   "X": "M",
+   "p": 2,
+   "n": 4,
+   "status": "SKIPPED (size)"
+  },
+  {
+   "identity": 1,
+   "alg": "A3",
+   "M": "AA",
+   "X": "A",
+   "p": 2,
+   "n": 1,
+   "status": "ran",
+   "mode": "lit",
+   "dimW": 9,
+   "dimWbar": 3,
+   "dimXbar": 2,
+   "dimHomToAA": 9,
+   "trials": 40,
+   "failures": 0,
+   "nonzero_f": 36,
+   "distinct_values_tT": [
+    0,
+    1
+   ],
+   "modulus": 2,
+   "shuffled_pairs": 39,
+   "shuffled_pair_disagreements": 16,
+   "negative_control": {
+    "identity": {
+     "tT": 1,
+     "ttau": 1,
+     "congruence_holds": true
+    },
+    "random_bimodule_maps": {
+     "trials": 20,
+     "congruence_fails": 0,
+     "dimHom": 9
+    }
+   },
+   "seconds": 0.1
+  },
+  {
+   "identity": 1,
+   "alg": "A3",
+   "M": "AA",
+   "X": "M",
+   "p": 2,
+   "n": 1,
+   "status": "ran",
+   "mode": "lit",
+   "dimW": 27,
+   "dimWbar": 9,
+   "dimXbar": 3,
+   "dimHomToAA": 27,
+   "trials": 40,
+   "failures": 0,
+   "nonzero_f": 40,
+   "distinct_values_tT": [
+    0,
+    1
+   ],
+   "modulus": 2,
+   "shuffled_pairs": 39,
+   "shuffled_pair_disagreements": 16,
+   "negative_control": {
+    "random_bimodule_maps": {
+     "trials": 20,
+     "congruence_fails": 0,
+     "dimHom": 81
+    }
+   },
+   "seconds": 0.3
+  },
+  {
+   "identity": 1,
+   "alg": "A3",
+   "M": "AA",
+   "X": "A",
+   "p": 2,
+   "n": 2,
+   "status": "ran",
+   "mode": "lit",
+   "dimW": 27,
+   "dimWbar": 9,
+   "dimXbar": 2,
+   "dimHomToAA": 9,
+   "trials": 40,
+   "failures": 0,
+   "nonzero_f": 39,
+   "distinct_values_tT": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "modulus": 4,
+   "shuffled_pairs": 39,
+   "shuffled_pair_disagreements": 32,
+   "negative_control": {
+    "identity": {
+     "tT": 1,
+     "ttau": 1,
+     "congruence_holds": true
+    },
+    "random_bimodule_maps": {
+     "trials": 20,
+     "congruence_fails": 0,
+     "dimHom": 9
+    }
+   },
+   "seconds": 0.1
+  },
+  {
+   "identity": 1,
+   "alg": "A3",
+   "M": "AA",
+   "X": "M",
+   "p": 2,
+   "n": 2,
+   "status": "ran",
+   "mode": "lit",
+   "dimW": 81,
+   "dimWbar": 27,
+   "dimXbar": 3,
+   "dimHomToAA": 27,
+   "trials": 40,
+   "failures": 0,
+   "nonzero_f": 38,
+   "distinct_values_tT": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "modulus": 4,
+   "shuffled_pairs": 39,
+   "shuffled_pair_disagreements": 32,
+   "negative_control": {
+    "random_bimodule_maps": {
+     "trials": 20,
+     "congruence_fails": 0,
+     "dimHom": 81
+    }
+   },
+   "seconds": 0.3
+  },
+  {
+   "identity": 1,
+   "alg": "A3",
+   "M": "AA",
+   "X": "A",
+   "p": 2,
+   "n": 4,
+   "status": "ran",
+   "mode": "lit",
+   "dimW": 243,
+   "dimWbar": 81,
+   "dimXbar": 2,
+   "dimHomToAA": 9,
+   "trials": 20,
+   "failures": 0,
+   "nonzero_f": 18,
+   "distinct_values_tT": [
+    0,
+    1,
+    2,
+    7
+   ],
+   "modulus": 8,
+   "shuffled_pairs": 19,
+   "shuffled_pair_disagreements": 12,
+   "negative_control": {
+    "identity": {
+     "tT": 1,
+     "ttau": 1,
+     "congruence_holds": true
+    },
+    "random_bimodule_maps": {
+     "trials": 10,
+     "congruence_fails": 0,
+     "dimHom": 9
+    }
+   },
+   "seconds": 2.4
+  },
+  {
+   "identity": 1,
+   "alg": "A3",
+   "M": "AA",
+   "X": "M",
+   "p": 2,
+   "n": 4,
+   "status": "ran",
+   "mode": "lit",
+   "dimW": 729,
+   "dimWbar": 243,
+   "dimXbar": 3,
+   "dimHomToAA": 27,
+   "trials": 20,
+   "failures": 0,
+   "nonzero_f": 19,
+   "distinct_values_tT": [
+    0,
+    1,
+    2,
+    3,
+    7
+   ],
+   "modulus": 8,
+   "shuffled_pairs": 19,
+   "shuffled_pair_disagreements": 13,
+   "negative_control": {
+    "random_bimodule_maps": {
+     "trials": 10,
+     "congruence_fails": 0,
+     "dimHom": 81
+    }
+   },
+   "seconds": 6.5
+  },
+  {
+   "identity": 1,
+   "alg": "A3",
+   "M": "A+AA",
+   "X": "A",
+   "p": 2,
+   "n": 1,
+   "status": "ran",
+   "mode": "lit",
+   "dimW": 12,
+   "dimWbar": 5,
+   "dimXbar": 2,
+   "dimHomToAA": 10,
+   "trials": 40,
+   "failures": 0,
+   "nonzero_f": 40,
+   "distinct_values_tT": [
+    0,
+    1
+   ],
+   "modulus": 2,
+   "shuffled_pairs": 39,
+   "shuffled_pair_disagreements": 23,
+   "negative_control": {
+    "identity": {
+     "tT": 1,
+     "ttau": 1,
+     "congruence_holds": true
+    },
+    "random_bimodule_maps": {
+     "trials": 20,
+     "congruence_fails": 0,
+     "dimHom": 14
+    }
+   },
+   "seconds": 0.1
+  },
+  {
+   "identity": 1,
+   "alg": "A3",
+   "M": "A+AA",
+   "X": "M",
+   "p": 2,
+   "n": 1,
+   "status": "ran",
+   "mode": "lit",
+   "dimW": 48,
+   "dimWbar": 17,
+   "dimXbar": 5,
+   "dimHomToAA": 46,
+   "trials": 40,
+   "failures": 0,
+   "nonzero_f": 40,
+   "distinct_values_tT": [
+    0,
+    1
+   ],
+   "modulus": 2,
+   "shuffled_pairs": 39,
+   "shuffled_pair_disagreements": 25,
+   "negative_control": {
+    "random_bimodule_maps": {
+     "trials": 20,
+     "congruence_fails": 0,
+     "dimHom": 246
+    }
+   },
+   "seconds": 1.3
+  },
+  {
+   "identity": 1,
+   "alg": "A3",
+   "M": "A+AA",
+   "X": "A",
+   "p": 2,
+   "n": 2,
+   "status": "ran",
+   "mode": "lit",
+   "dimW": 48,
+   "dimWbar": 17,
+   "dimXbar": 2,
+   "dimHomToAA": 10,
+   "trials": 40,
+   "failures": 0,
+   "nonzero_f": 39,
+   "distinct_values_tT": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "modulus": 4,
+   "shuffled_pairs": 39,
+   "shuffled_pair_disagreements": 28,
+   "negative_control": {
+    "identity": {
+     "tT": 1,
+     "ttau": 1,
+     "congruence_holds": true
+    },
+    "random_bimodule_maps": {
+     "trials": 20,
+     "congruence_fails": 0,
+     "dimHom": 14
+    }
+   },
+   "seconds": 0.2
+  },
+  {
+   "identity": 1,
+   "alg": "A3",
+   "M": "A+AA",
+   "X": "M",
+   "p": 2,
+   "n": 2,
+   "status": "ran",
+   "mode": "lit",
+   "dimW": 192,
+   "dimWbar": 65,
+   "dimXbar": 5,
+   "dimHomToAA": 46,
+   "trials": 40,
+   "failures": 0,
+   "nonzero_f": 40,
+   "distinct_values_tT": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "modulus": 4,
+   "shuffled_pairs": 39,
+   "shuffled_pair_disagreements": 29,
+   "negative_control": {
+    "random_bimodule_maps": {
+     "trials": 20,
+     "congruence_fails": 0,
+     "dimHom": 246
+    }
+   },
+   "seconds": 1.6
+  },
+  {
+   "identity": 1,
+   "alg": "A3",
+   "M": "A+AA",
+   "X": "A",
+   "p": 2,
+   "n": 4,
+   "status": "ran",
+   "mode": "lit",
+   "dimW": 768,
+   "dimWbar": 257,
+   "dimXbar": 2,
+   "dimHomToAA": 10,
+   "trials": 20,
+   "failures": 0,
+   "nonzero_f": 20,
+   "distinct_values_tT": [
+    0,
+    1,
+    7
+   ],
+   "modulus": 8,
+   "shuffled_pairs": 19,
+   "shuffled_pair_disagreements": 11,
+   "negative_control": {
+    "identity": {
+     "tT": 1,
+     "ttau": 1,
+     "congruence_holds": true
+    },
+    "random_bimodule_maps": {
+     "trials": 10,
+     "congruence_fails": 0,
+     "dimHom": 14
+    }
+   },
+   "seconds": 12.6
+  },
+  {
+   "identity": 1,
+   "alg": "A3",
+   "M": "A+AA",
+   "X": "M",
+   "p": 2,
+   "n": 4,
+   "status": "ran",
+   "mode": "free",
+   "dimW": 3072,
+   "dimWbar": 1025,
+   "dimXbar": 5,
+   "dimHomToAA": 46,
+   "trials": 5,
+   "failures": 0,
+   "nonzero_f": 5,
+   "distinct_values_tT": [
+    0,
+    1,
+    2,
+    4,
+    5
+   ],
+   "modulus": 8,
+   "shuffled_pairs": 4,
+   "shuffled_pair_disagreements": 4,
+   "negative_control": {
+    "random_bimodule_maps": {
+     "trials": 2,
+     "congruence_fails": 0,
+     "dimHom": 246
+    }
+   },
+   "seconds": 13.3
+  },
+  {
+   "identity": 1,
+   "alg": "A3",
+   "M": "A+P(e11,e11)",
+   "X": "A",
+   "p": 2,
+   "n": 1,
+   "status": "ran",
+   "mode": "lit",
+   "dimW": 5,
+   "dimWbar": 3,
+   "dimXbar": 2,
+   "dimHomToAA": 3,
+   "trials": 40,
+   "failures": 0,
+   "nonzero_f": 21,
+   "distinct_values_tT": [
+    0,
+    1
+   ],
+   "modulus": 2,
+   "shuffled_pairs": 39,
+   "shuffled_pair_disagreements": 18,
+   "negative_control": {
+    "identity": {
+     "tT": 1,
+     "ttau": 1,
+     "congruence_holds": true
+    },
+    "random_bimodule_maps": {
+     "trials": 20,
+     "congruence_fails": 0,
+     "dimHom": 3
+    }
+   },
+   "seconds": 0.0
+  },
+  {
+   "identity": 1,
+   "alg": "A3",
+   "M": "A+P(e11,e11)",
+   "X": "M",
+   "p": 2,
+   "n": 1,
+   "status": "ran",
+   "mode": "lit",
+   "dimW": 9,
+   "dimWbar": 5,
+   "dimXbar": 3,
+   "dimHomToAA": 7,
+   "trials": 40,
+   "failures": 0,
+   "nonzero_f": 37,
+   "distinct_values_tT": [
+    0,
+    1
+   ],
+   "modulus": 2,
+   "shuffled_pairs": 39,
+   "shuffled_pair_disagreements": 19,
+   "negative_control": {
+    "random_bimodule_maps": {
+     "trials": 20,
+     "congruence_fails": 0,
+     "dimHom": 13
+    }
+   },
+   "seconds": 0.0
+  },
+  {
+   "identity": 1,
+   "alg": "A3",
+   "M": "A+P(e11,e11)",
+   "X": "A",
+   "p": 2,
+   "n": 2,
+   "status": "ran",
+   "mode": "lit",
+   "dimW": 9,
+   "dimWbar": 5,
+   "dimXbar": 2,
+   "dimHomToAA": 3,
+   "trials": 40,
+   "failures": 0,
+   "nonzero_f": 25,
+   "distinct_values_tT": [
+    0,
+    1
+   ],
+   "modulus": 4,
+   "shuffled_pairs": 39,
+   "shuffled_pair_disagreements": 19,
+   "negative_control": {
+    "identity": {
+     "tT": 1,
+     "ttau": 1,
+     "congruence_holds": true
+    },
+    "random_bimodule_maps": {
+     "trials": 20,
+     "congruence_fails": 0,
+     "dimHom": 3
+    }
+   },
+   "seconds": 0.0
+  },
+  {
+   "identity": 1,
+   "alg": "A3",
+   "M": "A+P(e11,e11)",
+   "X": "M",
+   "p": 2,
+   "n": 2,
+   "status": "ran",
+   "mode": "lit",
+   "dimW": 17,
+   "dimWbar": 9,
+   "dimXbar": 3,
+   "dimHomToAA": 7,
+   "trials": 40,
+   "failures": 0,
+   "nonzero_f": 39,
+   "distinct_values_tT": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "modulus": 4,
+   "shuffled_pairs": 39,
+   "shuffled_pair_disagreements": 26,
+   "negative_control": {
+    "random_bimodule_maps": {
+     "trials": 20,
+     "congruence_fails": 0,
+     "dimHom": 13
+    }
+   },
+   "seconds": 0.0
+  },
+  {
+   "identity": 1,
+   "alg": "A3",
+   "M": "A+P(e11,e11)",
+   "X": "A",
+   "p": 2,
+   "n": 4,
+   "status": "ran",
+   "mode": "lit",
+   "dimW": 33,
+   "dimWbar": 17,
+   "dimXbar": 2,
+   "dimHomToAA": 3,
+   "trials": 40,
+   "failures": 0,
+   "nonzero_f": 23,
+   "distinct_values_tT": [
+    0,
+    1
+   ],
+   "modulus": 8,
+   "shuffled_pairs": 39,
+   "shuffled_pair_disagreements": 20,
+   "negative_control": {
+    "identity": {
+     "tT": 1,
+     "ttau": 1,
+     "congruence_holds": true
+    },
+    "random_bimodule_maps": {
+     "trials": 20,
+     "congruence_fails": 0,
+     "dimHom": 3
+    }
+   },
+   "seconds": 0.2
+  },
+  {
+   "identity": 1,
+   "alg": "A3",
+   "M": "A+P(e11,e11)",
+   "X": "M",
+   "p": 2,
+   "n": 4,
+   "status": "ran",
+   "mode": "lit",
+   "dimW": 65,
+   "dimWbar": 33,
+   "dimXbar": 3,
+   "dimHomToAA": 7,
+   "trials": 40,
+   "failures": 0,
+   "nonzero_f": 38,
+   "distinct_values_tT": [
+    0,
+    1,
+    2,
+    7
+   ],
+   "modulus": 8,
+   "shuffled_pairs": 39,
+   "shuffled_pair_disagreements": 25,
+   "negative_control": {
+    "random_bimodule_maps": {
+     "trials": 20,
+     "congruence_fails": 0,
+     "dimHom": 13
+    }
+   },
+   "seconds": 0.3
+  },
+  {
+   "identity": 1,
+   "alg": "A3",
+   "M": "A+P(e11,e22)",
+   "X": "A",
+   "p": 2,
+   "n": 1,
+   "status": "ran",
+   "mode": "lit",
+   "dimW": 4,
+   "dimWbar": 2,
+   "dimXbar": 2,
+   "dimHomToAA": 5,
+   "trials": 40,
+   "failures": 0,
+   "nonzero_f": 27,
+   "distinct_values_tT": [
+    0
+   ],
+   "modulus": 2,
+   "shuffled_pairs": 39,
+   "shuffled_pair_disagreements": 0,
+   "negative_control": {
+    "identity": {
+     "tT": 0,
+     "ttau": 0,
+     "congruence_holds": true
+    },
+    "random_bimodule_maps": {
+     "trials": 20,
+     "congruence_fails": 0,
+     "dimHom": 3
+    }
+   },
+   "seconds": 0.0
+  },
+  {
+   "identity": 1,
+   "alg": "A3",
+   "M": "A+P(e11,e22)",
+   "X": "M",
+   "p": 2,
+   "n": 1,
+   "status": "ran",
+   "mode": "lit",
+   "dimW": 5,
+   "dimWbar": 2,
+   "dimXbar": 2,
+   "dimHomToAA": 9,
+   "trials": 40,
+   "failures": 0,
+   "nonzero_f": 35,
+   "distinct_values_tT": [
+    0
+   ],
+   "modulus": 2,
+   "shuffled_pairs": 39,
+   "shuffled_pair_disagreements": 0,
+   "negative_control": {
+    "random_bimodule_maps": {
+     "trials": 20,
+     "congruence_fails": 0,
+     "dimHom": 7
+    }
+   },
+   "seconds": 0.0
+  },
+  {
+   "identity": 1,
+   "alg": "A3",
+   "M": "A+P(e11,e22)",
+   "X": "A",
+   "p": 2,
+   "n": 2,
+   "status": "ran",
+   "mode": "lit",
+   "dimW": 5,
+   "dimWbar": 2,
+   "dimXbar": 2,
+   "dimHomToAA": 5,
+   "trials": 40,
+   "failures": 0,
+   "nonzero_f": 29,
+   "distinct_values_tT": [
+    0
+   ],
+   "modulus": 4,
+   "shuffled_pairs": 39,
+   "shuffled_pair_disagreements": 0,
+   "negative_control": {
+    "identity": {
+     "tT": 2,
+     "ttau": 2,
+     "congruence_holds": true
+    },
+    "random_bimodule_maps": {
+     "trials": 20,
+     "congruence_fails": 0,
+     "dimHom": 3
+    }
+   },
+   "seconds": 0.0
+  },
+  {
+   "identity": 1,
+   "alg": "A3",
+   "M": "A+P(e11,e22)",
+   "X": "M",
+   "p": 2,
+   "n": 2,
+   "status": "ran",
+   "mode": "lit",
+   "dimW": 6,
+   "dimWbar": 2,
+   "dimXbar": 2,
+   "dimHomToAA": 9,
+   "trials": 40,
+   "failures": 0,
+   "nonzero_f": 38,
+   "distinct_values_tT": [
+    0
+   ],
+   "modulus": 4,
+   "shuffled_pairs": 39,
+   "shuffled_pair_disagreements": 0,
+   "negative_control": {
+    "random_bimodule_maps": {
+     "trials": 20,
+     "congruence_fails": 0,
+     "dimHom": 7
+    }
+   },
+   "seconds": 0.0
+  },
+  {
+   "identity": 1,
+   "alg": "A3",
+   "M": "A+P(e11,e22)",
+   "X": "A",
+   "p": 2,
+   "n": 4,
+   "status": "ran",
+   "mode": "lit",
+   "dimW": 7,
+   "dimWbar": 2,
+   "dimXbar": 2,
+   "dimHomToAA": 5,
+   "trials": 40,
+   "failures": 0,
+   "nonzero_f": 29,
+   "distinct_values_tT": [
+    0
+   ],
+   "modulus": 8,
+   "shuffled_pairs": 39,
+   "shuffled_pair_disagreements": 0,
+   "negative_control": {
+    "identity": {
+     "tT": 2,
+     "ttau": 2,
+     "congruence_holds": true
+    },
+    "random_bimodule_maps": {
+     "trials": 20,
+     "congruence_fails": 0,
+     "dimHom": 3
+    }
+   },
+   "seconds": 0.0
+  },
+  {
+   "identity": 1,
+   "alg": "A3",
+   "M": "A+P(e11,e22)",
+   "X": "M",
+   "p": 2,
+   "n": 4,
+   "status": "ran",
+   "mode": "lit",
+   "dimW": 8,
+   "dimWbar": 2,
+   "dimXbar": 2,
+   "dimHomToAA": 9,
+   "trials": 40,
+   "failures": 0,
+   "nonzero_f": 32,
+   "distinct_values_tT": [
+    0
+   ],
+   "modulus": 8,
+   "shuffled_pairs": 39,
+   "shuffled_pair_disagreements": 0,
+   "negative_control": {
+    "random_bimodule_maps": {
+     "trials": 20,
+     "congruence_fails": 0,
+     "dimHom": 7
+    }
+   },
+   "seconds": 0.1
+  },
+  {
+   "identity": 1,
+   "alg": "A3",
+   "M": "A+P(e22,e11)",
+   "X": "A",
+   "p": 2,
+   "n": 1,
+   "status": "ran",
+   "mode": "lit",
+   "dimW": 7,
+   "dimWbar": 3,
+   "dimXbar": 2,
+   "dimHomToAA": 2,
+   "trials": 40,
+   "failures": 0,
+   "nonzero_f": 24,
+   "distinct_values_tT": [
+    0,
+    1
+   ],
+   "modulus": 2,
+   "shuffled_pairs": 39,
+   "shuffled_pair_disagreements": 15,
+   "negative_control": {
+    "identity": {
+     "tT": 1,
+     "ttau": 1,
+     "congruence_holds": true
+    },
+    "random_bimodule_maps": {
+     "trials": 20,
+     "congruence_fails": 0,
+     "dimHom": 3
+    }
+   },
+   "seconds": 0.0
+  },
+  {
+   "identity": 1,
+   "alg": "A3",
+   "M": "A+P(e22,e11)",
+   "X": "M",
+   "p": 2,
+   "n": 1,
+   "status": "ran",
+   "mode": "lit",
+   "dimW": 15,
+   "dimWbar": 5,
+   "dimXbar": 3,
+   "dimHomToAA": 4,
+   "trials": 40,
+   "failures": 0,
+   "nonzero_f": 36,
+   "distinct_values_tT": [
+    0,
+    1
+   ],
+   "modulus": 2,
+   "shuffled_pairs": 39,
+   "shuffled_pair_disagreements": 18,
+   "negative_control": {
+    "random_bimodule_maps": {
+     "trials": 20,
+     "congruence_fails": 0,
+     "dimHom": 13
+    }
+   },
+   "seconds": 0.1
+  },
+  {
+   "identity": 1,
+   "alg": "A3",
+   "M": "A+P(e22,e11)",
+   "X": "A",
+   "p": 2,
+   "n": 2,
+   "status": "ran",
+   "mode": "lit",
+   "dimW": 15,
+   "dimWbar": 5,
+   "dimXbar": 2,
+   "dimHomToAA": 2,
+   "trials": 40,
+   "failures": 0,
+   "nonzero_f": 27,
+   "distinct_values_tT": [
+    0,
+    1
+   ],
+   "modulus": 4,
+   "shuffled_pairs": 39,
+   "shuffled_pair_disagreements": 20,
+   "negative_control": {
+    "identity": {
+     "tT": 1,
+     "ttau": 1,
+     "congruence_holds": true
+    },
+    "random_bimodule_maps": {
+     "trials": 20,
+     "congruence_fails": 0,
+     "dimHom": 3
+    }
+   },
+   "seconds": 0.1
+  },
+  {
+   "identity": 1,
+   "alg": "A3",
+   "M": "A+P(e22,e11)",
+   "X": "M",
+   "p": 2,
+   "n": 2,
+   "status": "ran",
+   "mode": "lit",
+   "dimW": 31,
+   "dimWbar": 9,
+   "dimXbar": 3,
+   "dimHomToAA": 4,
+   "trials": 40,
+   "failures": 0,
+   "nonzero_f": 40,
+   "distinct_values_tT": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "modulus": 4,
+   "shuffled_pairs": 39,
+   "shuffled_pair_disagreements": 30,
+   "negative_control": {
+    "random_bimodule_maps": {
+     "trials": 20,
+     "congruence_fails": 0,
+     "dimHom": 13
+    }
+   },
+   "seconds": 0.1
+  },
+  {
+   "identity": 1,
+   "alg": "A3",
+   "M": "A+P(e22,e11)",
+   "X": "A",
+   "p": 2,
+   "n": 4,
+   "status": "ran",
+   "mode": "lit",
+   "dimW": 63,
+   "dimWbar": 17,
+   "dimXbar": 2,
+   "dimHomToAA": 2,
+   "trials": 40,
+   "failures": 0,
+   "nonzero_f": 25,
+   "distinct_values_tT": [
+    0,
+    1
+   ],
+   "modulus": 8,
+   "shuffled_pairs": 39,
+   "shuffled_pair_disagreements": 17,
+   "negative_control": {
+    "identity": {
+     "tT": 1,
+     "ttau": 1,
+     "congruence_holds": true
+    },
+    "random_bimodule_maps": {
+     "trials": 20,
+     "congruence_fails": 0,
+     "dimHom": 3
+    }
+   },
+   "seconds": 0.2
+  },
+  {
+   "identity": 1,
+   "alg": "A3",
+   "M": "A+P(e22,e11)",
+   "X": "M",
+   "p": 2,
+   "n": 4,
+   "status": "ran",
+   "mode": "lit",
+   "dimW": 127,
+   "dimWbar": 33,
+   "dimXbar": 3,
+   "dimHomToAA": 4,
+   "trials": 40,
+   "failures": 0,
+   "nonzero_f": 40,
+   "distinct_values_tT": [
+    0,
+    1,
+    2,
+    7
+   ],
+   "modulus": 8,
+   "shuffled_pairs": 39,
+   "shuffled_pair_disagreements": 28,
+   "negative_control": {
+    "random_bimodule_maps": {
+     "trials": 20,
+     "congruence_fails": 0,
+     "dimHom": 13
+    }
+   },
+   "seconds": 0.5
+  },
+  {
+   "identity": 1,
+   "alg": "A3",
+   "M": "A+P(e22,e22)",
+   "X": "A",
+   "p": 2,
+   "n": 1,
+   "status": "ran",
+   "mode": "lit",
+   "dimW": 5,
+   "dimWbar": 3,
+   "dimXbar": 2,
+   "dimHomToAA": 3,
+   "trials": 40,
+   "failures": 0,
+   "nonzero_f": 30,
+   "distinct_values_tT": [
+    0,
+    1
+   ],
+   "modulus": 2,
+   "shuffled_pairs": 39,
+   "shuffled_pair_disagreements": 15,
+   "negative_control": {
+    "identity": {
+     "tT": 1,
+     "ttau": 1,
+     "congruence_holds": true
+    },
+    "random_bimodule_maps": {
+     "trials": 20,
+     "congruence_fails": 0,
+     "dimHom": 3
+    }
+   },
+   "seconds": 0.1
+  },
+  {
+   "identity": 1,
+   "alg": "A3",
+   "M": "A+P(e22,e22)",
+   "X": "M",
+   "p": 2,
+   "n": 1,
+   "status": "ran",
+   "mode": "lit",
+   "dimW": 9,
+   "dimWbar": 5,
+   "dimXbar": 3,
+   "dimHomToAA": 7,
+   "trials": 40,
+   "failures": 0,
+   "nonzero_f": 36,
+   "distinct_values_tT": [
+    0,
+    1
+   ],
+   "modulus": 2,
+   "shuffled_pairs": 39,
+   "shuffled_pair_disagreements": 20,
+   "negative_control": {
+    "random_bimodule_maps": {
+     "trials": 20,
+     "congruence_fails": 0,
+     "dimHom": 13
+    }
+   },
+   "seconds": 0.1
+  },
+  {
+   "identity": 1,
+   "alg": "A3",
+   "M": "A+P(e22,e22)",
+   "X": "A",
+   "p": 2,
+   "n": 2,
+   "status": "ran",
+   "mode": "lit",
+   "dimW": 9,
+   "dimWbar": 5,
+   "dimXbar": 2,
+   "dimHomToAA": 3,
+   "trials": 40,
+   "failures": 0,
+   "nonzero_f": 26,
+   "distinct_values_tT": [
+    0,
+    1
+   ],
+   "modulus": 4,
+   "shuffled_pairs": 39,
+   "shuffled_pair_disagreements": 20,
+   "negative_control": {
+    "identity": {
+     "tT": 1,
+     "ttau": 1,
+     "congruence_holds": true
+    },
+    "random_bimodule_maps": {
+     "trials": 20,
+     "congruence_fails": 0,
+     "dimHom": 3
+    }
+   },
+   "seconds": 0.0
+  },
+  {
+   "identity": 1,
+   "alg": "A3",
+   "M": "A+P(e22,e22)",
+   "X": "M",
+   "p": 2,
+   "n": 2,
+   "status": "ran",
+   "mode": "lit",
+   "dimW": 17,
+   "dimWbar": 9,
+   "dimXbar": 3,
+   "dimHomToAA": 7,
+   "trials": 40,
+   "failures": 0,
+   "nonzero_f": 37,
+   "distinct_values_tT": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "modulus": 4,
+   "shuffled_pairs": 39,
+   "shuffled_pair_disagreements": 22,
+   "negative_control": {
+    "random_bimodule_maps": {
+     "trials": 20,
+     "congruence_fails": 0,
+     "dimHom": 13
+    }
+   },
+   "seconds": 0.0
+  },
+  {
+   "identity": 1,
+   "alg": "A3",
+   "M": "A+P(e22,e22)",
+   "X": "A",
+   "p": 2,
+   "n": 4,
+   "status": "ran",
+   "mode": "lit",
+   "dimW": 33,
+   "dimWbar": 17,
+   "dimXbar": 2,
+   "dimHomToAA": 3,
+   "trials": 40,
+   "failures": 0,
+   "nonzero_f": 25,
+   "distinct_values_tT": [
+    0,
+    1
+   ],
+   "modulus": 8,
+   "shuffled_pairs": 39,
+   "shuffled_pair_disagreements": 22,
+   "negative_control": {
+    "identity": {
+     "tT": 1,
+     "ttau": 1,
+     "congruence_holds": true
+    },
+    "random_bimodule_maps": {
+     "trials": 20,
+     "congruence_fails": 0,
+     "dimHom": 3
+    }
+   },
+   "seconds": 0.2
+  },
+  {
+   "identity": 1,
+   "alg": "A3",
+   "M": "A+P(e22,e22)",
+   "X": "M",
+   "p": 2,
+   "n": 4,
+   "status": "ran",
+   "mode": "lit",
+   "dimW": 65,
+   "dimWbar": 33,
+   "dimXbar": 3,
+   "dimHomToAA": 7,
+   "trials": 40,
+   "failures": 0,
+   "nonzero_f": 38,
+   "distinct_values_tT": [
+    0,
+    1,
+    2,
+    7
+   ],
+   "modulus": 8,
+   "shuffled_pairs": 39,
+   "shuffled_pair_disagreements": 31,
+   "negative_control": {
+    "random_bimodule_maps": {
+     "trials": 20,
+     "congruence_fails": 0,
+     "dimHom": 13
+    }
+   },
+   "seconds": 0.3
+  }
+ ],
+ "identity2": [
+  {
+   "identity": 2,
+   "alg": "A1",
+   "M": "AA",
+   "p": 2,
+   "n": 1,
+   "hypothesis_M=A+P": false,
+   "status": "ran",
+   "mode": "lit+free",
+   "modulus": 2,
+   "tL": 0,
+   "dimMbar": 2,
+   "t_rho_n": 0,
+   "t_rho_n1": 0,
+   "rhs": 0,
+   "holds": true,
+   "dim_Mn": 4,
+   "dim_Mn1": 8,
+   "dim_Mn_bar": 2,
+   "dim_Mn1_bar": 4,
+   "seconds": 0.0
+  },
+  {
+   "identity": 2,
+   "alg": "A1",
+   "M": "AA",
+   "p": 2,
+   "n": 2,
+   "hypothesis_M=A+P": false,
+   "status": "ran",
+   "mode": "lit+free",
+   "modulus": 4,
+   "tL": 0,
+   "dimMbar": 2,
+   "t_rho_n": 0,
+   "t_rho_n1": 2,
+   "rhs": 0,
+   "holds": true,
+   "dim_Mn": 8,
+   "dim_Mn1": 16,
+   "dim_Mn_bar": 4,
+   "dim_Mn1_bar": 8,
+   "seconds": 0.0
+  },
+  {
+   "identity": 2,
+   "alg": "A1",
+   "M": "AA",
+   "p": 2,
+   "n": 4,
+   "hypothesis_M=A+P": false,
+   "status": "ran",
+   "mode": "lit+free",
+   "modulus": 8,
+   "tL": 0,
+   "dimMbar": 2,
+   "t_rho_n": 0,
+   "t_rho_n1": 2,
+   "rhs": 0,
+   "holds": true,
+   "dim_Mn": 32,
+   "dim_Mn1": 64,
+   "dim_Mn_bar": 16,
+   "dim_Mn1_bar": 32,
+   "seconds": 0.0
+  },
+  {
+   "identity": 2,
+   "alg": "A1",
+   "M": "A+AA",
+   "p": 2,
+   "n": 1,
+   "hypothesis_M=A+P": true,
+   "status": "ran",
+   "mode": "lit+free",
+   "modulus": 2,
+   "tL": 0,
+   "dimMbar": 4,
+   "t_rho_n": 0,
+   "t_rho_n1": 0,
+   "rhs": 0,
+   "holds": true,
+   "dim_Mn": 6,
+   "dim_Mn1": 18,
+   "dim_Mn_bar": 4,
+   "dim_Mn1_bar": 10,
+   "seconds": 0.0
+  },
+  {
+   "identity": 2,
+   "alg": "A1",
+   "M": "A+AA",
+   "p": 2,
+   "n": 2,
+   "hypothesis_M=A+P": true,
+   "status": "ran",
+   "mode": "lit+free",
+   "modulus": 4,
+   "tL": 2,
+   "dimMbar": 4,
+   "t_rho_n": 2,
+   "t_rho_n1": 0,
+   "rhs": 2,
+   "holds": true,
+   "dim_Mn": 18,
+   "dim_Mn1": 54,
+   "dim_Mn_bar": 10,
+   "dim_Mn1_bar": 28,
+   "seconds": 0.0
+  },
+  {
+   "identity": 2,
+   "alg": "A1",
+   "M": "A+AA",
+   "p": 2,
+   "n": 4,
+   "hypothesis_M=A+P": true,
+   "status": "ran",
+   "mode": "lit+free",
+   "modulus": 8,
+   "tL": 2,
+   "dimMbar": 4,
+   "t_rho_n": 2,
+   "t_rho_n1": 4,
+   "rhs": 2,
+   "holds": true,
+   "dim_Mn": 162,
+   "dim_Mn1": 486,
+   "dim_Mn_bar": 82,
+   "dim_Mn1_bar": 244,
+   "seconds": 0.5
+  },
+  {
+   "identity": 2,
+   "alg": "A2",
+   "M": "AA",
+   "p": 2,
+   "n": 1,
+   "hypothesis_M=A+P": false,
+   "status": "ran",
+   "mode": "lit+free",
+   "modulus": 2,
+   "tL": 0,
+   "dimMbar": 4,
+   "t_rho_n": 0,
+   "t_rho_n1": 0,
+   "rhs": 0,
+   "holds": true,
+   "dim_Mn": 16,
+   "dim_Mn1": 64,
+   "dim_Mn_bar": 4,
+   "dim_Mn1_bar": 16,
+   "seconds": 0.1
+  },
+  {
+   "identity": 2,
+   "alg": "A2",
+   "M": "AA",
+   "p": 2,
+   "n": 2,
+   "hypothesis_M=A+P": false,
+   "status": "ran",
+   "mode": "lit+free",
+   "modulus": 4,
+   "tL": 0,
+   "dimMbar": 4,
+   "t_rho_n": 0,
+   "t_rho_n1": 0,
+   "rhs": 0,
+   "holds": true,
+   "dim_Mn": 64,
+   "dim_Mn1": 256,
+   "dim_Mn_bar": 16,
+   "dim_Mn1_bar": 64,
+   "seconds": 0.6
+  },
+  {
+   "identity": 2,
+   "alg": "A2",
+   "M": "AA",
+   "p": 2,
+   "n": 4,
+   "hypothesis_M=A+P": false,
+   "status": "ran",
+   "mode": "free",
+   "modulus": 8,
+   "tL": 0,
+   "dimMbar": 4,
+   "t_rho_n": 0,
+   "t_rho_n1": 4,
+   "rhs": 0,
+   "holds": true,
+   "dim_Mn": 1024,
+   "dim_Mn1": 4096,
+   "dim_Mn_bar": 256,
+   "dim_Mn1_bar": 1024,
+   "seconds": 2.8
+  },
+  {
+   "identity": 2,
+   "alg": "A2",
+   "M": "A+AA",
+   "p": 2,
+   "n": 1,
+   "hypothesis_M=A+P": true,
+   "status": "ran",
+   "mode": "lit+free",
+   "modulus": 2,
+   "tL": 0,
+   "dimMbar": 6,
+   "t_rho_n": 0,
+   "t_rho_n1": 0,
+   "rhs": 0,
+   "holds": true,
+   "dim_Mn": 20,
+   "dim_Mn1": 100,
+   "dim_Mn_bar": 6,
+   "dim_Mn1_bar": 26,
+   "seconds": 0.3
+  },
+  {
+   "identity": 2,
+   "alg": "A2",
+   "M": "A+AA",
+   "p": 2,
+   "n": 2,
+   "hypothesis_M=A+P": true,
+   "status": "ran",
+   "mode": "lit+free",
+   "modulus": 4,
+   "tL": 2,
+   "dimMbar": 6,
+   "t_rho_n": 2,
+   "t_rho_n1": 2,
+   "rhs": 2,
+   "holds": true,
+   "dim_Mn": 100,
+   "dim_Mn1": 500,
+   "dim_Mn_bar": 26,
+   "dim_Mn1_bar": 126,
+   "seconds": 2.8
+  },
+  {
+   "identity": 2,
+   "alg": "A2",
+   "M": "A+AA",
+   "p": 2,
+   "n": 4,
+   "hypothesis_M=A+P": true,
+   "status": "SKIPPED (size)"
+  },
+  {
+   "identity": 2,
+   "alg": "A2",
+   "M": "A+P(e1,e1)",
+   "p": 2,
+   "n": 1,
+   "hypothesis_M=A+P": true,
+   "status": "ran",
+   "mode": "lit",
+   "modulus": 2,
+   "tL": 1,
+   "dimMbar": 3,
+   "t_rho_n": 1,
+   "t_rho_n1": 1,
+   "rhs": 1,
+   "holds": true,
+   "dim_Mn": 8,
+   "dim_Mn1": 16,
+   "dim_Mn_bar": 3,
+   "dim_Mn1_bar": 5,
+   "seconds": 0.0
+  },
+  {
+   "identity": 2,
+   "alg": "A2",
+   "M": "A+P(e1,e1)",
+   "p": 2,
+   "n": 2,
+   "hypothesis_M=A+P": true,
+   "status": "ran",
+   "mode": "lit",
+   "modulus": 4,
+   "tL": 1,
+   "dimMbar": 3,
+   "t_rho_n": 1,
+   "t_rho_n1": 3,
+   "rhs": 1,
+   "holds": true,
+   "dim_Mn": 16,
+   "dim_Mn1": 32,
+   "dim_Mn_bar": 5,
+   "dim_Mn1_bar": 9,
+   "seconds": 0.0
+  },
+  {
+   "identity": 2,
+   "alg": "A2",
+   "M": "A+P(e1,e1)",
+   "p": 2,
+   "n": 4,
+   "hypothesis_M=A+P": true,
+   "status": "ran",
+   "mode": "lit",
+   "modulus": 8,
+   "tL": 1,
+   "dimMbar": 3,
+   "t_rho_n": 1,
+   "t_rho_n1": 3,
+   "rhs": 1,
+   "holds": true,
+   "dim_Mn": 64,
+   "dim_Mn1": 128,
+   "dim_Mn_bar": 17,
+   "dim_Mn1_bar": 33,
+   "seconds": 0.0
+  },
+  {
+   "identity": 2,
+   "alg": "A2",
+   "M": "A+P(e1,e2)",
+   "p": 2,
+   "n": 1,
+   "hypothesis_M=A+P": true,
+   "status": "ran",
+   "mode": "lit",
+   "modulus": 2,
+   "tL": 1,
+   "dimMbar": 3,
+   "t_rho_n": 1,
+   "t_rho_n1": 1,
+   "rhs": 1,
+   "holds": true,
+   "dim_Mn": 8,
+   "dim_Mn1": 16,
+   "dim_Mn_bar": 3,
+   "dim_Mn1_bar": 5,
+   "seconds": 0.0
+  },
+  {
+   "identity": 2,
+   "alg": "A2",
+   "M": "A+P(e1,e2)",
+   "p": 2,
+   "n": 2,
+   "hypothesis_M=A+P": true,
+   "status": "ran",
+   "mode": "lit",
+   "modulus": 4,
+   "tL": 1,
+   "dimMbar": 3,
+   "t_rho_n": 1,
+   "t_rho_n1": 3,
+   "rhs": 1,
+   "holds": true,
+   "dim_Mn": 16,
+   "dim_Mn1": 32,
+   "dim_Mn_bar": 5,
+   "dim_Mn1_bar": 9,
+   "seconds": 0.0
+  },
+  {
+   "identity": 2,
+   "alg": "A2",
+   "M": "A+P(e1,e2)",
+   "p": 2,
+   "n": 4,
+   "hypothesis_M=A+P": true,
+   "status": "ran",
+   "mode": "lit",
+   "modulus": 8,
+   "tL": 1,
+   "dimMbar": 3,
+   "t_rho_n": 1,
+   "t_rho_n1": 3,
+   "rhs": 1,
+   "holds": true,
+   "dim_Mn": 64,
+   "dim_Mn1": 128,
+   "dim_Mn_bar": 17,
+   "dim_Mn1_bar": 33,
+   "seconds": 0.0
+  },
+  {
+   "identity": 2,
+   "alg": "A2",
+   "M": "tw",
+   "p": 2,
+   "n": 1,
+   "hypothesis_M=A+P": false,
+   "status": "ran",
+   "mode": "lit+free",
+   "modulus": 2,
+   "tL": 0,
+   "dimMbar": 1,
+   "t_rho_n": 1,
+   "t_rho_n1": 0,
+   "rhs": 0,
+   "holds": true,
+   "dim_Mn": 4,
+   "dim_Mn1": 4,
+   "dim_Mn_bar": 1,
+   "dim_Mn1_bar": 2,
+   "seconds": 0.0
+  },
+  {
+   "identity": 2,
+   "alg": "A2",
+   "M": "tw",
+   "p": 2,
+   "n": 2,
+   "hypothesis_M=A+P": false,
+   "status": "ran",
+   "mode": "lit+free",
+   "modulus": 4,
+   "tL": 2,
+   "dimMbar": 1,
+   "t_rho_n": 2,
+   "t_rho_n1": 1,
+   "rhs": 2,
+   "holds": true,
+   "dim_Mn": 4,
+   "dim_Mn1": 4,
+   "dim_Mn_bar": 2,
+   "dim_Mn1_bar": 1,
+   "seconds": 0.0
+  },
+  {
+   "identity": 2,
+   "alg": "A2",
+   "M": "tw",
+   "p": 2,
+   "n": 4,
+   "hypothesis_M=A+P": false,
+   "status": "ran",
+   "mode": "lit+free",
+   "modulus": 8,
+   "tL": 2,
+   "dimMbar": 1,
+   "t_rho_n": 2,
+   "t_rho_n1": 1,
+   "rhs": 2,
+   "holds": true,
+   "dim_Mn": 4,
+   "dim_Mn1": 4,
+   "dim_Mn_bar": 2,
+   "dim_Mn1_bar": 1,
+   "seconds": 0.0
+  },
+  {
+   "identity": 2,
+   "alg": "A2",
+   "M": "tw+AA",
+   "p": 2,
+   "n": 1,
+   "hypothesis_M=A+P": false,
+   "status": "ran",
+   "mode": "lit+free",
+   "modulus": 2,
+   "tL": 0,
+   "dimMbar": 5,
+   "t_rho_n": 1,
+   "t_rho_n1": 0,
+   "rhs": 0,
+   "holds": true,
+   "dim_Mn": 20,
+   "dim_Mn1": 100,
+   "dim_Mn_bar": 5,
+   "dim_Mn1_bar": 26,
+   "seconds": 0.3
+  },
+  {
+   "identity": 2,
+   "alg": "A2",
+   "M": "tw+AA",
+   "p": 2,
+   "n": 2,
+   "hypothesis_M=A+P": false,
+   "status": "ran",
+   "mode": "lit+free",
+   "modulus": 4,
+   "tL": 2,
+   "dimMbar": 5,
+   "t_rho_n": 2,
+   "t_rho_n1": 1,
+   "rhs": 2,
+   "holds": true,
+   "dim_Mn": 100,
+   "dim_Mn1": 500,
+   "dim_Mn_bar": 26,
+   "dim_Mn1_bar": 125,
+   "seconds": 2.4
+  },
+  {
+   "identity": 2,
+   "alg": "A2",
+   "M": "tw+AA",
+   "p": 2,
+   "n": 4,
+   "hypothesis_M=A+P": false,
+   "status": "SKIPPED (size)"
+  },
+  {
+   "identity": 2,
+   "alg": "A3",
+   "M": "AA",
+   "p": 2,
+   "n": 1,
+   "hypothesis_M=A+P": false,
+   "status": "ran",
+   "mode": "lit+free",
+   "modulus": 2,
+   "tL": 1,
+   "dimMbar": 3,
+   "t_rho_n": 1,
+   "t_rho_n1": 1,
+   "rhs": 1,
+   "holds": true,
+   "dim_Mn": 9,
+   "dim_Mn1": 27,
+   "dim_Mn_bar": 3,
+   "dim_Mn1_bar": 9,
+   "seconds": 0.0
+  },
+  {
+   "identity": 2,
+   "alg": "A3",
+   "M": "AA",
+   "p": 2,
+   "n": 2,
+   "hypothesis_M=A+P": false,
+   "status": "ran",
+   "mode": "lit+free",
+   "modulus": 4,
+   "tL": 1,
+   "dimMbar": 3,
+   "t_rho_n": 1,
+   "t_rho_n1": 3,
+   "rhs": 1,
+   "holds": true,
+   "dim_Mn": 27,
+   "dim_Mn1": 81,
+   "dim_Mn_bar": 9,
+   "dim_Mn1_bar": 27,
+   "seconds": 0.1
+  },
+  {
+   "identity": 2,
+   "alg": "A3",
+   "M": "AA",
+   "p": 2,
+   "n": 4,
+   "hypothesis_M=A+P": false,
+   "status": "ran",
+   "mode": "lit+free",
+   "modulus": 8,
+   "tL": 1,
+   "dimMbar": 3,
+   "t_rho_n": 1,
+   "t_rho_n1": 3,
+   "rhs": 1,
+   "holds": true,
+   "dim_Mn": 243,
+   "dim_Mn1": 729,
+   "dim_Mn_bar": 81,
+   "dim_Mn1_bar": 243,
+   "seconds": 3.2
+  },
+  {
+   "identity": 2,
+   "alg": "A3",
+   "M": "A+AA",
+   "p": 2,
+   "n": 1,
+   "hypothesis_M=A+P": true,
+   "status": "ran",
+   "mode": "lit+free",
+   "modulus": 2,
+   "tL": 1,
+   "dimMbar": 5,
+   "t_rho_n": 1,
+   "t_rho_n1": 1,
+   "rhs": 1,
+   "holds": true,
+   "dim_Mn": 12,
+   "dim_Mn1": 48,
+   "dim_Mn_bar": 5,
+   "dim_Mn1_bar": 17,
+   "seconds": 0.0
+  },
+  {
+   "identity": 2,
+   "alg": "A3",
+   "M": "A+AA",
+   "p": 2,
+   "n": 2,
+   "hypothesis_M=A+P": true,
+   "status": "ran",
+   "mode": "lit+free",
+   "modulus": 4,
+   "tL": 1,
+   "dimMbar": 5,
+   "t_rho_n": 1,
+   "t_rho_n1": 1,
+   "rhs": 1,
+   "holds": true,
+   "dim_Mn": 48,
+   "dim_Mn1": 192,
+   "dim_Mn_bar": 17,
+   "dim_Mn1_bar": 65,
+   "seconds": 0.4
+  },
+  {
+   "identity": 2,
+   "alg": "A3",
+   "M": "A+AA",
+   "p": 2,
+   "n": 4,
+   "hypothesis_M=A+P": true,
+   "status": "ran",
+   "mode": "free",
+   "modulus": 8,
+   "tL": 1,
+   "dimMbar": 5,
+   "t_rho_n": 1,
+   "t_rho_n1": 5,
+   "rhs": 1,
+   "holds": true,
+   "dim_Mn": 768,
+   "dim_Mn1": 3072,
+   "dim_Mn_bar": 257,
+   "dim_Mn1_bar": 1025,
+   "seconds": 1.7
+  },
+  {
+   "identity": 2,
+   "alg": "A3",
+   "M": "A+P(e11,e11)",
+   "p": 2,
+   "n": 1,
+   "hypothesis_M=A+P": true,
+   "status": "ran",
+   "mode": "lit",
+   "modulus": 2,
+   "tL": 1,
+   "dimMbar": 3,
+   "t_rho_n": 1,
+   "t_rho_n1": 1,
+   "rhs": 1,
+   "holds": true,
+   "dim_Mn": 5,
+   "dim_Mn1": 9,
+   "dim_Mn_bar": 3,
+   "dim_Mn1_bar": 5,
+   "seconds": 0.0
+  },
+  {
+   "identity": 2,
+   "alg": "A3",
+   "M": "A+P(e11,e11)",
+   "p": 2,
+   "n": 2,
+   "hypothesis_M=A+P": true,
+   "status": "ran",
+   "mode": "lit",
+   "modulus": 4,
+   "tL": 1,
+   "dimMbar": 3,
+   "t_rho_n": 1,
+   "t_rho_n1": 3,
+   "rhs": 1,
+   "holds": true,
+   "dim_Mn": 9,
+   "dim_Mn1": 17,
+   "dim_Mn_bar": 5,
+   "dim_Mn1_bar": 9,
+   "seconds": 0.0
+  },
+  {
+   "identity": 2,
+   "alg": "A3",
+   "M": "A+P(e11,e11)",
+   "p": 2,
+   "n": 4,
+   "hypothesis_M=A+P": true,
+   "status": "ran",
+   "mode": "lit",
+   "modulus": 8,
+   "tL": 1,
+   "dimMbar": 3,
+   "t_rho_n": 1,
+   "t_rho_n1": 3,
+   "rhs": 1,
+   "holds": true,
+   "dim_Mn": 33,
+   "dim_Mn1": 65,
+   "dim_Mn_bar": 17,
+   "dim_Mn1_bar": 33,
+   "seconds": 0.0
+  },
+  {
+   "identity": 2,
+   "alg": "A3",
+   "M": "A+P(e11,e22)",
+   "p": 2,
+   "n": 1,
+   "hypothesis_M=A+P": true,
+   "status": "ran",
+   "mode": "lit",
+   "modulus": 2,
+   "tL": 0,
+   "dimMbar": 2,
+   "t_rho_n": 0,
+   "t_rho_n1": 0,
+   "rhs": 0,
+   "holds": true,
+   "dim_Mn": 4,
+   "dim_Mn1": 5,
+   "dim_Mn_bar": 2,
+   "dim_Mn1_bar": 2,
+   "seconds": 0.0
+  },
+  {
+   "identity": 2,
+   "alg": "A3",
+   "M": "A+P(e11,e22)",
+   "p": 2,
+   "n": 2,
+   "hypothesis_M=A+P": true,
+   "status": "ran",
+   "mode": "lit",
+   "modulus": 4,
+   "tL": 2,
+   "dimMbar": 2,
+   "t_rho_n": 2,
+   "t_rho_n1": 2,
+   "rhs": 2,
+   "holds": true,
+   "dim_Mn": 5,
+   "dim_Mn1": 6,
+   "dim_Mn_bar": 2,
+   "dim_Mn1_bar": 2,
+   "seconds": 0.0
+  },
+  {
+   "identity": 2,
+   "alg": "A3",
+   "M": "A+P(e11,e22)",
+   "p": 2,
+   "n": 4,
+   "hypothesis_M=A+P": true,
+   "status": "ran",
+   "mode": "lit",
+   "modulus": 8,
+   "tL": 2,
+   "dimMbar": 2,
+   "t_rho_n": 2,
+   "t_rho_n1": 2,
+   "rhs": 2,
+   "holds": true,
+   "dim_Mn": 7,
+   "dim_Mn1": 8,
+   "dim_Mn_bar": 2,
+   "dim_Mn1_bar": 2,
+   "seconds": 0.0
+  },
+  {
+   "identity": 2,
+   "alg": "A3",
+   "M": "A+P(e22,e11)",
+   "p": 2,
+   "n": 1,
+   "hypothesis_M=A+P": true,
+   "status": "ran",
+   "mode": "lit",
+   "modulus": 2,
+   "tL": 1,
+   "dimMbar": 3,
+   "t_rho_n": 1,
+   "t_rho_n1": 1,
+   "rhs": 1,
+   "holds": true,
+   "dim_Mn": 7,
+   "dim_Mn1": 15,
+   "dim_Mn_bar": 3,
+   "dim_Mn1_bar": 5,
+   "seconds": 0.0
+  },
+  {
+   "identity": 2,
+   "alg": "A3",
+   "M": "A+P(e22,e11)",
+   "p": 2,
+   "n": 2,
+   "hypothesis_M=A+P": true,
+   "status": "ran",
+   "mode": "lit",
+   "modulus": 4,
+   "tL": 1,
+   "dimMbar": 3,
+   "t_rho_n": 1,
+   "t_rho_n1": 3,
+   "rhs": 1,
+   "holds": true,
+   "dim_Mn": 15,
+   "dim_Mn1": 31,
+   "dim_Mn_bar": 5,
+   "dim_Mn1_bar": 9,
+   "seconds": 0.0
+  },
+  {
+   "identity": 2,
+   "alg": "A3",
+   "M": "A+P(e22,e11)",
+   "p": 2,
+   "n": 4,
+   "hypothesis_M=A+P": true,
+   "status": "ran",
+   "mode": "lit",
+   "modulus": 8,
+   "tL": 1,
+   "dimMbar": 3,
+   "t_rho_n": 1,
+   "t_rho_n1": 3,
+   "rhs": 1,
+   "holds": true,
+   "dim_Mn": 63,
+   "dim_Mn1": 127,
+   "dim_Mn_bar": 17,
+   "dim_Mn1_bar": 33,
+   "seconds": 0.0
+  },
+  {
+   "identity": 2,
+   "alg": "A3",
+   "M": "A+P(e22,e22)",
+   "p": 2,
+   "n": 1,
+   "hypothesis_M=A+P": true,
+   "status": "ran",
+   "mode": "lit",
+   "modulus": 2,
+   "tL": 1,
+   "dimMbar": 3,
+   "t_rho_n": 1,
+   "t_rho_n1": 1,
+   "rhs": 1,
+   "holds": true,
+   "dim_Mn": 5,
+   "dim_Mn1": 9,
+   "dim_Mn_bar": 3,
+   "dim_Mn1_bar": 5,
+   "seconds": 0.0
+  },
+  {
+   "identity": 2,
+   "alg": "A3",
+   "M": "A+P(e22,e22)",
+   "p": 2,
+   "n": 2,
+   "hypothesis_M=A+P": true,
+   "status": "ran",
+   "mode": "lit",
+   "modulus": 4,
+   "tL": 1,
+   "dimMbar": 3,
+   "t_rho_n": 1,
+   "t_rho_n1": 3,
+   "rhs": 1,
+   "holds": true,
+   "dim_Mn": 9,
+   "dim_Mn1": 17,
+   "dim_Mn_bar": 5,
+   "dim_Mn1_bar": 9,
+   "seconds": 0.0
+  },
+  {
+   "identity": 2,
+   "alg": "A3",
+   "M": "A+P(e22,e22)",
+   "p": 2,
+   "n": 4,
+   "hypothesis_M=A+P": true,
+   "status": "ran",
+   "mode": "lit",
+   "modulus": 8,
+   "tL": 1,
+   "dimMbar": 3,
+   "t_rho_n": 1,
+   "t_rho_n1": 3,
+   "rhs": 1,
+   "holds": true,
+   "dim_Mn": 33,
+   "dim_Mn1": 65,
+   "dim_Mn_bar": 17,
+   "dim_Mn1_bar": 33,
+   "seconds": 0.0
+  }
+ ],
+ "failures": [],
+ "sanity": {
+  "generated f is a bimodule map": {
+   "checks": 246,
+   "violations": 0
+  },
+  "T(f) well defined on [X]": {
+   "checks": 4432,
+   "violations": 0
+  },
+  "[informative only, NOT required] chosen representative of T(f) on X kills ax-xa before passing to [X]": {
+   "checks": 4432,
+   "violations": 542
+  },
+  "tau_n(f) well defined on [M^n X]": {
+   "checks": 4408,
+   "violations": 0
+  },
+  "t_n independent of basis": {
+   "checks": 5928,
+   "violations": 0
+  },
+  "T(f) independent of the choice of left coordinates": {
+   "checks": 194,
+   "violations": 0
+  },
+  "tau_n(f) agrees with brute-force k-level definition (incl. well-definedness)": {
+   "checks": 99,
+   "violations": 0
+  },
+  "rho_n well defined on [M^n]": {
+   "checks": 42,
+   "violations": 0
+  },
+  "t_n(tau_n(id)) == t_n(rho_n) (two code paths)": {
+   "checks": 42,
+   "violations": 0
+  },
+  "L = T(id_M) agrees with direct formula sum_i f_i(m_i x)": {
+   "checks": 60,
+   "violations": 0
+  },
+  "L well defined on [A]": {
+   "checks": 60,
+   "violations": 0
+  },
+  "rho_j well defined on [M^j]": {
+   "checks": 120,
+   "violations": 0
+  },
+  "rho_j agrees with brute-force k-level definition": {
+   "checks": 81,
+   "violations": 0
+  },
+  "Identity-2 quantities agree between literal and free tensor constructions": {
+   "checks": 20,
+   "violations": 0
+  },
+  "t_n independent of integer lift": {
+   "checks": 3834,
+   "violations": 0
+  },
+  "tensor product (lit mode) validated against the quotient definition": {
+   "checks": 102,
+   "violations": 0
+  },
+  "tensor product (free mode) validated against the quotient definition": {
+   "checks": 41,
+   "violations": 0
+  },
+  "tau_n(f) well defined on [M^n X] (Freivalds, 8 random vectors)": {
+   "checks": 24,
+   "violations": 0
+  },
+  "tensor product (free mode) too large to validate [count only]": {
+   "checks": 8,
+   "violations": 0
+  }
+ },
+ "seconds": 134.4
+}

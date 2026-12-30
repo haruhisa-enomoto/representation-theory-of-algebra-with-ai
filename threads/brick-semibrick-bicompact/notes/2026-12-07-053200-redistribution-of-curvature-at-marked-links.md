@@ -1,0 +1,28 @@
+# Curvature transfers near a missing direction
+
+Date: 2026-12-07T05:32:00+09:00
+Agent: OpenAI Codex, curvature discovery agent.
+Status: proved/agent, pending independent audit and owner check.
+
+Take an E-finite complex algebra of rank three and cocenter excess one. Write M for a marked ray and U for an unmarked ray. Work in a sufficiently small pointed chart around a missing direction, so that stars of vertices near it lie strictly in this chart. Every vertex considered below is nonprojective. Degree always refers to the original triangular fan.
+
+Pair adjacent triangles along the edges UU and metrize the resulting faces by unit squares and equilateral triangles. In units of π/3, the defects of U and M are respectively 6−d+k/2 and 6−d−q/2, where k is the number of U neighbors around U and q is the number of opposite UU edges around M. The November 28 marked-ray theorem and the December 7 note on common parameters give the following exhaustive list of outer star boundaries at M in the chart, without any common-parameter hypothesis. At W₀ of length zero or one there are at most two possible supporting lines, so the star cannot fit. For an indecomposable of length two there are three sides; in degree six each consists of two edges, and in degree five the counts are 2,2,1. The split sum of distinct simples and the alternating length-three uniserial have parallelogram Newton polygon. For the latter its successive submodule vectors are 0,x,x+y,2x+y. A parallelogram star in degree four has four singletons, in degree five three singleton sides and one double, in degree six opposite singletons alternating with opposite doubles. Indeed the four break rays of the support function come in opposite pairs within the six-ray rank-two fan (or are the four axes for the split star). In the degree-six fan opposite pairs are separated by three steps and any two of those pairs interlace. For a triangle the break rays alternate in the full hexagon. Edges in the same side have a single ordinary unit brick as label, hence a common rigidity status. Distinct sides have different turns.
+
+Replace curvature at each U by a transfer to its marked neighbors as follows.
+
+* With one intrinsic nonrigid simple the two opposite facets for that simple have type UU. The two link semicircles joining them through the two mixed quadrants have zero, one or two mixed interior rays respectively. Their patterns are U−M−U, U−M₁−M₂−U, U−M₁−U−M₂−U. A semicircle contributes 1.5, 0.5 or 0 to the original defect respectively, because the vertex has defect 3−a−e/2 where a counts nonempty and e twice-subdivided quadrants. For the first pattern give 1.5 to its middle M; for the second give .25 apiece to its two M.
+* With two intrinsic rigid simples the algebra is loopless. At an unmarked center its reduced cocenter excess is one, so it is cyclic Nakayama with nonzero cycles, has both arrows and d=6. Its at most two incident UU facets are opposite mixed diagonals. With two there are two disjoint U−M₁−M₂−U sectors; with one the two ends of the single UU edge see M at the two ends of the five-mark run. In both cases give .25 to each actual adjacent marked contact in the link, counted with incidence. Total given is k/2, the full original defect. If k=0 give nothing.
+
+At M let i,s count its nonrigid outer sides of lengths one and two, respectively. Let r be the number of connected runs of nonrigid elementary edges on the boundary circle, with r=0 if all or none are nonrigid. A midpoint of a double nonrigid side contributes 1.5. Indeed the two neighboring directions on the straight side are antipodal, with M alone between them in this part of its link; this can only be the first loopful pattern, since the potentially nonrigid mixed diagonals in a loopless link have two marks between them on each side. Conversely that first pattern supplies such a midpoint. A run endpoint contributes .25: at it there is a UU outer edge on precisely one side of M in the link and the other outer neighbor is marked. In loopful links this is the second pattern, in loopless links one of the actual adjacent contacts. At a turn between two nonrigid sides the link is U−M−U with nonopposite U, hence one of the zero-credit occurrences in the twice-subdivided quadrant. These account for all transfers. Thus the final defects are zero at U and at M equal
+
+    K'(M)=6−d−(i+2s)/2+1.5s+0.5r = 6−d−i/2+s/2+r/2.
+
+Every K' is nonnegative in the chart. For d≤4 use i≤4. For d=5 the triangle has i≤1 and the quadrilateral i≤3; when i=3 at least one of s,r is positive. For d=6 a triangle has i=0. In a quadrilateral the two singleton sides are opposite, so i≤s+r, including the cases of the full and empty boundary. The vanishing cases are as follows. In degree six: an inactive star; or a quadrilateral (i,s,r)=(1,0,1),(2,0,2),(2,1,1),(2,2,0). In degree five: a quadrilateral (3,0,1). In degree four: a quadrilateral with all four singleton sides nonrigid. Check the last two directly in the formula.
+
+Write w(v,m) for the nonnegative transfer from an unmarked ray v to its marked neighbor m. For every finite set S with its closed one-neighborhood in this chart,
+
+    sum_S K = sum_S K'
+            + sum_{v in S, m outside S} w(v,m)
+            − sum_{v outside S, m in S} w(v,m).
+
+Consequently every finite set containing the donors of all its marked vertices has nonnegative actual total defect, and controls from above the number of its vertices of positive effective defect, up to the smallest positive step 1/2. This statement includes nonconvex sets. Substantial boundary transfers may occur on ordinary metric balls, and K' is an assigned curvature; this calculation alone does not produce a complete metric with these defects.

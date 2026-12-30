@@ -1,0 +1,211 @@
+# Relative Ext3 vanishing and a projective CHZ obstruction
+
+Date: 2026-09-05T12:52:32+09:00
+Agent: Codex (GPT-6)
+
+Status: proved/agent for the relative criterion and four-vertex example.
+The CHZ criterion and the necessity of its Yoneda condition are already
+proved/literature; exact sources are identified below. Finite QPA checks
+are separate from the field-independent proofs. No novelty claim is made.
+
+## The obstruction in arbitrary homological dimension
+
+Work with finite-dimensional right modules over a finite-dimensional algebra
+A over an algebraically closed field k. Our Ringel finiteness theorem has
+no global- or projective-dimension hypothesis. The dimension restriction
+enters its HRS application when one discards a Yoneda extension class.
+
+For a torsion pair (T,F), Chen--Han--Zhou's criterion requires, for each M,
+an exact sequence
+
+    0 -> F_0 -> F_1 -> M -> T_0 -> T_1 -> 0,              (1)
+
+with F_i in F and T_i in T, whose class in Ext^3_A(T_1,F_0) is zero.
+Put K=im(F_1->M) and C=im(M->T_0). Its class is the Yoneda product of
+
+    0 -> F_0 -> F_1 -> K -> 0,
+    0 -> K -> M -> C -> 0,
+    0 -> C -> T_0 -> T_1 -> 0.                            (2)
+
+Merely constructing (1) amounts to mod A=gen F*cogen T. This condition
+remains necessary in every dimension, but is not generally sufficient.
+Global dimension at most two kills Ext^3 and makes it sufficient.
+Finite global dimension d>=3 does not kill the relevant group. For a
+single HRS tilt the obstruction remains in degree three; it does not
+become a degree-(d+1) obstruction as d increases.
+
+The group involves the endpoints T_1 and F_0, not the middle module M.
+In particular pd(M)<=2, or even projectivity of M, does not make it zero.
+Dimension shifting gives
+
+    Ext^3_A(T_1,F_0) = Ext^1_A(Omega^2 T_1,F_0).          (3)
+
+A bound pd(T_1)<=2 or id(F_0)<=2 kills this obstruction for that sequence.
+Finite projective dimension larger than two does not do so. The kernel
+or quotient operations used to construct (1) need not preserve a
+projective-dimension bound on the modules one started with.
+
+## A relative replacement for the global-dimension bound
+
+**Proposition.** Suppose Ext^3_A(T,F)=0, meaning Ext^3_A(X,Y)=0 for every
+X in T and Y in F. Then the pair induces HRS derived equivalence exactly
+when mod A=gen F*cogen T. No global-dimension bound on A is required.
+
+**Proof.** Necessity follows by taking the images in (1). Conversely,
+the displayed generation condition supplies (1) for every M. Its endpoints
+lie in T and F because these classes are respectively quotient-closed and
+submodule-closed. The relative vanishing assumption kills its class. CHZ
+then proves equivalence. QED.
+
+Sufficient hypotheses for this proposition are pd(X)<=2 for every X in T,
+or id(Y)<=2 for every Y in F. These are bounds relative to the torsion
+pair, not on every module over A. A still weaker sufficient condition is
+the ability to choose (1) with one such endpoint bound for every M.
+
+There is a precise finite-test consequence. Set G=A direct-sum DA, and
+for a solid U<=G put V=G/U. Define Z to be the finite union of intervals
+
+    [T(U), ^perp V]
+
+for which G/tr_V(G) embeds into a finite sum of copies of U. Let R be
+the set of torsion classes satisfying Ext^3_A(T,T-perp)=0. Then
+
+    tors^d(A) intersect R = Z intersect R.               (4)
+
+Indeed gen F=gen V and cogen T=cogen U on this interval, without any
+dimension bound. Pavon's trace argument identifies membership in Z with
+mod A=gen F*cogen T. Apply the proposition. Claim 51's finite Ringel brick
+tests for G therefore detect HRS equivalence among members of R. A cover
+labelled outside B(G) preserves the property if both endpoints lie in R.
+
+Formula (4) does not show that R itself is detected by a finite module,
+nor that its intersections with these intervals are intervals. It does
+not prove a finite interval decomposition of tors^d(A) for arbitrary A.
+
+## A four-vertex obstruction with projective middle term
+
+Let
+
+    A = k(1 --a--> 2 --b--> 3 --c--> 4)/(ab,bc).
+
+Thus dim A=7, J^2=0, and gldim A=3. Write S_i for the simple at i and
+P_i for its projective cover. For i=1,2,3, P_i has top S_i and socle
+S_(i+1), while P_4=S_4. The indecomposables are the four simples and
+P_1,P_2,P_3: this is the linearly oriented Nakayama algebra with these
+length-two projectives. In particular the assertion is independent of k.
+
+Consider
+
+    T = add(S_1,S_3,P_1),
+    F = add(S_2,S_4,P_3).                                (5)
+
+These form a torsion pair. Hom(T,F)=0; the only indecomposable belonging
+to neither class is P_2, whose torsion sequence is
+0->S_3->P_2->S_2->0. Every other indecomposable has a trivial torsion
+sequence. Direct sums give the assertion for all modules.
+
+The trace-and-embedding test passes. Specifically:
+
+| P | tr_F(P) | P/tr_F(P) |
+| --- | --- | --- |
+| P_1 | S_2 | S_1 |
+| P_2 | S_3 | S_2 |
+| P_3 | P_3 | 0 |
+| P_4 | P_4 | 0 |
+
+Every quotient in the last column is cogenerated by T; S_2 embeds into
+P_1. Consequently the regular module, and hence every module, lies in
+gen F*cogen T. The latter class is closed under finite sums and quotients
+(as proved in Pavon's trace argument), so testing the projectives suffices.
+
+Nevertheless the pair is not HRS-derived-equivalent. Its torsion simples
+are {S_1,S_3}, violating Aoki's condition at 2->3. This is already a
+functorially finite torsion pair, so Aoki's tilting criterion applies.
+One can also see the unavoidable CHZ class directly, as follows.
+
+For M=P_2 there is the exact sequence
+
+    0 -> S_4 -> P_3 -> P_2 -> P_1 -> S_1 -> 0.           (6)
+
+It has the required F and T terms, but represents a nonzero element of
+Ext^3_A(S_1,S_4)=k. Indeed (6) is the minimal projective resolution of S_1;
+applying Hom_A(-,S_4) gives dimensions 0,1,0 in degrees 2,3,4. Equivalently,
+the product of the three adjacent nonsplit simple extensions is nonzero.
+
+Showing one nonzero candidate alone would not prove failure of CHZ.
+Here every candidate for P_2 has (6) as a component. The only nonzero maps
+from the indecomposables of F to P_2 are scalar multiples of P_3->P_2,
+with image S_3. The only nonzero maps from P_2 to the indecomposables of T
+are scalar multiples of P_2->P_1, with image S_2. Both maps in (1) must
+be nonzero for exactness at P_2. Changes of basis in the repeated P_3 and
+P_1 summands therefore put the middle part into the form
+
+    P_3 direct-sum F' -> P_2 -> P_1 direct-sum T',
+
+with zero maps involving F' and T'. The endpoints become
+F_0=S_4 direct-sum F' and T_1=S_1 direct-sum T'. Pulling back the
+three-extension along S_1->T_1 and pushing it out along F_0->S_4 recovers
+(6), so the original class cannot be zero. This is an independent direct
+CHZ proof of failure. Notice that pd(P_2)=0.
+
+The relative vanishing condition is sufficient, not necessary. On this
+same algebra, T'=add(S_1) induces HRS derived equivalence by the
+predecessor-closed support argument. Its torsion-free class contains S_4,
+and Ext^3_A(S_1,S_4) is still nonzero. Thus a nonzero group by itself is
+not an obstruction; the issue is whether zero-class CHZ sequences exist.
+
+Taking a direct product with a radical-square-zero line algebra of global
+dimension d gives the same failure in every finite global dimension d>=3:
+use (T times mod B,F times 0). Taking B=k[x]/(x^2) gives an infinite-global-
+dimension example. The first factor retains the nonzero class, while
+both factors satisfy the trace condition.
+
+## Sources, verification, and implications
+
+Exact literature locators:
+
+- Xiao-Wu Chen, Zhe Han, Yu Zhou, *Derived equivalences via HRS-tilting*,
+  arXiv:1804.05629v2, `source/arxiv-source.tex`, Theorem A, lines 84--95:
+  the zero-three-extension criterion. Lines 739--755 give the two-term
+  silting/tilting criterion. Example `exm:vanish`, lines 760--778, already
+  gives a six-vertex Nakayama example showing that gen F*cogen T=mod A
+  does not suffice. The present four-vertex example is an explicit agent
+  construction of this known obstruction, not a claim that its existence
+  was previously unknown.
+- Sergio Pavon, *Detecting derived equivalences with the CHZ criterion*,
+  arXiv:2509.12983v2,
+  `source/2026-03-06_DetectingDerivedEquivalencesWithTheCHZCriterion.tex`,
+  lines 809--906: dimension-two simplification, closure properties and
+  trace criterion. The closure and trace lemmas themselves do not assume
+  a global-dimension bound.
+- Toshitaka Aoki, *Classifying torsion classes for algebras with radical
+  square zero via sign decomposition*, arXiv:1803.03795v2,
+  `source/arxiv-source.tex`, lines 1893--1937: the sign criterion for
+  two-term tilting complexes without a dimension bound. See also the
+  [scope comparison](2026-09-05-124111-aoki-tilting-criterion-and-application-attribution.md).
+
+[The QPA verification record](../../../results/paper-conjecture-resolutions/hrs-ext3-obstruction.md)
+checks (5), the trace table, the exact sequence, and the relevant resolution
+and Hom spaces over GF(2) and GF(3). Its local certificate is
+`data/paper-conjecture-resolutions/hrs-ext3-obstruction.json`. Re-run with
+
+    uv run python experiments/paper-conjecture-resolutions/verify_hrs_ext3_obstruction.py --certificate data/paper-conjecture-resolutions/hrs-ext3-obstruction.json
+
+The proof above establishes the statement over any field, including the
+owner's algebraically closed scope. The finite computations are checks of
+that proof, not a field-extension argument.
+
+## Canonical implications
+
+Claim 51 extends relatively as in (4). Claim 54 records a concrete
+sharp boundary for dropping the Ext^3 condition, even at a projective
+middle module. The example does not refute constancy of HRS equivalence
+on the G-torsion-part fibers, or the possibility of a larger finite test
+module in general dimension: it refutes the old trace predicate alone.
+
+For the radical-square-zero classification beyond dimension two, our
+predecessor-closed sufficient condition and Aoki's functorially finite
+necessity already have no dimension restriction. Necessity for arbitrary
+torsion pairs remains unresolved here. This example is compatible with
+that proposed extension; it shows why a proof may need the full CHZ
+condition when the earlier source-or-sink trace argument is unavailable.

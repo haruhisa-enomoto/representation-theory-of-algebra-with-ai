@@ -1,0 +1,376 @@
+{
+  "corner_loops": [
+    "t",
+    "u",
+    "v",
+    "x",
+    "y",
+    "z"
+  ],
+  "corner_relations": [
+    [
+      [
+        1,
+        "zz"
+      ]
+    ],
+    [
+      [
+        1,
+        "uz"
+      ],
+      [
+        -1,
+        "tx"
+      ],
+      [
+        -2,
+        "uv"
+      ]
+    ],
+    [
+      [
+        1,
+        "uu"
+      ]
+    ],
+    [
+      [
+        1,
+        "yz"
+      ],
+      [
+        1,
+        "vy"
+      ]
+    ],
+    [
+      [
+        1,
+        "uy"
+      ]
+    ],
+    [
+      [
+        1,
+        "yy"
+      ],
+      [
+        -1,
+        "tx"
+      ],
+      [
+        -1,
+        "uv"
+      ]
+    ],
+    [
+      [
+        1,
+        "xz"
+      ],
+      [
+        2,
+        "vx"
+      ]
+    ],
+    [
+      [
+        1,
+        "ux"
+      ]
+    ],
+    [
+      [
+        1,
+        "xy"
+      ]
+    ],
+    [
+      [
+        1,
+        "xx"
+      ],
+      [
+        -1,
+        "tx"
+      ],
+      [
+        -1,
+        "tv"
+      ]
+    ],
+    [
+      [
+        1,
+        "tz"
+      ],
+      [
+        1,
+        "ty"
+      ],
+      [
+        2,
+        "vx"
+      ]
+    ],
+    [
+      [
+        1,
+        "tu"
+      ]
+    ],
+    [
+      [
+        1,
+        "ty"
+      ],
+      [
+        -1,
+        "vx"
+      ],
+      [
+        1,
+        "tv"
+      ]
+    ],
+    [
+      [
+        1,
+        "tt"
+      ],
+      [
+        3,
+        "uv"
+      ],
+      [
+        -1,
+        "vy"
+      ]
+    ],
+    [
+      [
+        1,
+        "vv"
+      ]
+    ]
+  ],
+  "expected": {
+    "algebra_dimension": 29,
+    "attachment_dimension": 14,
+    "attachment_radical_layers": [
+      [
+        2
+      ],
+      [
+        10
+      ],
+      [
+        2
+      ]
+    ],
+    "attachment_socle_dimension": 3,
+    "corner_dimension": 14,
+    "corner_radical_layers": [
+      [
+        1
+      ],
+      [
+        6
+      ],
+      [
+        6
+      ],
+      [
+        1
+      ]
+    ],
+    "corner_socle_dimension": 1,
+    "double_dual_dimension_vector": [
+      3,
+      2
+    ],
+    "dual_dimension_vector": [
+      0,
+      2
+    ],
+    "evaluation_cokernel": [
+      2,
+      0
+    ],
+    "evaluation_kernel": [
+      1,
+      0
+    ],
+    "left_projective_dimension_vectors": [
+      [
+        1,
+        0
+      ],
+      [
+        14,
+        14
+      ]
+    ],
+    "parameter_ranks": {
+      "1": 13,
+      "1/2": 14,
+      "1/4": 14,
+      "2": 14,
+      "4": 14
+    },
+    "resolution_prefix": [
+      {
+        "degree": 1,
+        "ext_into_projectives": [
+          0,
+          0
+        ],
+        "projective": [
+          14,
+          14
+        ],
+        "syzygy": [
+          12,
+          12
+        ]
+      },
+      {
+        "degree": 2,
+        "ext_into_projectives": [
+          0,
+          0
+        ],
+        "projective": [
+          70,
+          70
+        ],
+        "syzygy": [
+          58,
+          58
+        ]
+      }
+    ],
+    "successive_composition_ranks": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "witness_dimension_vector": [
+      2,
+      2
+    ]
+  },
+  "field": "Q",
+  "opposite_bridge_relations": [
+    [
+      [
+        1,
+        "va"
+      ],
+      [
+        1,
+        "yb"
+      ]
+    ],
+    [
+      [
+        2,
+        "xa"
+      ],
+      [
+        1,
+        "zb"
+      ]
+    ]
+  ],
+  "parameter": 2,
+  "schema": "weak-gorenstein-js29-v1",
+  "witness_actions": {
+    "a": [
+      [
+        1,
+        0
+      ],
+      [
+        0,
+        0
+      ]
+    ],
+    "b": [
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        0
+      ]
+    ],
+    "t": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ]
+    ],
+    "u": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ]
+    ],
+    "v": [
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        0
+      ]
+    ],
+    "x": [
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        0
+      ]
+    ],
+    "y": [
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        0
+      ]
+    ],
+    "z": [
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        0
+      ]
+    ]
+  },
+  "witness_dimension_vector": [
+    2,
+    2
+  ]
+}

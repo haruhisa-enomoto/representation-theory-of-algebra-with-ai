@@ -1,0 +1,1436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Summary of the OP project after the AR-ladder criterion</title>
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['\\(', '\\)']],
+    displayMath: [['\\[', '\\]']],
+    macros: {
+      modA: '\\operatorname{mod}A',
+      ind: '\\operatorname{ind}',
+      add: '\\operatorname{add}',
+      Fac: '\\operatorname{Fac}',
+      Sub: '\\operatorname{Sub}',
+      Hom: '\\operatorname{Hom}',
+      End: '\\operatorname{End}',
+      rad: '\\operatorname{rad}'
+    }
+  },
+  chtml: { scale: 1 }
+};
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+<style>
+  :root {
+    --paper: #fbfaf6;
+    --ink: #20242b;
+    --muted: #5d6470;
+    --line: #d8d3c7;
+    --blue: #344b7a;
+    --blue-pale: #edf1f8;
+    --green: #2f6b50;
+    --green-pale: #e8f2ec;
+    --gold: #8a620d;
+    --gold-pale: #f7f0df;
+    --purple: #74498a;
+    --purple-pale: #f1eaf5;
+    --red: #9b3d32;
+    --red-pale: #f8e9e6;
+    --slate-pale: #f1f2f4;
+    --mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font: 17px/1.65 Georgia, "Times New Roman", serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: #274f87; text-underline-offset: 2px; }
+  a:hover { color: #17345c; }
+  a:focus-visible, summary:focus-visible {
+    outline: 3px solid #e0a72f;
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+  .skip {
+    position: absolute;
+    left: -9999px;
+    top: 8px;
+    padding: 8px 12px;
+    background: #fff;
+    z-index: 10;
+    font: 600 14px system-ui, sans-serif;
+  }
+  .skip:focus { left: 8px; }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 0 28px 90px; }
+  header {
+    padding: 54px 0 30px;
+    border-bottom: 3px double var(--line);
+  }
+  .eyebrow {
+    margin: 0 0 14px;
+    color: var(--blue);
+    font: 700 11px/1 system-ui, sans-serif;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+  }
+  h1 {
+    margin: 0;
+    max-width: 850px;
+    font-size: 37px;
+    line-height: 1.16;
+    letter-spacing: -.018em;
+  }
+  .subtitle {
+    max-width: 820px;
+    margin: 15px 0 0;
+    color: var(--muted);
+    font-size: 18px;
+    font-style: italic;
+  }
+  .meta {
+    margin-top: 18px;
+    color: var(--muted);
+    font: 13px/1.6 system-ui, sans-serif;
+  }
+  .statusline {
+    margin: 28px 0 0;
+    padding: 17px 20px;
+    border: 1px solid #d8c99d;
+    border-left: 5px solid var(--gold);
+    border-radius: 0 7px 7px 0;
+    background: var(--gold-pale);
+  }
+  .statusline strong {
+    display: block;
+    margin-bottom: 4px;
+    color: #624708;
+    font: 750 12px/1.2 system-ui, sans-serif;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+  }
+  nav.toc {
+    margin: 28px 0 14px;
+    padding: 19px 24px;
+    border: 1px solid #d6dceb;
+    border-radius: 8px;
+    background: var(--blue-pale);
+    font: 14px/1.85 system-ui, sans-serif;
+  }
+  nav.toc h2 {
+    margin: 0 0 7px;
+    padding: 0;
+    border: 0;
+    color: var(--blue);
+    font: 750 11px/1.2 system-ui, sans-serif;
+    letter-spacing: .15em;
+    text-transform: uppercase;
+  }
+  nav.toc ol {
+    margin: 0;
+    padding-left: 22px;
+    columns: 2;
+    column-gap: 42px;
+  }
+  nav.toc li { break-inside: avoid; }
+  nav.toc a { color: var(--ink); text-decoration: none; border-bottom: 1px dotted #9ba9c8; }
+  main section { scroll-margin-top: 18px; }
+  h2 {
+    margin: 56px 0 8px;
+    padding-top: 18px;
+    border-top: 1px solid var(--line);
+    font-size: 25px;
+    line-height: 1.28;
+    letter-spacing: -.008em;
+  }
+  h2 .n { margin-right: 9px; color: var(--blue); }
+  h3 {
+    margin: 31px 0 6px;
+    font-size: 19px;
+    line-height: 1.35;
+  }
+  p { margin: 12px 0; }
+  .lede {
+    margin: 0 0 20px;
+    color: var(--muted);
+    font-size: 15.5px;
+    font-style: italic;
+  }
+  .plain {
+    font: 15px/1.65 system-ui, sans-serif;
+  }
+  .box {
+    margin: 20px 0;
+    padding: 16px 20px;
+    border: 1px solid var(--line);
+    border-left: 5px solid var(--blue);
+    border-radius: 0 7px 7px 0;
+    background: #fff;
+  }
+  .box.theorem { border-left-color: var(--green); background: var(--green-pale); }
+  .box.verified { border-left-color: var(--blue); background: var(--blue-pale); }
+  .box.open { border-left-color: var(--purple); background: var(--purple-pale); }
+  .box.warning { border-left-color: var(--gold); background: var(--gold-pale); }
+  .box.refuted { border-left-color: var(--red); background: var(--red-pale); }
+  .box .head {
+    margin-bottom: 7px;
+    color: var(--muted);
+    font: 750 11px/1.2 system-ui, sans-serif;
+    letter-spacing: .13em;
+    text-transform: uppercase;
+  }
+  .tag {
+    display: inline-block;
+    margin-left: 7px;
+    padding: 4px 7px 3px;
+    border-radius: 4px;
+    vertical-align: 2px;
+    font: 750 10px/1 system-ui, sans-serif;
+    letter-spacing: .09em;
+    text-transform: uppercase;
+  }
+  .tag.theorem { color: var(--green); background: var(--green-pale); border: 1px solid #b7d3c2; }
+  .tag.verified { color: var(--blue); background: var(--blue-pale); border: 1px solid #bdcbe0; }
+  .tag.open { color: var(--purple); background: var(--purple-pale); border: 1px solid #d3bddf; }
+  .tag.refuted { color: var(--red); background: var(--red-pale); border: 1px solid #e2bcb6; }
+  .tag.target { color: var(--gold); background: var(--gold-pale); border: 1px solid #dec890; }
+  .flow {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 9px;
+    align-items: stretch;
+    margin: 23px 0;
+    font: 13.5px/1.45 system-ui, sans-serif;
+  }
+  .flow .step {
+    position: relative;
+    padding: 14px 14px;
+    border: 1px solid #cfd5e2;
+    border-radius: 7px;
+    background: #fff;
+  }
+  .flow .step:not(:last-child)::after {
+    content: "→";
+    position: absolute;
+    right: -12px;
+    top: 50%;
+    z-index: 2;
+    transform: translateY(-50%);
+    color: var(--blue);
+    font-size: 18px;
+    font-weight: 700;
+  }
+  .flow .step b { display: block; margin-bottom: 4px; color: var(--blue); }
+  .branches {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+    margin: 22px 0;
+  }
+  .branch {
+    padding: 17px 19px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: #fff;
+  }
+  .branch h3 { margin: 0 0 8px; font-size: 18px; }
+  .branch p { margin: 7px 0; }
+  .table-wrap { overflow-x: auto; margin: 19px 0; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 15px;
+  }
+  th {
+    padding: 9px 10px;
+    border-bottom: 2px solid var(--ink);
+    color: var(--muted);
+    text-align: left;
+    font: 750 11px/1.35 system-ui, sans-serif;
+    letter-spacing: .09em;
+    text-transform: uppercase;
+  }
+  td {
+    padding: 10px;
+    border-bottom: 1px solid var(--line);
+    vertical-align: top;
+  }
+  tbody tr:nth-child(even) { background: rgba(255,255,255,.48); }
+  ul, ol { padding-left: 25px; }
+  li { margin: 7px 0; }
+  dl.glossary dt { margin-top: 14px; font-weight: 700; }
+  dl.glossary dd { margin: 3px 0 3px 22px; }
+  code {
+    padding: 1px 5px;
+    border-radius: 3px;
+    background: #efeee9;
+    font: 14px var(--mono);
+  }
+  mjx-container[display="true"] {
+    max-width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+  }
+  .math-note {
+    color: var(--muted);
+    font-size: 14px;
+  }
+  details {
+    margin: 17px 0;
+    border: 1px solid var(--line);
+    border-radius: 7px;
+    background: #fff;
+  }
+  details summary {
+    cursor: pointer;
+    padding: 11px 15px;
+    color: var(--blue);
+    font: 700 13.5px/1.4 system-ui, sans-serif;
+  }
+  details[open] summary { border-bottom: 1px solid var(--line); }
+  details .inside { padding: 8px 18px 16px; }
+  footer {
+    margin-top: 70px;
+    padding-top: 19px;
+    border-top: 3px double var(--line);
+    color: var(--muted);
+    font: 13px/1.7 system-ui, sans-serif;
+  }
+  @media (max-width: 760px) {
+    body { font-size: 16px; }
+    .wrap { padding: 0 17px 60px; }
+    h1 { font-size: 29px; }
+    nav.toc ol { columns: 1; }
+    .flow { grid-template-columns: 1fr; }
+    .flow .step:not(:last-child)::after {
+      content: "↓";
+      right: 50%;
+      top: auto;
+      bottom: -17px;
+      transform: translateX(50%);
+    }
+    .branches { grid-template-columns: 1fr; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+  }
+  @media print {
+    body { background: #fff; font-size: 11.5pt; }
+    .wrap { max-width: none; padding: 0; }
+    nav.toc { break-after: page; }
+    a { color: inherit; text-decoration: none; }
+    .box, .branch, table { break-inside: avoid; }
+    tr { break-inside: avoid; }
+    mjx-container[display="true"] { overflow: visible; }
+    details .inside { display: block; }
+    details summary { display: none; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the report</a>
+<div class="wrap">
+<header>
+  <p class="eyebrow">Summary of the OP project</p>
+  <h1>What is known after the AR-ladder criterion</h1>
+  <p class="subtitle">A self-contained report in standard mathematical language. It begins with the quotient-closed deletion criterion and states the later results without proofs.</p>
+  <p class="meta">
+    Prepared 15 July 2026 · right modules · basic finite-dimensional representation-finite algebras ·
+    assume the ground field is algebraically closed unless a result is explicitly stated over an
+    arbitrary field.<br>
+    Canonical state: <a href="LEDGER.md">op-invariance ledger</a>. This plain-language revision is
+    recorded in <a href="notes/2026-07-15-202640-codex-plain-mathematical-prose-report-revision.md">its synchronization note</a>.
+  </p>
+  <div class="statusline">
+    <strong>Present status</strong>
+    Graded OP and weak OP are still open, and no certified counterexample has been found.
+    The work after the AR-ladder criterion produced two precise reformulations. The first attaches a
+    minimal required subset to each \(B\subseteq\ind A\) and studies an alternating sum at \(q=-1\).
+    The second expresses both counting problems by two closure operators on the same finite set and
+    asks for explicit linear maps between the resulting subspaces. Neither reformulation is a proof
+    of OP, but each supplies additional structure that may make the remaining statement easier.
+  </div>
+</header>
+
+<nav class="toc" aria-label="Report contents">
+  <h2>Contents</h2>
+  <ol>
+    <li><a href="#start">Definitions and the known AR-ladder criterion</a></li>
+    <li><a href="#why-not-done">Why the deletion criterion does not settle OP</a></li>
+    <li><a href="#relative-factor">The boundary data in an ideal factor</a></li>
+    <li><a href="#minimal-subsets">Minimal required subsets and a reformulation of OP</a></li>
+    <li><a href="#alternating">The alternating-sum approach at \(q=-1\)</a></li>
+    <li><a href="#closures">The closure-operator approach</a></li>
+    <li><a href="#chronology">Chronological summary</a></li>
+    <li><a href="#scoreboard">Exact status: proved, computed, refuted, open</a></li>
+    <li><a href="#open-problems">Current open problems</a></li>
+    <li><a href="#glossary">Notation and source notes</a></li>
+  </ol>
+</nav>
+
+<main id="main" tabindex="-1">
+
+<section id="start">
+  <h2><span class="n">1.</span>Definitions and the known AR-ladder criterion</h2>
+  <p class="lede">This section fixes the notation used in the rest of the report.</p>
+
+  <p>Let \(k\) be a field and let \(A\) be a basic finite-dimensional representation-finite
+  \(k\)-algebra. The notation \(\modA\) means the category of finite-dimensional right
+  \(A\)-modules, and \(\ind A\) is a fixed set of representatives of its indecomposable objects.
+  For a set \(B\) of modules, \(\add B\) is its additive closure. The symbols \(\Fac\) and
+  \(\Sub\) denote closure under factor modules and submodules, respectively. The AR translation is
+  denoted by \(\tau\), and</p>
+  \[
+    D_kA=\Hom_k(A,k)
+  \]
+  <p>is the standard injective cogenerator. If \(\mathcal R\) is an additive subcategory, then
+  \([\mathcal R]\) denotes the ideal of morphisms that factor through an object of
+  \(\mathcal R\).</p>
+
+  <p>Put</p>
+  \[
+    X=\ind A,\qquad B\subseteq X.
+  \]
+  <p>The additive subcategory \(\add B\) is quotient-closed when</p>
+  \[
+    \ind\Fac(\add B)=B.
+  \]
+  <p>It is submodule-closed when</p>
+  \[
+    \ind\Sub(\add B)=B.
+  \]
+  <p>The OP polynomials are</p>
+  \[
+    R_Q(A;q)=\sum_{\substack{B\subseteq X\\ B\text{ quotient-closed}}}q^{|B|},
+    \qquad
+    R_S(A;q)=\sum_{\substack{B\subseteq X\\ B\text{ submodule-closed}}}q^{|B|}.
+  \]
+  <p><strong>Graded OP</strong> is \(R_Q(A;q)=R_S(A;q)\). <strong>Weak OP</strong> is only the equality at \(q=1\), so it compares the two total numbers.</p>
+  <p>We also write</p>
+  \[
+    L_Q(A)=\{B\subseteq X:B\text{ is quotient-closed}\},\qquad
+    L_S(A)=\{B\subseteq X:B\text{ is submodule-closed}\}.
+  \]
+  <p>Duality gives</p>
+  \[
+    R_S(A;q)=R_Q(A^{\mathrm{op}};q),
+  \]
+  <p>so graded OP is precisely invariance of the quotient-closed profile under passage to the opposite algebra.</p>
+
+  <div class="box theorem">
+    <div class="head">Uniform AR-ladder deletion criterion <span class="tag theorem">proved / agent</span></div>
+    <p>Form the ideal factor</p>
+    \[
+      \mathcal C_B=(\modA)/[\add B].
+    \]
+    <p>The nonzero indecomposable objects of this factor are represented by the elements of
+    \(X\setminus B\).
+    Restrict the AR quiver to these objects, retain the surviving \(\tau\)-relations, and distinguish
+    those objects that are images of projective \(A\)-modules. Then:</p>
+    \[
+      B\text{ is quotient-closed}
+      \quad\Longleftrightarrow\quad
+      \text{the AR-ladder computation from every }w\in X\setminus B
+      \text{ reaches the image of a projective }A\text{-module}.
+    \]
+    <p>Dually, \(B\) is submodule-closed exactly when every reverse ladder reaches the image of an
+    injective \(A\)-module.</p>
+  </div>
+
+  <div class="flow">
+    <div class="step"><b>Choose \(B\)</b>Test whether \(\add B\) is closed under quotients or submodules.</div>
+    <div class="step"><b>Factor by maps through \(B\)</b>Work in \(\mathcal C_B=(\modA)/[\add B]\).</div>
+    <div class="step"><b>Run the factor AR ladders</b>Start at every \(w\in X\setminus B\).</div>
+    <div class="step"><b>Reach a distinguished object</b>For quotients use images of projective \(A\)-modules; for submodules use images of injective \(A\)-modules.</div>
+  </div>
+
+  <p>The Hom-space interpretation is important. If \(t_B(w)\) is the trace of \(\add B\) in \(w\), then</p>
+  \[
+    w/t_B(w)\cong \mathcal C_B(\pi_BA,\pi_Bw).
+  \]
+  <p>Equivalently, if \(\pi_B\) denotes the factor functor, the criterion can be stated without mentioning the recursion:</p>
+  \[
+    B\in L_Q(A)
+    \quad\Longleftrightarrow\quad
+    \mathcal C_B(\pi_BA,X)\ne0
+    \text{ for every }0\ne X\in\mathcal C_B,
+  \]
+  \[
+    B\in L_S(A)
+    \quad\Longleftrightarrow\quad
+    \mathcal C_B(X,\pi_BD_kA)\ne0
+    \text{ for every }0\ne X\in\mathcal C_B.
+  \]
+  <p>The factor AR ladder is the effective AR-quiver algorithm for deciding these nonvanishing conditions.</p>
+  <p>Thus the test concerns whether certain <em>representable Hom-spaces</em> vanish. It does not say that an outside object becomes the zero object in the ideal factor.</p>
+
+  <div class="box warning">
+    <div class="head">The point at which the new work begins</div>
+    <p>The theorem decides separately whether a given \(B\) belongs to \(L_Q(A)\) or to \(L_S(A)\).
+    OP asks for an equality between the numbers of such subsets in every cardinality. Two separate
+    decision procedures do not by themselves give that equality.</p>
+  </div>
+</section>
+
+<section id="why-not-done">
+  <h2><span class="n">2.</span>Why the deletion criterion does not settle OP</h2>
+  <p class="lede">The first natural hope was to delete one projective at a time and induct. A small hereditary example shows why that loses essential information.</p>
+
+  <h3>2.1 The factor used by the ladder theorem is easy to misread</h3>
+  <p>For a fixed \(B\), the ladder theorem sets to zero all morphisms that factor through
+  \(\add B\), and the elements of \(X\setminus B\) represent the remaining indecomposable
+  objects. This is not the same as choosing one projective \(P\in X\setminus B\), passing to
+  \((\modA)/[\add P]\), and then distinguishing only the objects that are projective inside that
+  new quotient.</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th scope="col">Construction</th><th scope="col">Morphisms set to zero</th><th scope="col">Distinguished objects that must be retained</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>AR-ladder test for \(B\)</td>
+          <td>All maps through \(\add B\)</td>
+          <td>The images of the original projective or injective modules represented in
+          \(X\setminus B\)</td>
+        </tr>
+        <tr>
+          <td>Naive one-step induction</td>
+          <td>One chosen object \(P\)</td>
+          <td>A naive recursion retains only the projective or injective objects intrinsic to the
+          new quotient; this omits necessary ambient information.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="box refuted">
+    <div class="head">Minimal obstruction <span class="tag refuted">naive induction refuted</span></div>
+    <p>Let \(A=k(1\to2\leftarrow3)\). Write \(P_1,P_3\) for the two nonsimple
+    indecomposable projectives, \(S_2\) for the simple projective at vertex \(2\), and \(I_2\)
+    for the indecomposable injective of dimension vector \((1,1,1)\). There is an AR sequence</p>
+    \[
+      0\longrightarrow S_2\longrightarrow P_1\oplus P_3
+      \longrightarrow I_2\longrightarrow0.
+    \]
+    <p>The complement \(X\setminus\{P_3,I_2\}\) is quotient-closed. However, after passing to
+    \((\modA)/[\add P_3]\), the surviving AR data are</p>
+    \[
+      S_2\longrightarrow P_1\longrightarrow I_2,
+    \]
+    <p>so \(I_2\) is still nonprojective. Thus the one-element set \(\{I_2\}\) does not pass the
+    corresponding intrinsic projective test in the new quotient. The new quotient does not record
+    that \(P_3\) was an original projective used by the first criterion, while the other middle
+    summand \(P_1\) remains.</p>
+  </div>
+
+  <p>Therefore an inductive argument must retain more than the AR quiver of the new factor. It must
+  distinguish the images of projective or injective \(A\)-modules from objects that become projective
+  or injective only after factorization.</p>
+</section>
+
+<section id="relative-factor">
+  <h2><span class="n">3.</span>The boundary data in an ideal factor</h2>
+  <p class="lede">The ideal quotient must remember which projective and injective objects come from
+  \(\modA\), and which arise only from a relative exact structure.</p>
+
+  <p>Fix \(B\subseteq X\), put</p>
+  \[
+    \mathcal C_B=(\modA)/[\add B],
+  \]
+  <p>and let \(\pi_B:\modA\to\mathcal C_B\) be the quotient functor. No ordering of \(B\) is assumed.
+  The two basic families of test objects are</p>
+  \[
+    \mathcal P_0(B)=\ind\add(\pi_BA),\qquad
+    \mathcal I_0(B)=\ind\add(\pi_BD_kA).
+  \]
+  <p>The family \(\mathcal P_0(B)\) is a <em>weak generator</em> if</p>
+  \[
+    \mathcal C_B(P,Z)\ne0
+    \quad\text{for some }P\in\mathcal P_0(B)
+    \quad\text{whenever }0\ne Z\in\mathcal C_B.
+  \]
+  <p>Similarly, \(\mathcal I_0(B)\) is a <em>weak cogenerator</em> if every nonzero \(Z\) has a
+  nonzero map \(Z\to I\) for some \(I\in\mathcal I_0(B)\). By the criterion in Section 1,
+  these two conditions are respectively equivalent to quotient-closure and submodule-closure of
+  \(\add B\).</p>
+
+  <h3>3.1 The relative exact structure</h3>
+  <p>There is also a canonical \(B\)-relative exact structure on \(\modA\): one keeps the short exact
+  sequences that remain exact after applying both \(\Hom_A(\add B,-)\) and
+  \(\Hom_A(-,\add B)\). In this structure the objects of \(\add B\) are projective-injective,
+  and the ideal quotient by \(\add B\) has a canonical extriangulated structure. This supplies
+  a well-defined notion of admissible quotient and admissible subobject in \(\mathcal C_B\).</p>
+
+  <p>The corresponding relative-projective and relative-injective test objects are</p>
+  \[
+    \mathcal P_{\mathrm{rel}}(B)
+      =\mathcal P_0(B)\cup
+        \{\pi_B(\tau^{-}Y):Y\in B,\ \tau^{-}Y\text{ is defined and }\tau^{-}Y\notin B\},
+  \]
+  \[
+    \mathcal I_{\mathrm{rel}}(B)
+      =\mathcal I_0(B)\cup
+        \{\pi_B(\tau Y):Y\in B,\ \tau Y\text{ is defined and }\tau Y\notin B\}.
+  \]
+  <p>More precisely, let \(\mathcal D\) be an additive summand-closed subcategory of
+  \(\mathcal C_B\), and pass to the further ideal quotient
+  \(\mathcal C_B/[\mathcal D]\). The inverse image of \(\mathcal D\) in \(\modA\) is
+  quotient-closed exactly when the surviving images of \(\mathcal P_0(B)\) form a weak generator
+  in this further quotient. By contrast, \(\mathcal D\) is closed under admissible quotients in the
+  \(B\)-relative structure exactly when the surviving images of
+  \(\mathcal P_{\mathrm{rel}}(B)\) form a weak generator. The two dual statements use
+  \(\mathcal I_0(B)\) and \(\mathcal I_{\mathrm{rel}}(B)\).</p>
+
+  <p>The objects at which the AR translation internal to \(\mathcal C_B\) is undefined can form a
+  still larger family. For example, suppose \(Z,\tau Z\notin B\), but every indecomposable summand
+  of the middle term in the AR sequence
+  \(\tau Z\to E\to Z\) belongs to \(B\). Then \(Z\) becomes \(\tau\)-projective in
+  \(\mathcal C_B\), although it need not belong to \(\mathcal P_{\mathrm{rel}}(B)\).
+  If \(\tau Z\in B\), then \(Z=\tau^{-}(\tau Z)\) is already included in
+  \(\mathcal P_{\mathrm{rel}}(B)\). The dual statement holds for \(\tau\)-injective objects.</p>
+
+  <h3>3.2 Factorization in several stages</h3>
+  <p>Let \(R\subseteq B\). If one first factors by \(\add R\) and later by
+  \(\add(B\setminus R)\), every stage must use the same \(B\)-relative exact structure. With that
+  convention, the two-stage construction agrees with the quotient by \(\add B\) taken at once.
+  If one instead gives the intermediate quotient its own unrefined exact structure, it can have
+  additional extensions, and the next step need not reproduce the simultaneous quotient.</p>
+
+  <div class="box warning">
+    <div class="head">Information retained after factorization</div>
+    <p>The necessary data are therefore the quotient category together with the distinguished
+    families \(\mathcal P_0(B),\mathcal I_0(B)\) and the additional relative-projective and
+    relative-injective objects. The AR quiver of the quotient alone is not sufficient.</p>
+  </div>
+</section>
+
+<section id="minimal-subsets">
+  <h2><span class="n">4.</span>The minimal set of additional test objects</h2>
+  <p class="lede">For a fixed \(B\), the variable \(R\) below is an arbitrary subset of \(B\).
+  No ordering or sequence of factorization is involved.</p>
+
+  <p>Fix \(B\subseteq X\), and keep the quotient category
+  \(\mathcal C_B=(\modA)/[\add B]\) fixed throughout this section. Let
+  \(\mathcal P(B)\) denote the power set of \(B\), ordered by inclusion. For an arbitrary
+  subset \(R\subseteq B\), define</p>
+  \[
+    \mathcal W_B^+(R)=
+      \mathcal P_0(B)\cup
+      \{\pi_B(\tau^{-}Y):Y\in R,\ \tau^{-}Y\text{ is defined and }\tau^{-}Y\notin B\},
+  \]
+  \[
+    \mathcal W_B^-(R)=
+      \mathcal I_0(B)\cup
+      \{\pi_B(\tau Y):Y\in R,\ \tau Y\text{ is defined and }\tau Y\notin B\}.
+  \]
+  <p>Objects that are zero in \(\mathcal C_B\) are omitted. Now define two functions
+  \(h_B^\pm:\mathcal P(B)\to\{0,1\}\) by</p>
+  \[
+    h_B^+(R)=1
+    \quad\Longleftrightarrow\quad
+    \text{for every }0\ne Z\in\mathcal C_B,\quad
+    \mathcal C_B(W,Z)\ne0\text{ for some }W\in\mathcal W_B^+(R),
+  \]
+  \[
+    h_B^-(R)=1
+    \quad\Longleftrightarrow\quad
+    \text{for every }0\ne Z\in\mathcal C_B,\quad
+    \mathcal C_B(Z,W)\ne0\text{ for some }W\in\mathcal W_B^-(R).
+  \]
+  <p>Thus \(R\) merely records which additional relative-projective or relative-injective test
+  objects are included. It is not an initial segment of an ordering, and it does not specify an
+  order of factorization.</p>
+
+  <div class="box theorem">
+    <div class="head">Minimal-subset theorem <span class="tag theorem">proved / agent</span></div>
+    <p>For each fixed \(B\), exactly one of the following two alternatives holds for \(h_B^+\):</p>
+    <ol>
+      <li>\(h_B^+(R)=0\) for every \(R\subseteq B\); or</li>
+      <li>there is a unique subset \(\sigma_B^+\subseteq B\) such that, for every
+      \(R\subseteq B\),</li>
+    </ol>
+    \[
+      h_B^+(R)=1\quad\Longleftrightarrow\quad \sigma_B^+\subseteq R.
+    \]
+    <p>The same statement holds for \(h_B^-\), with a subset \(\sigma_B^-\). In the second
+    alternative, the subsets satisfying the Hom-nonvanishing condition are therefore exactly</p>
+    \[
+      \{R\in\mathcal P(B):h_B^\pm(R)=1\}
+      =
+      \{R\subseteq B:\sigma_B^\pm\subseteq R\}
+      =
+      [\sigma_B^\pm,B]
+    \]
+    <p>inside the Boolean lattice \((\mathcal P(B),\subseteq)\). Thus
+    \(\sigma_B^\pm\) is the unique minimal subset of labels \(Y\in B\) whose corresponding
+    additional test objects suffice for the displayed Hom-nonvanishing condition.</p>
+  </div>
+
+  <h3>4.1 Möbius transform</h3>
+  <p>For \(T\subseteq B\), define the Boolean Möbius transform by</p>
+  \[
+    \mu_B^\pm(T)=
+      \sum_{R\subseteq T}(-1)^{|T|-|R|}h_B^\pm(R).
+  \]
+  <p>If \(h_B^\pm\) is identically zero, then so is \(\mu_B^\pm\). Otherwise the theorem gives</p>
+  \[
+    \mu_B^\pm(T)=
+    \begin{cases}
+      1,&amp;T=\sigma_B^\pm,\\
+      0,&amp;T\ne\sigma_B^\pm.
+    \end{cases}
+  \]
+  <p>Thus \(\mu_B^\pm\) is supported at the single subset \(\sigma_B^\pm\).</p>
+
+  <h3>4.2 Consequence for OP</h3>
+  <p>Define</p>
+  \[
+    \mathcal A_+(A)=
+      \{B\subseteq X:h_B^+(R)=1\text{ for at least one }R\subseteq B\},
+  \]
+  \[
+    \mathcal A_-(A)=
+      \{B\subseteq X:h_B^-(R)=1\text{ for at least one }R\subseteq B\}.
+  \]
+  <p>It has been proved that these two sets are equal. Write their common value as
+  \(\mathcal A(A)\). For \(B\in\mathcal A(A)\), the minimal subsets
+  \(\sigma_B^+\) and \(\sigma_B^-\) are both defined, and</p>
+  \[
+    B\in L_Q(A)\quad\Longleftrightarrow\quad\sigma_B^+=\varnothing,
+    \qquad
+    B\in L_S(A)\quad\Longleftrightarrow\quad\sigma_B^-=\varnothing.
+  \]
+  <p>Consequently</p>
+  \[
+    R_Q(A;q)=
+      \sum_{\substack{B\in\mathcal A(A)\\\sigma_B^+=\varnothing}}q^{|B|},
+    \qquad
+    R_S(A;q)=
+      \sum_{\substack{B\in\mathcal A(A)\\\sigma_B^-=\varnothing}}q^{|B|}.
+  \]
+  <p>Equivalently, since the sum over all \(B\in\mathcal A(A)\) is common to both expressions,
+  graded OP is equivalent to</p>
+  \[
+    \sum_{\substack{B\in\mathcal A(A)\\\sigma_B^+\ne\varnothing}}q^{|B|}
+    =
+    \sum_{\substack{B\in\mathcal A(A)\\\sigma_B^-\ne\varnothing}}q^{|B|}.
+  \]
+
+  <p>The same information can be recorded in the two-variable polynomials</p>
+  \[
+    M_Q(A;q,t)=\sum_{B\in\mathcal A(A)}q^{|B|}t^{|\sigma_B^+|},
+    \qquad
+    M_S(A;q,t)=\sum_{B\in\mathcal A(A)}q^{|B|}t^{|\sigma_B^-|}.
+  \]
+  <p>They satisfy</p>
+  \[
+    M_Q(A;q,0)=R_Q(A;q),\qquad
+    M_S(A;q,0)=R_S(A;q),\qquad
+    M_Q(A;q,1)=M_S(A;q,1).
+  \]
+
+  <div class="box open">
+    <div class="head">Logical status of this reformulation <span class="tag target">equivalent to OP</span></div>
+    <p>The equality involving the nonempty subsets \(\sigma_B^\pm\) is logically equivalent to OP;
+    it is not a reduction to a weaker theorem. It is nevertheless useful because the reformulation
+    supplies a canonical subset \(\sigma_B^\pm\) for every \(B\in\mathcal A(A)\), a one-point
+    Möbius transform, and concrete
+    Boolean-lattice operations that were absent from the original statement.</p>
+  </div>
+</section>
+
+<section id="alternating">
+  <h2><span class="n">5.</span>Cancellation of Boolean alternating sums</h2>
+  <p class="lede">A second Boolean incidence formula, stated below, is what introduces the
+  specialization \(q=-1\). This is different from the one-point Möbius transform in Section 4.1.</p>
+
+  <p>For \(S\subseteq X\), let \(\mathcal E_S\) be \(\modA\) with the \(S\)-relative exact
+  structure of Section 3, and put</p>
+  \[
+    \mathcal U_S=\mathcal E_S/[\add S].
+  \]
+  <p>Let \(\mathfrak Q_S\) be the set of additive summand-closed subcategories of
+  \(\mathcal U_S\) that are closed under admissible quotients, and let \(\mathfrak S_S\) be the
+  corresponding set of subcategories closed under admissible subobjects. Define</p>
+  \[
+    F_S^+(z)=\sum_{\mathcal D\in\mathfrak Q_S}z^{|\ind\mathcal D|},
+    \qquad
+    F_S^-(z)=\sum_{\mathcal D\in\mathfrak S_S}z^{|\ind\mathcal D|}.
+  \]
+
+  <p>For \(B\in\mathcal A(A)\), put</p>
+  \[
+    \mathcal I_B^\pm=[B\setminus\sigma_B^\pm,B]
+    =\{R\subseteq B:B\setminus\sigma_B^\pm\subseteq R\}.
+  \]
+  <p>These intervals need not be disjoint. For every \(R\subseteq X\), let</p>
+  \[
+    m^\pm(R)=\#\{B\in\mathcal A(A):R\in\mathcal I_B^\pm\}.
+  \]
+
+  <div class="box theorem">
+    <div class="head">Incidence formula <span class="tag theorem">proved / agent</span></div>
+    <p>For every \(R\subseteq X\),</p>
+    \[
+      m^\pm(R)=\sum_{S\supseteq R}F_S^\pm(-1).
+    \]
+    <p>Upper Boolean inversion shows that \(m^+(R)=m^-(R)\) for every \(R\) if and only if</p>
+    \[
+      F_S^+(-1)=F_S^-(-1)\qquad\text{for every }S\subseteq X.
+    \]
+  </div>
+
+  <p>There is also a proved conditional reconstruction theorem. Suppose the last equality holds
+  for every \(S\), and suppose that whenever
+  \(\mathcal I_B^+\cap\mathcal I_C^-\ne\varnothing\), one has \(|B|=|C|\).
+  Then \(M_Q(A;q,t)=M_S(A;q,t)\), and hence graded OP holds. Both hypotheses remain open in
+  general.</p>
+
+  <p>The value \(F_S^\pm(-1)\) is an explicit alternating sum. For example,</p>
+  \[
+    F_S^+(-1)=\sum_{\mathcal D\in\mathfrak Q_S}(-1)^{|\ind\mathcal D|}.
+  \]
+  <p>In general, if \(\mathcal F\) is a finite family of subsets, write</p>
+  \[
+    \chi(\mathcal F)=\sum_{R\in\mathcal F}(-1)^{|R|}.
+  \]
+  <p>If every \(R\in\mathcal F\) can be paired with
+  \(R\mathbin{\triangle}\{x\}\in\mathcal F\), then the two terms have opposite signs. The element
+  \(x\) may depend on \(R\), provided the pairing is an involution.</p>
+
+  <p>This use of \(-1\) does not by itself prove weak OP, which concerns \(q=1\). Its role is to
+  establish the incidence multiplicities \(m^\pm(R)\); the additional equal-rank condition above
+  is then needed to recover the full graded polynomial.</p>
+
+  <h3>5.1 A theorem in the acyclic case</h3>
+  <p>Let \(\Gamma\) be a finite translation quiver with vertex set \(V\), partial translation
+  \(\tau\), and distinguished projective vertices
+  \(\mathcal P=V\setminus\operatorname{dom}\tau\). Say that \(\Gamma\) has
+  <em>exact translation incidence</em> if, for every \(x\in\operatorname{dom}\tau\) and every
+  \(z\in V\), the multiplicity of \(z\to x\) equals the multiplicity of
+  \(\tau x\to z\). Let \(\mathcal L(\Gamma)\) be the collection of subsets
+  \(\Delta\subseteq V\) for which the AR ladder from every vertex of \(\Delta\) reaches a
+  projective vertex, and set</p>
+  \[
+    LP_\Gamma(q)=
+      \sum_{\Delta\in\mathcal L(\Gamma)}q^{|V|-|\Delta|}.
+  \]
+  <p>The opposite translation quiver \(\Gamma^{\mathrm{op}}\) reverses all arrows and replaces
+  \(\tau\) by its partial inverse.</p>
+
+  <div class="box theorem">
+    <div class="head">Acyclic equality at \(-1\) <span class="tag theorem">proved / agent</span></div>
+    <p>Assume that \(\Gamma\) is nonempty, finite, acyclic, loop-free, has exact translation
+    incidence, and has at least one incoming arrow at every vertex where \(\tau\) is defined.
+    Then</p>
+    \[
+      LP_\Gamma(-1)=LP_{\Gamma^{\mathrm{op}}}(-1).
+    \]
+    <p>After the established signed-set expansion, a projective source gives a sign-reversing
+    involution on the remaining projective-containing terms on each side separately.</p>
+  </div>
+  <p>This theorem proves only the value at \(-1\) in the stated acyclic class. It does not prove
+  weak OP or graded OP, and it does not cover cyclic translation quivers.</p>
+
+  <h3>5.2 A local sufficient condition in the cyclic case</h3>
+  <p>Let \(\mathcal U\) be a Hom-finite Krull–Schmidt ideal factor, and let \(P_{\mathrm{amb}}\)
+  be the direct sum of the distinguished images of projective \(A\)-modules. Set</p>
+  \[
+    E=\End_{\mathcal U}(P_{\mathrm{amb}})^{\mathrm{op}},\qquad
+    M_y=\mathcal U(P_{\mathrm{amb}},y).
+  \]
+  <p>Consider a surviving AR sequence with middle term \(x\oplus z\):</p>
+  \[
+    a\xrightarrow{(u_x,u_z)}x\oplus z
+      \xrightarrow{(v_x,v_z)}b.
+  \]
+  <p>Let \(J(E)\) be the Jacobson radical. Assume that every morphism \(x\to w\), for the
+  indecomposable objects \(w\ne x\) under consideration, factors through \(v_x:x\to b\).
+  For such a \(w\), let</p>
+  \[
+    N_w=[x](P_{\mathrm{amb}},w)\subseteq M_w,
+  \]
+  <p>the subspace of maps that factor through \(x\). In the further quotient
+  \(\overline{\mathcal U}=\mathcal U/[x]\), one has
+  \(\overline{\mathcal U}(P_{\mathrm{amb}},w)=M_w/N_w\).</p>
+
+  <div class="box theorem">
+    <div class="head">Radical conditions implying the two Hom consequences <span class="tag theorem">proved / agent</span></div>
+    <p>Under the factorization assumption above,</p>
+    \[
+      \operatorname{im}\!\left(M_x\xrightarrow{(v_x)_*}M_b\right)
+        \subseteq J(E)M_b
+    \]
+    <p>implies</p>
+    \[
+      N_w\subseteq J(E)M_w
+      \quad\text{for every such }w.
+    \]
+    <p>Consequently \(M_w\ne0\) implies \(M_w/N_w\ne0\). The second inclusion</p>
+    \[
+      \ker(M_a\longrightarrow M_x)\subseteq J(E)M_a
+    \]
+    <p>implies \(M_x=0\Rightarrow M_a=0\).</p>
+  </div>
+
+  <p>These are precisely the two Hom consequences used by a separate sign-reversing-pairing
+  theorem. That theorem also requires four distinct vertices \(a,x,z,b\), arrows
+  \(a\to x\to b\) and \(a\to z\to b\), no other arrow incident with \(x\), and the corresponding
+  full-predecessor and sink-component hypotheses on the subsets being paired. Thus the two radical
+  inclusions alone do not give a pairing.</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th scope="col">Exact \(\mathrm{GF}(2)\) calculation for the cyclic Nakayama algebra with Kupisch series \((2,3,4,3)\)</th><th scope="col">Quotient test</th><th scope="col">Submodule test</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>AR configurations to which the local theorem applies</td><td>100</td><td>104</td></tr>
+        <tr><td>Stronger condition \((v_x)_*(M_x)=0\)</td><td>72</td><td>76</td></tr>
+        <tr><td>Stronger condition that \(M_a\to M_x\) is injective</td><td>82</td><td>92</td></tr>
+        <tr><td>The two displayed radical conditions</td><td>100</td><td>104</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="math-note">These numbers do not prove that the radical conditions hold in general. The
+  self-injective cyclic Nakayama algebra \(kC_3/J^3\) has a configuration in which the first
+  radical inclusion fails.</p>
+
+  <h3>5.3 A finite example requiring different choices in different pairs</h3>
+  <p>Over \(\mathrm{GF}(2)\), consider the bound quiver</p>
+  \[
+    1\mathop{\rightleftarrows}^{a}_{A}2
+      \mathop{\rightleftarrows}^{b}_{B}3,
+    \qquad aA=0,\quad BbB=0,\quad Aa=bB.
+  \]
+  <p>It has \(19\) indecomposable modules. Form a bipartite graph whose vertices are the terms with
+  sign \(+1\) and sign \(-1\) in the signed-set calculation, and join two terms when their indexing
+  subsets differ by exactly one indecomposable module. A perfect matching gives a cancellation in
+  which the changed indecomposable is allowed to depend on the term.</p>
+
+  <div class="box verified">
+    <div class="head">Nineteen-object computation <span class="tag verified">verified computationally</span></div>
+    <p>The quotient calculation has \(1587\) positive and \(1587\) negative terms, and the
+    submodule calculation has \(1580\) of each sign. The corresponding bipartite graphs have
+    perfect matchings. No single indecomposable can be changed in every pair: different matched
+    pairs require different choices.</p>
+    <p>The quotient-closed and submodule-closed rank profiles also agree:</p>
+    \[
+      [1,3,7,14,22,33,44,53,61,64,62,57,49,38,28,19,11,6,3,1].
+    \]
+    <p>Thus this algebra is not a counterexample to OP. It shows only that a universal
+    sign-reversing involution, if one exists, cannot always change one globally fixed
+    indecomposable module.</p>
+  </div>
+</section>
+
+<section id="closures">
+  <h2><span class="n">6.</span>Two commuting closure operators and a linear-algebraic formulation</h2>
+  <p class="lede">The second approach puts the quotient and submodule calculations on one power
+  set and replaces a desired bijection by explicit equations between linear maps.</p>
+
+  <h3>6.1 The two closure operators</h3>
+  <p>Write \(\mathcal B=\modA\), and let</p>
+  \[
+    \Omega=\ind\mathcal B\setminus\operatorname{Inj}\mathcal B,
+  \]
+  <p>where \(\operatorname{Inj}\mathcal B\) denotes the set of indecomposable injective objects.
+  For \(R\subseteq\Omega\), define</p>
+  \[
+    c(R)=
+      \ind\Fac\!\left(\add(\operatorname{Inj}\mathcal B\cup R)\right)\cap\Omega,
+  \]
+  \[
+    d(R)=
+      \tau\!\left(
+        \ind\Sub\!\left(
+          \add(\operatorname{Proj}\mathcal B\cup\tau^{-}R)
+        \right)
+        \setminus\operatorname{Proj}\mathcal B
+      \right).
+  \]
+  <p>Thus \(c\) completes \(R\) under quotients after all injectives have been included. The
+  definition of \(d\) is the dual construction, transported to the same set \(\Omega\) by the
+  stable–costable equivalence \(\tau\). Both \(c\) and \(d\) are extensive, order-preserving,
+  idempotent maps on the Boolean lattice \(\mathcal P(\Omega)\).</p>
+
+  <div class="box theorem">
+    <div class="head">Commutation theorem <span class="tag theorem">proved / agent</span></div>
+    \[
+      c\circ d=d\circ c=c\vee d=:j .
+    \]
+    <p>Here \(c\vee d\) denotes the least closure operator above both \(c\) and \(d\), in the
+    pointwise inclusion order on closure operators. The equality is valid over an arbitrary field.</p>
+  </div>
+
+  <p>For a fixed value \(K\) in the image of \(j\), define</p>
+  \[
+    F_K=\{R\subseteq\Omega:j(R)=K\}.
+  \]
+  <p>For \(C\in c(F_K)\), the corresponding quotient-closed subcategory is</p>
+  \[
+    \add(\operatorname{Inj}\mathcal B\cup C).
+  \]
+  <p>For \(D'\in d(F_K)\), the corresponding submodule-closed subcategory is</p>
+  \[
+    \add(\operatorname{Proj}\mathcal B\cup\tau^{-}D').
+  \]
+  <p>Thus these are the quotient-closed and submodule-closed subcategories containing the full
+  injective or projective boundary, respectively. Define the two generating polynomials</p>
+  \[
+    Q_K(q)=\sum_{C\in c(F_K)}q^{|C|},\qquad
+    S_K(q)=\sum_{D'\in d(F_K)}q^{|D'|}.
+  \]
+  <p>Equality \(Q_K(q)=S_K(q)\) for every \(K\) is the graded boundary identity for
+  \(\mathcal B\). There is an established reduction from the general problem to this boundary
+  case. Consequently, if this identity were proved uniformly for every representation-finite
+  algebra, then graded OP would follow.</p>
+
+  <h3>6.2 Realization by ideals</h3>
+  <p>Choose a basic additive generator \(G\) of \(\modA\), and put</p>
+  \[
+    \Lambda=\End_A(G)^{\mathrm{op}}.
+  \]
+  <p>Let \(i\) and \(p\) be the sums of the primitive idempotents indexed by the indecomposable
+  injective and projective modules, respectively, and set</p>
+  \[
+    H=\Lambda/\Lambda i\Lambda.
+  \]
+  <p>For \(R\subseteq\Omega\), let \(e_R=\sum_{Y\in R}e_Y\) and \(J_R=He_RH\).
+  Let \(a\) be the image of \(p\) in \(H\). If
+  \(\mathcal I_{\mathrm{np}}\) is the set of nonprojective indecomposable injectives, put</p>
+  \[
+    b=\sum_{I\in\mathcal I_{\mathrm{np}}}e_{\tau I},\qquad
+    U=HaH,\qquad V=HbH.
+  \]
+  <p>For a two-sided ideal \(J\subseteq H\), define three residual ideals</p>
+  \[
+    \mathfrak L(J)=\{h\in H:Uh\subseteq J\},\qquad
+    \mathfrak R(J)=\{h\in H:hV\subseteq J\},
+  \]
+  \[
+    \mathfrak T(J)=\{h\in H:UhV\subseteq J\}.
+  \]
+
+  <div class="box theorem">
+    <div class="head">Exact recovery from the residual ideals <span class="tag theorem">proved / agent</span></div>
+    <p>For every \(R\subseteq\Omega\),</p>
+    \[
+      \mathfrak L(J_R)=J_{c(R)},\qquad
+      \mathfrak R(J_R)=J_{d(R)},\qquad
+      \mathfrak T(J_R)=J_{j(R)}.
+    \]
+    <p>Consequently, for \(R,R'\subseteq\Omega\),</p>
+    \[
+      c(R)=c(R')\Longleftrightarrow UJ_R=UJ_{R'},\qquad
+      d(R)=d(R')\Longleftrightarrow J_RV=J_{R'}V,
+    \]
+    \[
+      j(R)=j(R')\Longleftrightarrow UJ_RV=UJ_{R'}V.
+    \]
+  </div>
+
+  <p>In particular, for \(R\in F_K\), the ideal \(UJ_RV\) is independent of \(R\), while</p>
+  \[
+    \#c(F_K)=\#\{UJ_R:R\in F_K\},\qquad
+    \#d(F_K)=\#\{J_RV:R\in F_K\}.
+  \]
+  <p>The right-hand sides are exact algebraic descriptions of the two quantities to be compared;
+  their equality is not yet proved. This reformulation is useful because ideal multiplication,
+  residual ideals, finite join-semilattices, and linear algebra can now be applied to the problem.</p>
+
+  <h3>6.3 The required linear maps</h3>
+  <p>Let \(\mathcal V_K\) be the rational vector space with basis
+  \(\{v_R:R\in F_K\}\). Linearize the three set maps by</p>
+  \[
+    \widehat c(v_R)=v_{c(R)},\qquad
+    \widehat d(v_R)=v_{d(R)},\qquad
+    \widehat j(v_R)=v_K,
+  \]
+  <p>and define</p>
+  \[
+    p_K=\widehat c-\widehat j,\qquad
+    q_K=\widehat d-\widehat j.
+  \]
+  <p>These are orthogonal idempotents. Explicit bases of their images are</p>
+  \[
+    \{v_C-v_K:C\in c(F_K)\setminus\{K\}\},
+    \qquad
+    \{v_{D'}-v_K:D'\in d(F_K)\setminus\{K\}\}.
+  \]
+
+  <p>Give \(\mathcal V_K\) the descending cardinality filtration</p>
+  \[
+    F^m\mathcal V_K=\operatorname{span}_{\mathbb Q}\{v_R:|R|\ge m\}.
+  \]
+  <p>The equality \(Q_K(q)=S_K(q)\) is equivalent to the existence of
+  filtration-preserving endomorphisms \(X_K,Y_K\) of \(\mathcal V_K\) such that</p>
+  \[
+    X_K=p_KX_Kq_K,\qquad
+    Y_K=q_KY_Kp_K,\qquad
+    X_KY_K=p_K,\qquad
+    Y_KX_K=q_K.
+  \]
+  <p>Without the filtration, the same equations are equivalent to equality of the two total
+  cardinalities for this fixed \(K\). Thus the missing object is an explicit pair of mutually
+  inverse maps between \(\operatorname{im}q_K\) and \(\operatorname{im}p_K\).</p>
+
+  <div class="box open">
+    <div class="head">Logical status <span class="tag target">uniform construction would imply OP</span></div>
+    <p>For one fixed \(\mathcal B\), constructing such maps for every \(K\) proves its graded
+    boundary identity. Constructing them for every \(K\) and every representation-finite algebra
+    would prove OP by faithful localization. Equality separately for every \(K\) is stronger than
+    the single boundary-profile identity, so this is not a logical reduction to a weaker theorem.
+    Its advantage is that it gives a precise linear-algebraic construction to seek.</p>
+  </div>
+
+  <h3>6.4 Latest finite calculations</h3>
+  <p>The following three algebras over \(\mathrm{GF}(2)\) were used. The integer following each
+  algebra is the bit-mask identifier of \(K\) in the fixed computational ordering of its
+  indecomposable modules.</p>
+  <ul>
+    <li><strong>Example L, \(K=1991\):</strong> the quiver has a loop \(x:0\to0\) and arrows
+    \(a:0\to1\), \(b:0\to2\), with relations \(x^2=xa=xb=0\).</li>
+    <li><strong>Example D, \(K=519186\):</strong> the hereditary \(D_5\) quiver with arrows
+    \(0\to1\), \(0\to2\), \(0\to3\), and \(1\to4\).</li>
+    <li><strong>Example C, \(K=7961\):</strong> the quiver
+    \(1\to0\leftarrow2\), \(0\to3\), \(0\to4\), with the two length-two
+    relations \(1\to0\to4=0\) and \(2\to0\to3=0\).</li>
+  </ul>
+
+  <p>Write \(J_x=J_{\{x\}}\) for the ideal attached to the singleton \(\{x\}\). In Example C, all nonempty
+  products \(J_{x_1}\cdots J_{x_m}\) give only \(22\) different ideals, each represented by a
+  word of length at most two. Even after all of them are used, the full products
+  \(UJ_RJ_{x_1}\cdots J_{x_m}J_{R'}V\) give only five types among the \(20\) quotient states and
+  five types among the \(20\) submodule states. Longer products of this form therefore cannot
+  supply the required maps.</p>
+
+  <p>For an ideal \(M\subseteq H\), write \(M(s,t)=e_sMe_t\). The next tested matrix retained the
+  block tensors</p>
+  \[
+    (UJ_RJ_x)(s,m)\otimes_k(J_yJ_{R'}V)(m,t)
+  \]
+  <p>with the labels \(x,y,s,m,t\) kept distinct, and took a generic linear combination of their
+  incidence matrices. The required rank is</p>
+  \[
+    r_K=\dim\operatorname{im}p_K=\dim\operatorname{im}q_K.
+  \]
+  <p>The exact ranks were:</p>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th scope="col">Finite example</th><th scope="col">Required rank \(r_K\)</th><th scope="col">Rank of the tested linear map</th><th scope="col">After the quadratic features</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Example L</td><td>7</td><td>7</td><td>7</td></tr>
+        <tr><td>Example D</td><td>41</td><td>41</td><td>41</td></tr>
+        <tr><td>Example C</td><td>19</td><td>18</td><td>19</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p>In degree \(5\), Example C has one four-term relation among the quotient vectors and a
+  different four-term relation among the submodule vectors. For a quotient state \(R\) and a
+  submodule state \(R'\), define the two example-specific quadratic features</p>
+  \[
+    \delta_Q(R)=
+      \dim (UJ_RJ_0)(3,0)\,\dim (UJ_RJ_0)(4,0),
+  \]
+  \[
+    \delta_S(R')=
+      \dim (J_8J_{R'}V)(8,11)\,\dim (J_8J_{R'}V)(8,12).
+  \]
+  <p>Adding the rank-one outer product
+  \(\delta_Q\delta_S^{\mathsf T}\) removes the one-dimensional deficiency. The resulting finite
+  matrices satisfy the equations of Section 6.3. The rank and inverse calculations were performed
+  over \(\mathbb F_{1000003}\); the nonzero determinant also certifies full generic rank over
+  \(\mathbb Q\).</p>
+
+  <div class="box warning">
+    <div class="head">Scope of the calculation <span class="tag verified">finite examples only</span></div>
+    <p>The two quadratic features were chosen after Example C was inspected. No definition of them
+    that is natural in \(A\) is known.
+    Therefore the full-rank matrices above are exact computations, not a general construction of
+    \(X_K,Y_K\).</p>
+  </div>
+</section>
+
+<section id="chronology">
+  <h2><span class="n">7.</span>Chronological summary</h2>
+  <p class="lede">The following five steps summarize the mathematical development after the
+  AR-ladder criterion. The many unsuccessful candidate bijections are omitted.</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th scope="col">Step</th><th scope="col">Question</th><th scope="col">Result</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>1</td>
+          <td>What information is lost when one passes to an ideal quotient?</td>
+          <td>The quotient must retain the images of the projective and injective \(A\)-modules,
+          together with the additional projective and injective objects in the \(B\)-relative
+          exact structure. A quotient taken in several stages must use the same \(B\)-relative
+          exact structure at every stage.</td>
+        </tr>
+        <tr>
+          <td>2</td>
+          <td>Can the additional test objects be organized canonically?</td>
+          <td>For each \(B\) and for each of the two Hom-nonvanishing tests, either no subset
+          satisfies the condition or there is a unique minimal subset \(\sigma_B^\pm\).
+          The Boolean Möbius transform is supported only at this subset, and
+          \(\mathcal A_+(A)=\mathcal A_-(A)\).</td>
+        </tr>
+        <tr>
+          <td>3</td>
+          <td>Can the Boolean alternating sums be cancelled by changing one indecomposable at a
+          time?</td>
+          <td>A sign-reversing involution was proved in a finite acyclic exact setting. For a
+          two-summand AR configuration, two explicit inclusions involving the Jacobson radical of
+          \(\End(P)^{\mathrm{op}}\) were proved sufficient for the two Hom conditions used by a
+          separate cyclic pairing theorem.</td>
+        </tr>
+        <tr>
+          <td>4</td>
+          <td>Can quotient-closure and submodule-closure be expressed on one set?</td>
+          <td>The closure operators \(c,d:\mathcal P(\Omega)\to\mathcal P(\Omega)\) were defined
+          and proved to commute. Their values are recovered exactly by the residual ideals
+          \(\mathfrak L(J_R),\mathfrak R(J_R),\mathfrak T(J_R)\) in the costable Auslander
+          algebra.</td>
+        </tr>
+        <tr>
+          <td>5</td>
+          <td>Can equality for a fixed value \(K\) be expressed as a concrete construction?</td>
+          <td>It is equivalent to constructing filtration-preserving maps \(X_K,Y_K\) satisfying
+          \(X_KY_K=p_K\) and \(Y_KX_K=q_K\). A tested linear map has full rank in two examples and
+          a one-dimensional deficiency in a third. An example-dependent pair of quadratic features
+          removes that deficiency, but no natural general construction is known.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="scoreboard">
+  <h2><span class="n">8.</span>Exact status: proved, computed, refuted, open</h2>
+  <p class="lede">“Proved / agent” means that an agent proof is recorded but has not been marked
+  owner-checked. A computational statement has only the finite scope explicitly stated.</p>
+
+  <div class="branches">
+    <div class="branch">
+      <h3>Established theorems <span class="tag theorem">proved / agent</span></h3>
+      <ul>
+        <li>The AR-ladder criterion of Section 1.</li>
+        <li>The relative exact structure and the distinction among ambient, relative, and intrinsic
+        projective or injective objects in Section 3.</li>
+        <li>Agreement of simultaneous factorization with staged factorization when the same
+        \(B\)-relative exact structure is used throughout.</li>
+        <li>The unique subsets \(\sigma_B^\pm\), the one-point Möbius transform, and
+        \(\mathcal A_+(A)=\mathcal A_-(A)\) in Section 4.</li>
+        <li>The incidence formula for \(m^\pm(R)\) and the conditional reconstruction theorem in
+        Section 5.</li>
+        <li>The equality \(LP_\Gamma(-1)=LP_{\Gamma^{\mathrm{op}}}(-1)\) under the exact
+        acyclic hypotheses of Section 5.1.</li>
+        <li>The two Hom consequences of the displayed Jacobson-radical inclusions in Section 5.2.</li>
+        <li>The commutation of \(c,d\) and exact recovery by
+        \(\mathfrak L,\mathfrak R,\mathfrak T\) in Section 6.</li>
+        <li>The equivalence between the boundary-profile equality for a fixed \(K\) and the existence of
+        \(X_K,Y_K\) satisfying the four displayed equations.</li>
+      </ul>
+    </div>
+    <div class="branch">
+      <h3>Exact computations <span class="tag verified">verified</span></h3>
+      <ul>
+        <li>The two-variable polynomials \(M_Q\) and \(M_S\) agree for the six explicitly
+        presented examples with \(3,6,12,7,13,\) and \(19\) indecomposable modules
+        [<a href="../../results/op-invariance/cumulative_marked_mobius_probe.md">exact certificate</a>].</li>
+        <li>The profiles agree for all \(684\) tested values \(K\) from the explicitly listed
+        \(24\) algebras and configurations
+        [<a href="../../results/op-invariance/common_core_pascal_incidence_current.md">exact certificate</a>].</li>
+        <li>For the \(\mathrm{GF}(2)\) algebra with Kupisch series \((2,3,4,3)\), all \(100\) quotient configurations
+        and \(104\) submodule configurations satisfy the two radical inclusions.</li>
+        <li>For the 19-indecomposable algebra over \(\mathrm{GF}(2)\), both bipartite
+        symmetric-difference graphs have perfect matchings and the two rank profiles agree.</li>
+        <li>The tested linear maps have ranks \(7/7\), \(41/41\), and \(18/19\); the
+        example-dependent quadratic features raise the last rank to \(19/19\).</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="branches">
+    <div class="branch">
+      <h3>Specific proposed methods that fail <span class="tag refuted">refuted</span></h3>
+      <ul>
+        <li>One cannot repeatedly factor by one projective and apply the unmodified AR-ladder
+        criterion to the new quotient.</li>
+        <li>Neither the Nakayama functor nor \(\tau\) gives the required subset-by-subset
+        correspondence in general.</li>
+        <li>For the algebra of Example L, one quotient/submodule pair has the same 52-element rank
+        profile but their inclusion posets have \(132\) and \(127\) covering relations, so no
+        poset isomorphism can explain the equality there.</li>
+        <li>The 19-object example rules out a pairing that changes the same indecomposable in
+        every term.</li>
+        <li>In Example C of Section 6.4, all products of singleton ideals after left and right
+        multiplication have been exhausted and still distinguish only \(5\) of \(20\) classes.</li>
+      </ul>
+    </div>
+    <div class="branch">
+      <h3>Still genuinely open <span class="tag open">open</span></h3>
+      <ul>
+        <li>Graded OP.</li>
+        <li>Weak OP.</li>
+        <li>An explicit representation-finite algebra for which either equality is proved false.</li>
+        <li>Equality of the two sums over nonempty \(\sigma_B^\pm\) in Section 4.2.</li>
+        <li>A natural sign-reversing involution for cyclic AR configurations.</li>
+        <li>General hypotheses implying the two radical inclusions in Section 5.2.</li>
+        <li>Definitions, natural in \(A\), of the two quadratic features observed in
+        Example C.</li>
+        <li>A uniform construction of the filtration-preserving maps \(X_K,Y_K\).</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="box warning">
+    <div class="head">How to interpret the positive computations</div>
+    <p>They establish exact statements only for the listed finite examples. In particular, an
+    abstract translation-incidence presentation need not be the AR quiver of an algebra, and a
+    full-rank matrix found in one example need not arise from a construction natural in \(A\).</p>
+  </div>
+</section>
+
+<section id="open-problems">
+  <h2><span class="n">9.</span>Current open problems</h2>
+  <p class="lede">The two approaches lead to the following concrete questions.</p>
+
+  <div class="branches">
+    <div class="branch">
+      <h3>Problem A: sign-reversing pairings</h3>
+      <p><strong>Known:</strong> the alternating sums vanish in the acyclic setting of Section 5.1,
+      and the two Jacobson-radical inclusions of Section 5.2 supply the two Hom conditions used by
+      a separate local pairing theorem in many cyclic configurations. The 19-object example also
+      has a perfect matching, although different pairs change different indecomposable modules.</p>
+      <p><strong>Missing:</strong> prove general categorical hypotheses implying the two radical
+      inclusions, or construct a natural rule that chooses the changed indecomposable separately
+      for each term.</p>
+    </div>
+    <div class="branch">
+      <h3>Problem B: filtration-preserving partial inverses</h3>
+      <p><strong>Known:</strong> for every fixed \(K\), the required statement is exactly the
+      existence of \(X_K,Y_K\) satisfying the equations in Section 6.3. The tested map has full
+      rank in Examples L and D. In Example C it has one-dimensional
+      cokernel, which the empirically chosen quadratic features remove.</p>
+      <p><strong>Missing:</strong> construct those features naturally from the category,
+      including their coefficients and signs, and use them to define \(X_K,Y_K\) for every \(K\)
+      and every representation-finite algebra.</p>
+    </div>
+  </div>
+
+  <p>At present, Problem B has the more specific missing construction: in Example C the tested
+  linear map fails by one dimension, and the two degree-\(5\) quadratic features detect the missing
+  direction. Problem A remains an independent possible proof method and a useful way to search for
+  counterexamples.</p>
+
+  <div class="box open">
+    <div class="head">What would count as completion</div>
+    <ul>
+      <li>A uniform graded identity \(R_Q(A;q)=R_S(A;q)\); or</li>
+      <li>a uniform weak identity \(R_Q(A;1)=R_S(A;1)\); or</li>
+      <li>an explicit representation-finite algebra for which one of these equalities is proved
+      false.</li>
+    </ul>
+    <p>An equivalent reformulation, a finite list of positive examples, or a theorem for another
+    special class would be useful progress but would not settle the general problem.</p>
+  </div>
+</section>
+
+<section id="glossary">
+  <h2><span class="n">10.</span>Notation and source notes</h2>
+  <dl class="glossary">
+    <dt>\(X,B,\mathcal C_B,\pi_B\)</dt>
+    <dd>\(X=\ind A\); \(B\subseteq X\) is the subset whose additive closure is tested;
+    \(\mathcal C_B=(\modA)/[\add B]\); and \(\pi_B:\modA\to\mathcal C_B\) is the
+    quotient functor.</dd>
+
+    <dt>\(\mathcal P_0(B),\mathcal I_0(B)\)</dt>
+    <dd>The indecomposable summands of \(\pi_BA\) and \(\pi_BD_kA\), respectively. They are the
+    test objects inherited from the projective and injective \(A\)-modules.</dd>
+
+    <dt>\(\mathcal W_B^\pm(R),h_B^\pm(R),\sigma_B^\pm\)</dt>
+    <dd>For \(R\subseteq B\), \(\mathcal W_B^\pm(R)\) is the corresponding family of test
+    objects; \(h_B^\pm(R)\) records whether the stated Hom-nonvanishing condition holds; and
+    \(\sigma_B^\pm\) is its unique minimal satisfying subset when one exists.</dd>
+
+    <dt>\(\mathcal A(A)\)</dt>
+    <dd>The common set of \(B\)'s for which at least one \(R\subseteq B\) satisfies the
+    projective test, equivalently at least one satisfies the injective test.</dd>
+
+    <dt>\(F_S^\pm(z),\mathcal I_B^\pm,m^\pm(R)\)</dt>
+    <dd>\(F_S^\pm\) count the relative subcategories in \(\mathcal U_S\);
+    \(\mathcal I_B^\pm=[B\setminus\sigma_B^\pm,B]\); and \(m^\pm(R)\) counts how many such
+    intervals contain \(R\).</dd>
+
+    <dt>\(\Omega,c,d,j,F_K\)</dt>
+    <dd>\(\Omega\) is the set of noninjective indecomposables; \(c,d\) are the quotient and
+    transported-submodule closure operators; \(j=cd=dc\); and
+    \(F_K=\{R\subseteq\Omega:j(R)=K\}\).</dd>
+
+    <dt>\(Q_K(q),S_K(q)\)</dt>
+    <dd>The quotient and submodule generating polynomials associated with the fixed value \(K\)
+    of the common closure \(j\).</dd>
+
+    <dt>\(\Lambda,H,J_R,U,V\)</dt>
+    <dd>\(\Lambda\) is the Auslander algebra of a basic additive generator,
+    \(H=\Lambda/\Lambda i\Lambda\) is its costable quotient, \(J_R=He_RH\), and \(U,V\) are the
+    two fixed boundary ideals defined in Section 6.2.</dd>
+
+    <dt>\(\mathfrak L,\mathfrak R,\mathfrak T\)</dt>
+    <dd>The three residual-ideal operations defined by the containments
+    \(Uh\subseteq J\), \(hV\subseteq J\), and \(UhV\subseteq J\), respectively.</dd>
+
+    <dt>\(\mathcal V_K,p_K,q_K,X_K,Y_K\)</dt>
+    <dd>\(\mathcal V_K=\mathbb Q[F_K]\); \(p_K,q_K\) are the two idempotents defined in Section 6.3;
+    and \(X_K,Y_K\) are the desired filtration-preserving partial inverses.</dd>
+  </dl>
+
+  <details open>
+    <summary>Detailed source notes in a useful reading order</summary>
+    <div class="inside">
+      <ol>
+        <li><a href="notes/2026-07-12-1718-codex-factor-hom-correction-and-ladder-law-audit.md">The Factor-Hom identity and AR-ladder criterion</a>.</li>
+        <li><a href="notes/2026-07-14-202222-codex-one-step-projective-factor-induction-boundary.md">The obstruction to one-object induction</a>.</li>
+        <li><a href="notes/2026-07-14-225849-codex-extriangulated-packet-program-checkpoint.md">The relative exact structure on the ideal factor</a>.</li>
+        <li><a href="notes/2026-07-15-070746-codex-cumulative-mandatory-wall-mobius-theorem.md">The minimal-subset theorem and its Möbius transform</a>.</li>
+        <li><a href="notes/2026-07-15-081659-codex-overlap-incidence-native-minus-one-theorem.md">The incidence formula involving \(F_S^\pm(-1)\)</a>.</li>
+        <li><a href="notes/2026-07-15-102655-codex-source-toggle-proof-repair-and-two-shore-minus-one-theorem.md">The acyclic equality at \(-1\)</a>.</li>
+        <li><a href="notes/2026-07-15-181459-codex-restricted-representable-radical-top-bypass-gates.md">The Jacobson-radical sufficient conditions</a>.</li>
+        <li><a href="notes/2026-07-15-132705-codex-coordinate-wall-cross-absorption-by-full-colons.md">The two commuting closure operators</a>.</li>
+        <li><a href="notes/2026-07-15-152730-codex-common-core-row-column-shadow-saturation.md">Exact recovery by residual ideals</a>.</li>
+        <li><a href="notes/2026-07-15-172746-codex-filtered-closure-projector-morita-equivalence-and-incidence-no-go.md">The filtered linear-algebraic formulation</a>.</li>
+        <li><a href="notes/2026-07-15-183207-codex-unreduced-tensor-channel-and-quadratic-crossing-discriminator.md">The latest finite matrix calculations</a>.</li>
+      </ol>
+    </div>
+  </details>
+</section>
+
+</main>
+
+<footer>
+  This document is an explanatory report, not a proof source. Claim statuses follow the thread ledger:
+  <strong>proved / agent</strong> means an agent proof exists but has not been marked owner-checked;
+  <strong>verified computationally</strong> means only the explicitly stated finite scope;
+  <strong>open</strong> and <strong>refuted</strong> are literal.
+  The report intentionally omits proofs and most experiment details.
+</footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,15 @@
+# The largest first-face rank over single orientations at a fixed coefficient point
+
+Date: 2026-11-19T22:21:15+09:00
+Agent: /root/dg
+Status: verified-computationally for the recorded finite incidence matrix and its orientation choices.
+
+The finite computation uses the 93-reallocation's full weight-nine incidence matrix at its recorded GF(256) coefficient point and allows one regular upper on each of the 600 opposite satellite pairs in either direction. All other incidence coefficients and all 119 vacancy positions stay fixed. The original matrix has 18,510 source columns.
+
+For m on i→m→j and n on j→n→i, with i<j, consider the distinguished upper m→n. It has no parallel lower. The two-lower paths producing it and returning around the cyclic word pass through j and i respectively, with no choice of intermediate site. Thus the affected rows of the first face are singleton projections of the four-lower source columns on the cyclic word (i,m,j,n). A mark at m or n allows either direction. With both directions present the two resulting rows are proportional on this single column, so one projection per marked column suffices. A mark at i requires the direction m→n, and a mark at j requires the reverse. Each old mark has two possible first coordinates. Different physical cells use disjoint columns here. The nonzero normalization of a singleton can always be absorbed in its row.
+
+Retain the singleton projections from satellite marks for every orientation. These account for 1,580 marked columns. Temporarily suppress all projections with first at i or j; the resulting matrix has rank **16,392**. A single orientation adds two singleton rows per physical cell. The resulting rank is at most 16,392+2·600=17,592. To attain this bound use m→n when the sum of the two zero-based within-arc satellite indices is even, and n→m otherwise. Its rank is **17,592**, certifying the exact maximum over all 2⁶⁰⁰ assignments at this finite coefficient point. It is 105 below the 17,697 rank required for an exact middle strand. Admitting both directions gives 3,980 marked-column projections and rank **18,019**.
+
+The [standalone verifier](../../../experiments/cartan-determinant-counterexample/verify_opposite_orientation_rank.py) imports the established 93-reallocation operations, initializes the common coefficient assignment using the earlier comparisons, and constructs the complete weight-nine matrix. It checks that the ordinary opposite-upper rows have singleton support and replays all three ranks. It reports the source size and projection counts. The upper bound depends on the rank of the common matrix at this particular finite-field point. It gives no rank upper bound at generic rational coefficients.
+
+The [outgoing rank over ℚ](2026-11-19-221905-all-first-marked-reciprocal-upper-pairs-are-boundaries.md) fixes the target 17,697 on the generic rational open. A better incoming specialization, or a uniform bound on the common rows, would be needed to decide whether any of these orientations has an exact weight-nine middle over ℚ.

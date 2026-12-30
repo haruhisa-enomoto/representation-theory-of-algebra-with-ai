@@ -1,0 +1,41 @@
+{
+  "conventions": {
+    "field": "GF(1009)",
+    "module_side": "right",
+    "path_products": "left to right",
+    "pattern": "End = 1, one of hom^{+-1} = 1 and the other 0, hom^{+-2} = 0 (P47 minimal object)",
+    "self_test": "alternating sum of homotopy Homs must vanish (class zero) in every case"
+  },
+  "engine": {
+    "name": "homotopy self-Hom engine for three-term class-zero complexes R -> Q+R -> Q",
+    "package": "qpa-rust",
+    "python": "3.12.11",
+    "version": "0.1.0"
+  },
+  "minimal_object_found": false,
+  "schema_version": 1,
+  "strata": {
+    "star_k1": {
+      "cases_closed": 108,
+      "euler_self_test_failures": 0,
+      "hits": [],
+      "minimal_pattern_hits": 0,
+      "scope": "all ordered pairs (Q, R) of indecomposable projectives, all differential blocks with coefficients in {0, 1, 2}, radical differentials, phi psi = 0, not all blocks zero"
+    },
+    "star_k2": {
+      "cases_closed": 136,
+      "euler_self_test_failures": 0,
+      "hits": [],
+      "minimal_pattern_hits": 0,
+      "scope": "all ordered pairs (Q, R) of indecomposable projectives, all differential blocks with coefficients in {0, 1, 2}, radical differentials, phi psi = 0, not all blocks zero"
+    },
+    "theta_host": {
+      "cases_closed": 324,
+      "euler_self_test_failures": 0,
+      "hits": [],
+      "minimal_pattern_hits": 0,
+      "scope": "all ordered pairs (Q, R) of indecomposable projectives, all differential blocks with coefficients in {0, 1, 2}, radical differentials, phi psi = 0, not all blocks zero"
+    }
+  },
+  "verified": true
+}

@@ -1,0 +1,182 @@
+# Simple quotients and bounded growth of the next approximation
+
+Date: 2026-12-16T02:42:51+09:00
+Agent: Codex /root
+Status: proved/agent. No independent audit or owner check.
+
+Use a complete hereditary pair (C,V) of finite left modules over an
+Artin algebra A, with basic core T. Put
+
+    p=s(A),    i=|T|,    r=(p+i)/2,    h=i−r.
+
+Use the [exact ranks and perfect Hom pairing](2026-10-21-005957-perfect-hom-pairing-and-exact-ranks.md)
+at proved/agent level. Write C(M)→M for a minimal special precover.
+At a simple S fix minimal special precovers in the sequences
+
+    0 → V_S  → C(S) → S   → 0,
+    0 → V'_S → T₁(S) → V_S → 0.
+
+Here T₁(S) belongs to add T. In the exact group of C set
+
+    d_S = [T₁(S)] − [C(S)].
+
+## The graph
+
+On the indecomposables of C draw X→Z if for some simple quotient
+X→S with kernel K, the module Z occurs in C(K). For every finite
+set L of vertices there are at least
+
+    |L ∩ ind(add T)| − rank span{[X] in K₀(C) : X in L}          (1)
+
+distinct successors outside L. In particular a list containing all
+of the core has at least h outside successors. This argument needs
+no restriction on residue fields. Compared with the
+[image cycles](2026-12-16-013136-cycles-of-images-and-approximations.md),
+we use only kernels of maps to simples and can bound the increase
+by an additive constant.
+
+In fact take a nonzero rational row c supported on a finite set U
+of indecomposable modules. Use base-ring length and set
+
+    u(M)=Σ_X c_X length Hom_A(X,M).
+
+There is an X in the support admitting a simple quotient X→S
+annihilating every radical map from the support to X. To see this,
+take U to be exactly the support and put D=⊕_{X∈U} X. The radical
+of End_A(D) is nilpotent, so the sum of its images is a proper
+A-submodule of D. Take a simple quotient killing this submodule,
+and restrict to a summand where it is nonzero. For the kernel K
+of this restriction,
+
+    u(K)=u(X) − c_X length(End_A(X)/rad End_A(X)).               (2)
+
+Indeed on applying Hom from a support member the image of the map
+to Hom(−,S) is zero for every other member. For X the kernel on
+endomorphisms is exactly the radical. More generally (2) holds for
+every proper K in X containing the images of all these radical maps.
+
+As in the image argument impose [c]=0 in the rational exact group of C
+and u(Y)=0 for Y in L, using rows in L. The first requirement already
+gives u=0 on V by orthogonality, so the dimension of available rows is
+at least (1). Also u(M)=u(C(M)) by the special precover sequence.
+If fewer than (1) successors lie outside L, impose u=0 there as well
+and choose a nonzero row. Now (2) contradicts u(C(K))=0. One can
+also require zero coefficients at specified vertices, testing successors
+only of the remaining ones, if the number of such requirements and
+outside successors together is less than (1).
+
+## The exact change
+
+For every epimorphism f:X→S with X in C, there is a conflation in C
+
+    0 → C(ker f) → X ⊕ T₁(S) → C(S) → 0.                        (3)
+
+Lift f to C(S) and add the given map T₁(S)→V_S→C(S). The resulting
+map is onto. Its kernel L₀ belongs to C and projection to X gives
+
+    0 → V'_S → L₀ → ker f → 0.
+
+This is a minimal special precover. Otherwise V'_S contains a nonzero
+summand splitting off L₀. It belongs to add T by summand closure.
+The retraction extends to X ⊕ T₁(S) by orthogonality to C(S).
+Since V'_S maps into the second summand, this contradicts minimality
+of T₁(S)→V_S. This proves (3), including minimality, and in particular
+
+    [C(ker f)] = [X] + d_S,       length d_S = length V'_S − length S.
+
+The same proof works for any finite quotient in place of S.
+
+Over a finite ring with h>0 there are h pairwise disjoint infinite
+simple directed paths from core vertices. Use finite outdegree and
+the vertex-cut argument of the image note. Explicitly in a finite
+ball about the core take also its first outside neighbors as targets.
+If fewer than h vertices separate the core from the targets, take
+L to be the remaining reachable vertices together with the deleted
+core vertices. Require zero coefficients at deleted core vertices.
+The outside successors from the remaining reachable vertices are
+among the deleted noncore vertices. This contradicts (2) as above.
+Splitting vertices with capacity one and taking integral flows gives
+h disjoint paths to the targets. Passing to successive common finite
+prefixes gives infinite paths.
+
+In particular, over a finite field let b be the maximum of
+dim V'_S − dim S. If h>0 then b>0. For every n at least the largest
+dimension of a core summand there are h distinct Z with
+
+    n < dim Z ≤ n+b,
+
+obtained from X with n−b < dim X ≤ n. This follows from (1) on
+the full dimension cutoff and (3). Thus these paths must reach
+unbounded dimension with bounded upward steps.
+
+## A cone test
+
+Over a finite field let P be the closed convex cone in K₀(C) over ℝ
+generated by all object classes. If h>0, then
+
+    P ∩ cone{d_S : S simple} ≠ {0}.                              (4)
+
+To prove it, ordinary total dimension is strictly positive on P
+away from zero and its level-one slice is compact. Indeed, choose
+a finite basis of tests Y in V for the real Hom pairing. On objects,
+each Hom dimension is at most dim X times dim Y. The same bounds
+hold on the cone and its closure, and the tests separate vectors.
+If (4) fails, separate this compact convex slice strictly from the
+closed finitely generated cone on the right. There is a linear form
+λ with λ(d_S)≤0 for all S and λ([X])≥ε dim X with ε>0 for all X in C.
+For any sufficiently large fixed N the indecomposables of weight
+λ≤N form a finite list containing the core. By (3) they have no
+outside successor. This contradicts (1).
+
+Here is a version transferable to an algebraically closed field k of
+any characteristic. Use a basic algebra and write e_a for the primitive
+vertices. On K₀(C) over ℝ write x_a for the a-th ordinary dimension
+coordinate of x and H(x,Y) for the pairing by k-dimension of Hom.
+Define P₀ by the following inequalities for Y,Y' in V and f:Y→Y':
+
+    x_a ≥ 0,        H(x,Y) ≥ 0,
+    H(x,Y) − H(x,Y') ≤ Σ_a x_a dim e_a ker f.                    (5)
+
+These hold on object classes by applying Hom and bounding the kernel
+by all maps of vertex spaces. If h>0, then
+
+    P₀ ∩ cone{d_S : S simple} ≠ {0}.                             (6)
+
+In particular a positive linear combination of ordinary dimension
+coordinates, or any other size controlling dimension obtained from
+(5), with nonpositive value on every d_S rules out h>0. One can test
+(6) against any finite set of the inequalities.
+
+We supply the specialization detail since the pairs at finite primes
+may have many more objects. Suppose (6) fails. Add to (5) total
+dimension one and membership in the finitely generated cone. The
+conditions from a single finite basis of tests Y and their zero maps
+to zero already give compact bounds by the preceding argument.
+Thus a finite subsystem is inconsistent. Express x=Σ_S t_S d_S
+with t_S≥0 in this subsystem. It now uses only ordinary dimensions,
+vertex dimensions of finitely many kernels, and dimensions of Hom
+from C(S) and T₁(S) to finitely many specified objects of V.
+
+Use the [split specialization of finite certificates](2026-10-21-031851-split-finite-field-specialization.md)
+at proved/agent level. Include the two displayed precovers at each
+simple, the finite tests and their maps. Membership of objects of C
+uses finite extension-and-summand witnesses from the certificate.
+Membership in V uses Ext¹ vanishing from its finite generator.
+Keep the maps and dimensions by the same finite matrix rank conditions.
+One can keep minimality by retaining the dimensions of the endomorphism
+spaces of the domains and the subspaces of endomorphisms killed by the
+precovers. These latter subspaces are right ideals in the radicals,
+so products of sufficiently many of their basis elements are zero.
+Keeping these equations preserves minimality. Thus over a finite residue
+field the new pair has the same h and the same inconsistent subsystem
+in the variables t_S. But (4) gives a nonzero class on which all
+the indicated tests (5) hold. Divide by its positive total dimension
+to obtain a contradiction. No transfer of the whole closed cone P
+has been used.
+
+## Canonical implications
+
+Positive discrepancy requires the simple-kernel growth and cone
+conditions, also for the dual pair over the opposite algebra. Applied
+to the counterpart pair they test negative discrepancy. Neither
+simultaneous impossibility nor the full count is established here.

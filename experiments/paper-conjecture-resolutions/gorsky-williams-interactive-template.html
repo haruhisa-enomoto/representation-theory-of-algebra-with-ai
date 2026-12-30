@@ -1,0 +1,407 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Interactive Gorsky–Williams counterexample</title>
+<style>
+:root {
+  color-scheme: light;
+  --ink: #18212f;
+  --muted: #5f6b7a;
+  --paper: #f4f1e9;
+  --panel: #fffdf8;
+  --line: #b5bdc9;
+  --blue: #2563eb;
+  --orange: #ea580c;
+  --purple: #9333ea;
+  --green: #15803d;
+  --shadow: 0 10px 28px rgba(31, 41, 55, .10);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 15px/1.48 Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+    "Segoe UI", sans-serif;
+}
+header {
+  padding: 30px max(28px, calc((100vw - 1420px)/2));
+  color: white;
+  background: linear-gradient(125deg, #172033 0%, #27395f 58%, #315b72 100%);
+}
+h1 { margin: 0 0 9px; font: 700 32px/1.15 Georgia, serif; }
+header p { margin: 0; max-width: 980px; color: #dce7f4; }
+.section-nav {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+  padding: 10px max(24px, calc((100vw - 1420px)/2));
+  border-bottom: 1px solid #c8c3b9;
+  background: rgba(255,253,248,.96);
+  backdrop-filter: blur(8px);
+}
+.section-nav a { color: #274e85; font-weight: 650; text-decoration: none; }
+.section-nav a:hover { text-decoration: underline; }
+.summary {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(110px, 1fr));
+  gap: 10px;
+  max-width: 1420px;
+  margin: 16px auto 0;
+  padding: 0 22px;
+}
+.stat { padding: 9px 11px; border-radius: 9px; background: rgba(255,255,255,.72); border: 1px solid #ddd7cc; }
+.stat b { display: block; font-size: 18px; }
+.stat span { color: var(--muted); font-size: 12px; }
+.numbered-section {
+  max-width: 1420px;
+  margin: 22px auto;
+  padding: 24px;
+  border: 1px solid #d7d1c6;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: var(--shadow);
+  scroll-margin-top: 58px;
+}
+.section-title { display: flex; gap: 13px; align-items: center; margin-bottom: 8px; }
+.section-number {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+  border-radius: 50%;
+  background: #263f68;
+  color: white;
+  font-weight: 750;
+}
+h2 { margin: 0; font: 700 24px/1.2 Georgia, serif; }
+h3 { margin: 18px 0 7px; font-size: 15px; }
+.intro { max-width: 1060px; margin: 7px 0 18px; color: #3d4858; }
+.algebra-layout { display: grid; grid-template-columns: 330px minmax(0,1fr); gap: 22px; align-items: start; }
+.algebra-card { padding: 15px; border: 1px solid #ccd2dc; border-radius: 11px; background: #f7f9fc; }
+.algebra-card svg { display: block; width: 260px; height: 150px; margin: 0 auto; }
+.algebra-card strong { display: block; text-align: center; font: 600 19px Georgia, serif; }
+.conventions { padding: 13px 16px; border-left: 4px solid #5279a8; background: #eef4fb; }
+.module-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(245px, 1fr)); gap: 11px; }
+.module-card {
+  min-height: 158px;
+  padding: 12px;
+  border: 1px solid #cbd1da;
+  border-radius: 10px;
+  background: #fffdf9;
+  transition: border-color .15s, box-shadow .15s, transform .15s;
+  scroll-margin-top: 60px;
+}
+.module-card:hover, .module-card:focus { border-color: #456f9f; box-shadow: 0 6px 18px rgba(32,54,84,.13); outline: none; }
+.module-card.flash { animation: flash 1.4s ease; }
+@keyframes flash { 0%,100% { background:#fffdf9; } 30% { background:#fff1a8; transform:translateY(-3px); } }
+.module-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 7px; }
+.module-name { font: 700 18px Georgia, serif; }
+.tags { display: flex; flex-wrap: wrap; justify-content: end; gap: 4px; }
+.tag { padding: 2px 6px; border-radius: 999px; background: #e6ebf2; color: #435065; font-size: 10px; font-weight: 700; }
+.tag.brick { background:#e9dcff; color:#6425a8; }
+.tag.projective { background:#dcecff; color:#1e4e86; }
+.tag.simple { background:#dff3e5; color:#176335; }
+.module-card p { margin: 4px 0; }
+.code { font: 12px/1.48 ui-monospace, SFMono-Regular, Menlo, monospace; overflow-wrap: anywhere; }
+.maps { margin-top: 7px; padding: 7px 8px; border-radius: 6px; background: #f0ede6; }
+.graph-shell { border: 1px solid #c9cfd7; border-radius: 11px; overflow: hidden; background: var(--panel); }
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 13px;
+  padding: 10px 12px;
+  border-bottom: 1px solid #d5d9df;
+  background: #f8f9fb;
+}
+button, select, input[type="search"] {
+  min-height: 34px;
+  border: 1px solid #b8bec8;
+  border-radius: 7px;
+  background: white;
+  color: var(--ink);
+  font: inherit;
+}
+button { padding: 6px 11px; cursor: pointer; }
+button:hover { background: #eef3f8; }
+select { padding: 5px 28px 5px 8px; }
+input[type="search"] { width: 195px; padding: 5px 9px; }
+.toolbar label { color: #424b59; font-size: 13px; white-space: nowrap; }
+.toolbar .spacer { flex: 1; }
+.graph-body { display: grid; grid-template-columns: 300px minmax(0,1fr); min-height: 650px; }
+.details { padding: 15px; border-right: 1px solid #d5d9df; background: #fffdf8; overflow: auto; }
+.details h3 { margin-top: 13px; }
+.details p { margin: 6px 0; }
+.graph-wrap {
+  position: relative;
+  min-width: 0;
+  min-height: 650px;
+  background-color: #fbfaf6;
+  background-image: radial-gradient(#d9d5cb 0.7px, transparent 0.7px);
+  background-size: 18px 18px;
+  overflow: hidden;
+}
+.graph { display: block; width: 100%; height: 100%; min-height: 650px; touch-action: none; }
+.edge { stroke: #98a3b3; stroke-width: 1.5; fill: none; }
+.edge.reach { stroke: #5d7ea8; stroke-width: 2.3; }
+.edge.path { stroke-width: 5; }
+.edge-hit { stroke: transparent; stroke-width: 14; fill: none; cursor: pointer; }
+.edge-label text { font-size: 12px; font-weight: 700; fill: #334155; text-anchor: middle; }
+.edge-label rect { fill: #fbfaf6; stroke: #d4d8df; rx: 4; }
+.node { cursor: grab; }
+.node:active { cursor: grabbing; }
+.node rect { fill: #fff; stroke: #667386; stroke-width: 1.5; rx: 9; filter: drop-shadow(0 2px 2px rgba(20,30,45,.10)); }
+.node text { pointer-events: none; text-anchor: middle; fill: #172033; }
+.node .main-label { font-size: 12px; font-weight: 650; }
+.node .sub-label { font-size: 10px; fill: #596577; }
+.node.path rect { stroke-width: 4; }
+.node.reach rect { fill: #eaf2ff; stroke: #4d78ad; }
+.node.search-hit rect { fill: #fff3bf; stroke: #a16207; stroke-width: 4; }
+.node.selected rect { stroke: #111827; stroke-width: 4; }
+.node.special-G rect { stroke: var(--blue); stroke-width: 4; }
+.node.special-Gprime rect { stroke: var(--orange); stroke-width: 4; }
+.node.special-H rect { stroke: var(--purple); stroke-width: 4; }
+.node.special-Gmax rect { stroke: var(--green); stroke-width: 4; }
+.tooltip {
+  position: absolute;
+  z-index: 5;
+  max-width: 315px;
+  padding: 8px 10px;
+  border: 1px solid #707b8b;
+  border-radius: 7px;
+  background: rgba(255,255,255,.98);
+  box-shadow: var(--shadow);
+  pointer-events: none;
+  font-size: 12px;
+  opacity: 0;
+}
+.legend { display: flex; flex-wrap: wrap; gap: 10px 16px; padding: 8px 12px; border-top: 1px solid #d5d9df; background: #f8f9fb; font-size: 12px; }
+.swatch { display: inline-block; width: 12px; height: 12px; margin-right: 5px; vertical-align: -2px; border-radius: 3px; }
+.module-link { min-height: 0; padding: 1px 5px; margin: 1px; border-color: #9daabc; color: #234f82; font-size: 12px; }
+.action { margin-top: 10px; border-color: #7c3aed; color: #5b21b6; }
+.explanation-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 22px; }
+.explanation-grid > div { padding: 13px 15px; border-left: 4px solid #6c819e; background: #f5f7fa; }
+.tiny { color: var(--muted); font-size: 12px; }
+@media (max-width: 980px) {
+  .summary { grid-template-columns: repeat(3, 1fr); }
+  .algebra-layout, .graph-body { grid-template-columns: 1fr; }
+  .details { border-right: 0; border-bottom: 1px solid #d5d9df; max-height: 340px; }
+  .explanation-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<header>
+  <h1>Three orders on maximal green sequences need not coincide</h1>
+  <p>An exact, self-contained presentation of the Gorsky–Williams counterexample. The module definitions, complete support-τ-tilting Hasse quiver, and complete deformation graph are all displayed below rather than hidden behind application tabs.</p>
+</header>
+<nav class="section-nav" aria-label="Page sections">
+  <a href="#modules">1. Algebra and modules</a>
+  <a href="#hasse">2. Hasse quiver</a>
+  <a href="#deformation">3. Deformation graph</a>
+  <a href="#conclusion">4. Counterexample</a>
+</nav>
+<section class="summary" id="summary"></section>
+
+<section class="numbered-section" id="modules">
+  <div class="section-title"><span class="section-number">1</span><h2>The algebra and all indecomposable modules</h2></div>
+  <p class="intro">Every label M<sub>i</sub> used later refers to the explicit integral matrix representation in this atlas. Omitted arrow maps are zero. The matrices act on row vectors, so a displayed r×s matrix represents a map K<sup>r</sup>→K<sup>s</sup>.</p>
+  <div class="algebra-layout">
+    <div class="algebra-card">
+      <svg viewBox="0 0 280 155" aria-label="Quiver of the algebra">
+        <defs><marker id="quiverArrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#263f68"/></marker></defs>
+        <g stroke="#263f68" stroke-width="2" fill="none" marker-end="url(#quiverArrow)"><path d="M45 78 L122 28"/><path d="M47 78 L221 78"/><path d="M45 79 L122 130"/><path d="M144 28 L220 70"/></g>
+        <g fill="#fff" stroke="#263f68" stroke-width="2"><circle cx="34" cy="78" r="14"/><circle cx="135" cy="22" r="14"/><circle cx="235" cy="78" r="14"/><circle cx="135" cy="135" r="14"/></g>
+        <g fill="#172033" font-size="14" text-anchor="middle" dominant-baseline="middle"><text x="34" y="78">0</text><text x="135" y="22">1</text><text x="235" y="78">2</text><text x="135" y="135">3</text></g>
+        <g fill="#263f68" font-size="12" font-weight="700"><text x="79" y="40">a</text><text x="132" y="72">b</text><text x="79" y="128">c</text><text x="180" y="42">d</text></g>
+      </svg>
+      <strong>Λ = KQ/(ad)</strong>
+    </div>
+    <div>
+      <div class="conventions"><b>Presentation.</b> The arrows are a:0→1, b:0→2, c:0→3, and d:1→2, with the sole relation ad=0. Thus dim<sub>K</sub>Λ=8 and rad²Λ=0. The computation uses finite-dimensional right modules and left-to-right path multiplication.</div>
+      <h3>How the atlas connects to the graphs</h3>
+      <p>The Hasse vertices list the module summands of a support-τ-tilting pair. Its arrows are labelled by bricks from this atlas. Click any module label in either graph’s details panel to return to its exact definition here.</p>
+    </div>
+  </div>
+  <h3>Complete module atlas</h3>
+  <div class="module-grid" id="moduleAtlas"></div>
+</section>
+
+<section class="numbered-section" id="hasse">
+  <div class="section-title"><span class="section-number">2</span><h2>The complete brick-labelled Hasse quiver</h2></div>
+  <p class="intro">The 64 vertices are all basic support-τ-tilting pairs and the 128 arrows are all Hasse covers. For a cover U⊂T, its label is the unique brick B in T∩U<sup>⊥</sup>. Drag vertices, pan the background, zoom with the wheel, and select a witness path.</p>
+  <div class="graph-shell">
+    <div class="toolbar">
+      <label>Path <select id="hassePath"><option value="none">None</option><option value="G">G (length 11)</option><option value="Gprime">G′ (length 5)</option><option value="H">H (length 12)</option><option value="Gmax">Gmax (length 4)</option><option value="custom" hidden>Selected representative</option></select></label>
+      <label><input id="hasseLabels" type="checkbox" checked> brick labels</label>
+      <input id="hasseSearch" type="search" placeholder="Find M12 or state…">
+      <span class="spacer"></span><button id="hasseReset">Reset layout</button><button id="hasseFit">Fit</button>
+    </div>
+    <div class="graph-body">
+      <div class="details" id="hasseDetails"><h3>How to explore</h3><p>Click a state or brick-labelled arrow for exact data. Module labels in this panel are linked to Section 1.</p></div>
+      <div class="graph-wrap" id="hasseWrap"><svg class="graph" id="hasseGraph" role="img" aria-label="Complete support-tau-tilting Hasse quiver"></svg><div class="tooltip" id="hasseTooltip"></div></div>
+    </div>
+    <div class="legend"><span><i class="swatch" style="background:#2563eb"></i>G</span><span><i class="swatch" style="background:#ea580c"></i>G′</span><span><i class="swatch" style="background:#9333ea"></i>H</span><span><i class="swatch" style="background:#15803d"></i>Gmax</span><span>Arrows point from larger to smaller torsion classes.</span></div>
+  </div>
+</section>
+
+<section class="numbered-section" id="deformation">
+  <div class="section-title"><span class="section-number">3</span><h2>The complete deformation graph</h2></div>
+  <p class="intro">The 698 maximal green sequences form 70 equivalence classes under square moves. The 112 arrows below are all increasing elementary polygonal deformations. This entire graph remains visible independently of the Hasse quiver.</p>
+  <div class="graph-shell">
+    <div class="toolbar">
+      <label>Highlight <select id="deformationReach"><option value="none">None</option><option value="fromG">Reachable from [G] (9)</option><option value="toGmax">Reaching [Gmax] (69)</option><option value="missing">Missing [Gmax] (1)</option></select></label>
+      <label><input id="deformationLabels" type="checkbox" checked> length drops</label>
+      <input id="deformationSearch" type="search" placeholder="Find C69, H, length…">
+      <span class="spacer"></span><button id="deformationReset">Reset layout</button><button id="deformationFit">Fit</button>
+    </div>
+    <div class="graph-body">
+      <div class="details" id="deformationDetails"><h3>How to explore</h3><p>Click a class to see a representative maximal green sequence. It can then be highlighted directly in the Hasse quiver above.</p></div>
+      <div class="graph-wrap" id="deformationWrap"><svg class="graph" id="deformationGraph" role="img" aria-label="Complete increasing-deformation graph"></svg><div class="tooltip" id="deformationTooltip"></div></div>
+    </div>
+    <div class="legend"><span><i class="swatch" style="background:#2563eb"></i>[G]</span><span><i class="swatch" style="background:#ea580c"></i>[G′]</span><span><i class="swatch" style="background:#9333ea"></i>[H]</span><span><i class="swatch" style="background:#15803d"></i>[Gmax]</span><span>Each arrow replaces a long polygon side by its length-two side.</span></div>
+  </div>
+</section>
+
+<section class="numbered-section" id="conclusion">
+  <div class="section-title"><span class="section-number">4</span><h2>Why this is a counterexample</h2></div>
+  <div class="explanation-grid">
+    <div><h3>Complete finite calculation</h3><p>The exact census has 19 indecomposable modules, 64 support-τ-tilting pairs, 698 maximal green sequences, 83 rank-two polygons, 70 square-equivalence classes, and 112 increasing-deformation arrows.</p></div>
+    <div><h3>Summand versus deformation</h3><p>The paths G and G′ satisfy S<sub>τ</sub>(G)⊃S<sub>τ</sub>(G′). Only nine classes are reachable from [G], and [G′] is not one of them. Hence [G]≤<sub>S</sub>[G′] but [G]≰<sub>⬟</sub>[G′].</p></div>
+    <div><h3>HN versus deformation</h3><p>The canonical length-four class [Gmax] is the unique Harder–Narasimhan maximum. Exactly 69 classes reach it. The explicit length-12 class [H] is the unique exception.</p></div>
+  </div>
+  <p class="tiny">Exact source: the rational instance of the certified integral module catalog, computed with the qpa-rust 0.1.0 Python binding to the source-faithful Rust QPA port. The underlying verifier records identical decisive combinatorics over GF(q) for q∈{2,3,4,5,7,8,9,11,101,1009}. This HTML is an explanatory view; the Python and GAP/QPA verifiers remain the computational certificates. No network resources are used by this page.</p>
+</section>
+
+<script>
+const DATA = __DATA__;
+const NS = "http://www.w3.org/2000/svg";
+const COLORS = {G:"#2563eb", Gprime:"#ea580c", H:"#9333ea", Gmax:"#15803d", custom:"#7c3aed"};
+const moduleById = new Map(DATA.modules.map(module => [module.id, module]));
+const stateById = new Map(DATA.states.map(state => [state.id, state]));
+const classById = new Map(DATA.classes.map(item => [item.id, item]));
+
+function escapeHtml(value) { return String(value).replace(/[&<>'"]/g, character => ({"&":"&amp;", "<":"&lt;", ">":"&gt;", "'":"&#39;", '"':"&quot;"})[character]); }
+function vector(values) { return `(${values.join(",")})`; }
+function edgeKey(source, target) { return `${source}>${target}`; }
+function svgElement(name, attributes={}) { const element=document.createElementNS(NS,name); for (const [key,value] of Object.entries(attributes)) element.setAttribute(key,value); return element; }
+function matrixText(matrix) { return `[${matrix.map(row=>`[${row.join(", ")}]`).join(", ")}]`; }
+function mapText(module) { const entries=Object.entries(module.maps); return entries.length ? entries.map(([arrow,matrix])=>`${arrow}=${matrixText(matrix)}`).join("; ") : "all arrow maps are zero"; }
+function isSimple(module) { return module.dimension.reduce((sum,value)=>sum+value,0)===1; }
+function specialShort(node) { return !node.special.length ? "" : ` · ${node.special.map(value=>({G:"G",Gprime:"G′",H:"H",Gmax:"Gmax"})[value]).join("/")}`; }
+function chainEdges(chain) { const result=new Set(); if (chain) for (let i=0;i+1<chain.length;i+=1) result.add(edgeKey(chain[i],chain[i+1])); return result; }
+
+function moduleButtons(indices) {
+  if (!indices.length) return "–";
+  return indices.map(index=>`<button class="module-link" onclick="focusModule(${index})">M${index}</button>`).join(" ");
+}
+window.focusModule = function(index) {
+  const card=document.getElementById(`module-M${index}`);
+  if (!card) return;
+  card.scrollIntoView({behavior:"smooth",block:"center"});
+  card.classList.remove("flash"); void card.offsetWidth; card.classList.add("flash"); card.focus({preventScroll:true});
+};
+
+function buildSummary() {
+  const items=[[DATA.counts.modules,"indecomposable modules"],[DATA.counts.states,"support-τ-tilting pairs"],[DATA.counts.hasse_edges,"Hasse arrows"],[DATA.counts.maximal_green_sequences,"maximal green sequences"],[DATA.counts.classes,"square classes"],[DATA.counts.deformation_edges,"deformation arrows"]];
+  document.getElementById("summary").innerHTML=items.map(([number,label])=>`<div class="stat"><b>${number}</b><span>${label}</span></div>`).join("");
+}
+function buildModuleAtlas() {
+  document.getElementById("moduleAtlas").innerHTML=DATA.modules.map(module=>{
+    const tags=[];
+    if (module.brick) tags.push('<span class="tag brick">brick</span>');
+    if (module.projective_vertex!==null) tags.push(`<span class="tag projective">P${module.projective_vertex}</span>`);
+    if (isSimple(module)) tags.push('<span class="tag simple">simple</span>');
+    return `<article class="module-card" id="module-M${module.id}" tabindex="0"><div class="module-head"><span class="module-name">M<sub>${module.id}</sub></span><span class="tags">${tags.join("")}</span></div><p><b>dim</b> ${vector(module.dimension)} · <b>top</b> ${vector(module.top)} · <b>soc</b> ${vector(module.socle)}</p><p class="maps code">${escapeHtml(mapText(module))}</p></article>`;
+  }).join("");
+}
+
+class GraphView {
+  constructor(kind, ids) {
+    this.kind=kind;
+    this.svg=document.getElementById(ids.svg);
+    this.wrap=document.getElementById(ids.wrap);
+    this.tooltip=document.getElementById(ids.tooltip);
+    this.details=document.getElementById(ids.details);
+    this.labels=document.getElementById(ids.labels);
+    this.search=document.getElementById(ids.search);
+    this.selector=document.getElementById(ids.selector);
+    this.graph=kind==="hasse" ? {nodes:DATA.states,edges:DATA.hasse_edges,layout:DATA.layouts.hasse,width:142,height:44} : {nodes:DATA.classes,edges:DATA.deformation_edges,layout:DATA.layouts.deformation,width:106,height:42};
+    this.positions={}; this.initial={}; this.transform={x:0,y:0,k:1}; this.viewport=null;
+    this.nodeElements=new Map(); this.edgeElements=new Map(); this.selectedNode=null; this.customChain=null;
+    document.getElementById(ids.reset).addEventListener("click",()=>this.resetLayout());
+    document.getElementById(ids.fit).addEventListener("click",()=>this.fit());
+    this.labels.addEventListener("change",()=>this.updateLabelVisibility());
+    this.search.addEventListener("input",()=>this.updateHighlights());
+    this.selector.addEventListener("change",()=>this.updateHighlights());
+    this.bindPointerEvents(); this.render();
+  }
+  bindPointerEvents() {
+    this.dragging=null; this.panning=null;
+    this.svg.addEventListener("pointerdown",event=>{ if (event.target===this.svg || event.target===this.viewport) { const p=this.eventPoint(event); this.panning={x:p.x,y:p.y,tx:this.transform.x,ty:this.transform.y}; this.svg.setPointerCapture(event.pointerId); } });
+    this.svg.addEventListener("pointermove",event=>{ if (this.dragging) { const p=this.worldPoint(event),pos=this.positions[String(this.dragging.id)]; pos.x=p.x-this.dragging.dx; pos.y=p.y-this.dragging.dy; this.updateGeometry(); } else if (this.panning) { const p=this.eventPoint(event); this.transform.x=this.panning.tx+p.x-this.panning.x; this.transform.y=this.panning.ty+p.y-this.panning.y; this.setTransform(); } });
+    this.svg.addEventListener("pointerup",()=>{this.dragging=null;this.panning=null;});
+    this.svg.addEventListener("pointercancel",()=>{this.dragging=null;this.panning=null;});
+    this.svg.addEventListener("wheel",event=>{ event.preventDefault(); const p=this.eventPoint(event),world={x:(p.x-this.transform.x)/this.transform.k,y:(p.y-this.transform.y)/this.transform.k}; const k=Math.min(4,Math.max(.25,this.transform.k*Math.exp(-event.deltaY*.0012))); this.transform.x=p.x-world.x*k; this.transform.y=p.y-world.y*k; this.transform.k=k; this.setTransform(); },{passive:false});
+    this.svg.addEventListener("click",()=>{this.selectedNode=null;this.updateHighlights();});
+  }
+  eventPoint(event) { const p=this.svg.createSVGPoint(); p.x=event.clientX;p.y=event.clientY;return p.matrixTransform(this.svg.getScreenCTM().inverse()); }
+  worldPoint(event) { const p=this.eventPoint(event);return{x:(p.x-this.transform.x)/this.transform.k,y:(p.y-this.transform.y)/this.transform.k}; }
+  setTransform() { this.viewport.setAttribute("transform",`translate(${this.transform.x} ${this.transform.y}) scale(${this.transform.k})`); }
+  fit() { this.transform={x:0,y:0,k:1};this.setTransform(); }
+  resetLayout() { this.positions=JSON.parse(JSON.stringify(this.initial));this.updateGeometry(); }
+  render() {
+    this.positions=JSON.parse(JSON.stringify(this.graph.layout.positions));this.initial=JSON.parse(JSON.stringify(this.graph.layout.positions));
+    this.svg.replaceChildren();this.svg.setAttribute("viewBox",`0 0 ${this.graph.layout.width} ${this.graph.layout.height}`);
+    const defs=svgElement("defs"),marker=svgElement("marker",{id:`arrow-${this.kind}`,viewBox:"0 0 10 10",refX:"9",refY:"5",markerWidth:"7",markerHeight:"7",orient:"auto-start-reverse"});marker.appendChild(svgElement("path",{d:"M0 0 L10 5 L0 10 z",fill:"#7d8999"}));defs.appendChild(marker);this.svg.appendChild(defs);
+    this.viewport=svgElement("g");const edgeLayer=svgElement("g"),labelLayer=svgElement("g"),nodeLayer=svgElement("g");this.viewport.append(edgeLayer,labelLayer,nodeLayer);this.svg.appendChild(this.viewport);
+    for (const edge of this.graph.edges) {
+      const group=svgElement("g"),line=svgElement("line",{class:"edge","marker-end":`url(#arrow-${this.kind})`}),hit=svgElement("line",{class:"edge-hit"});group.append(line,hit);edgeLayer.appendChild(group);
+      hit.addEventListener("click",event=>{event.stopPropagation();this.showEdgeDetails(edge);});hit.addEventListener("pointerenter",event=>this.showEdgeTooltip(event,edge));hit.addEventListener("pointerleave",()=>this.hideTooltip());
+      const label=svgElement("g",{class:"edge-label"}),rect=svgElement("rect",{x:-19,y:-10,width:38,height:19}),text=svgElement("text",{y:4});text.textContent=this.kind==="hasse"?`M${edge.brick}`:`−${edge.length_drop}`;label.append(rect,text);labelLayer.appendChild(label);this.edgeElements.set(edge.id,{line,hit,label,edge});
+    }
+    for (const node of this.graph.nodes) {
+      const group=svgElement("g",{class:"node",tabindex:"0"}),rect=svgElement("rect",{x:-this.graph.width/2,y:-this.graph.height/2,width:this.graph.width,height:this.graph.height}),text=svgElement("text");
+      const first=svgElement("tspan",{class:"main-label",x:0,y:-3}),second=svgElement("tspan",{class:"sub-label",x:0,y:13});
+      if (this.kind==="hasse") { first.textContent=`M: ${node.modules.join(",")||"–"}`;second.textContent=`P[1]: ${node.shifted.join(",")||"–"} · Fac ${node.fac_size}`; }
+      else { first.textContent=`[C${node.id}]${specialShort(node)}`;second.textContent=`ℓ=${node.length} · ${node.chain_count} chain${node.chain_count===1?"":"s"}`;for(const special of node.special)group.classList.add(`special-${special}`); }
+      text.append(first,second);group.append(rect,text);nodeLayer.appendChild(group);
+      group.addEventListener("pointerdown",event=>{event.stopPropagation();const p=this.worldPoint(event),pos=this.positions[String(node.id)];this.dragging={id:node.id,dx:p.x-pos.x,dy:p.y-pos.y};this.svg.setPointerCapture(event.pointerId);});
+      group.addEventListener("click",event=>{event.stopPropagation();this.showNodeDetails(node);});group.addEventListener("pointerenter",event=>this.showNodeTooltip(event,node));group.addEventListener("pointerleave",()=>this.hideTooltip());group.addEventListener("keydown",event=>{if(event.key==="Enter"||event.key===" ")this.showNodeDetails(node);});this.nodeElements.set(node.id,group);
+    }
+    this.fit();this.updateGeometry();this.updateHighlights();
+  }
+  boundary(from,to) { const dx=to.x-from.x,dy=to.y-from.y;if(Math.abs(dx)<1e-9&&Math.abs(dy)<1e-9)return{x:from.x,y:from.y};const scale=1/Math.max(Math.abs(dx)/(this.graph.width/2),Math.abs(dy)/(this.graph.height/2));return{x:from.x+dx*scale,y:from.y+dy*scale}; }
+  updateGeometry() {
+    for(const node of this.graph.nodes){const p=this.positions[String(node.id)];this.nodeElements.get(node.id).setAttribute("transform",`translate(${p.x} ${p.y})`);}
+    for(const edge of this.graph.edges){const s=this.positions[String(edge.source)],t=this.positions[String(edge.target)],start=this.boundary(s,t),end=this.boundary(t,s),elements=this.edgeElements.get(edge.id);for(const line of[elements.line,elements.hit]){line.setAttribute("x1",start.x);line.setAttribute("y1",start.y);line.setAttribute("x2",end.x);line.setAttribute("y2",end.y);}elements.label.setAttribute("transform",`translate(${(start.x+end.x)/2} ${(start.y+end.y)/2})`);}this.updateLabelVisibility();
+  }
+  updateLabelVisibility(){for(const elements of this.edgeElements.values())elements.label.style.display=this.labels.checked?"":"none";}
+  currentChain(){if(this.kind!=="hasse")return null;return this.selector.value==="custom"?this.customChain:(DATA.paths[this.selector.value]||null);}
+  updateHighlights(){const query=this.search.value.trim().toLowerCase(),chain=this.currentChain(),pathNodes=new Set(chain||[]),pathEdges=chainEdges(chain),pathColor=COLORS[this.selector.value]||COLORS.custom;let reach=new Set();if(this.kind==="deformation"){if(this.selector.value==="fromG")reach=new Set(DATA.reachability.from_G);if(this.selector.value==="toGmax")reach=new Set(DATA.reachability.to_Gmax);if(this.selector.value==="missing")reach=new Set(DATA.reachability.missing_Gmax);}
+    for(const node of this.graph.nodes){const element=this.nodeElements.get(node.id),onPath=pathNodes.has(node.id);element.classList.toggle("path",onPath);element.classList.toggle("reach",reach.has(node.id));element.classList.toggle("selected",this.selectedNode===node.id);const rect=element.querySelector("rect");if(onPath)rect.style.stroke=pathColor;else rect.style.removeProperty("stroke");const haystack=this.kind==="hasse"?`${node.id} state${node.id} ${node.pair} ${node.modules.map(i=>`m${i}`).join(" ")} ${node.shifted.map(i=>`p${i}`).join(" ")}`:`c${node.id} class${node.id} ${node.length} length${node.length} ${node.special.join(" ")} ${node.summands.join(" ")}`;element.classList.toggle("search-hit",Boolean(query)&&haystack.toLowerCase().includes(query));}
+    for(const edge of this.graph.edges){const elements=this.edgeElements.get(edge.id),onPath=pathEdges.has(edgeKey(edge.source,edge.target));elements.line.classList.toggle("path",onPath);elements.line.classList.toggle("reach",reach.has(edge.source)&&reach.has(edge.target));elements.line.style.stroke=onPath?pathColor:"";}
+  }
+  tooltipShow(event,html){this.tooltip.innerHTML=html;const bounds=this.wrap.getBoundingClientRect();this.tooltip.style.left=`${Math.min(event.clientX-bounds.left+12,bounds.width-320)}px`;this.tooltip.style.top=`${Math.min(event.clientY-bounds.top+12,bounds.height-120)}px`;this.tooltip.style.opacity=1;}
+  hideTooltip(){this.tooltip.style.opacity=0;}
+  showNodeTooltip(event,node){this.tooltipShow(event,this.kind==="hasse"?`<b>State ${node.id}</b> ${escapeHtml(node.pair)}<br>Fac contains ${node.fac_size} indecomposables.`:`<b>[C${node.id}]${escapeHtml(specialShort(node))}</b><br>Length ${node.length}; ${node.chain_count} chain${node.chain_count===1?"":"s"}.`);}
+  showEdgeTooltip(event,edge){if(this.kind==="hasse"){const module=moduleById.get(edge.brick);this.tooltipShow(event,`<b>Brick M${edge.brick}</b><br>dim ${vector(module.dimension)}; cover ${edge.source}→${edge.target}.`);}else this.tooltipShow(event,`<b>Elementary deformation</b><br>[C${edge.source}]→[C${edge.target}], length drop ${edge.length_drop}.`);}
+  showNodeDetails(node){this.selectedNode=node.id;this.updateHighlights();if(this.kind==="hasse")this.details.innerHTML=`<h3>Support-τ-tilting state ${node.id}</h3><p class="code">${escapeHtml(node.pair)}</p><p><b>Module summands:</b><br>${moduleButtons(node.modules)}</p><p><b>Shifted projectives:</b><br>${node.shifted.length?node.shifted.map(i=>`P${i}[1]`).join(", "):"–"}</p><p><b>Fac(M):</b><br>${moduleButtons(node.fac)}</p><p class="tiny">${node.fac_size} of the 19 indecomposables.${node.top?" This is mod Λ.":""}${node.bottom?" This is {0}.":""}</p>`;else{const special=node.special.length?node.special.map(value=>({G:"[G]",Gprime:"[G′]",H:"[H]",Gmax:"[Gmax]"})[value]).join(", "):"none",chain=node.representative.map(id=>stateById.get(id).pair).join(" → ");this.details.innerHTML=`<h3>Square class [C${node.id}]</h3><p><b>Designation:</b> ${special}<br><b>Length:</b> ${node.length}<br><b>Chains in class:</b> ${node.chain_count}<br><b>Reachable from [G]:</b> ${node.reachable_from_G?"yes":"no"}<br><b>Reaches [Gmax]:</b> ${node.reaches_Gmax?"yes":"no"}</p><p><b>Summands:</b></p><p class="code">${escapeHtml(node.summands.join(", "))}</p><p><b>Representative:</b></p><p class="code">${escapeHtml(chain)}</p><button class="action" onclick="showClassRepresentative(${node.id})">Highlight this representative in Section 2</button>`;}}
+  showEdgeDetails(edge){this.selectedNode=null;this.updateHighlights();if(this.kind==="hasse"){const module=moduleById.get(edge.brick);this.details.innerHTML=`<h3>Hasse cover ${edge.source}→${edge.target}</h3><p>The canonical brick label is ${moduleButtons([module.id])}, the unique brick in T∩U<sup>⊥</sup>.</p><p><b>dim</b> ${vector(module.dimension)} · <b>top</b> ${vector(module.top)} · <b>soc</b> ${vector(module.socle)}</p><p class="maps code">${escapeHtml(mapText(module))}</p>`;}else{const source=classById.get(edge.source),target=classById.get(edge.target);this.details.innerHTML=`<h3>Elementary deformation</h3><p><b>[C${source.id}]→[C${target.id}]</b></p><p>A long oriented-polygon side is replaced by its length-two side. The sequence length drops from ${source.length} to ${target.length}, a change of ${edge.length_drop}.</p>`;}}
+  showCustomChain(chain,label){this.customChain=chain.slice();const option=this.selector.querySelector('option[value="custom"]');option.hidden=false;option.textContent=label;this.selector.value="custom";this.updateHighlights();this.details.innerHTML=`<h3>${escapeHtml(label)}</h3><p>This representative is highlighted in purple. The complete Hasse quiver remains visible around it.</p>`;}
+}
+
+buildSummary();buildModuleAtlas();
+const hasseView=new GraphView("hasse",{svg:"hasseGraph",wrap:"hasseWrap",tooltip:"hasseTooltip",details:"hasseDetails",labels:"hasseLabels",search:"hasseSearch",selector:"hassePath",reset:"hasseReset",fit:"hasseFit"});
+const deformationView=new GraphView("deformation",{svg:"deformationGraph",wrap:"deformationWrap",tooltip:"deformationTooltip",details:"deformationDetails",labels:"deformationLabels",search:"deformationSearch",selector:"deformationReach",reset:"deformationReset",fit:"deformationFit"});
+window.showClassRepresentative=function(classId){const item=classById.get(classId);hasseView.showCustomChain(item.representative,`[C${classId}] representative`);document.getElementById("hasse").scrollIntoView({behavior:"smooth",block:"start"});};
+</script>
+</body>
+</html>

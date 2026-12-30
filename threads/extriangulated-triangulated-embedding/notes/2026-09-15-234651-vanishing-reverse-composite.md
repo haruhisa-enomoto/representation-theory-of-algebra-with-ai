@@ -1,0 +1,301 @@
+# Exact covers for vanishing reverse composites
+
+Date: 2026-09-15T23:46:51+09:00
+Agent: Codex
+
+## Outcome and scope
+
+Let C be a connected, Hom-finite, idempotent-complete k-linear
+Frobenius extriangulated category with precisely two indecomposables
+X,Q, with projective-injectives add Q. Assume both endomorphism
+residue division rings are k, and assume a nonsplit conflation
+
+    X --i--> Q --p--> X --δ⇢                              (1)
+
+has multiplicity one, as displayed. Put t=ip∈End(Q).
+The reverse composite t is the extra condition below: pi is zero
+in every conflation, whereas ip need not be zero.
+
+We prove at `proved/agent`:
+
+1. If t=0, the specified category C is algebraic. Such categories
+   are classified, up to k-linear extriangulated equivalence, by
+   the arbitrary finite-dimensional split local algebra S=End(Q).
+   Their other corner is k⊕rad S with square-zero radical; the
+   multiplication of S need not have square-zero radical.
+2. Without assuming t=0, the ideal a=(t) is nilpotent and C/a
+   is algebraic. If R=End(X) and I=rad R, then
+   End_{C/a}(X)=R/I².
+
+The second assertion is not a realization theorem for C. Neither
+lifting algebraicity nor lifting unrestricted triangulated realizability
+across this nilpotent ideal has been proved. Multiplicity greater than
+one, nonsplit residue fields, and the general campaign remain outside
+this result. The field k itself need not be algebraically closed.
+
+## 1. The normal form when t=0
+
+The [multiplicity-one reduction](2026-09-15-213606-frobenius-brick-and-multiplicity.md#4-multiplicity-one-forces-an-almost-split-projective-conflation)
+gives
+
+    E(X,X)=kδ,       E(Q,-)=E(-,Q)=0,
+    I=[Q](X,X)=rad R.
+
+Here (1) is automatically minimal: its nonzero approximation maps
+have indecomposable middle object. All conflations are sums of (1)
+and split conflations, up to endpoint isomorphisms, by matrix rank
+normal form over k. All actions on the simple extension group are
+the residue actions.
+
+Use composition as multiplication, with the rightmost map first, and set
+
+    U=C(Q,X),       V=C(X,Q),       S=End(Q).
+
+Projective-injectivity and Hom–E exactness give U=pS, V=Si,
+and I=pSi. If t=0, then
+
+    VU=0,       I²=0,       iI=0,       Ip=0.               (2)
+
+For example, (p s i)(p s' i)=p s t s' i=0.
+Applying Hom(Q,-) and Hom(-,Q) to (1) now shows that
+
+    S → U, s↦ps,       S → V, s↦si                        (3)
+
+are isomorphisms of right and left S-modules, respectively: in
+each of the relevant short exact tails, the preceding map is zero
+by VU=0. The map
+
+    φ:S→I,       φ(s)=psi
+
+is surjective. Its kernel is k1: under S≅V, exactness of
+R→V→R identifies this kernel with iR=ki. Hence φ induces
+a vector-space isomorphism S/k1≅I.
+
+Write S=k1⊕J, where J=rad S, and identify J with I via φ.
+Then R is the square-zero algebra k⊕J, and all compositions
+are determined by S and the following rules:
+
+    U=pS,       V=Si,
+    (pa)(bi)=φ(ab),       (ai)(pb)=0,
+    (λ+j)u=λu,       v(λ+j)=λv.                           (4)
+
+Here a,b∈S, λ∈k, j∈J viewed in R. The remaining actions
+on U,V are the regular S-actions. In (4), φ(ab) is the radical
+part ab−ρ(ab)1, placed in the square-zero ideal of R; ρ:S→k
+is the residue map. It retains the full multiplication of S.
+
+Thus the additive category and the generator conflation (1) are
+determined by S. It remains to realize this normal form for every S,
+not just those S whose radical square is zero.
+
+## 2. A finite-dimensional algebra attached to S
+
+Let S be any finite-dimensional local k-algebra with S/rad S=k,
+put J=rad S, and write d=dim_k S. Define the unital algebra
+
+    H=(S *_k k[t])/(t², JtJ),                             (5)
+
+where the free product identifies the two copies of k1, and JtJ
+means all relations j t j'=0 for j,j'∈J.
+As a vector space,
+
+    H=S ⊕ kt ⊕ tJ ⊕ Jt ⊕ tJt,       dim H=4d−2.         (6)
+
+These are independent labelled copies, even if J has nonzero products.
+
+Here is a direct verification of (6). Expanding every S factor as
+a scalar plus a radical element, any word with three occurrences of
+t vanishes: a word t j t j' t contains JtJ. A word with two
+occurrences of t can survive only as t j t, and a word with one
+can survive only as t, tj, or jt. Words without t lie in S.
+This proves spanning.
+
+For independence, let the vector space on the right of (6) carry
+the following right actions, with s=λ+j∈S and j₀∈J:
+
+| vector | multiply by s | multiply by t |
+| --- | --- | --- |
+| s₀∈S | s₀s | ρ(s₀)t+(s₀−ρ(s₀)1)t |
+| t | λt+tj | 0 |
+| tj₀ | t(j₀s) | tj₀t |
+| j₀t | λj₀t | 0 |
+| tj₀t | λtj₀t | 0 |
+
+The first column is an associative unital right S-action. The
+second squares to zero, and j t j' acts as zero on every row
+for j,j'∈J. Thus these operators give a right H-module. The
+words in (6) applied to 1 recover the independent labelled vectors,
+proving (6) without a computation or an unverified rewriting claim.
+
+The ideal generated by J and t is nilpotent and its quotient is k.
+For example, if J^n=0, all products of at least n+2 generators
+from J and kt vanish by the same word description. Hence H is local.
+
+## 3. A periodic module and its full exact subcategory
+
+Let M=H/tH be a right H-module. From (6),
+
+    tH=kt⊕tJ⊕tJt,       M≅S⊕Jt
+
+as vector spaces. Left multiplication by t has kernel tH and
+image tH, and induces a short exact sequence
+
+    0 → M --i_H--> H --p_H--> M →0.                        (7)
+
+Explicitly, i_H sends the class of s=λ+j to λt+tj and
+the class jt to tjt. In particular dim M=2d−1.
+
+An endomorphism of the cyclic right module M is determined by
+the image of bar 1, which must be killed by right multiplication
+by t. These vectors are exactly k bar 1⊕Jt. Their compositions
+give the square-zero algebra
+
+    End_H(M)=k⊕Jt,       (Jt)²=0.                         (8)
+
+For j∈J, the radical endomorphism represented by jt is
+
+    ε_j=p_H j i_H.
+
+Likewise Hom_H(M,H) is the left annihilator of t, namely
+
+    Ht=kt⊕Jt⊕tJt.
+
+Restriction Hom_H(H,H)→Hom_H(M,H) along i_H is a↦at,
+which surjects onto Ht. Thus Ext¹_H(M,H)=0. Restriction
+Hom_H(H,M)→End_H(M) has image Jt: the image of t under a
+map with value s+ j₀t at 1 is (s−ρ(s)1)t. Consequently (7)
+gives
+
+    Ext¹_H(M,M)=k,       Ext¹_H(M,H)=0,
+    Ext¹_H(H,M)=Ext¹_H(H,H)=0.                            (9)
+
+The extension (7) is nonsplit because H is indecomposable and
+cannot be M⊕M. Both M and H have local endomorphism rings and
+are nonisomorphic. By (9) and matrix rank normal form, every
+extension between sums of these two modules has middle term again
+a sum of them. Therefore
+
+    B_S=add(M⊕H) ⊆ mod H
+
+is a full extension-closed Frobenius exact category. Its
+projective-injectives are add H, and (7) supplies both enough
+projectives and enough injectives. This uses all ambient Ext¹
+between its objects, not an artificially selected smaller group.
+
+## 4. Quotienting the exact cover
+
+In B_S put X=M, Q=H, i=i_H, p=p_H. The composite ip is
+left multiplication by t on H. Form the ideal quotient B_S/(t).
+Its algebraicity follows from Claim 10, because t is a morphism
+between projective-injective objects of the exact category B_S.
+
+Here are the ideal components; they also verify that the quotient
+has precisely the desired original morphisms:
+
+    at (Q,Q): kt⊕tJ⊕Jt⊕tJt,
+    at (Q,X): span{ε_j p : j∈J},
+    at (X,Q): span{i ε_j : j∈J},
+    at (X,X): 0.                                         (10)
+
+The last equality can be seen directly from JtJ=0, or from
+(End_H(M)'s radical)²=0: a composite p a t b i factors as
+(p a i)(p b i), and both factors lie in that radical.
+The other equalities follow by multiplying the direct-sum components
+(6); no further relations on the copy of S are introduced.
+
+It follows that the quotient has End(Q)=S, End(X)=k⊕J with
+square-zero radical, U=pS, V=Si, and exactly the compositions
+(4). The quotient keeps the extension group (9) and realizes its
+generator by the image of (7), which is (1). Thus it realizes the
+normal form found in Section 1.
+
+This proves algebraicity of every specified category in that normal
+form. It also proves the stated classification: an extriangulated
+equivalence preserves the unique projective-injective indecomposable,
+so preserves S up to k-algebra isomorphism; conversely an isomorphism
+of S induces the normal-form equivalence. Matrix rank normal form
+identifies every realization, not just the one displayed conflation.
+
+For example S=k[z]/(z³) gives a realized category with
+End(X)=k⊕kε₁⊕kε₂, (rad End(X))²=0, but z²≠0 in End(Q),
+and pzi=ε₁, pz²i=ε₂. This explains why the earlier examples
+with both corners radical-square-zero did not exhaust the ip=0 case.
+
+## 5. Every multiplicity-one category has this algebraic quotient
+
+Return to C satisfying the hypotheses of the outcome but allow
+t=ip≠0. Put I=rad R=UV and K=VU⊆S, where products of
+subspaces mean their k-linear spans. Since U=pS and V=Si,
+K=StS. Let a be the two-sided categorical ideal generated by t.
+Then
+
+    a(X,X)=I²,       a(X,Q)=VI,
+    a(Q,X)=IU,       a(Q,Q)=K.                            (11)
+
+These are equalities, not just containments: every factorization
+through t has the displayed form, and U=pS, V=Si give the
+reverse inclusions. Since the right sides are intrinsic to X,Q,
+the ideal is independent of the chosen generator conflation (1).
+Multiplying the two-by-two components proves
+inductively, for n≥1,
+
+    a^n(X,X)=I^(n+1),       a^n(X,Q)=VI^n,
+    a^n(Q,X)=I^nU,          a^n(Q,Q)=VI^(n−1)U.            (12)
+
+For instance K²=V(UV)U=VIU; contributions through X have
+additional powers of I and do not enlarge these subspaces. Thus
+I^N=0 implies a^(N+1)=0.
+
+Fang–Gorsky–Palu–Plamondon–Pressland's injective-to-projective
+morphism-ideal quotient theorem gives an extriangulated structure
+on C/a, with the original E and the images of the conflations.
+This existence theorem does not require algebraicity of C. Its
+exact source and verification are in
+[the morphism-ideal note, Section 1](2026-09-15-222213-morphism-ideal-quotients.md#1-checked-sources-and-precise-scope).
+It is distinct from Chen's algebraicity-preservation assertion used
+on the exact cover in Section 4.
+
+Since a is nilpotent, the two indecomposables remain nonzero and
+nonisomorphic, their endomorphism rings remain split local, and
+idempotents lift. Thus the quotient is still idempotent-complete.
+The images of i,p are nonzero: if, for example, i∈VI, then
+V=Si⊆VI would imply V=VI^N=0, contrary to i≠0. The
+argument for p is dual. Hence the quotient remains connected
+Frobenius with the indicated nonsplit multiplicity-one conflation.
+Now ip=0 in the quotient, so Sections 1–4 prove it algebraic.
+Its nonprojective corner is R/I² by (11).
+
+An additional useful consequence is
+
+    dim_k S/(StS) = dim_k R/I²,
+
+and the quotient has the Section 1 normal form determined by
+S/(StS), including that algebra's possibly nonzero radical products.
+
+## 6. What remains after the reduction
+
+The normal-form construction is a positive realization result in
+arbitrary finite dimension, not merely a new family with prescribed
+corner sizes. Formula (12) also supplies a finite filtration of
+each split multiplicity-one input above an algebraic quotient.
+
+The missing lifting step is substantive: a fully faithful realization
+of C must recover the ideal a, all of its mixed compositions, and
+the specified extension bifunctor. The quotient loses those maps.
+No claim that realizability lifts across nilpotent ideals follows
+from either quotient theorem, and no such lifting has been proved
+here. The deformed exact covers in the dual-number theorem address
+some particular lifts, not an arbitrary one.
+
+No computer algebra or finite search was performed and no data files
+were produced. The basis and module calculations above are direct
+proofs. No novelty is claimed.
+
+## Canonical implications
+
+Record the vanishing-ip classification and the nilpotent algebraic
+quotient as a reusable realization mechanism. In the split
+multiplicity-one two-object class, any residual counterexample must
+have ip≠0, and its obstruction must disappear after quotienting by
+(ip). This does not restrict multiplicity greater than one and does
+not resolve the full campaign.

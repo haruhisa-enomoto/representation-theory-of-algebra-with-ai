@@ -1,0 +1,357 @@
+# The middle maps over two local corners and two-term presilting in bounded injectives
+
+Date: 2026-12-04T16:22:27+09:00
+Agent: cubic_rows
+Status: proved/agent. Independent audit deferred. Owner check pending.
+
+Let A be an ordinary finite-dimensional algebra. In Sections 1–3 suppose it
+is split basic with two simple modules and that id(_A A)=2, id(A_A)=∞.
+Let R=e₁Ae₁, S=e₂Ae₂, M=e₁Ae₂, N=e₂Ae₁. The regular left socle is supported
+at vertex 1. Write Pᵢ=eᵢA and Iⱼ=D(Aeⱼ). For each j the minimal resolution
+has the form
+
+    0 → P₂ᵛ ─(B,D)ᵗ→ P₁ᵇ ⊕ P₂ᵘ ─(H,K)→ P₁ᵃ → Iⱼ → 0.        (1)
+
+The letters B,D in the column denote its two block maps. Entries of H lie
+in rad R, entries of D lie in rad S, and entries of B and K lie in M. Each
+matrix and all four integers may depend on j. One has b>0 iff v>0 iff
+pd Iⱼ=2, and one such row always occurs. All four off-diagonal modules
+over their respective left or right local corners are nonfree.
+[Resolution shape and nonfreeness](2026-11-21-194546-disjoint-endpoints-and-two-simple-injective-resolution-anatomy.md).
+
+The corner dimensions are λp₁², λp₂², λp₁p₂, λp₁p₂ for R,S,M,N respectively,
+where p=(p₁,p₂) is primitive and positive. There is a unital map A→U to a
+von Neumann regular matrix rank ultraproduct for which (1) tensored with U
+is contractible. Write x=rk(e₁U), y=rk(e₂U). Both are positive. For some
+integral w one has w·p=1 and w·(x,y)=0, so (x,y) cannot be proportional to
+p. These are the only results about the rank witness used below.
+[Rank witness and its dimension vector](2026-12-04-155415-finite-modules-with-small-total-regular-ext.md).
+
+## 1. Two comparisons from the middle differential
+
+For a left A-module Y put Yᵢ=eᵢY. Tensor the projective terms in (1) with
+Y. Whenever homology in degrees 1 and 2 vanishes, B and K respectively give
+
+    B : ker(D : Y₂ᵛ→Y₂ᵘ)  ≅  ker(H : Y₁ᵇ→Y₁ᵃ),
+    K : coker(D : Y₂ᵛ→Y₂ᵘ)  →  coker(H : Y₁ᵇ→Y₁ᵃ),          (2)
+
+with the second map injective and cokernel Iⱼ⊗Y. Indeed HB+KD=0.
+Injectivity of the first map follows from that of (B,D)ᵗ. If Hz=0, then
+(z,0) is in the image of (B,D)ᵗ, giving surjectivity. If Kt=Hz, then
+(−z,t) is in the same image, so t is in im D. The cokernel assertion is the
+definition of degree-zero homology. On Y=U both maps in (2) are isomorphisms,
+the first yielding
+
+    bx − vy = rk H(e₁U) − rk D(e₂U).                           (3)
+
+On the two projectives Y=Ae₁,Ae₂, positive-degree homology vanishes. For a
+matrix T over a corner and a finite nonzero left module V over that corner
+write κ_T(V)=dim ker T(V)/dim V and ρ_T(V)=rank T(V)/dim V. Applying the
+first isomorphism in (2) to each projective and dividing out the common
+dimension factors gives
+
+    p₁ κ_H(R) = p₂ κ_D(N),       p₁ κ_H(M) = p₂ κ_D(S).       (4)
+
+Equivalently,
+
+    p₁[ρ_H(M)−ρ_H(R)] = −p₂[ρ_D(N)−ρ_D(S)].                 (5)
+
+This uses exactness in the middle of (1) and distinguishes matrices with
+the same Euler data. For example, if the left M and N modules have
+normalized ranks below those on their regular corners for the two diagonal
+matrices, equality is forced in both comparisons. In contrast, the endpoint
+cones alone always allow the Euler slope in the singular two-simple case.
+Indeed let r and l be the minimal numbers of generators of M over its right
+and left corners. Quotients of Ae₂ span the cone of slopes d₁/d₂ from 0 to
+r. They satisfy X₁=MX₂, and r right generators bound dim X₁≤r dim X₂.
+The extrema are attained by S₂ and Ae₂/(A rad S), respectively. Dually
+submodules of D(e₁A) span the cone of slopes from 1/l to infinity. Nonfreeness
+gives r>p₁/p₂ and l>p₂/p₁ by comparing dimensions against a minimal free
+cover. For m=|w₁|, n=|w₂| one has |mp₁−np₂|=1. If n>rm, then
+np₂−mp₁≥p₂+m(rp₂−p₁)>1, impossible. Interchanging the vertices gives
+m≤ln. Thus the slope n/m of the witness already belongs to both cones.
+This endpoint computation was supplied independently by the lead.
+
+The isomorphisms also constrain a common filtration on Y. Write FᵗY=JᵗY,
+J=rad A, with its induced vertex spaces and their direct sums. Since every
+entry of B belongs to J, whenever (2) holds,
+
+    dim(ker D ∩ (e₂FᵗY)ᵛ) ≤ dim(ker H ∩ (e₁Fᵗ⁺¹Y)ᵇ).          (6)
+
+When K also induces an isomorphism, give its two cokernels their quotient
+filtrations. K sends Fᵗ to Fᵗ⁺¹, so
+
+    dim(coker H/Fᵗ⁺¹) ≤ dim(coker D/Fᵗ).                      (7)
+
+The same inclusions hold with increasing socle filtrations, using degree
+shift from t to t−1 (for t≥1). Formulas (6)–(7) apply to ordinary finite
+modules with the stated vanishing and to U with normalized rank. In U the
+filtration, images and kernels are constructed by finite matrices. Every such
+image is finitely generated projective and every resulting finite exact
+sequence splits.
+
+## 2. Two uniserial corners are impossible
+
+Suppose R is split local and uniserial. Then R≅k[t]/(tᵐ): if R is not a
+field its radical is generated by a lift of a nonzero class modulo its
+square, whose successive powers span its radical layers, using nilpotence.
+For every nonzero rectangle H over rad R and every nonzero nonfree finite
+left R-module V one has
+
+    ρ_H(V)<ρ_H(R), equivalently κ_H(V)>κ_H(R).                 (8)
+
+Indeed Smith reduction over this principal ideal ring gives nonzero invariant
+factors tʳ with 0<r<m. On a summand k[t]/tˡ each such factor contributes
+max(l−r,0)/l to normalized rank. For l<m this is strictly below (m−r)/m,
+and a nonfree module has at least one summand of length <m. Zero invariant
+factors contribute zero throughout. The normalized rank on a direct sum
+is the dimension-weighted average of its summands' normalized ranks.
+
+If R and S are uniserial, (4) gives
+
+    p₁κ_H(R) = p₂κ_D(N) ≥ p₂κ_D(S) = p₁κ_H(M) ≥ p₁κ_H(R).
+
+By (8) and the nonfreeness of M and N, both H and D must vanish. Choose a
+row with v,b>0. Formula (4) now says bp₁=vp₂. Formula (3) gives bx=vy,
+contradicting the fact that (x,y) and p are linearly independent.
+
+Consequently every split basic two-simple algebra whose two local corners
+are uniserial and whose left regular injective dimension is 2 has right
+regular injective dimension 2. Applying the result to the opposite algebra
+gives the corresponding direction when the right side has dimension 2.
+
+## 3. A module criterion and the necessary strict inequality
+
+The same proof works if, for each of (R,M) and (S,N), every nonzero radical
+matrix T occurring as its diagonal block has ρ_T on the off-diagonal module
+strictly below ρ_T on its regular corner. Independently at either vertex a
+sufficient condition is that the local corner be uniserial or the corresponding
+off-diagonal left module be a direct sum of copies of the regular module and
+a nonzero semisimple module. In the latter case T annihilates the semisimple
+part and has positive rank on the regular module. One may choose a different
+sufficient condition at each vertex.
+
+More sharply, if only R is known to be uniserial, each row of projective
+dimension two satisfies one of two alternatives. Either H≠0 and
+ρ_D(N)>ρ_D(S), or H=0, D≠0 and ρ_D(N)=ρ_D(S). Indeed H=D=0 in such a
+row already forces the contradiction following (8). For H≠0 use (5) and
+(8), while for H=0 equation (5) gives equality on the other side. In
+particular D≠0 in every such row. Interchange the vertices and blocks for
+the assertion when S is uniserial.
+
+## 4. Removing all but one injective of projective dimension at most one
+
+The assertion here holds over any field and for any finite number s≥2 of
+simple modules. All modules below are right modules unless a side is shown.
+Let J be the direct sum of s−1 pairwise nonisomorphic primitive injectives
+of pd≤1, and let K be the remaining primitive injective. Suppose pd K<∞.
+Then there is no nonzero ordinary module X (of any dimension) with
+
+    Hom_A(J⊕K,X)=0,    Extᵗ_A(J⊕K,X)=0 for all t>0.            (9)
+
+This is a statement on ordinary modules in the perpendicular. At excess
+one every failure of Gorenstein symmetry has a nonzero ordinary right module
+satisfying (9). In particular any such failure requires at least two
+primitive right injectives of projective dimension at least two. A two-simple
+failure with id(_A A)=2 therefore has pd I₁=pd I₂=2, over every field.
+[Ordinary right witnesses at excess one](2026-12-04-152759-an-ordinary-countable-module-in-every-excess-one-regular-orthogonal.md).
+
+Here is an elementary description of the one-simple abelian category needed
+in this argument. Let W={Y : Hom(J,Y)=Ext¹(J,Y)=0} inside all right modules.
+A projective presentation of J of length one expresses W as invertibility
+of a natural map between two exact Hom functors. Its ambient kernels,
+cokernels and extensions belong to W, and it is closed under arbitrary
+direct sums.
+
+Choose the universal finite extension
+
+    0 → A → E → Jʳ → 0
+
+with components a k-basis of Ext¹(J,A). The connecting map Hom(J,Jʳ)→
+Ext¹(J,A) is surjective. Thus Ext¹(J,E)=0, using injectivity of J.
+Since pd E≤1, the resulting module J⊕E is a classical tilting module. In
+detail Ext¹(E,J)=0 by injectivity, and Ext¹(E,E)=0 by the extension and
+Ext¹(J,E)=0. The extension places A in thick(J⊕E). There are exactly s
+distinct indecomposable summands in J⊕E. This follows, for instance, by
+passing to Grothendieck groups in Kᵇ(add(J⊕E))≅per A, whose equivalence
+comes from vanishing of all nonzero-degree self Hom of this generator.
+Write T for the single indecomposable summand of E outside add J.
+
+For a finite Y write t(Y) for the sum of all images of maps J→Y. This
+is an image of a finite sum of J. Put L=T/t(T) and E'=E/t(E). Since
+pd J≤1 and J is injective, Ext¹(J,t(E))=0 by its presentation as such
+an image. Every map J→E' therefore lifts to E and is zero after projection.
+Also Ext¹(J,E')=0 as pd J≤1 and Ext¹(J,E)=0. Consequently E' is in W.
+For X in W there are natural isomorphisms
+
+    Hom_A(E',X) ≅ Hom_A(E,X) ≅ Hom_A(A,X).
+
+The first uses Hom(J,X)=0 and the second the universal extension. Thus E' is
+a finite projective generator of W. For the generator assertion the displayed
+isomorphisms identify evaluation on the image of 1∈A with every element of X.
+The trace commutes with finite direct sums, so E' is a positive sum of L
+unless W is zero. Every endomorphism of L lifts to T: apply Hom(T,−) to
+0→t(T)→T→L→0 and use Ext¹(T,t(T))=0, which follows from pd T≤1 and
+injectivity of the finite sums of J surjecting onto t(T). Every endomorphism
+of T preserves t(T). Thus R'=End_A(L) is a quotient of the local End_A(T)
+and is a finite-dimensional local algebra when L≠0.
+
+The finite projective generator gives an equivalence Mod-R'≅W via
+Z↦Z⊗_{R'}L. This also describes W for arbitrarily large modules: its
+objects have presentations by arbitrary sums of the projective generator,
+and Hom_A(L,−) preserves direct sums. Inclusion W→Mod-A is exact. Hence
+each left R'-module Leᵢ is finite projective, since tensor with it is exact.
+For a bounded projective resolution P of K, the finite complex
+
+    C=Hom_A(P,L)
+
+consists of finitely generated projective left R'-modules. For all right
+R'-modules Z, the Hom complex of P against Z⊗_{R'}L is Z⊗_{R'}C. This is
+the usual tensor comparison for the finite projective terms of P.
+
+Suppose (9) holds with X≠0. Then X=Z⊗_{R'}L for some nonzero Z, and
+Z⊗C is acyclic. Any bounded finite projective complex over a local artinian
+ring is the direct sum of a minimal complex and a contractible complex
+(cancel invertible matrix entries). If the minimal complex is nonzero, take
+its last nonzero term in cohomological degree. After tensor with Z the
+cokernel of its incoming map surjects onto a positive sum of Z/Z rad R',
+which is nonzero by nilpotence of rad R'. Thus C is contractible. It follows
+that RHom_A(K,Y)=0 for every Y in W.
+
+For any unbounded complex V, pd J≤1 supplies short exact sequences
+
+    0 → Ext¹_A(J,H^{i−1}V) → Hⁱ RHom_A(J,V) → Hom_A(J,HⁱV) → 0.
+
+Hence the derived right perpendicular J^⊥ is exactly the complexes with
+all cohomology modules in W. Since pd K<∞, the bounded-column hyper-Ext
+spectral sequence gives RHom_A(K,V)=0 for every V∈J^⊥. Consequently K
+lies in Loc(J), by localization at the compact object J, and then in
+thick(J) by compactness of K. But J and K are distinct indecomposable
+injective types. In Kᵇ(inj A) the classes of indecomposable injectives are
+a basis, and thick(J) is Kᵇ(add J) (the complexes are bounded, and this
+homotopy category is idempotent complete). The latter has no class involving
+K. Its fully faithful embedding in D(A) gives the contradiction.
+
+## 5. Two-term presilting complexes in the category of bounded injectives
+
+Suppose A has s simples, DA is perfect, and there is a nonzero ordinary
+module X with RHom_A(DA,X)=0. Then thick(DA) contains no basic presilting
+object which, up to overall shift, is represented by a two-term complex of
+finite projectives and has s−1 indecomposable summands. In particular when
+s=2 it contains no nonzero two-term presilting object, up to shift. Here
+presilting means that all positive-degree self Hom groups vanish.
+
+The assertion holds with DA replaced by any perfect object K such that
+K₀(thick K) has rank s and RHom(K,X)=0. Suppose there is such a Q in
+thick(K). Normalize it to degrees −1,0. Take a right add(Q)-approximation
+Q'→A[1] and form the triangle
+
+    A → V → Q' → A[1].
+
+Then Q⊕V is a two-term silting object. Indeed V is represented in degrees
+−1,0. The triangle and the approximation give Hom(Q,V[i])=0 for i>0.
+They also give Hom(V,Q[i])=0 for i>0 since Hom(A,Q[i])=0 there. Applying
+Hom(−,V[i]) and using Hom(A,V[i])=0 proves Hom(V,V[i])=0 for i>0.
+Generation follows from the triangle. The basis theorem for the Grothendieck
+group of a Krull–Schmidt triangulated category with a silting object shows
+that V has precisely one indecomposable type T outside add(Q). Applied to
+Q in thick(Q), the theorem also gives rk K₀(thick Q)=s−1.
+[Aihara–Iyama, version 3, TeX lines 830–842](https://arxiv.org/abs/1009.3370v3).
+
+For a two-term finite projective complex P set M_P=H⁰(P) and
+D_P(Y)=Hom_D(P,Y[1]) on ordinary modules. Then Hom_D(P,Y)=Hom_A(M_P,Y)
+and D_P is right exact, as it is the cokernel of the two Hom terms. For
+P,P' summands of Q⊕V one has D_P(M_{P'})=0. Apply Hom_D(P,−) to the
+triangle H⁻¹(P')[1]→P'→M_{P'}→H⁻¹(P')[2] and use presilting and the
+two-term bounds. The ordinary perpendicular W_Q consists of modules on
+which Hom_D(Q,−) and D_Q vanish. As in Section 4, it is closed under
+ambient kernels, cokernels, extensions and arbitrary sums.
+
+Let t(Y) be the trace of M_Q. The module L_V=M_V/t(M_V) belongs to W_Q.
+Indeed D_Q(t(M_V))=0 by right exactness and D_Q(M_Q)=0. Hence every map
+M_Q→L_V lifts to M_V and is zero after projection. Also D_Q(L_V)=0 by
+right exactness. For Y in W_Q the triangle and the trace quotient give
+
+    Hom_A(L_V,Y) ≅ Hom_D(V,Y) ≅ Hom_A(A,Y).
+
+So L_V is a finite projective generator and is a sum of copies of
+L=M_T/t(M_T). The module M_T is either zero or indecomposable. Splitting
+off redundant summands from the projective in degree −1 decomposes the
+complex into a minimal projective presentation of M_T and a shifted
+projective, after discarding contractible terms. In a nonzero W_Q one has
+L≠0. Each endomorphism of L lifts to M_T because Ext¹_A(M_T,t(M_T))
+injects into D_T(t(M_T)), and the latter vanishes. For the injection
+factor T⁻¹→T⁰ through its image in the projective presentation of M_T.
+The vanishing follows because t(M_T) is generated by M_Q and D_T(M_Q)=0.
+Therefore End_A(L) is a quotient of a finite local ring. As in Section 4,
+W_Q≅Mod-End_A(L), the inclusion is exact tensor by L, and testing
+RHom_A(K,−) on the one nonzero X∈W_Q forces it to vanish on all of W_Q.
+Here one uses a bounded finite projective representative of K.
+
+For an arbitrary unbounded complex U', the two projective terms of Q
+give natural exact sequences for HⁱRHom(Q,U') with outside terms
+D_Q(H^{i−1}U') and Hom_A(M_Q,HⁱU'). Hence the derived Q^⊥ consists of
+complexes whose cohomology modules all lie in W_Q. It follows as in
+Section 4 that K lies in thick(Q). Since Q∈thick(K), the two thick
+categories coincide despite their different Grothendieck group ranks.
+For K=DA the required rank is s because thick(DA)=Kᵇ(inj A).
+
+## 6. A fixed endpoint module detects every last differential
+
+The preceding argument gives a finite test on the actual last matrix in
+each row of (1). Keep the split basic two-simple hypotheses and put
+
+    Y = e₁A / ((rad R)e₁A),      Y₁=k,     Y₂=M/(rad R)M.
+
+Then Ext²_A(Iⱼ,Y)≠0 for both j in every dimension-two failure. Equivalently,
+
+    (Y₁)ᵇ ⊕ (Y₂)ᵘ → (Y₂)ᵛ,       (z,t) ↦ zB+tD               (10)
+
+fails to be surjective in each row. This is evaluation on the ordinary
+right module Y with precomposition by the last map of right projectives.
+
+Choose minimal left R-generators m₁,…,m_l of M and use them as the entries
+of f:P₂→P₁ˡ. This is a left add(P₁)-approximation. It is injective: a
+nonzero z∈e₂A killed by all mᵢ is killed by M. The S-submodule Sz is also
+annihilated by M. Its left S-socle would give the left simple at 2 in the
+left regular socle, a contradiction. Let T₂=coker f. The module T=P₁⊕T₂
+of pd≤1 is tilting. Ext¹(T₂,P₁)=0 by approximation, and Ext¹(T₂,T₂)=0
+by the short exact sequence and pd T₂≤1. The sequence places P₂ in thick T.
+The tilting summand count leaves one type outside P₁. No P₁ is a summand
+of T₂, for a split surjection P₁ˡ→P₁ killing f would give a relation
+among the mᵢ with a unit coefficient. The class [T₂]=l[P₁]−[P₂] is
+primitive, so T₂ is indecomposable.
+
+Put B'=End_A(T), and F=RHom_A(T,−):D(A)→D(B'). For a nonzero ordinary
+right module X in the full DA-perpendicular, Ext²_A(Iⱼ,X)=0 in a row of
+projective dimension two. The last map of Hom((1),X) is surjective.
+Projection onto any one of its v target coordinates gives
+
+    Xe₂ = (Xe₁)M + (Xe₂)rad S.
+
+Iterating by nilpotence gives Xe₂=(Xe₁)M. The mᵢ therefore imply that
+Hom(P₁ˡ,X)→Hom(P₂,X) is surjective. Hence Ext¹_A(T,X)=0, and F(X) is
+a nonzero ordinary right B'-module. Each F(Iⱼ) is ordinary by injectivity.
+
+The two new simples have inverse images Y and S₂ʳ[1], where S₂ʳ denotes
+the old right simple at 2. Indeed Hom(P₁,Y)=k, and Hom(f,Y) identifies
+kˡ with Y₂ by the chosen basis. Thus F(Y) is simple supported on P₁.
+Likewise Hom(P₁,S₂ʳ)=0 and Hom(P₂,S₂ʳ)=k, so F(S₂ʳ[1]) is simple
+supported on T₂. The objects F(Iⱼ) and F(DA) are compact, and K₀ of the
+thick subcategory generated by F(DA) has rank two. If Ext²_A(Iⱼ,Y)=0,
+then F(Iⱼ) has pd≤1 over B': test all degrees i≥2 against the two new
+simples. Their groups are Extⁱ_A(Iⱼ,Y) and Extⁱ⁺¹_A(Iⱼ,S₂ʳ), respectively,
+which vanish by the assumed test and pd Iⱼ≤2. But F(Iⱼ) is an
+indecomposable self-orthogonal summand of F(DA), and the ordinary nonzero
+F(X) is fully orthogonal to F(DA). Section 5 with K=F(DA) forbids this
+two-term presilting summand, proving (10).
+
+## Remaining case
+
+These arguments leave both rows of projective dimension two. At least
+one diagonal block in each row must be nonzero. For unrestricted corners,
+matrices over a nonuniserial local algebra can have larger normalized ranks
+on a particular nonfree module than on its regular module. Equation (5) also
+permits coincident normalized ranks for nonzero blocks. A further relation
+between the two different rows, or restrictions on the filtration of both
+off-diagonal modules, would be needed to exclude the remaining case.

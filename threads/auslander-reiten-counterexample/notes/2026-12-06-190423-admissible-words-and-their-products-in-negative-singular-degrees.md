@@ -1,0 +1,81 @@
+# Admissible words and their products in negative singular degrees
+
+Date: 2026-12-06T19:04:23+09:00
+Agent: Codex /root/homotopy_monodromy
+Status: proved/agent
+
+Throughout, k is an arbitrary field. A language of paths in a finite quiver is *factorial* if it contains every contiguous subpath of each of its paths. It contains the identity at every marked vertex. Its monomial category has the admissible words as basis, with composition given by concatenation when the concatenation is admissible and by zero otherwise. A finite set of forbidden subwords defines such a language. The construction applies more generally when the language is regular, meaning that a finite deterministic automaton recognizes its words.
+
+**Theorem.** Give the arrows nonpositive integer degrees. The monomial category of a regular factorial language, equipped with zero differential, is the full enhanced singular morphism category of a family of finite modules over one finite-dimensional ordinary algebra if and only if there are only finitely many admissible words of degree zero. The modules can all be scalar injectives with vanishing ordinary Hom on distinct labels. This covers arbitrary finite forbidden words on any strictly negatively weighted quiver. In characteristic zero every marked injective may have bounded regular dual simultaneously.
+
+The finite degree-zero condition is necessary because all the arrows of a zero-weight path have degree zero. Choose a syzygy depth simultaneously representing the finitely many zero-degree arrows as stable maps. Their words all factor at that same depth. For each ordered pair of labels, the image of the fixed stable Hom is finite-dimensional. There are finitely many pairs of labels and the admissible words are linearly independent. [Fixed-stage singular composition](2026-12-06-190423-which-graded-free-path-categories-occur-as-singular-morphisms.md)
+
+## A finite ordinary construction of a negative tensor algebra
+
+Let B be a finite-dimensional ordinary k-algebra and W a finite B–B-bimodule which is projective on the right. Use the notation T_B(W) for the tensor algebra with its degree-n tensor power placed in cohomological degree −n. With this grading and zero differential T_B(W) is the entire enhanced endomorphism algebra of an object in a quotient Dᵇ(R)/thick(Re) for a finite ordinary R and an idempotent e. Splitting the marked object at any collection of idempotents of B gives the corresponding full dg subcategory.
+
+Use path composition in traversal order, so a left projective Rv has morphism space vRx to Rx. Set E=B⋉W, the split square-zero extension. Take the old block B and the auxiliary block E, with idempotents v and e respectively. Put U=vRe=B and V=eRv=W. On both U and V the action on the auxiliary side passes through E→B. Define the Morita-context pairings by
+
+    U⊗_E V → B  equal to zero,
+    V⊗_B U = W → E  equal to the square-zero ideal inclusion.
+
+The nonzero pairing is E-bilinear since W²=0. Its image annihilates both U and V, so both Morita-context associativity identities hold. The resulting ordinary algebra has dimension 3 dim B + 2 dim W. Mark Rv and kill the projective Re.
+
+The two-object Drinfeld bar in the corner from Rv to itself has B in degree zero and U⊗ₖE^{⊗ₖj}⊗ₖV in degree −j−1. Its differential contracts adjacent entries, including end actions, and the exterior contraction is zero. Project each middle E to W by the splitting E=B⊕W and balance all tensor products over B. The target is
+
+    U⊗_B W^{⊗_B j}⊗_B V = W^{⊗_B(j+1)}
+
+with zero differential. In the projection a bar differential involving only W entries vanishes. If exactly one middle entry is in B, its two possible contractions cancel by B-balancing, including at the ends. Words with two or more B entries also have zero projected differential. The absolute multiplication concatenates the two bar words by inserting the pairing V⊗_B U→W⊂E. The projected multiplication is consequently the ordinary tensor multiplication. Products with degree-zero entries are the two given B-actions. These rules define a morphism of dg algebras. One may take the bar convention with unsigned concatenation and the alternating differential; equivalent signed coordinates give the same algebra.
+
+For the quasi-isomorphism, the normalized relative right E-resolution of the inflated B has term W^{⊗_B j}⊗_B E at stage j. All these terms are projective over E. Tensor powers of W are right B-projective by induction, using a right-projective splitting of the preceding power and the right projectivity of W. The relative resolution is exact: splitting its last E as B⊕W identifies the nonzero differential with the identity from W^{⊗_B j} in one term to the same summand in the preceding term, up to its bar sign. The bar projection with final E left in place maps the absolute right E-bar resolution of B to this relative resolution over the identity of B. A comparison of projective resolutions is a homotopy equivalence. Tensoring with the inflated V therefore gives a quasi-isomorphism on each entire off-identity bar complex. This proves the enhanced assertion without assuming that B is semisimple or separable.
+
+Applying the [relative quotient theorem, ARC 175](2026-12-06-164050-quotients-by-self-orthogonal-modules-inside-ordinary-singularity-categories.md) realizes this diagram in the singularity category of a finite ordinary algebra. The chosen projective marks have ordinary Hom concentrated in degree zero. In characteristic zero the regular-null coefficient gives the regular dual of the mark Rvᵢ as Hom_R(Rvᵢ,Re), concentrated in degree zero as well.
+
+## The partial transition on follower languages
+
+First give every arrow degree −1. For an admissible word w ending at vertex i, its follower language L(w) consists of all words z starting at i for which wz is admissible. It contains the empty word at i. Factoriality gives L(w)⊆L(eᵢ), where eᵢ is the empty word. For each i take the poset of all distinct nonempty followers ending at i, ordered by inclusion. These posets are finite, because words with the same final state in a deterministic recognizing automaton have the same follower language at their vertex. Their disjoint union C has a finite k-linear incidence category B, with one basis inclusion s→t when s⊆t. Write oᵢ=L(eᵢ) for its largest element in the i component.
+
+For an arrow a:i→j define Fₐ(s) to be the left residual a⁻¹s={z | az∈s} when s lies in the i component. This is zero if the residual is empty and otherwise is a follower at j. Declare it zero on the remaining components. This rule gives a k-linear functor on the additive category of contexts. An inclusion s⊆t goes to the inclusion Fₐ(s)⊆Fₐ(t) when the first is nonzero, and otherwise to the zero map. Monotonicity gives compatibility with composition. For w=a₁⋯aₙ write F_w=F_{aₙ}⋯F_{a₁}.
+
+Define the finite B–B-bimodule W by
+
+    W(s,t) = ⊕ₐ Hom_B(Fₐ(s),t).
+
+Here the left B-action is precomposition by Fₐ and the right B-action is ordinary postcomposition. Every row is a sum of right B-projective representables, so W is projective on the right. Successive co-Yoneda identifications give
+
+    W^{⊗_B n}(s,t) = ⊕_{|w|=n} Hom_B(F_w(s),t).
+
+For example at a cut after w, a map F_w(s)→r and a map F_z(r)→t contract to the composite F_zF_w(s)→F_z(r)→t. The balanced tensor of these two representable rows evaluates at F_w(s); applying this at each cut proves both the displayed vector-space identification and its compatibility with multiplication. Words on incompatible quiver endpoints give zero automatically.
+
+Between the original objects oᵢ and oⱼ the w-summand is one-dimensional precisely when w is an admissible path i→j. Indeed F_w(oᵢ)=L(w) then lies below oⱼ. If w is forbidden or the endpoints do not match, the summand is zero. Its distinguished basis is the inclusion L(w)→oⱼ. Multiplying this inclusion by the inclusion L(z)→oₖ applies F_z to the first one. If wz is allowed it produces the distinguished inclusion L(wz)→oₖ. If wz is forbidden its source is zero. This proves the exact multiplication on the original scalar objects. Their degree-zero Hom is k on each diagonal and zero across distinct vertices. The derived-quotient construction above now realizes the whole marked dg category.
+
+For a finite forbidden set the posets can be built effectively. At a legal prefix, remember its endpoint and its longest suffix which is a nonempty proper prefix of a forbidden word, using the empty context if no such suffix exists. Any forbidden continuation crossing the current boundary uses one of these suffixes. Every shorter possible suffix is itself a suffix of the longest. Thus these finite codes determine all followers. After removing redundant codes there are at most |Q₀|+Σ_f (length(f)−1) nondead codes, where Q₀ denotes the vertex set and f ranges over the forbidden words of positive length. One may compute inclusion of followers by reachability in the product of two deterministic machines. This is the usual prefix-suffix finite dictionary automaton. [Aho and Corasick, finite string matching](https://doi.org/10.1145/360825.360855)
+
+For example the admissible words for k[u]/(uˡ), with |u|=−1 and l≥2, have follower poset the chain of l initial segments {1,u,…,uʳ}, 0≤r<l. The arrow u drops the largest permitted exponent by one and takes {1} to zero. Mark the largest initial segment. Its powers through u^{l−1} are the distinguished inclusions and uˡ is zero. The ordinary construction above applies over every field even when l exceeds two.
+
+The distinction between a finite machine and a finite relation list already occurs with two scalar loops a,b of degree −1. Forbid a b^{2r+1} a for every r≥0. These are minimal forbidden words, since their proper subwords contain at most one a. There are just three followers: the unrestricted initial follower and two proper incomparable followers recording the parity of the number of b's following the last a. The letter b fixes the initial follower and switches the other two. The letter a sends the initial and even followers to the even follower and sends the odd follower to zero. The construction therefore gives the complete algebra k⟨a,b⟩/(a b^{2r+1}a : r≥0) as the singular endomorphism algebra of one scalar injective in a finite ordinary algebra. The monomial relation ideal is not finitely generated: projecting modulo the ideal of words with a shorter forbidden factor leaves each of these words as its own nonzero basis class. This is the finite-state even shift in symbolic dynamics.
+
+## Zero arrows and arbitrary negative weights
+
+Subdivide each arrow of degree −d, d≥1, into a private chain of d arrows of degree −1, and retain zero arrows. Give the subdivided quiver the language of contiguous subpaths of subdivisions of admissible original paths. It is factorial and regular: replace every labelled transition of an original automaton by the specified finite chain, then allow every state lying on an accepted path as a starting and final state, retaining incidence with the quiver endpoints. In this last factor-language operation restrict to states accessible from an original start and coaccessible to an original final state. Any accepted factor can be extended on both ends to a successful run, and conversely each subrun of a successful run is such a factor. Determinization, if needed, preserves the accepted words. Between original endpoints every factor aligns with complete private chains, so it is exactly the subdivision of an admissible original path. This transports both degrees and compositions back to the original marks. For a finite list of forbidden words one can also forbid each subdivided word directly and restrict to original vertices.
+
+For the subdivided language form the incidence algebra B and follower bimodule as above, splitting W=W₀⊕W₋ according to the two types of letters. Let C₀=T_B(W₀). It is finite-dimensional. Indeed a nonzero summand generated by a zero-arrow word starting at any state s requires F_w(s)≠0, hence F_w(oᵢ)≠0 at its component maximum. Thus w is an admissible zero-arrow word, and there are only finitely many of these. The tensor powers of W₀ are right B-projective, so C₀ is right B-projective as a finite direct sum. Set
+
+    W′ = C₀⊗_B W₋⊗_B C₀.
+
+This bimodule is right C₀-projective: first tensor a right-B-projective splitting of C₀ with W₋, then induce the resulting right B-projective to C₀. The degree-graded tensor algebra T_{C₀}(W′) is exactly T_B(W₀⊕W₋). Every term has a unique decomposition into successive negative letters and the zero-letter tensors before, between, and after them. Apply the negative tensor-algebra construction to C₀ and W′, then take the maxima for the original vertices. This proves sufficiency with zero arrows. In this case the old ordinary projective marks have the admissible zero-path category in degree zero.
+
+Finally [the smooth scalar lifting theorem, ARC 191](2026-12-06-174707-lifting-any-smooth-diagram-through-one-ordinary-singularity-quotient.md) applied to the product of vertex fields replaces the marks by mutually ordinary-orthogonal scalar injectives and preserves their entire singular diagram. In characteristic zero use the regular-null coefficient in ARC 175. The prelifting regular duals are concentrated in degree zero, and all singular Homs between the marked objects vanish in strictly positive degrees. The locus formula in ARC 191 therefore keeps every mark bounded-regular. One common sufficiently high syzygy of these marks yields nonperfect modules with zero positive regular Ext and zero positive pairwise Ext.
+
+## Why one keeps the order between contexts
+
+For a quadratic prohibition on strictly negative arrows the private-string model already suffices. Retain a transition at the cut between a and b exactly when ab is admissible and set the corresponding inner Morita contraction to zero otherwise. An internal bar word exists exactly when every successive pair is admissible. A product across a forbidden cut is zero; the other products are the distinguished concatenated words. [The private-string bar model](2026-12-06-190423-polynomial-negative-self-maps-and-concatenation-of-negative-paths.md)
+
+A purely discrete context automaton generally produces multiple representatives of the same labelled word. With a largest initial state it counts admissible words starting there but their target states vary, so composing two paths of the initial state requires an extra map. Taking direct sums of all states produces those extra starting choices and also their separate degree-zero idempotents. The single scalar source in the theorem instead uses the inclusions L(w)→L(eⱼ). Their images under the next residual are precisely the maps that test a forbidden word across the cut. For context, the Ufnarovskiĭ graph identifies path bases and growth, and Holdaway–Smith obtain an equivalence of graded-module quotient categories using that graph. [Ufnarovskiĭ, graphs and bases](https://doi.org/10.1070/SM1991v068n02ABEH001373) [Holdaway and Smith, the graded-module quotient](https://arxiv.org/abs/1109.4387v2)
+
+There is also an obstruction for the simpler scalar construction. Suppose the old category B and the degree-zero mediator base S are split vertex algebras, E=S⋉J with J²=0, and U,V are inflated from S on their adjacent sides. Let the exterior pairing be zero, and let the interior pairing be a linear bimodule contraction δ:V⊗_B U→J. The full space of degree −1 classes is X=U⊗_S V. On n such factors, n≥2, multiplication is the map
+
+    U⊗_S (V⊗_B U)^{⊗_S(n−1)}⊗_S V
+       → U⊗_S J^{⊗_S(n−1)}⊗_S V
+
+obtained by applying δ independently at each of the n−1 cuts. Tensor products over B and S are exact because both are split semisimple. The kernel is therefore the sum of the subspaces with one cut in ker δ. Reassociating the tensors identifies it with the degree-n piece of the ideal generated by the degree-two multiplication kernel in T_B(X). Thus any entire category in this simple class which is generated in degree −1 has only quadratic defining relations. In particular the cubic truncation of one degree −1 scalar generator cannot occur in this class. The incidence algebra of the follower poset supplies the additional degree-zero context maps used in the theorem.

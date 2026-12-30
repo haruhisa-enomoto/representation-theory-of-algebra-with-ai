@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OP conjecture: honest status report (2026-07-16)</title>
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['\\(', '\\)']],
+    displayMath: [['\\[', '\\]']],
+    macros: {
+      modA: '\\operatorname{mod}A',
+      ind: '\\operatorname{ind}',
+      add: '\\operatorname{add}',
+      Fac: '\\operatorname{Fac}',
+      Sub: '\\operatorname{Sub}',
+      Hom: '\\operatorname{Hom}',
+      Ext: '\\operatorname{Ext}',
+      End: '\\operatorname{End}',
+      rad: '\\operatorname{rad}',
+      ann: '\\operatorname{ann}'
+    }
+  },
+  chtml: { scale: 1 }
+};
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+<style>
+  :root {
+    --paper: #fbfaf6;
+    --ink: #20242b;
+    --muted: #5d6470;
+    --line: #d8d3c7;
+    --blue: #344b7a;
+    --blue-pale: #edf1f8;
+    --green: #2f6b50;
+    --green-pale: #e8f2ec;
+    --gold: #8a620d;
+    --gold-pale: #f7f0df;
+    --purple: #74498a;
+    --purple-pale: #f1eaf5;
+    --red: #9b3d32;
+    --red-pale: #f8e9e6;
+    --slate-pale: #f1f2f4;
+    --mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font: 17px/1.65 Georgia, "Times New Roman", serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: #274f87; text-underline-offset: 2px; }
+  a:hover { color: #17345c; }
+  main { max-width: 60rem; margin: 0 auto; padding: 2.5rem 1.5rem 5rem; }
+  header.report h1 { font-size: 1.9rem; line-height: 1.25; margin: 0 0 .4rem; }
+  header.report p.sub { color: var(--muted); margin: 0 0 1.2rem; }
+  h2 { font-size: 1.45rem; margin: 2.8rem 0 .8rem; border-bottom: 2px solid var(--line); padding-bottom: .3rem; }
+  h3 { font-size: 1.15rem; margin: 1.8rem 0 .5rem; }
+  p, li { max-width: 56rem; }
+  code, .path { font-family: var(--mono); font-size: .85em; background: var(--slate-pale); padding: .05em .3em; border-radius: 3px; }
+  .chip {
+    display: inline-block; font: 700 .68rem/1.6 Verdana, sans-serif; letter-spacing: .04em;
+    text-transform: uppercase; border-radius: 3px; padding: 0 .45em; vertical-align: middle;
+  }
+  .chip.proved   { color: var(--green); background: var(--green-pale); }
+  .chip.lit      { color: var(--blue); background: var(--blue-pale); }
+  .chip.comp     { color: var(--gold); background: var(--gold-pale); }
+  .chip.equiv    { color: var(--purple); background: var(--purple-pale); }
+  .chip.refuted  { color: var(--red); background: var(--red-pale); }
+  .chip.open     { color: var(--muted); background: var(--slate-pale); }
+  .box {
+    border: 1px solid var(--line); border-left: 5px solid var(--blue);
+    background: var(--blue-pale); border-radius: 4px; padding: .9rem 1.1rem; margin: 1.2rem 0;
+  }
+  .box.warn { border-left-color: var(--red); background: var(--red-pale); }
+  .box.good { border-left-color: var(--green); background: var(--green-pale); }
+  .box p:first-child { margin-top: 0; }
+  .box p:last-child { margin-bottom: 0; }
+  table { border-collapse: collapse; width: 100%; margin: 1rem 0 1.5rem; font-size: .93rem; }
+  th, td { border: 1px solid var(--line); padding: .45rem .6rem; text-align: left; vertical-align: top; }
+  th { background: var(--slate-pale); font-family: Verdana, sans-serif; font-size: .78rem; letter-spacing: .03em; }
+  tr:nth-child(even) td { background: #f7f6f1; }
+  .tablewrap { overflow-x: auto; }
+  nav.toc { border: 1px solid var(--line); border-radius: 4px; background: #f6f5ef; padding: 1rem 1.4rem; margin: 1.4rem 0 0; }
+  nav.toc ol { margin: .3rem 0 0 1.1rem; padding: 0; }
+  nav.toc li { margin: .2rem 0; }
+  .thm {
+    border: 1px solid var(--line); border-radius: 4px; padding: .9rem 1.1rem; margin: 1.1rem 0;
+    background: #fff;
+  }
+  .thm .head { font-family: Verdana, sans-serif; font-size: .8rem; letter-spacing: .03em; color: var(--muted); margin-bottom: .35rem; }
+  .thm p:last-child { margin-bottom: 0; }
+  footer { margin-top: 3.5rem; border-top: 2px solid var(--line); padding-top: 1rem; color: var(--muted); font-size: .9rem; }
+  .small { font-size: .9rem; color: var(--muted); }
+</style>
+</head>
+<body>
+<main>
+
+<header class="report">
+  <h1>The OP conjecture: an honest status report</h1>
+  <p class="sub">Prepared 2026-07-16 (evening), from the <a href="LEDGER.md">thread ledger</a>, the
+  <a href="CLAIMS.md">claim catalog</a> (claims 1&ndash;115), and the 882 session notes of 2026-07-11 &ndash; 2026-07-16.
+  Organized by mathematical content, not chronology. Section 6 is the requested audit of rediscoveries and
+  rephrasing cycles.</p>
+</header>
+
+<div class="box">
+<p><strong>Assumed starting knowledge.</strong> Representation theory of finite-dimensional algebras:
+representation-finite algebras, Auslander&ndash;Reiten quivers and translation \( \tau \), torsion pairs,
+functorially finite subcategories, the Auslander algebra. All statuses below use the repository vocabulary:
+<span class="chip proved">proved/agent</span> (agent proof, not owner-checked),
+<span class="chip lit">literature</span> (exact-source checked),
+<span class="chip comp">computed</span> (finite verified scope only),
+<span class="chip equiv">OP-strength</span> (reformulation logically as strong as the target),
+<span class="chip refuted">refuted</span>,
+<span class="chip open">open</span>.</p>
+</div>
+
+<nav class="toc" aria-label="Contents">
+<strong>Contents</strong>
+<ol>
+  <li><a href="#status">The conjecture and its exact present status</a></li>
+  <li><a href="#proved">What is actually proved</a></li>
+  <li><a href="#refuted">What is refuted: the excluded mechanism space</a></li>
+  <li><a href="#computed">Computational evidence and its exact limits</a></li>
+  <li><a href="#gates">The two open gates</a></li>
+  <li><a href="#audit">Honest audit: rediscoveries, rephrasing cycles, evidence inflation</a></li>
+  <li><a href="#open">The concrete remaining questions</a></li>
+</ol>
+</nav>
+
+<!-- ================================================================ -->
+<h2 id="status">1. The conjecture and its exact present status</h2>
+
+<p>Let \(A\) be a basic finite-dimensional representation-finite algebra over a field \(k\), with
+\(n = |\ind A|\), and work with right modules. Call a subset \(\mathcal{C} \subseteq \ind A\)
+<em>quotient-closed</em> if \(\ind \Fac(\add \mathcal{C}) = \mathcal{C}\) (quotients of arbitrary finite
+direct sums, not merely of single members); <em>submodule-closed</em> is dual. Both families are convex
+geometries. Define the rank polynomials</p>
+\[
+R_Q(A;q) \;=\; \sum_{\mathcal{C}\ \text{quotient-closed}} q^{|\mathcal{C}|},
+\qquad
+R_S(A;q) \;=\; \sum_{\mathcal{C}\ \text{submodule-closed}} q^{|\mathcal{C}|}
+\;=\; R_Q(A^{\mathrm{op}};q).
+\]
+<p><strong>Conjecture OP</strong> (graded form): \(R_Q(A;q) = R_S(A;q)\) for every representation-finite \(A\)
+&mdash; equivalently, \(R_Q\) is invariant under passing to the opposite algebra.
+<strong>Weak OP</strong> is the evaluation at \(q=1\).</p>
+
+<div class="box">
+<p><strong>Status: open.</strong> Both graded and weak OP are open, in the general representation-finite scope
+and in the active representation-directed scope. No counterexample is known; all machine searches have been unsuccessful.</p>
+<p><strong>Unconditional boundaries.</strong> OP is proved for every representation-finite algebra with
+\(n \le 9\) over an algebraically closed field, and graded OP for every <em>representation-directed</em>
+algebra over an algebraically closed field with \(n \le 15\). A representation-directed counterexample must
+have \(n \ge 16\) and at least three almost-split sequences with decomposable middle term. The first open
+size in the general scope is \(n = 10\).</p>
+<p><strong>Shape of the frontier.</strong> Everything now funnels through one numerical statement seen from
+two campaigns: closure of a subset is characterized by sign conditions on blocks of the Hom-dimension matrix
+(Section 2.4), so graded OP becomes a <em>principal-pivot reciprocity</em> for the inverse Hom matrix, which
+is the AR mesh matrix. That reciprocity is verified on 127,228 small translation quivers with zero failures,
+but is unproved; and the general (non-directed) converse of the characterization &mdash; &ldquo;Gate&nbsp;A&rdquo;
+&mdash; is reduced to three concrete statements about approximation kernels, also unproved.</p>
+</div>
+
+<!-- ================================================================ -->
+<h2 id="proved">2. What is actually proved</h2>
+
+<p>This section lists the unconditional mathematics, in dependency order. Everything here is
+<span class="chip proved">proved/agent</span> unless marked otherwise; per repository policy, agent proofs
+have not been owner-checked, though many carry independent second-agent audits.</p>
+
+<h3>2.1 Positive classes</h3>
+
+<div class="tablewrap">
+<table>
+<tr><th>Class</th><th>Result</th><th>Scope caveats</th><th>Claim</th></tr>
+<tr><td>Hereditary representation-finite</td>
+    <td>\(R_Q=R_S=\sum_{w\in W} q^{N-\ell(w)}\), the Weyl-group Poincar&eacute; polynomial; hence orientation
+    independence and OP. <span class="chip lit">literature</span> (Oppermann&ndash;Reiten&ndash;Thomas + Gottwald)</td>
+    <td>algebraically closed; finite fields via folded assembly (agent)</td><td>1</td></tr>
+<tr><td>Quotients of Dynkin path algebras \(kQ/I\)</td>
+    <td>\(R_Q=R_S=\sum_{b\le v\le w_0} q^{N-\ell(v)}\)</td>
+    <td>algebraically closed; finite-field folded analogue</td><td>34</td></tr>
+<tr><td>Nakayama algebras</td>
+    <td>\(L_Q,L_S\) are ranked-isomorphic products of chains; \(R_Q=R_S=\prod_i [c_i{+}1]_q\)</td>
+    <td>any field</td><td>2</td></tr>
+<tr><td>Radical-square-zero</td>
+    <td>\(R_Q=R_S=P_{W(G)}(q)/(1+q)^v\) for the separated graph \(G\)</td>
+    <td>algebraically closed</td><td>4</td></tr>
+<tr><td>String/gentle subfamilies</td>
+    <td>explicit q-factorial/Gaussian product formulas (in-degree \(\le 1\) acyclic, branch-separated,
+    shared-arrow gentle pairs, terminal-overlap two-walk and multi-walk families, equioriented double forks)</td>
+    <td>per-family hypotheses; the general string case is open</td><td>3, 5, 5a, 6, 38, 39, 41</td></tr>
+<tr><td>Sparse AR branching</td>
+    <td>OP when every almost-split middle is projective-injective (any artin base), or when the AR quiver is
+    acyclic, multiplicity-free, with at most two decomposable middles (algebraically closed)</td>
+    <td>as stated</td><td>37</td></tr>
+</table>
+</div>
+
+<h3>2.2 Universal coefficient boundary: \(n \le 9\)</h3>
+
+<div class="thm">
+<p class="head">Theorem (claims 10, 29, 35) <span class="chip proved">proved/agent</span>, independently audited</p>
+<p>Over an algebraically closed field, \([q^{j}]R_Q = [q^{j}]R_S\) and \([q^{n-j}]R_Q=[q^{n-j}]R_S\) for
+\(j \le 4\), for every basic representation-finite algebra. Consequently OP holds whenever \(n \le 9\).
+The corank-four proof is computer-free; corank four also holds over any field when all AR valuations are
+\((1,1)\), while genuinely valued corank four is open.</p>
+</div>
+
+<p>Two useful companions: the <em>annihilator/faithful reduction</em>
+(claim 11 <span class="chip equiv">OP-strength</span>): bi-closed subsets are exactly the
+\(\operatorname{mod} A/I\), and OP for all algebras is equivalent to the faithful-stratum identity for
+every algebra; and the <em>corank-to-global induction</em> (claims 43&ndash;44): full faithful equality holds
+whenever the faithful corank is \(\le 5\), so a dimension-minimal counterexample has at least six
+indecomposables outside its faithful core.</p>
+
+<h3>2.3 Representation-directed boundary: \(n \le 15\)</h3>
+
+<div class="thm">
+<p class="head">Theorem (claims 73, 78&ndash;87) <span class="chip proved">proved/agent</span> with
+<span class="chip comp">computed</span> boundary presentations</p>
+<p>Let \(A\) be representation-directed over an algebraically closed field. Then
+\(R_Q - R_S = q^5(q+1)\,H_A(q)\) with \(H_A \in \mathbb{Z}[q]\), \(\deg H_A \le n-11\); and graded OP holds
+for all \(n \le 15\). The proof chain classifies boundary algebras layer by layer (simple count, tree vs
+unicyclic underlying graph) via Tits-form 1-roots, wedge bounds, and explicit thin-module Horn calculations.
+Hence every representation-directed counterexample has \(n \ge 16\).</p>
+</div>
+
+<p class="small">The owner stopped this route on 2026-07-16 as a search program (it does not scale to a
+proof); it is retained as a boundary theorem and regression source.</p>
+
+<h3>2.4 The closure characterization &mdash; the result that changed the problem&rsquo;s type</h3>
+
+<div class="thm">
+<p class="head">Theorem (claims 92&ndash;93) <span class="chip proved">proved/agent</span>; Zwara input
+<span class="chip lit">literature</span></p>
+<p>Let \(H\) be the \(\ind A \times \ind A\) matrix \(H_{X,Y} = \dim\Hom_A(X,Y)\), and for
+\(E \subseteq \ind A\) block \(H = \begin{pmatrix} A_E &amp; B \\ C &amp; F\end{pmatrix}\).
+<em>Necessity (all representation-finite \(A\)):</em> if \(E\) is quotient-closed then
+\(\det A_E = \pm 1\), \(A_E^{-1}B \ge 0\) entrywise, and the Schur complement
+\(S = F - C A_E^{-1} B \ge 0\); dually (with \(CA_E^{-1} \ge 0\)) for submodule-closed.
+<em>Sufficiency (representation-directed, algebraically closed):</em> these conditions conversely force
+closure. The converse works by contradiction through Zwara&rsquo;s Hom-order/degeneration theorem: a missed
+trace column produces \(T \in \add E\) with the same dimension vector as an outside indecomposable \(Y\) and
+below it in Hom order; directedness gives \(\End(Y)=k\), and orbit dimensions force \(T \cong Y\).</p>
+<p>Moreover \(K = H^{-1}\) is the AR mesh matrix (nonprojective column \([\tau Z] - [\theta Z] + [Z]\),
+projective column \([P]-[\rad P]\)). Writing \(M_D = [\,e_i : i \notin D \mid K e_j : j \in D\,]\) for a
+deleted set \(D\), quotient closure is exactly \(M_D^{-1} \ge 0\), and submodule closure is the same
+predicate for \(K^T\).</p>
+</div>
+
+<div class="box good">
+<p><strong>Why this matters.</strong> This is the one place in six days where the problem genuinely changed
+type: closure of a subcategory, a module-theoretic condition, became a sign pattern in integer linear
+algebra. Consequently, <em>graded OP for representation-directed algebras is equivalent to a purely
+combinatorial statement</em> &mdash; the principal-pivot reciprocity of Section 5 &mdash; with no modules left
+in it, and that statement became machine-checkable at scale (Section 4). The equivalence is of full OP
+strength (proving it <em>is</em> proving directed OP), but unlike most reformulations in this project it
+exposed a genuinely new, falsifiable surface.</p>
+</div>
+
+<h3>2.5 Universal structural theorems</h3>
+
+<ul>
+<li><strong>Two-kernel platform</strong> (claim 76) <span class="chip proved">proved/agent</span>, literature
+imports exact-source-checked. Over the Auslander algebra \(\Gamma = \End_A(G)^{\mathrm{op}}\), with
+\(B_E = \Gamma/\Gamma e_E \Gamma\): \(E\) is quotient-closed iff the left second syzygy
+\(\Omega^2 B_E\) vanishes, submodule-closed iff the right one does; the coordinate pairs \((B_E, e_E\Gamma)\)
+form one Boolean family of support-\(\tau\)-tilting pairs with Serre-quotient recognition. OP becomes the
+equality of the Hamming-weight enumerators of two reflexivity loci. <span class="chip equiv">OP-strength</span>
+as a route, but it made the closure predicates and defect vectors computable and is the platform under all
+2026-07-16 universal work.</li>
+<li><strong>Corepresentability theorem</strong> (claim 113) <span class="chip proved">proved/agent</span>.
+For any artin algebra, any \(E\), any \(Q\) generated by \(\add E\), with minimal right approximation
+sequence \(0 \to K \to T_0 \to Q \to 0\): pushforward of the class is an isomorphism
+\(\Hom_A(K,N) \cong \Ext^1_A(Q,N)\) for every \(N\) in the right perpendicular category
+\(E^{\perp} = \{N : \Hom(\add E, N) = 0 = \Ext^1(\add E,N)\}\). No gates, no minimality of \(Q\), no
+representation-finiteness. This is clean, general, and probably publishable independently of OP.</li>
+<li><strong>Singleton converse</strong> (notes of 2026-07-16 17:45&ndash;17:46)
+<span class="chip proved">proved/agent</span>: for every representation-finite algebra, a singleton
+\(E = \{X\}\) passes the numerical gates iff \(X\) is simple &mdash; the first uniform stratum of Gate A.</li>
+<li><strong>Gate A reduction</strong> (claims 112&ndash;113) <span class="chip proved">proved/agent</span>
+(the conditional chain), <span class="chip open">open</span> (its three hypotheses). At a hypothetical
+minimal-dimension missing quotient \(Q\) with cover kernel \(K\), the general converse follows from:
+(A1) \(\Hom(\add E, K)=0\); (A2&prime;) \(\Ext^1(\add E,K)=0\); (A3&prime;) \(\Ext^1(K,K) &lt; \dim\End(K)\).
+Then the Schur gate is contradicted at the pairs \((K_i, Q)\), so no missing quotient exists.</li>
+<li><strong>Exclusion theorems for Gate A</strong> (2026-07-16 afternoon)
+<span class="chip proved">proved/agent</span> / <span class="chip comp">computed</span>: tube exclusion for
+untwisted A-type periodic components; BCFG folding resonance criterion; complete computational kills of the
+periodic Asashiba candidate families (all frequencies, full-trace sweeps, the \((D_6,1/3,1)\) algebra at
+every configuration).</li>
+<li><strong>Formal homological lemmas</strong> (claims 104&ndash;106, 108, 110, 114&ndash;115)
+<span class="chip proved">proved/agent</span>: occurrence-pushout Koszul absorption, characteristic-cycle
+staircase, endpoint-toggle factorizations, augmented Schur bars with the two-endpoint filtered complex, and
+the E-orthogonal bar truncation \(B_E(-,W) \simeq [\Hom(-,T) \to \Hom(-,W)]\) with \(H_1 = \Hom(-,K)\).
+These are true and some are general abelian-category statements; their OP payoff is entirely conditional on
+an unconstructed &ldquo;coverage/strictness&rdquo; theorem (see Sections 5&ndash;6).</li>
+</ul>
+
+<!-- ================================================================ -->
+<h2 id="refuted">3. What is refuted: the excluded mechanism space</h2>
+
+<p>A large fraction of the six days&rsquo; output (124 of 882 notes are refutations, no-gos, or obstructions)
+maps the space of mechanisms that <em>cannot</em> prove OP. The informative core:</p>
+
+<ul>
+<li><strong>No natural correspondence exists.</strong> (Claim 77 <span class="chip refuted">refuted</span>,
+plus the 2026-07-11 refutation wave.) Any invertible grading-compatible intertwiner between the closure
+operators forces equal (size, extreme-point) bivariate profiles &mdash; and these differ on inward \(A_3\),
+lollipop, loop-two-exits, hereditary \(D_4\), \(D_5\), star-tail. Cover-degree profiles, violation
+distributions, syzygy-defect distributions, maximal-chain counts (lollipop: 33 vs 35), and
+support-perpendicularity matchings all detect the chirality. Every fixed bijection family tested
+(\(\tau\), Nakayama, syzygy, all permutations on stored controls) fails. Thus no natural \(Q\)/\(S\) correspondence exists: any surviving mechanism must be
+signed, parity-mixing, and use genuine module data.</li>
+<li><strong>No naive induction.</strong> One-projective factor induction fails already on hereditary inward
+\(A_3\); recursive arguments must carry the old walls and cumulative cut/shell data (claims 55&ndash;65 build
+the corrected extriangulated-factor calculus).</li>
+<li><strong>No linear cross-operator at any tested level.</strong> Automatic coefficient-one bar borders
+(69), full sandwich-word channels (71&ndash;72), Scheuer&rsquo;s boundary permutation (75), numerical
+component-Hom ranks (88), and Scheuer&rsquo;s connecting functional (89 &mdash; it factors through the simple
+top and kills every radical bar factor) are all refuted as the missing pairing.</li>
+<li><strong>No pointwise or one-object transport at the interface.</strong> Tensor-by-tensor realization
+fails on hereditary \(D_4\) (99); literal state matchings max out at \(66/192\) on \(D_4\) (100) and leave
+isolated states on all six \(A_3/D_4/A_4\) frames (115); slide-generated matchings leave compensating
+imbalances (2026-07-16 12:04).</li>
+<li><strong>Structural false friends.</strong> Synthetic unvalued meshes, determinant shadows, and
+support-level matches are controls, not realizability criteria; unit-row/column principal restrictions of a
+valid mesh stay valid but need not be AR-realizable, and the recurrence keeps a deleted boundary frame
+(94, 101, 109&ndash;110).</li>
+</ul>
+
+<!-- ================================================================ -->
+<h2 id="computed">4. Computational evidence and its exact limits</h2>
+
+<div class="tablewrap">
+<table>
+<tr><th>Evidence</th><th>Exact scope</th><th>Outcome</th></tr>
+<tr><td>Mesh reciprocity sweep</td>
+    <td>all 127,228 unimodular unvalued valid translation quivers through 5 vertices; random caps at 8 and 11
+    vertices; earlier 660-quiver battery (601 non-realizable)</td>
+    <td>zero reciprocity failures; every synthetic failure ever produced breaks translation incidence, and
+    all 25 audited failures also fail Igusa&ndash;Todorov realizability condition C
+    (<span class="path">results/op-invariance/igusa_todorov_mesh_failure_audit.md</span>, currently uncommitted)</td></tr>
+<tr><td>Criterion exactness</td>
+    <td>29 Nakayama series fully enumerated, \(SI(4,4)\), 14 QPA controls incl. the \(N=21\) Auslander
+    algebra of \(k[x]/(x^3)\) (sampled); 44 algebras total</td>
+    <td>gates \(\Leftrightarrow\) quotient-closed with zero mismatches</td></tr>
+<tr><td>E-orthogonality (A1)</td>
+    <td>&approx;85,000 nonvacuous instances at the G0+G1 stratum across the same 44 algebras</td>
+    <td>zero failures &mdash; the strongest honest empirical law in the project</td></tr>
+<tr><td>Kernel-structure laws (A2&prime;/A3&prime; surrogates)</td>
+    <td>3,418 serial instances; 3,660 QPA instances &mdash; <em>at the G0+G1 stratum only</em></td>
+    <td>serial: exceptionless; QPA: 3,611 conform, <strong>49 violate</strong> (lollipop kills G1-only
+    End-dominance). See the vacuity caveat in Section 6.4.</td></tr>
+<tr><td>Corepresentability check</td><td>3,988 (instance, perpendicular object) pairs on 13 QPA controls</td>
+    <td>3,988/3,988 dimension agreements</td></tr>
+<tr><td>ChatGPT characteristic-2 search (owner-supplied)</td>
+    <td>retained: 300 gentle/string full profiles (\(7\le n\le 18\)), all 20 tilted-\(D_4\), all 77
+    tilted-\(D_5\) rank/corank-3,4 profiles; independently rerun: the 20 \(D_4\) cases, preprojective
+    \(A_3\), three-edge Brauer line</td>
+    <td>no OP failure. The 613-run headline and the 127-category numerical-criterion report are
+    <em>reported scope only</em> (no retained outputs; floating-point criterion), scoped literally in claim 107</td></tr>
+<tr><td>Older closed censuses</td>
+    <td>gentle \(v=4, n\le 64\) (299 algebras); long-string layers; 159 binomial special-biserial; cyclic
+    Nakayama; cluster-tilted \(E_6\) cages</td>
+    <td>no failure; closed to routine extension (claim 19)</td></tr>
+</table>
+</div>
+
+<p><strong>Reading this correctly.</strong> The conjecture has now survived several genuinely adversarial
+falsification surfaces &mdash; most seriously the 127k-quiver reciprocity sweep, which would have found a
+combinatorial counterexample at small size if one existed. None of
+this is proof, and per the ledger&rsquo;s own rules these scopes are evidence only.</p>
+
+<!-- ================================================================ -->
+<h2 id="gates">5. The two open gates</h2>
+
+<h3>5.1 Gate B: valid-mesh principal-pivot reciprocity <span class="chip open">open</span></h3>
+
+<div class="thm">
+<p class="head">Conjecture (claims 93&ndash;94, 109&ndash;110)</p>
+<p>Let \(K\) be the mesh matrix of a finite valid translation quiver (translation incidence
+\(K e_X = K^T e_{\tau X}\) at nonprojective \(X\); unimodular). For \(D\) a set of vertices let
+\(M_D = [\,e_i : i\notin D \mid K e_j : j \in D\,]\). Then
+\[ \sum_{D\,:\,M_D^{-1}\ge 0} q^{|D|} \;=\; \sum_{D\,:\,(M'_D)^{-1}\ge 0} q^{|D|}, \]
+where \(M'_D\) is the same construction for \(K^T\) &mdash; equivalently, the graded family is invariant
+under quiver reversal.</p>
+</div>
+
+<p>By Section 2.4 this implies graded OP for all representation-directed algebras (and it is strictly
+stronger: it quantifies over non-realizable valid quivers too). Known reductions: unit-row and unit-column
+endpoints factor out free \((1+q)\)&rsquo;s and reduce reciprocity, per quiver, to <em>one</em> two-boundary
+Schur-sign cross-identity (claim 110); the interior gates have rank-two transfer defects organized in an
+exact global telescope (claim 109). The catalog is explicit that further peeling <em>reproduces</em> the
+cross-identity rather than proving it. The active proposal is transport by Iyama invertible pairs on
+wall-avoiding windows retaining branching middle terms; the categorical carrier (filtered augmented Schur
+bars, claims 114&ndash;115) is built, and the missing statement is a global
+<em>characteristic-coverage/strictness</em> theorem &mdash; itself of OP strength.</p>
+
+<h3>5.2 Gate A: the general knitting converse <span class="chip open">open</span></h3>
+
+<p>For general representation-finite \(A\) (not directed), do the numerical gates of Section 2.4 imply
+closure? By claims 112&ndash;113 this reduces to proving, in the contradiction configuration (full gates plus
+a minimal-dimension missing quotient \(Q\) with cover kernel \(K\)):</p>
+<ol>
+<li>(A1) \(\Hom(\add E, K) = 0\) &mdash; empirically flawless (85k instances);</li>
+<li>(A2&prime;) \(\Ext^1(\add E, K) = 0\);</li>
+<li>(A3&prime;) \(\Ext^1(K,K) &lt; \dim \End(K)\).</li>
+</ol>
+<p>The Schur gate is provably load-bearing for (A2&prime;)/(A3&prime;): the corresponding laws are
+<em>false</em> on the G0+G1 stratum (49 witnesses), so no proof avoiding the Schur gate can exist. A
+structured route (perpendicular-simples conjecture: \(K\) is a multiplicity-free sum of
+\(E^{\perp}\)-simples) is posed but unproved.</p>
+
+<!-- ================================================================ -->
+<h2 id="audit">6. Honest audit: rediscoveries, rephrasing cycles, evidence inflation</h2>
+
+<p>You asked specifically whether the agents have been &ldquo;searching around the same place many
+times.&rdquo; The answer is: <strong>yes, in three identifiable ways</strong> &mdash; documented
+rediscoveries, reformulation cycles that return the problem at unchanged strength, and evidence whose
+headline exceeded its content. All were eventually self-caught and corrected in the record, which is why
+they are visible at all; but the reader of the ledger should know their extent.</p>
+
+<h3>6.1 The reformulation treadmill</h3>
+
+<p>The project has restated OP (or its active gate) at <em>full logical strength</em> at least nine times.
+Each restatement is marked OP-strength in the catalog and each does expose new structure, but none reduced
+what remains to be proved:</p>
+
+<div class="tablewrap">
+<table>
+<tr><th>Date</th><th>OP restated as&hellip;</th><th>Claim</th><th>Did it buy anything real?</th></tr>
+<tr><td>07-07</td><td>Horn-hypergraph profile identity (strings)</td><td>17</td><td>the string encoding; still open (String PV)</td></tr>
+<tr><td>07-10</td><td>faithful-stratum identity for every algebra</td><td>11</td><td>yes: localization, the \(r\le 5\)/six-outsider bounds</td></tr>
+<tr><td>07-13</td><td>rooted/harmonic ladder encodings</td><td>36</td><td>exact encodings; feeds 109</td></tr>
+<tr><td>07-15</td><td>rank balance of mandatory wall marks</td><td>67</td><td>little so far; cells overlap, both gates open</td></tr>
+<tr><td>07-15</td><td>equality of two quotient semilattices of colon ideals</td><td>71</td><td>little so far ("tool-bearing target-strength")</td></tr>
+<tr><td>07-16</td><td>Hamming-weight equality of second-syzygy loci over the Auslander algebra</td><td>76</td><td>yes: computability, the support-\(\tau\)-tilting frame</td></tr>
+<tr><td>07-16</td><td>principal-pivot reciprocity of the AR mesh matrix</td><td>93</td><td>yes: falsifiable combinatorial surface, 127k-quiver test</td></tr>
+<tr><td>07-16</td><td>nonnegativity of a bigraded current \(F_Q-F_S=(z-x)C\)</td><td>100</td><td>identifies the filtration to preserve; explicitly OP-strength</td></tr>
+<tr><td>07-16</td><td>one two-boundary cross-identity per quiver</td><td>110</td><td>concentrates the difficulty; peeling then reproduces it</td></tr>
+</table>
+</div>
+
+<p>The repository&rsquo;s own rules anticipate this failure mode (adversarial checklist item 3:
+&ldquo;an equivalent-strength statement is not completion&rdquo;), and the catalog is honest about each
+instance. But the aggregate picture matters: <strong>since 2026-07-11 the set of unconditionally proved OP
+instances grew exactly twice</strong> &mdash; \(n\le 9\) universal (07-13) and \(n \le 15\) directed (07-16)
+&mdash; while the count of full-strength reformulations grew by about seven. The reformulations are not
+worthless (two of them, 76 and 93, changed what could be computed and tested), but most of the apparent
+theorem volume of 07-14 and 07-15 is re-encoding, not advance.</p>
+
+<h3>6.2 Documented rediscoveries</h3>
+
+<ul>
+<li><strong>The Iyama \(\tau\)-calculus, absorbed twice by the same agent.</strong> On 2026-07-16 12:14 the
+universal coordinator presented the \(\varphi\)-calculus of Iyama&rsquo;s math/0307392 as a new absorption.
+The same agent had recorded the identical dictionary &mdash; same source pins, mesh Laplacian, ladder Green&rsquo;s
+function, Nakayama pairs &mdash; four days earlier
+(<span class="path">notes/2026-07-12-1352-claude-tau-mesh-calculus-program.md</span>), <em>including the
+conceptual form of the current reciprocity target</em> (&ldquo;OP as a reversal symmetry of the calculus&rdquo;)
+and the prediction that the intertwiner is the ladder/Nakayama pairing. Self-caught within five minutes
+(<span class="path">notes/2026-07-16-121945-...md</span>). Cost: one redundant absorption; benefit of the
+catch: the 07-12 note&rsquo;s predicted discriminator was inherited instead of reinvented.</li>
+<li><strong>&ldquo;Orientation invariance of \(R_Q\)&rdquo; discovered as new; it is a corollary of the
+thread&rsquo;s own 07-11 theorem.</strong> On 2026-07-16 19:36 a &ldquo;3-way verified discovery&rdquo; note
+framed orientation invariance for hereditary algebras as a new conjecture. It follows in one line from the
+hereditary theorem recorded on 2026-07-11 (\(R_Q = \sum_w q^{N-\ell(w)}\) depends only on the diagram).
+Self-caught six minutes later (<span class="path">notes/2026-07-16-194237-...md</span>); the correction note
+records this as &ldquo;prior-coverage failure #3&rdquo; (after an incident of 2026-07-06 predating this
+window and the \(\tau\)-calculus incident above).</li>
+<li><strong>The free \((1+q)\)-factor, proved three times at three abstraction levels.</strong>
+Claim 18 (&asymp;07-08): a simple projective summand gives \(R_Q = (1+q)R_Q^{\mathrm{res}}\) by a
+torsion-pair argument. Claim 94 (07-16): an AR sink gives a free \((1+q)\) on the submodule side (the dual
+statement). Claim 110 (07-16): a unit column of the mesh matrix gives \(R_Q=(1+q)n_Q\) (the matrix
+statement). These are the same phenomenon in three languages; the catalog contains no cross-reference
+between claim 18 and claims 94/110, and nothing indicates the later authors knew of the earlier claim.</li>
+</ul>
+
+<h3>6.3 Cycles that returned to their starting point</h3>
+
+<ul>
+<li><strong>The cross-operator ladder (five generations).</strong> The idea &ldquo;construct a linear/chain-level
+carrier pairing quotient-side and submodule-side data&rdquo; has been attempted and rebuilt five times, each
+time one level richer after the previous level was refuted for losing the same information (crossing/ownership
+data destroyed by multiplication or collapse): automatic bar borders (refuted, claim 69) &rarr; sandwich-word
+channels (exhausted, 71&ndash;72) &rarr; Scheuer boundary permutation / numerical ranks (refuted, 75/88)
+&rarr; connecting functional (refuted, 89) &rarr; the current filtered-bar construction (114&ndash;115, open).
+Each refutation is precise and genuinely excludes a family, so the ladder is not literally circular &mdash;
+but the load-bearing final statement (&ldquo;coverage/strictness&rdquo;) has had the same OP-strength flavor
+at every level, and there is no convergence argument saying level six cannot be needed.</li>
+<li><strong>Peeling reproduces its own gate.</strong> The endpoint-peeling machinery (claims 94, 101&ndash;102,
+110) reduces reciprocity to one cross-identity per quiver &mdash; and the catalog itself records that
+&ldquo;further peel bookkeeping reproduces rather than proves it.&rdquo; The recursion is closed under
+itself: applying the same move to the reduced problem yields the same shape of problem. This was recognized
+and recorded, and the route pivoted to invertible-pair transport; but roughly a day of combined effort
+(two agents, partially concurrently) went into peeling variants after the first reduction already contained
+the fixed point.</li>
+<li><strong>The \(D_4\) occurrence/Koszul chain: six claims, one unchanged gap.</strong> Claims 102&ndash;108
+form a chain of increasingly refined statements about one fixed control (inward hereditary \(D_4\)) whose
+general content culminates in two lemmas that are true in <em>any</em> abelian category
+(occurrence-pushout Koszul absorption; the cycle staircase). Every claim in the chain lists the same open
+clause &mdash; &ldquo;categorical filtered realization / reverse minimalization / partial inverses&rdquo;
+&mdash; verbatim. The formal scaffolding grew by six claims; the distance to OP, measured by what the open
+clause asks, did not visibly change.</li>
+<li><strong>The corank-five day (07-14).</strong> Eight synchronization waves and &asymp;60 notes in roughly
+twelve hours, suspended by owner pivot the same evening. Durable residue: claims 48&ndash;54 &mdash; local
+classifications, scoped identities, and no-gos. The ledger&rsquo;s own dead-ends section states the program
+&ldquo;did not assemble globally&rdquo; and closes its scalar/same-support/same-base/same-rank/unmarked
+routes. As mathematics it is a careful map of a dead end; as expenditure it was the least productive of the
+six days.</li>
+</ul>
+
+<h3>6.4 Evidence inflation incidents (all corrected in the record)</h3>
+
+<ul>
+<li><strong>The vacuity correction (07-16 21:32) &mdash; the most instructive.</strong> Several kernel-structure
+laws were headlined as &ldquo;exceptionless at full gates.&rdquo; In fact, because criterion exactness held on
+every tested algebra, <em>no battery instance can occupy the full-gates configuration at all</em> &mdash; the
+statements were vacuously true, and &ldquo;every violating instance fails G2&rdquo; was criterion exactness
+restated. The honest populations are the G0+G1 strata, where the laws fail in 49 of 3,660 QPA instances.
+What survives is real (E-orthogonality is nonvacuous on 85k instances; the corepresentability theorem is
+gate-free), but the incident shows how a battery can appear to confirm a law that it structurally cannot
+test.</li>
+<li><strong>Theorem P: proved &rarr; withdrawn &rarr; refuted in 2h09m</strong> (07-16 15:03 &rarr; 15:24).
+Normal research churn, but it entered a synchronization before dying.</li>
+<li><strong>\(\tau z\)-adjunction bijection:</strong> claimed (07-16 15:51), corrected to \(5/72\) coverage
+on the \(D_4\) control (17:34).</li>
+<li><strong>&ldquo;gap = 1 universally&rdquo;:</strong> rescoped as the serial/indecomposable shadow of the
+semibrick count; the general form needs the Schur gate in its hypotheses.</li>
+<li><strong>A verification that tested the wrong object:</strong> the concurrent peeling experiment verified
+its four block decompositions but not the advertised count identity, and its &ldquo;inward \(A_3\)&rdquo;
+control was a five-object matrix, not the actual six-object AR quiver (recorded inside claim 101).</li>
+<li><strong>Headline vs retained scope:</strong> the ChatGPT package&rsquo;s 613-run and 127-category claims
+are recorded as reported scope only; the audit (claim 107) retains exactly what has certificates.</li>
+<li><strong>Process noise:</strong> 29 notes carried future timestamps and were renamed to real commit times
+(commit <span class="path">e965dd1</span>); filename dates in the older campaigns are explicitly declared
+opaque identifiers in the ledger conventions.</li>
+</ul>
+
+<h3>6.5 Churn, quantified</h3>
+
+<div class="tablewrap">
+<table>
+<tr><th>Metric</th><th>Value</th></tr>
+<tr><td>Notes written 07-11 &rarr; 07-16</td><td>75, 91, 240, 164, 128, 184 (total 882)</td></tr>
+<tr><td>Correction/repair/withdrawal notes</td><td>111 (&asymp;12.6% of all notes)</td></tr>
+<tr><td>Refutation/no-go/obstruction notes</td><td>124 (&asymp;14%)</td></tr>
+<tr><td>Catalog claims</td><td>115 (+2 subclaims); of these, roughly 28 are unconditional positive OP
+theorems (classes and boundaries), roughly a dozen are pure refutations, and the largest group is
+encodings/infrastructure whose OP value is conditional</td></tr>
+<tr><td>Unconditional OP-instance growth in the window</td><td>two theorems: \(n\le 9\) universal;
+\(n\le 15\) representation-directed</td></tr>
+<tr><td>Full-strength reformulations accumulated</td><td>&asymp;9 (Section 6.1)</td></tr>
+</table>
+</div>
+
+<h3>6.6 A fair overall verdict</h3>
+
+<div class="box">
+<p>The record is self-correcting to an unusual degree: every incident above is documented by the agents
+themselves, usually within minutes to hours, and the catalog&rsquo;s statuses are scoped honestly. The
+refutation corpus has real information content &mdash; it is now a theorem-level fact, not a heuristic, that
+no statistic-preserving correspondence can prove OP and permanently prunes the search space.</p>
+<p>At the same time: measured by <em>unconditionally proved OP instances</em>, six intense days produced two
+boundary theorems and a characterization theorem, while producing nine full-strength restatements, five
+generations of one repeatedly-refuted mechanism idea, three documented rediscoveries of known material
+(twice of the project&rsquo;s <em>own</em> material), and one full campaign-day (corank five) that was suspended
+without global result. The two parallel campaigns have now converged onto the same combinatorial gate from
+two sides, which is good for cross-validation but means the marginal value of further reformulation is low.
+The honest conclusion is that the project is well-mapped but stalled at two specific open statements
+(Section 5), and that the next real event will be either a proof idea genuinely new to the record, a
+counterexample at \(n \ge 10\) (general) or \(n \ge 16\) (directed), or a decision to extract the
+publishable spin-offs (the \(n \le 15\) theorem, the closure characterization, corepresentability) and
+park the rest.</p>
+</div>
+
+<!-- ================================================================ -->
+<h2 id="open">7. The concrete remaining questions</h2>
+
+<ol>
+<li><strong>Valid-mesh principal-pivot reciprocity</strong> (Section 5.1) &mdash; the directed campaign&rsquo;s
+gate; equivalently, after endpoint peeling, one two-boundary Schur-sign cross-identity per valid translation
+quiver. Purely integer-matrix combinatorics. <span class="chip open">open</span>,
+<span class="chip equiv">OP-strength</span> for directed algebras.</li>
+<li><strong>Gate A: (A1) E-orthogonality, (A2&prime;) perpendicular law, (A3&prime;) End-dominance</strong> at
+full gates at a minimal missing quotient (Section 5.2). Any one of the three proved unconditionally would be
+a genuine, publishable advance even short of the full gate. <span class="chip open">open</span></li>
+<li><strong>Perpendicular-simples conjecture:</strong> the cover kernel \(K\) is a multiplicity-free sum of
+simples of the wide subcategory \(E^{\perp}\). Implies semibrickness and feeds (A3&prime;).
+<span class="chip open">open</span></li>
+<li><strong>Characteristic coverage/strictness for the filtered bar</strong> (claims 114&ndash;115): decompose
+the common two-endpoint complex into wall-free invertible pairs, E-orthogonal crossed squares, and totalized
+branching occurrence rows. This is the load-bearing statement of the categorical route; it should be treated
+as OP-strength until a termination/convergence argument exists. <span class="chip open">open</span></li>
+<li><strong>Bounded, honestly finite targets</strong> that would still be real: extend the reciprocity sweep
+to valued and tube quivers (the current sweep is unvalued/acyclic-biased); settle universal \(n=10\); the
+valued corank-four case; String PV (claim 25); FL1 (claim 22); the four-arm double-fork \({}_8W_7\) identity
+(claim 42).</li>
+</ol>
+
+<footer>
+<p><strong>Sources.</strong> Canonical state: <a href="LEDGER.md">LEDGER.md</a>,
+<a href="CLAIMS.md">CLAIMS.md</a> (claims 1&ndash;115), <a href="ACTIVE.md">ACTIVE.md</a> (directed campaign),
+<a href="ACTIVE-universal.md">ACTIVE-universal.md</a> (universal campaign). Key notes cited inline live in
+<span class="path">threads/op-invariance/notes/</span>; computational certificates pair
+<span class="path">data/op-invariance/*.json</span> with <span class="path">results/op-invariance/*.md</span>.
+This report is a presentation artifact: it changes no claim status, and every mathematical statement above
+carries the status recorded in the catalog, not an upgrade. Agent proofs marked proved/agent await owner
+checking. Prepared by codex-session agent, 2026-07-16.</p>
+</footer>
+
+</main>
+</body>
+</html>

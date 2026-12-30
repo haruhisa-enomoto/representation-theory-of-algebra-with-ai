@@ -1,0 +1,16 @@
+{
+  "source": ".research-scratch/homological-implications/2026-09-27-ninth-campaign/papers/local-formal-conjectures.json",
+  "source_sha256": "934fad75f30037e0a9a89a8bd8494e2a2eb94224c541cad2d345ef8a3665a3fb",
+  "entry_index_zero_based": 165,
+  "entry": {
+    "id": "1408.0536v3",
+    "title": "Skew Calabi-Yau triangulated categories and Frobenius Ext-algebras",
+    "source": "references/items/arxiv/1408.0536v3/source/arxiv-source.tex",
+    "conjectures": [
+      [
+        2505,
+        "\\begin{conjecture}\\label{xxcon5.5} Let $A$ be a noetherian connected graded  AS Gorenstein algebra.  %{\\rm{(}}or generalized AS Gorenstein, see %Definition \\ref{xxdef3.1}{\\rm{)}}.  Then $\\hdet(\\mu_A)=1$.  \\end{"
+      ]
+    ]
+  }
+}

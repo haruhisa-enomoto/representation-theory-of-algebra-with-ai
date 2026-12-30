@@ -1,0 +1,16 @@
+self tests of linear algebra and t_n passed
+ID2 A2 M=A+AA p=2 n=4 [free]: t(L)=2 dim[M]=6 t(rho_n)=2 t(rho_n+1)=6 rhs=2 mod 8 -> HOLDS  (90.7s)
+
+==== SUMMARY ====
+Identity 1 (proj-factoring f): cases run = 0, skipped = 0, total trials = 0, total failures = 0
+Identity 2 (M = A+P): cases run = 1, skipped = 0, failures = 0
+Identity 2 formula evaluated OUTSIDE its hypothesis (M = AA, tw, tw+AA; informative): cases = 0, formula fails in 0
+sanity checks:
+   L = T(id_M) agrees with direct formula sum_i f_i(m_i x)                                         checks=1 violations=0
+   L well defined on [A]                                                                           checks=1 violations=0
+   rho_j well defined on [M^j]                                                                     checks=2 violations=0
+   t_n independent of integer lift                                                                 checks=3 violations=0
+   tensor product (free mode) too large to validate [count only]                                   checks=2 violations=0
+   tensor product (free mode) validated against the quotient definition                            checks=4 violations=0
+   tensor product (lit mode) validated against the quotient definition                             checks=4 violations=0
+total time 90.9s

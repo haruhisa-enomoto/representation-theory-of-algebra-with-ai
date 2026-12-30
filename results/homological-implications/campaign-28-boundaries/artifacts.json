@@ -1,0 +1,67 @@
+{
+  "status": "open targets and partial author arguments; no full conjecture resolution",
+  "audit": "No independent proof audit or lead recheck",
+  "files": [
+    {
+      "path": "results/homological-implications/campaign-28-boundaries/fresh/selection-boundaries.md",
+      "origin": ".research-scratch/homological-implications/2026-09-28-twenty-eighth/fresh/selection-boundaries.md",
+      "sha256": "e6c65c9b05bc51db405133466c327a4303e81ab05da65a84c9f8866726910bb3"
+    },
+    {
+      "path": "results/homological-implications/campaign-28-boundaries/fresh/hio-sink-source-boundary.md",
+      "origin": ".research-scratch/homological-implications/2026-09-28-twenty-eighth/fresh/hio-sink-source-boundary.md",
+      "sha256": "efc474ef8d53dd7c518887429d23aa7d95a0ce4f21b7f986c32b4812afbfc616"
+    },
+    {
+      "path": "results/homological-implications/campaign-28-boundaries/homological/rigid-brick-and-selection-boundaries.md",
+      "origin": ".research-scratch/homological-implications/2026-09-28-twenty-eighth/homological/rigid-brick-and-selection-boundaries.md",
+      "sha256": "c61721f24e41e88865077eee5fc199eb7b0f26539bb3e215c06c221681be904b"
+    },
+    {
+      "path": "results/homological-implications/campaign-28-boundaries/homological/fda012-graded-route-boundary.md",
+      "origin": ".research-scratch/homological-implications/2026-09-28-twenty-eighth/homological/fda012-graded-route-boundary.md",
+      "sha256": "9151c495193dbae36583275e033fca0be5d3ed303cc21b9586fc846ec56c24a7"
+    },
+    {
+      "path": "results/homological-implications/campaign-28-boundaries/homological/hio-no-fat-point-boundary.md",
+      "origin": ".research-scratch/homological-implications/2026-09-28-twenty-eighth/homological/hio-no-fat-point-boundary.md",
+      "sha256": "a92f18aa7a26355a438783898680b524f216a95d915f12ed9bd4fa36d2a54685"
+    },
+    {
+      "path": "results/homological-implications/campaign-28-boundaries/papers/fkr-handoff.md",
+      "origin": ".research-scratch/homological-implications/2026-09-28-twenty-eighth/papers/fkr-handoff.md",
+      "sha256": "2508de4ec5941b0b02bf1823828c947d93311a57a2dacdbf6432304845f603d0"
+    },
+    {
+      "path": "results/homological-implications/campaign-28-boundaries/papers/wsms-mixed-trivial-extension-boundary.md",
+      "origin": ".research-scratch/homological-implications/2026-09-28-twenty-eighth/papers/wsms-mixed-trivial-extension-boundary.md",
+      "sha256": "d603fd27e2a91f745eb0373394b4cb835bed0796bec533a3022dafb6a4e526c3"
+    },
+    {
+      "path": "results/homological-implications/campaign-28-boundaries/papers/deng-du-renewed-boundary.md",
+      "origin": ".research-scratch/homological-implications/2026-09-28-twenty-eighth/papers/deng-du-renewed-boundary.md",
+      "sha256": "5965bcb3a0637e24d51c6ef10c0cb84ab8db8f8bb6404907fffae18b94f65159"
+    },
+    {
+      "path": "results/homological-implications/campaign-28-boundaries/papers/sun-allocation-boundary.md",
+      "origin": ".research-scratch/homological-implications/2026-09-28-twenty-eighth/papers/sun-allocation-boundary.md",
+      "sha256": "65db8a0ef55bdfed4c68575ea68f9e4d1de9999f65b896452352d1270fbee683"
+    },
+    {
+      "path": "results/homological-implications/campaign-28-boundaries/papers/hio-no-sinks-source-status.md",
+      "origin": ".research-scratch/homological-implications/2026-09-28-twenty-eighth/papers/hio-no-sinks-source-status.md",
+      "sha256": "89f06b08b62c335d7538769654d5e8de45d15b98e5c020a74d51fa84265234b1"
+    },
+    {
+      "path": "results/homological-implications/campaign-28-boundaries/fresh/asai-iyama-clifford-boundary.md",
+      "origin": ".research-scratch/homological-implications/2026-09-28-twenty-eighth/fresh/asai-iyama-clifford-boundary.md",
+      "sha256": "b23bcfb588213f10734815bb95e8034dd0e34e4214c6e1bdead54f96c0d067f4"
+    }
+  ],
+  "data_files": [
+    {
+      "path": "data/homological-implications/campaign-28-boundaries/hio-citations.json",
+      "sha256": "6c568402a383c65fccae6cace6839898f9972bc827ce69ddcff341dcf5cbe4df"
+    }
+  ]
+}

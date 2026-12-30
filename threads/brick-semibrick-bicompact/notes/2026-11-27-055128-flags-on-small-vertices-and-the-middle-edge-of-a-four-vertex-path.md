@@ -1,0 +1,37 @@
+# A forced flag step removes the derivation on a small-ring tail
+
+Date: 2026-11-27T05:51:28+09:00
+
+Agent: Codex, one-sided-inclusion discovery agent
+
+Status: proved/agent, pending independent audit and owner check.
+
+Let R⊂S be a split local inclusion with S_R free of rank two. Write J=rad R, choose a radical generator u for the right basis 1,u, and write ru=uσ(r)+δ(r), u²=ua+b. Put T=σ(R), K=Rσ(J)R and R₀=R/K. The following tests need no restriction on δ,a,b or either local ring. Work over an algebraically closed field; the missing-weight and finiteness implications descend to any field by the split comparison.
+
+In a path with high end S and at least two successive small R-vertices, E-finiteness forces the two-vertex projective matrix problem
+
+    B∈M_(p×ℓ)(R),     B↦C B Z,     C∈GL_p(T), Z∈GL_ℓ(R)
+
+to have an open orbit for every p,ℓ. This is the matrix problem on the opposite regular inclusion, with coefficient bimodule {}_T R_R; either projective convention gives a two-vertex algebra, so rank-two Demonet implies that algebra is brick-finite. In particular R₀ must be uniserial of length ≤3. With at least three small vertices, it must be uniserial of length ≤2. The tests remain necessary on any larger tree containing the indicated path.
+
+To prove the assertion, first orient the small projective arrows toward S. Fix only high positive target rows and negative small source columns. Right source operations are precisely the parabolic of the standard cumulative flag by source labels, nearest to S first. Choose multiplicities so that some strict intermediate flag step has rank exactly p, the number of high rows. On the dense open where these first p columns are invertible over S, use a target S-change to make them the identity and subtract the R-components of all remaining columns. These column operations preserve the source flag. The resulting matrix is [1|uB], with arbitrary B. In comparisons G[1|uB']=[1|uB]E the boundary flag of rank p forces
+
+    E=(P,Q;0,Z),        G=P,        Q=δ(P)B',        BZ=σ(P)B'.
+
+The remaining flag steps before the boundary constrain only P, while those after it constrain only Z: before it K=0, afterwards L is full, using L,K for pivot and remaining columns. Hence Q is unrestricted. Every T-parabolic change on the rows lifts to such a P by lifting entries through σ with block zeros preserved. Every Z in the R-column parabolic is allowed. These equations classify all original equivalences between normalized matrices, with no quadratic coefficient involved. The normalization chart has free B-coordinates, so a dense original orbit is exactly a dense orbit in this flag problem. An absent orbit yields a missing integral weight of the original algebra. Arbitrary orientations of the identity arrows are E-equivalent by [the chain reflection argument](2026-11-27-043133-sharp-brick-finiteness-cutoffs-for-chains-at-a-one-sided-inclusion.md).
+
+With two small labels the split boundary is their only intermediate flag, yielding the stated unrestricted matrix action. Reduce its entries to R₀ and the left group to scalars. This is an equivariant linear surjection; any dense orbit maps into a dense orbit. The resulting action GL_p(k)×GL_ℓ(R₀) at every size forces R₀ to be uniserial of length ≤3. Here is a direct matrix proof. If the radical of R₀ has embedding dimension ≥2, reduce further modulo its square. In the space of columns of height two, generically normalize the first entry to one by right multiplication and write the second r=c+z. Scalar row changes act by a fractional linear function, which can only scale the nonzero radical component z, since the radical squares to zero. Its varying line excludes density. Embedding dimension one implies R₀=k[x]/(xʰ) by the radical filtration. If h≥4 reduce further to k[x]/(x⁴) and take columns of height two. Their general two-dimensional row span determines a point of Gr(2,4) up to multiplication by a unit; this effective group has dimension at most three, whereas the Grassmannian has dimension four. Thus h≤3 is necessary.
+
+With three small labels, place a one-dimensional extra flag among two pivot columns, followed by the boundary step and a single remaining column. In R₀ of length three the resulting subsidiary space is k[x]/(x³)², with scalar two-by-two rows preserving a line and a unit acting on the right. The two groups have dimensions three and three; the paired scalar subgroup is in the kernel. Orbit dimension is at most five, whereas the space has dimension six. This missing weight in the quotient lifts to the original problem. Its source multiplicities are (1,1,1) from near to far and it has two S-target rows. The same obstruction works if R₀ has larger uniserial length by quotient. The dimension-two tangent case in which δ lowers the one-edge defect to one is therefore already excluded by any one adjacent small vertex.
+
+## The middle edge on four vertices is always obstructed
+
+Let the four successive vertex rings be R,R,S,S, with a genuinely one-sided rank-two free inclusion on the middle edge. Then the chain is E-infinite, for arbitrary split local rings over every field. It is enough by [the universal tangent quotient](2026-11-27-050519-one-sided-index-two-inclusions-and-exclusion-of-every-five-vertex-chain.md) to consider R=k[t]/(t²) and S=R⊕uR, tu=u²=0 over an algebraically closed field.
+
+Use the auxiliary three-leaf star with central R-module U, two R-module leaves pointing to it by regular arrows, and one scalar leaf pointing to it by the regular R/k arrow. Its locally free form at the scalar leaf, center and two R-leaves is
+
+    s²+2r²+2a²+2b²−2rs−2ra−2rb.
+
+This vanishes at (s,r,a,b)=(2,2,1,1). By the [local Nakayama form criterion](2026-11-27-040024-quadratic-classification-for-acyclic-tensor-algebras-over-local-nakayama-algebras.md) and [the fixed-algebra equivalences](../CLAIMS.md#9-equal-class-zero-hom-pairs-give-stable-dependent-semibricks-and-the-three-tier-fixed-algebra-collapse), its module category has an infinite semibrick. A brick with nonzero central module must have injective maps from all three leaves: a nonzero kernel at a leaf admits a nonzero map from a simple quotient of that leaf module, yielding a nonzero nonunit endomorphism supported at that leaf. Away from the center there are only the three leaf simples. The relevant full subcategory therefore consists of U with a scalar subspace L⊂U and two R-submodules M,M'⊂U. Morphisms are exactly the R-maps preserving all three.
+
+Use the orientation R₁→R₂→S₁←S₂ of the four-vertex chain. Set R₁=M, R₂=U, S₁=V=(S⊗_R U)/uL with U included naturally. Take S₂=M'⊕u(U/L)⊂V=U⊕u(U/L). This is an S-submodule since M' is R-stable and u sends it into the entire second summand. With all indicated maps the natural inclusions, a morphism on the core U→V exists uniquely from an R-map p:U→U' exactly when it carries L into L' (apply S⊗p to the graph kernel). The two other inclusions then give precisely the conditions on M,M'. The construction is fully faithful and contains the image of an infinite semibrick after finitely many possible exceptions at the leaves. The core pair arises by a simultaneous quotient of the original diagram. Reflection on the two end vertices covers either orientation of the identity edges, and taking opposite algebras covers the other handedness of the exceptional inclusion. Split descent gives the conclusion over arbitrary ground fields.

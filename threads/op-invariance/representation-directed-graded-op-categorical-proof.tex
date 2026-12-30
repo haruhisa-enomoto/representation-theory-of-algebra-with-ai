@@ -1,0 +1,2683 @@
+\documentclass[a4paper,reqno,10pt]{amsart}
+
+\usepackage{showkeys}
+\usepackage{hyperref}
+\usepackage{a4wide}
+\usepackage{amssymb,amstext,amsmath,amscd,amsthm,amsfonts}
+\usepackage{mathrsfs}
+\usepackage{enumitem}
+\setlist[enumerate,1]{label={\upshape(\arabic*)}}
+\setlist[enumerate,2]{label={\upshape(\alph*)}}
+\usepackage{tikz}
+\usepackage{tikz-cd}
+\usetikzlibrary{arrows,positioning,calc}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{longtable}
+\newcolumntype{C}{>{$}c<{$}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{theoremi}{Theorem}
+\renewcommand{\thetheoremi}{\Alph{theoremi}}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{construction}[theorem]{Construction}
+\newtheorem*{conv}{Conventions and notation}
+\newtheorem*{org}{Organization}
+\numberwithin{equation}{section}
+
+\newcommand{\Hom}{\operatorname{Hom}\nolimits}
+\newcommand{\End}{\operatorname{End}\nolimits}
+\newcommand{\Ext}{\operatorname{Ext}\nolimits}
+\newcommand{\rad}{\operatorname{rad}\nolimits}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\exfork}{\mathrm{fork}}
+\newcommand{\exrad}{\mathrm{rad}}
+\newcommand{\exbd}{\mathrm{bd}}
+\newcommand{\lexord}{\mathrm{lex}}
+\newcommand{\colexord}{\mathrm{colex}}
+\newcommand{\rev}{\mathrm{rev}}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\kk}{k}
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\CC}{\mathcal C}
+\newcommand{\cE}{\mathcal{E}}
+\newcommand{\sst}[1]{\substack{#1}}
+\newcommand{\Aone}{\sst{1}}
+\newcommand{\Atwo}{\sst{2}}
+\newcommand{\Athree}{\sst{3}}
+\newcommand{\Atwoone}{\sst{2\\1}}
+\newcommand{\Atwothree}{\sst{2\\3}}
+\newcommand{\Afork}{\sst{2\\1\ 3}}
+\newcommand{\Bone}{\sst{1}}
+\newcommand{\Btwo}{\sst{2}}
+\newcommand{\Bthree}{\sst{3}}
+\newcommand{\Bfour}{\sst{4}}
+\newcommand{\Bonetwo}{\sst{1\\2}}
+\newcommand{\Btwothree}{\sst{2\\3}}
+\newcommand{\Bfourthree}{\sst{4\\3}}
+\newcommand{\Bfork}{\sst{2\ 4\\3}}
+\newcommand{\Cone}{\sst{1}}
+\newcommand{\Ctwo}{\sst{2}}
+\newcommand{\Cthree}{\sst{3}}
+\newcommand{\Conetwo}{\sst{1\\2}}
+\newcommand{\Ctwothree}{\sst{2\\3}}
+\DeclareMathOperator{\moduleCategory}{\mathsf{mod}}
+\renewcommand{\mod}{\moduleCategory}
+\DeclareMathOperator{\ind}{\mathsf{ind}}
+\DeclareMathOperator{\proj}{\mathsf{proj}}
+\DeclareMathOperator{\add}{\mathsf{add}}
+\DeclareMathOperator{\Fac}{\mathsf{Fac}}
+\DeclareMathOperator{\Sub}{\mathsf{Sub}}
+\DeclareMathOperator{\qcl}{\mathsf{qcl}}
+\DeclareMathOperator{\scl}{\mathsf{scl}}
+
+\allowdisplaybreaks
+
+\title[Coxeter sorting for closed subcategories]
+{Coxeter sorting for quotient-closed and submodule-closed\\
+subcategories of representation-directed algebras}
+\date{July 20, 2026}
+
+\begin{document}
+
+\begin{abstract}
+Let \(\Lambda\) be a basic finite-dimensional representation-directed algebra
+over an algebraically closed field.  We compare the finite lattices of
+quotient-closed and submodule-closed additive subcategories of \(\mod\Lambda\).
+A natural conjecture predicts that these lattices have the same size profile
+for every representation-finite algebra; we prove it in the
+representation-directed case.
+
+More precisely, from the Auslander--Reiten quiver of \(\Lambda\) we construct a
+finite simple graph \(\Delta_\Lambda\), a reduced word \(\omega_\Lambda\) of length
+\(N=|\ind\Lambda|\), and an element \(w_\Lambda\in W(\Delta_\Lambda)\).  As \(u\)
+ranges over \([\ee,w_\Lambda]\), the complements of its \(\omega_\Lambda\)-sorted
+support---the lexicographically first reduced position set---are precisely the
+quotient-closed subcategories; the colexicographically last support gives the
+submodule-closed subcategories.  Consequently,
+\[
+ R_Q(\Lambda;q)=R_S(\Lambda;q)=\sum_{u\leq w_\Lambda}q^{N-\ell(u)}.
+\]
+Moreover, ordering \([\ee,w_\Lambda]\) by inclusion of its lexicographically
+first reduced position sets gives the opposite of the quotient-closed lattice.
+
+The proof combines mixed representable--simple coordinates, row transport,
+word-mesh positivity, a categorical lifting argument, and one
+first-cancellation identity.  For hereditary
+Dynkin path algebras the result recovers the correspondence of
+Oppermann--Reiten--Thomas.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+Let \(\Lambda\) be a representation-finite finite-dimensional algebra.  We
+study two finite posets of additive subcategories.  Write
+\(\qcl\Lambda\) for the subcategories of \(\mod\Lambda\) closed under quotients and
+\(\scl\Lambda\) for those closed under submodules, both ordered by
+inclusion.  Campanini--Fedele--Y{\i}ld{\i}r{\i}m call the members of
+\(\qcl\Lambda\) pretorsion classes and the members of
+\(\scl\Lambda\) pretorsion-free classes \cite{CFY}.  They prove that both
+collections are complete lattices.  For the quotient-closed lattice they
+determine the completely join-irreducible elements and study distributivity;
+they also record the dual construction of the submodule-closed lattice.
+Directly, intersections remain quotient-closed and joins are obtained by
+intersecting all quotient-closed additive subcategories containing the union;
+the submodule-closed case is dual.
+
+Let \(\ind\Lambda\) denote a fixed set of representatives of the
+indecomposable \(\Lambda\)-modules and put \(N=|\ind\Lambda|\).  We record the two lattices by
+their rank generating functions
+\begin{equation}\label{eq:intro-rank-polynomials}
+ R_Q(\Lambda;q)=\sum_{\mathcal U\in\qcl\Lambda}q^{|\ind\mathcal U|},
+ \qquad
+ R_S(\Lambda;q)=\sum_{\mathcal U\in\scl\Lambda}q^{|\ind\mathcal U|}.
+\end{equation}
+Vector-space duality identifies \(\scl\Lambda\) with
+\(\qcl(\Lambda^{\op})\), and hence
+\(R_S(\Lambda;q)=R_Q(\Lambda^{\op};q)\).  It does not explain why the two polynomials for
+the same algebra should agree.  This leads to the following rank-profile
+conjecture.
+
+\begin{conjecture}\label{conj:rank-profile}
+For every basic representation-finite finite-dimensional algebra \(\Lambda\) over
+an algebraically closed field,
+\[
+ R_Q(\Lambda;q)=R_S(\Lambda;q).
+\]
+Equivalently, the rank polynomial of the quotient-closed lattice is invariant
+under passage from \(\Lambda\) to \(\Lambda^{\op}\).  Coefficientwise, for every
+\(0\leq r\leq N\), the number of quotient-closed subcategories containing
+\(r\) indecomposable modules equals the number of submodule-closed
+subcategories containing \(r\) indecomposable modules.
+\end{conjecture}
+
+The hereditary case already exhibits an unexpected Coxeter-theoretic
+explanation.  For a Dynkin quiver \(Q\), Oppermann--Reiten--Thomas identify
+the quotient-closed subcategories of \(\mod \kk Q\) with complements of
+leftmost reduced subwords in a word read from the Auslander--Reiten quiver
+\cite[Section~2]{ORT}; their dual construction describes submodule-closed
+subcategories \cite[Section~10]{ORT}.  The leftmost subwords are the sorted
+expressions of Armstrong, whose sorting order is defined for arbitrary
+Coxeter words \cite{Armstrong}.  The purpose of this
+paper is to show that this Coxeter mechanism persists for every
+representation-directed algebra, including nonhereditary ones.
+
+Choose a Hom-compatible ordering
+\(\ind\Lambda=\{X_1,\ldots,X_N\}\).  For \(I,D\subseteq[N]\), put
+\begin{equation}\label{eq:B-D-convention}
+ X_I:=\bigoplus_{i\in I}X_i,
+ \qquad I^c:=[N]\setminus I,
+ \qquad \CC_D:=\add X_{D^c}.
+\end{equation}
+Thus \(D\subseteq[N]\) always denotes omitted positions and \(\CC_D\) is the
+subcategory obtained by deleting them.  The precise closure convention is
+given in Definition~\ref{def:closed}.
+
+\begin{theoremi}\label{thm:intro}
+Let \(\Lambda\) be a basic finite-dimensional representation-directed algebra over
+an algebraically closed field \(\kk\).  There are a finite simple graph
+\(\Delta\), a reduced word \(\omega_\Lambda\) of length \(N\) in the Coxeter group
+\(W(\Delta)\), and an element \(w_\Lambda\) represented by \(\omega_\Lambda\), such that
+\begin{equation}\label{eq:intro-formula}
+ R_Q(\Lambda;q)=R_S(\Lambda;q)
+   =\sum_{u\leq w_\Lambda}q^{N-\ell(u)}.
+\end{equation}
+Here \(\ell\) is Coxeter length, and \(\leq\) is Bruhat order: since
+\(\omega_\Lambda\) is reduced, \(u\leq w_\Lambda\) exactly when a reduced
+expression for \(u\) occurs as a subword of \(\omega_\Lambda\).  More precisely, if
+\(\omega_\Lambda=s_{i_1}\cdots s_{i_N}\), then for each \(u\leq w_\Lambda\) put
+\[
+ \operatorname{RedPos}_{\omega_\Lambda}(u)
+ =\bigl\{\{d_1<\cdots<d_r\}\subseteq[N]\mid
+ r=\ell(u),\ s_{i_{d_1}}\cdots s_{i_{d_r}}=u\bigr\}.
+\]
+Compare the increasing tuples \((d_1,\ldots,d_r)\) either from the left
+(lexicographic order) or from the right (colexicographic order), and set
+\[
+ I_{\omega_\Lambda}(u)=\min_{<_{\lexord}}\operatorname{RedPos}_{\omega_\Lambda}(u),
+ \qquad
+ I_{\omega_\Lambda}^{\mathrm R}(u)
+ =\max_{<_{\colexord}}\operatorname{RedPos}_{\omega_\Lambda}(u).
+\]
+Then the quotient-closed and submodule-closed subcategories are, respectively,
+\[
+ \bigl\{\CC_{I_{\omega_\Lambda}(u)}\mid u\leq w_\Lambda\bigr\},
+ \qquad
+ \bigl\{\CC_{I_{\omega_\Lambda}^{\mathrm R}(u)}\mid
+ u\leq w_\Lambda\bigr\}.
+\]
+Define the \(\omega_\Lambda\)-sorting order by
+\[
+ u\leq_{\omega_\Lambda}v
+ \quad\Longleftrightarrow\quad
+ I_{\omega_\Lambda}(u)\subseteq I_{\omega_\Lambda}(v),
+\]
+then
+\[
+ \bigl([\ee,w_\Lambda],\leq_{\omega_\Lambda}\bigr)^{\op}
+ \xrightarrow{\ \sim\ }\qcl\Lambda,
+ \qquad
+ u\longmapsto\CC_{I_{\omega_\Lambda}(u)},
+\]
+is a lattice isomorphism.  Finally,
+\[
+ \CC_{I_{\omega_\Lambda}(u)}
+ \quad\longmapsto\quad
+ \CC_{I_{\omega_\Lambda}^{\mathrm R}(u)}
+\]
+is a size-preserving bijection from quotient-closed to
+submodule-closed additive subcategories.
+\end{theoremi}
+
+\subsection{Relation with earlier work}
+\label{subsec:literature-relation}
+
+Armstrong associates to an arbitrary finite Coxeter word \(\omega\) and every
+element represented by a subword its lexicographically first reduced position
+set, called the \(\omega\)-sorted expression \cite[Definition~3.1]{Armstrong}.
+Inclusion of these position sets is the \(\omega\)-sorting order.  His
+left-descent recognition criterion \cite[Corollary~3.4]{Armstrong} is the
+suffix criterion used in Proposition~\ref{prop:Armstrong-criterion}.
+
+For a Dynkin quiver \(Q\), Oppermann--Reiten--Thomas read from the
+Auslander--Reiten quiver a reduced expression for the longest element of the
+Weyl group and identify quotient-closed subcategories of \(\mod\kk Q\) with
+complements of its leftmost reduced subwords \cite[Sections~2 and~12]{ORT}.
+They give the dual classification of subclosed subcategories in
+Section~10 and identify their missing position sets with Armstrong's feasible
+sets in Section~13.  Thus Theorem~\ref{thm:intro} specializes in the
+hereditary Dynkin case to their correspondence and its dual.
+
+The sorting order and Bruhat order have different roles here.  Bruhat order
+determines which elements occur as reduced subwords of \(\omega_\Lambda\), and hence the
+interval \([\ee,w_\Lambda]\) and its ranks.  The sorting order records inclusion of
+the canonical position sets and therefore, after taking complements, the
+lattice structure of \(\qcl\Lambda\).  In particular, the Hasse diagram
+of quotient-closed subcategories is generally not the Hasse diagram of the
+Bruhat interval.
+
+For a nonhereditary representation-directed algebra there is no hereditary
+path-algebra construction of the required Coxeter word.  We instead construct
+\(\Delta\) and \(\omega_\Lambda\) from the translation orbits of the entire
+Auslander--Reiten quiver.  The proof then consists of four short
+comparisons.  Every representable functor is expanded in the \emph{mixed
+basis} attached to \(D\subseteq[N]\): the representables of the retained
+indecomposables together with the simple functors of the omitted ones.
+First, a row-transport identity shows that each row of coordinates in this
+expansion is a row of coordinates of one \emph{principal} set
+\(\{a\}\cup D_{>a}\).  Second, when \(D\) is
+\(\omega_\Lambda\)-sorted, every principal set is Coxeter-reduced, and a
+finite word-mesh category makes its coordinates nonnegative.  Third, a categorical
+lifting argument turns nonnegativity of the mixed coordinates into quotient
+closure, and a trace exact sequence gives the converse.  Fourth, when
+\(D\) is not sorted, a single occurrence-sensitive first-cancellation identity
+produces a negative coordinate.  This proves
+Conjecture~\ref{conj:rank-profile} for representation-directed algebras and,
+more strongly, gives the complete sorting-lattice description in
+Theorem~\ref{thm:intro}.  The conjecture remains open for general
+representation-finite algebras.
+
+We do not extend the results of Oppermann--Reiten--Thomas for non-Dynkin
+hereditary algebras, infinite words, or preprojective ideals; we use
+Armstrong's Coxeter theory only after constructing the special word
+\(\omega_\Lambda\) from \(\Lambda\).
+
+\begin{org}
+Section~\ref{sec:definitions} fixes the closure conventions and introduces the
+three running algebras.  Section~\ref{sec:mesh} derives the mesh identities
+of the Auslander functor category and introduces the mixed bases, their
+coordinates, and the row-transport identity.  Section~\ref{sec:word}
+constructs the orbit graph and the Auslander--Reiten word.
+Section~\ref{sec:principal-positivity} proves nonnegativity on a
+Coxeter-reduced principal set using its finite word-mesh category.
+Section~\ref{sec:main} assembles the main equivalence: a deleted set is
+sorted exactly when its mixed coordinates are nonnegative, exactly when its
+complement is quotient-closed.  Section~\ref{sec:finish} passes to the
+opposite algebra and Bruhat order and completes the three running examples.
+Section~\ref{sec:hypotheses} summarizes where the algebraic hypotheses
+enter, and Appendix~\ref{sec:radical-square-zero-table} gives the complete
+support table for the radical-square-zero \(A_3\) example.
+\end{org}
+
+\begin{conv}
+For the main theorem and the three running algebras, \(\kk\) is algebraically
+closed and all algebras and modules are finite-dimensional over \(\kk\).
+In a proposition stated for an arbitrary \(\kk\)-linear additive or abelian
+category, \(\kk\) may be any field unless algebraic closedness is explicitly
+assumed.  Modules are right modules.  For an algebra \(\Lambda\), \(\mod\Lambda\)
+denotes the category of finite-dimensional right \(\Lambda\)-modules, and
+\(\ind\Lambda\) denotes a fixed representative set of its indecomposable objects.
+Subcategories are full, closed under isomorphism, finite direct sums, and
+direct summands.  We identify an additive subcategory with the corresponding
+subset of \(\ind\Lambda\).  If
+\(M=\bigoplus_{X\in\ind\Lambda}X^{m_X}\), then \([M]_\oplus\) is its class in
+the split Grothendieck group; its coefficients in the indecomposable basis
+are the multiplicities \(m_X\).
+
+For a Coxeter system, \(\ell(w)\) denotes the minimum length of an expression
+for \(w\), and an expression of that length is \emph{reduced}.  In the
+geometric representation of a simply-laced Coxeter group, write
+\(z=\sum_hz_h\alpha_h\) in the simple-root basis.  Then
+\begin{equation}\label{eq:geometric-reflection-coordinate}
+ (s_i z)_h=z_h\quad(h\ne i),
+ \qquad
+ (s_i z)_i=-z_i+\sum_{h\sim i}z_h.
+\end{equation}
+A root is positive, respectively negative, when all its simple-root
+coefficients are nonnegative, respectively nonpositive.  For a positive root
+\(\beta=\sum_hb_h\alpha_h\), put
+\(\operatorname{ht}(\beta)=\sum_hb_h\).  The inversion root at position \(q\)
+of a word \(s_{i_1}\cdots s_{i_m}\) is
+\(s_{i_1}\cdots s_{i_{q-1}}(\alpha_{i_q})\).  Coxeter products act on roots
+from the left, so the rightmost reflection is applied first.
+\end{conv}
+
+\section{Closed subcategories and the three running algebras}
+\label{sec:definitions}
+
+In this section, we define the two closure families without suppressing the
+finite-direct-sum issue.  We then introduce the three algebras that will
+accompany every stage of the general construction.
+
+\begin{definition}\label{def:directed}
+A finite-dimensional algebra \(\Lambda\) is \emph{representation-directed} if it
+is representation-finite and there is no cycle
+\[
+ X_0\xrightarrow{f_1}X_1\xrightarrow{f_2}\cdots
+ \xrightarrow{f_r}X_r=X_0
+\]
+among indecomposable modules in which every \(f_i\) is a nonzero
+nonisomorphism.
+\end{definition}
+
+\begin{definition}\label{def:closed}
+For \(U\subseteq\ind\Lambda\), let \(\add U\) be the associated additive
+subcategory.
+\begin{enumerate}
+\item \(U\) is \emph{quotient-closed} if every indecomposable direct summand
+of every quotient of an object of \(\add U\) belongs to \(U\).  Equivalently,
+\[
+ \ind\Fac(\add U)=U.
+\]
+\item \(U\) is \emph{submodule-closed} if every indecomposable direct summand
+of every submodule of an object of \(\add U\) belongs to \(U\).  Equivalently,
+\[
+ \ind\Sub(\add U)=U.
+\]
+\end{enumerate}
+The exponents in \(R_Q(\Lambda;q)\) and \(R_S(\Lambda;q)\) count indecomposable
+isomorphism classes, so the rank of \(\add U\) is \(|U|\).
+\end{definition}
+
+\begin{remark}\label{rem:direct-sums}
+It is not enough to test quotients or submodules of one indecomposable at a
+time.  Images of two maps may overlap, producing a new quotient of a direct
+sum, and two maps out of one module may be jointly injective although neither
+is injective.  Both phenomena occur in our running examples.
+\end{remark}
+
+\begin{example}[The fork algebra]\label{ex:fork-definition}
+Let
+\[
+ Q_{\exfork}:\qquad 1\longleftarrow2\longrightarrow3,
+ \qquad \Lambda_{\exfork}=\kk Q_{\exfork}.
+\]
+A right module is written covariantly along the displayed arrows as
+\[
+ (V_1\xleftarrow{a}V_2\xrightarrow{b}V_3).
+\]
+We use the names
+\[
+\begin{array}{c|c|c}
+\text{module}&\text{representation}&\text{dimension vector}\\ \hline
+\Aone&( \kk\leftarrow0\to0)&100\\
+\Athree&(0\leftarrow0\to\kk)&001\\
+\Atwo&(0\leftarrow\kk\to0)&010\\
+\Atwoone&( \kk\xleftarrow{1}\kk\to0)&110\\
+\Atwothree&(0\leftarrow\kk\xrightarrow{1}\kk)&011\\
+\Afork&( \kk\xleftarrow{1}\kk\xrightarrow{1}\kk)&111 .
+\end{array}
+\]
+The table is the complete list of indecomposable modules.  The indecomposable
+projectives are
+\[
+ P_1=\Aone,\qquad P_2=\Afork,\qquad P_3=\Athree,
+\]
+and the indecomposable injectives are
+\(I_1=\Atwoone\), \(I_2=\Atwo\), and \(I_3=\Atwothree\).
+The module \(\Afork\) is not uniserial, so \(\Lambda_{\exfork}\) is not Nakayama.  Moreover, the
+Gabriel quiver has one source and two sinks, whereas the opposite quiver has
+two sources and one sink; hence
+\(\Lambda_{\exfork}\not\simeq\Lambda_{\exfork}^{\op}\).
+\end{example}
+
+\begin{example}[The radical-square-zero linear \(A_3\) algebra]
+\label{ex:radical-square-zero-definition}
+Let
+\[
+ Q_{\exrad}:\qquad 1\xrightarrow{a}2\xrightarrow{b}3,
+ \qquad
+ \Lambda_{\exrad}=\kk Q_{\exrad}/\langle ba\rangle
+   =\kk Q_{\exrad}/\rad^2(\kk Q_{\exrad}).
+\]
+A right \(\Lambda_{\exrad}\)-module is drawn covariantly as
+\((V_1\xrightarrow{a}V_2\xrightarrow{b}V_3)\), with \(ba=0\).
+Besides the three simples, the two nonsimple indecomposables are
+\[
+ \Conetwo=(\kk\xrightarrow{1}\kk\longrightarrow0),
+ \qquad
+ \Ctwothree=(0\longrightarrow\kk\xrightarrow{1}\kk).
+\]
+Thus the five indecomposables are
+\[
+ \Cone,\quad\Ctwo,\quad\Cthree,\quad\Conetwo,\quad\Ctwothree.
+\]
+The projectives and injectives are
+\[
+ (P_1,P_2,P_3)=(\Conetwo,\Ctwothree,\Cthree),
+ \qquad
+ (I_1,I_2,I_3)=(\Cone,\Conetwo,\Ctwothree).
+\]
+This is the Nakayama algebra with Kupisch series \((2,2,1)\), meaning that
+the indecomposable projectives have lengths \(2,2,1\), and reversing the
+vertices gives
+\(\Lambda_{\exrad}\simeq\Lambda_{\exrad}^{\op}\).  Its role here is not to provide a
+non-self-opposite test, but to isolate the first nonhereditary instance of
+the sorting construction; the larger algebra \(\Lambda_{\exbd}\) below supplies the
+non-self-opposite test.
+\end{example}
+
+\begin{example}[A nonhereditary bound-quiver algebra]\label{ex:bound-definition}
+Let
+\[
+ Q_{\exbd}:\qquad
+ 1\xrightarrow{a}2\xrightarrow{b}3\xleftarrow{c}4,
+ \qquad \Lambda_{\exbd}=\kk Q_{\exbd}/\langle ba\rangle,
+\]
+where \(ba=b\circ a\).  A right \(\Lambda_{\exbd}\)-module is therefore a diagram in the
+displayed direction satisfying \(ba=0\).  Besides the four simple modules,
+put
+\[
+\begin{array}{c|c|c}
+\text{module}&\text{dimension vector}&\text{nonzero maps}\\ \hline
+\Bonetwo&1100&a=1\\
+\Btwothree&0110&b=1\\
+\Bfourthree&0011&c=1\\
+\Bfork&0111&b=c=1.
+\end{array}
+\]
+Together with \(\Bone,\Btwo,\Bthree,\Bfour\), these are the eight indecomposable
+modules.  The projectives and injectives are
+\[
+\begin{aligned}
+ &(P_1,P_2,P_3,P_4)=(\Bonetwo,\Btwothree,\Bthree,\Bfourthree),\\
+ &(I_1,I_2,I_3,I_4)=(\Bone,\Bonetwo,\Bfork,\Bfour).
+\end{aligned}
+\]
+The module \(\Bfork\) is not uniserial, so \(\Lambda_{\exbd}\) is not Nakayama.
+The quiver has two sources and one sink, while its opposite has one source
+and two sinks; thus
+\(\Lambda_{\exbd}\not\simeq\Lambda_{\exbd}^{\op}\).  The relation makes
+\(\Lambda_{\exbd}\)
+nonhereditary.
+\end{example}
+
+\section{Mesh identities and mixed coordinates}
+\label{sec:mesh}
+
+\begin{lemma}\label{lem:hom-order}
+Let \(\Lambda\) be a finite-dimensional representation-directed algebra over an
+algebraically closed field \(\kk\).  There is a total order on \(\ind\Lambda\) such that,
+for distinct \(X,Y\),
+\[
+ \Hom_\Lambda(X,Y)\neq0\quad\Longrightarrow\quad X<Y.
+\]
+In any such order, \(\Hom_\Lambda(X,Y)=0\) for \(X>Y\), and
+\(\dim_\kk\End_\Lambda(X)=1\).
+\end{lemma}
+
+\begin{proof}
+Put an arrow \(X\prec Y\) whenever \(X\not\simeq Y\) and
+\(\Hom_\Lambda(X,Y)\neq0\), and take the transitive closure.  A cycle in this
+relation would be a cycle of nonzero nonisomorphisms, contrary to
+Definition~\ref{def:directed}.  Thus a linear extension exists.
+
+If \(0\neq f\in\End_\Lambda(X)\) were not invertible, the one-term cycle
+\(X\xrightarrow{f}X\) would again contradict directedness.  Hence
+\(\End_\Lambda(X)\) is a finite-dimensional division algebra over the
+algebraically closed field \(\kk\), and therefore \(\End_\Lambda(X)=\kk\).
+Thus the asserted two properties hold.
+\end{proof}
+
+We call any total order with the property in
+Lemma~\ref{lem:hom-order} a \emph{Hom-compatible order}.
+Fix one such order from now on and write
+\begin{equation}\label{eq:fixed-Hom-order}
+ \ind\Lambda=\{X_1<\cdots<X_N\}.
+\end{equation}
+The convention \eqref{eq:B-D-convention} will always refer to this order.
+
+\begin{definition}\label{def:AR-quiver}
+The \emph{Auslander--Reiten quiver} has vertex set \(\ind\Lambda\).
+Its arrows \(X\to Y\) form a basis of
+\(\rad_{\mod\Lambda}(X,Y)/\rad_{\mod\Lambda}^2(X,Y)\); equivalently, they represent irreducible
+maps.  For a nonprojective indecomposable \(Y\), the starting term of its
+almost-split sequence is denoted by \(\tau Y\).  A \emph{\(\tau\)-orbit} is
+a maximal chain
+\[
+ X_0,\ X_1,\ldots,X_r,\qquad \tau X_i=X_{i-1}\quad(i>0).
+\]
+For a representation-directed algebra these chains have a projective and an
+injective end, as proved in Lemma~\ref{lem:two-orbit-arrows}.
+\end{definition}
+
+We use the standard facts about almost-split sequences
+\cite{AuslanderReitenSmalo}.  In particular, the multiplicity of \(X\) in a
+mesh middle \(\theta Y\) is the arrow multiplicity \(X\to Y\), and the
+translation pairing is
+\[
+ X\longrightarrow Y
+ \quad\Longleftrightarrow\quad
+ \tau Y\longrightarrow X
+\]
+when \(Y\) is nonprojective.  If \(Z\) is nonprojective, write
+\begin{equation}\label{eq:AR-sequence}
+ 0\longrightarrow\tau Z\longrightarrow\theta Z
+   \longrightarrow Z\longrightarrow0
+\end{equation}
+for its almost-split sequence.  The notation \([\theta Z]_\oplus\) includes the
+multiplicities of all indecomposable summands.
+
+Regard \(\mod\Lambda\) as a small additive category by using the fixed
+representatives in \(\ind\Lambda\).  For \(M\in\mod\Lambda\), write
+\(\mathbf P_M=\Hom_\Lambda(-,M)\), and for \(Z\in\ind\Lambda\) write
+\begin{equation}\label{eq:representable-simple}
+ \mathbf S_Z=\mathbf P_Z/\rad_{\mod\Lambda}(-,Z).
+\end{equation}
+The functor category \(\mod(\mod\Lambda)\) of finitely presented contravariant
+functors is the module category of the Auslander algebra of
+\(\Lambda\).  Every full additive subcategory used below has a finite
+additive generator and finite-dimensional Hom spaces.  Hence
+its finite-dimensional functors are finitely presented, and restriction and
+precomposition are exact functors between the indicated functor categories.
+
+\begin{proposition}[The mesh identities]
+\label{prop:mesh}
+Let \(\Lambda\) be a finite-dimensional representation-finite algebra.  The
+classes \([\mathbf P_X]\), \(X\in\ind\Lambda\), and the classes
+\([\mathbf S_X]\), \(X\in\ind\Lambda\), are both bases of
+\(K_0(\mod(\mod\Lambda))\), and
+\begin{equation}\label{eq:cartan-hom-expansion}
+ [\mathbf P_M]
+ =\sum_{X\in\ind\Lambda}\dim_\kk\Hom_\Lambda(X,M)\,[\mathbf S_X]
+ \qquad(M\in\mod\Lambda).
+\end{equation}
+In the reverse direction,
+\begin{equation}\label{eq:euler-mesh}
+ [\mathbf S_Z]=
+ \begin{cases}
+ [\mathbf P_Z]-[\mathbf P_{\theta Z}]+[\mathbf P_{\tau Z}],
+       &Z\text{ nonprojective},\\
+ [\mathbf P_Z]-[\mathbf P_{\rad Z}],&Z\text{ projective}.
+ \end{cases}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+The functor category is the module category of the Auslander algebra; its
+indecomposable projectives are the representables \(\mathbf P_X\) and its
+simples are their tops \(\mathbf S_X\).  Hence both displayed families are
+bases of the Grothendieck group.  Exact evaluation at \(X\) computes the
+multiplicity of \(\mathbf S_X\) in a composition series of \(\mathbf P_M\)
+as \(\dim_\kk\Hom_\Lambda(X,M)\), which is \eqref{eq:cartan-hom-expansion}.
+The standard projective resolutions of the simple functors are
+\begin{equation}\label{eq:simple-resolution}
+\begin{cases}
+0\longrightarrow\mathbf P_{\tau Z}\longrightarrow
+ \mathbf P_{\theta Z}\longrightarrow\mathbf P_Z
+ \longrightarrow\mathbf S_Z\longrightarrow0,
+ &Z\text{ nonprojective},\\
+0\longrightarrow\mathbf P_{\rad Z}\longrightarrow
+ \mathbf P_Z\longrightarrow\mathbf S_Z\longrightarrow0,
+ &Z\text{ projective}.
+\end{cases}
+\end{equation}
+They follow by applying Yoneda to the almost-split sequence
+\eqref{eq:AR-sequence}; the projective case uses the right almost-split map
+\(\rad P\hookrightarrow P\).  Taking classes gives \eqref{eq:euler-mesh}.
+\end{proof}
+
+For the standing representation-directed algebra with its Hom-compatible
+order, formula \eqref{eq:cartan-hom-expansion} is unitriangular: the
+coefficient of \([\mathbf S_{X_x}]\) in \([\mathbf P_{X_x}]\) is
+\(\dim\End(X_x)=1\), and coefficients at later positions vanish.  For a
+position \(x\in[N]\), let
+\begin{equation}\label{eq:theta-positions}
+ [\theta X_x]_\oplus=\sum_{r}m_{x,r}[X_r]_\oplus,
+ \qquad
+ \Theta_x=\{r\mid m_{x,r}\neq0\},
+\end{equation}
+where \(\theta X_x\) means \(\rad X_x\) when \(X_x\) is projective, and let
+\(p(x)\) be the position of \(\tau X_x\) when \(X_x\) is nonprojective.
+All positions in \(\Theta_x\cup\{p(x)\}\) are smaller than \(x\), because
+the displayed modules admit nonzero maps to \(X_x\).
+Lemma~\ref{lem:window} will show that every multiplicity
+\(m_{x,r}\) equals one.
+
+\begin{example}[The mesh identities for \(\Lambda_{\exfork}\)]\label{ex:fork-mesh}
+The almost-split sequences are
+\[
+\begin{aligned}
+0&\longrightarrow \Aone\longrightarrow \Afork\longrightarrow \Atwothree\longrightarrow0,\\
+0&\longrightarrow \Athree\longrightarrow \Afork\longrightarrow \Atwoone\longrightarrow0,\\
+0&\longrightarrow \Afork\longrightarrow \Atwothree\oplus \Atwoone\longrightarrow \Atwo
+  \longrightarrow0.
+\end{aligned}
+\]
+Their maps are componentwise the evident inclusions and quotients.  The
+Auslander--Reiten quiver is
+\[
+\begin{tikzpicture}[scale=.8]
+ \node (L) at (0,1) {$\Aone$};
+ \node (R) at (0,-1) {$\Athree$};
+ \node (P) at (1.5,0) {$\Afork$};
+ \node (X) at (3,1) {$\Atwothree$};
+ \node (Y) at (3,-1) {$\Atwoone$};
+ \node (T) at (4.5,0) {$\Atwo$};
+
+ \draw[->] (L) -- (P);
+ \draw[->] (R) -- (P);
+ \draw[->] (P) -- (X);
+ \draw[->] (P) -- (Y);
+ \draw[->] (X) -- (T);
+ \draw[->] (Y) -- (T);
+
+ \draw[dashed] (L) -- (X);
+ \draw[dashed] (R) -- (Y);
+ \draw[dashed] (P) -- (T);
+\end{tikzpicture}
+\]
+Here the solid arrows are irreducible maps and the dashed segments join
+\(\tau Z\) to \(Z\).
+Thus \(\tau\Atwothree=\Aone\), \(\tau\Atwoone=\Athree\), and
+\(\tau\Atwo=\Afork\).
+In the Hom-compatible order
+\[
+ (\Aone,\Athree,\Afork,\Atwothree,\Atwoone,\Atwo),
+\]
+formula~\eqref{eq:euler-mesh} gives, for instance,
+\[
+ [\mathbf S_{\Atwo}]=[\mathbf P_{\Atwo}]-[\mathbf P_{\Atwothree}]-[\mathbf P_{\Atwoone}]+[\mathbf P_{\Afork}],
+\]
+the class of the resolution obtained from the third displayed almost-split
+sequence.
+\end{example}
+
+\begin{example}[The mesh identities for \(\Lambda_{\exrad}\)]
+\label{ex:radical-square-zero-mesh}
+The almost-split sequences are
+\[
+ 0\longrightarrow\Cthree\longrightarrow\Ctwothree
+   \longrightarrow\Ctwo\longrightarrow0,
+ \qquad
+ 0\longrightarrow\Ctwo\longrightarrow\Conetwo
+   \longrightarrow\Cone\longrightarrow0.
+\]
+Consequently, the Auslander--Reiten quiver is the following directed line.
+The dashed segments again join \(\tau Z\) to \(Z\).
+\[
+\begin{tikzpicture}[scale=.85]
+ \node (S3) at (0,0) {$\Cthree$};
+ \node (M23) at (1.5,1) {$\Ctwothree$};
+ \node (S2) at (3,0) {$\Ctwo$};
+ \node (M12) at (4.5,1) {$\Conetwo$};
+ \node (S1) at (6,0) {$\Cone$};
+
+ \draw[->] (S3) -- (M23);
+ \draw[->] (M23) -- (S2);
+ \draw[->] (S2) -- (M12);
+ \draw[->] (M12) -- (S1);
+ \draw[dashed] (S3) -- (S2);
+ \draw[dashed] (S2) -- (S1);
+\end{tikzpicture}
+\]
+Thus \(\tau\Ctwo=\Cthree\) and \(\tau\Cone=\Ctwo\).  We use the
+Hom-compatible order
+\begin{equation}\label{eq:C-order}
+ (X_1,\ldots,X_5)
+ =(\Cthree,\Ctwothree,\Ctwo,\Conetwo,\Cone).
+\end{equation}
+Formula~\eqref{eq:euler-mesh} gives
+\[
+\begin{array}{rcl}
+[\mathbf S_{\Cthree}]&=&[\mathbf P_{\Cthree}],\\{}
+[\mathbf S_{\Ctwothree}]&=&[\mathbf P_{\Ctwothree}]-[\mathbf P_{\Cthree}],\\{}
+[\mathbf S_{\Ctwo}]&=&[\mathbf P_{\Ctwo}]-[\mathbf P_{\Ctwothree}]+[\mathbf P_{\Cthree}],\\{}
+[\mathbf S_{\Conetwo}]&=&[\mathbf P_{\Conetwo}]-[\mathbf P_{\Ctwo}],\\{}
+[\mathbf S_{\Cone}]&=&[\mathbf P_{\Cone}]-[\mathbf P_{\Conetwo}]+[\mathbf P_{\Ctwo}].
+\end{array}
+\]
+The second and fourth lines are the projective-boundary identities; the
+third and fifth are the classes of the two almost-split sequences.
+\end{example}
+
+\begin{example}[The mesh identities for \(\Lambda_{\exbd}\)]\label{ex:bound-mesh}
+The almost-split sequences are
+\[
+\begin{aligned}
+0&\longrightarrow \Bthree\longrightarrow \Btwothree\oplus \Bfourthree
+  \longrightarrow \Bfork\longrightarrow0,\\
+0&\longrightarrow \Bfourthree\longrightarrow \Bfork
+  \longrightarrow \Btwo\longrightarrow0,\\
+0&\longrightarrow \Btwothree\longrightarrow \Bfork
+  \longrightarrow \Bfour\longrightarrow0,\\
+0&\longrightarrow \Btwo\longrightarrow \Bonetwo
+  \longrightarrow \Bone\longrightarrow0.
+\end{aligned}
+\]
+All maps are the canonical inclusions or projections of the thin
+representations.  Componentwise exactness and the scalar morphism equations
+give the Auslander--Reiten quiver
+\[
+\begin{tikzpicture}[scale=.7]
+ \node (S3) at (0,0) {$\sst{3}$};
+ \node (M23) at (1.5,1) {$\sst{2\\3}$};
+ \node (M43) at (1.5,-1) {$\sst{4\\3}$};
+ \node (M234) at (3,0) {$\sst{2\ 4\\3}$};
+ \node (S4) at (4.5,1) {$\sst{4}$};
+ \node (S2) at (4.5,-1) {$\sst{2}$};
+ \node (M12) at (6,0) {$\sst{1\\2}$};
+ \node (S1) at (7.5,-1) {$\sst{1}$};
+
+ \draw[->] (S3) -- (M23);
+ \draw[->] (S3) -- (M43);
+ \draw[->] (M23) -- (M234);
+ \draw[->] (M43) -- (M234);
+ \draw[->] (M234) -- (S4);
+ \draw[->] (M234) -- (S2);
+ \draw[->] (S2) -- (M12);
+ \draw[->] (M12) -- (S1);
+
+ \draw[dashed] (S3) -- (M234);
+ \draw[dashed] (M23) -- (S4);
+ \draw[dashed] (M43) -- (S2);
+ \draw[dashed] (S2) -- (S1);
+\end{tikzpicture}
+\]
+Again, solid arrows are irreducible maps and dashed segments record the
+Auslander--Reiten translation.  The labels are the Loewy diagrams of the
+modules listed in Example~\ref{ex:bound-definition}.
+Take the Hom-compatible order
+\begin{equation}\label{eq:B-order}
+(X_1,\ldots,X_8)
+=(\Bthree,\Btwothree,\Bfourthree,\Bfork,\Btwo,\Bfour,\Bonetwo,\Bone).
+\end{equation}
+Two instances of formula~\eqref{eq:euler-mesh}, the classes of the first
+and fourth almost-split sequences, are
+\[
+ [\mathbf S_{\Bfork}]=[\mathbf P_{\Bfork}]-[\mathbf P_{\Btwothree}]-[\mathbf P_{\Bfourthree}]+[\mathbf P_{\Bthree}],
+ \qquad
+ [\mathbf S_{\Bone}]=[\mathbf P_{\Bone}]-[\mathbf P_{\Bonetwo}]+[\mathbf P_{\Btwo}].
+\]
+\end{example}
+
+\subsection{Mixed bases and their coordinates}
+
+\begin{definition}[Mixed basis and mixed coordinates]\label{def:mixed-basis}
+Let \(\Lambda\) be a finite-dimensional representation-directed algebra over an
+algebraically closed field, with the fixed Hom-compatible order, and let
+\(D\subseteq[N]\).  The \emph{mixed family} of \(D\) is
+\[
+ \mathbf B_D(a)=
+ \begin{cases}
+ [\mathbf P_{X_a}],&a\notin D,\\
+ [\mathbf S_{X_a}],&a\in D,
+ \end{cases}
+ \qquad a\in[N].
+\]
+Substituting \eqref{eq:cartan-hom-expansion} into each representable member
+expresses the mixed family in the simple basis by a unitriangular array;
+hence it is a basis of \(K_0(\mod(\mod\Lambda))\).  Define the \emph{mixed
+coordinates} \(\mu_D(a,x)\in\ZZ\) by
+\begin{equation}\label{eq:mixed-expansion}
+ [\mathbf P_{X_x}]
+ =\sum_{a\in[N]}\mu_D(a,x)\,\mathbf B_D(a)
+ \qquad(x\in[N]).
+\end{equation}
+The set \(D\) is \emph{effective} if \(\mu_D(a,x)\geq0\) for all
+\(a,x\in[N]\).
+\end{definition}
+
+For an arbitrary module \(M=\bigoplus_xX_x^{n_x}\), extend the notation
+additively by
+\[
+ \mu_D(a,M)=\sum_xn_x\mu_D(a,x).
+\]
+Then \eqref{eq:mixed-expansion} holds with \(X_x\) replaced by \(M\).
+
+Unitriangularity gives \(\mu_D(a,x)=0\) for \(a>x\) and
+\(\mu_D(x,x)=1\).  Two extreme cases are familiar: for
+\(D=\varnothing\), the mixed basis is the representable basis and
+\(\mu_\varnothing(a,x)=\delta_{a,x}\); for \(D=[N]\), it is the simple
+basis and \(\mu_{[N]}(a,x)=\dim_\kk\Hom_\Lambda(X_a,X_x)\) by
+\eqref{eq:cartan-hom-expansion}, so \([N]\) is effective.
+
+\begin{lemma}[The coordinate recurrence]\label{lem:mu-recurrence}
+For every \(D\subseteq[N]\) and all \(a,x\in[N]\),
+\begin{equation}\label{eq:occurrence-coefficient-recurrence}
+\mu_D(a,x)=
+\begin{cases}
+\delta_{a,x},&x\notin D,\\[2mm]
+\displaystyle
+\delta_{a,x}+\sum_{r\in\Theta_x}m_{x,r}\,\mu_D(a,r)
+ -\mu_D(a,p(x)),
+&x\in D,\ X_x\text{ nonprojective},\\[3mm]
+\displaystyle
+\delta_{a,x}+\sum_{r\in\Theta_x}m_{x,r}\,\mu_D(a,r),
+&x\in D,\ X_x\text{ projective}.
+\end{cases}
+\end{equation}
+All positions on the right are strictly smaller than \(x\), so the
+recurrence determines all mixed coordinates.
+\end{lemma}
+
+\begin{proof}
+For \(x\notin D\), the class \([\mathbf P_{X_x}]\) is itself a member of
+the mixed family.  For \(x\in D\), solve the Euler identity
+\eqref{eq:euler-mesh} at \(Z=X_x\) for \([\mathbf P_{X_x}]\):
+\[
+ [\mathbf P_{X_x}]
+ =\mathbf B_D(x)
+ +\sum_{r\in\Theta_x}m_{x,r}[\mathbf P_{X_r}]
+ -[\mathbf P_{X_{p(x)}}],
+\]
+with the last term omitted at a projective.  Expanding the earlier
+representables by \eqref{eq:mixed-expansion} and collecting coordinates
+gives exactly \eqref{eq:occurrence-coefficient-recurrence}.
+\end{proof}
+
+The recurrence shows that \(\mu_D(a,x)\) depends only on the mesh data
+\((\Theta_x,p(x),m_{x,r})\) and on which positions are selected.  The next
+lemma localizes each row of coordinates to a single principal set.  For
+\(D\subseteq[N]\) and \(a\in[N]\), put
+\begin{equation}\label{eq:augmented-selected-suffix}
+ D_{>a}:=D\cap\{a+1,\ldots,N\},
+ \qquad
+ D[a]:=\{a\}\cup D_{>a}.
+\end{equation}
+
+\begin{lemma}[Row transport]\label{lem:row-transport}
+Let \(D\subseteq[N]\) and \(a\in[N]\).  Then
+\begin{equation}\label{eq:row-transport}
+ \mu_D(a,x)=\mu_{D[a]}(a,x)
+ \qquad\text{for every }x\in[N].
+\end{equation}
+In particular, if \(a\in D\), then \(D[a]=D\cap\{a,\ldots,N\}\) and the row
+of \(a\) is that of the suffix set.
+\end{lemma}
+
+\begin{proof}
+Both rows vanish before \(a\) and equal \(1\) at \(a\) by
+unitriangularity.  For every \(x>a\), membership of \(x\) in \(D\) and in
+\(D[a]\) is the same.  Since the recurrence
+\eqref{eq:occurrence-coefficient-recurrence} uses only earlier entries of
+the row, induction on \(x\) proves \eqref{eq:row-transport}.
+\end{proof}
+
+Thus every row of mixed coordinates of \(D\) is a row of the principal set
+\(D[a]\).  Section~\ref{sec:principal-positivity} proves these principal rows
+nonnegative whenever the \(D[a]\)-subword of the Auslander--Reiten word is
+Coxeter-reduced.
+
+\subsection{First sign examples}
+
+\begin{example}\label{ex:radical-square-zero-closure}
+Use the order
+\((\Cthree,\Ctwothree,\Ctwo,\Conetwo,\Cone)\) from
+\eqref{eq:C-order}.  First take \(D_+=\{2\}\), so that only
+\(\Ctwothree\) is omitted.  The projective-boundary identity gives the
+effective expansion
+\begin{equation}\label{eq:C-positive-defect}
+ [\mathbf P_{\Ctwothree}]
+ = [\mathbf P_{\Cthree}]+[\mathbf S_{\Ctwothree}],
+\end{equation}
+so \(D_+\) is effective.  Correspondingly, \(\CC_{D_+}\) is
+quotient-closed: the quotient
+\(\Conetwo\twoheadrightarrow\Cone\) remains inside \(\CC_{D_+}\), while
+\(\Ctwothree\) itself is not retained.
+
+Now take \(D_-=\{5\}\), so that \(\Cone\) is omitted.  The mesh identity
+at \(\Cone\) is equivalent to
+\begin{equation}\label{eq:C-negative-defect}
+ [\mathbf P_{\Cone}]
+ = [\mathbf P_{\Conetwo}]-[\mathbf P_{\Ctwo}]
+   +[\mathbf S_{\Cone}],
+\end{equation}
+whose coefficient \(\mu_{D_-}(3,5)=-1\) is negative: \(D_-\) is not
+effective.  Correspondingly, \(\CC_{D_-}\) contains \(\Conetwo\) but
+not its quotient \(\Cone\), so it is not quotient-closed.  The two signs
+exhibit both directions of Theorem~\ref{thm:main} in the smallest
+nonhereditary example.
+\end{example}
+
+\begin{example}\label{ex:bound-closure}
+The larger bound-quiver example exhibits an obstruction caused by a quotient
+of a direct sum.  Its first almost-split sequence is
+\begin{equation}\label{eq:B-direct-sum-quotient}
+0\longrightarrow\Bthree\longrightarrow
+ \Btwothree\oplus\Bfourthree
+ \longrightarrow\Bfork\longrightarrow0.
+\end{equation}
+At vertex \(3\), the epimorphism is \((x,y)\mapsto x+y\), and its kernel is
+the anti-diagonal copy of \(\Bthree\).
+
+Take \(D=\{1,4\}\), so \(\CC_D\) omits \(\Bthree\) and \(\Bfork\).
+The two ends of
+\eqref{eq:B-direct-sum-quotient} are omitted, while its middle terms belong to
+\(\CC_D\).  The mesh identities give
+\begin{equation}\label{eq:B-negative-defect}
+ [\mathbf P_{\Bfork}]
+ =
+ [\mathbf P_{\Btwothree}]+[\mathbf P_{\Bfourthree}]
+ -[\mathbf S_{\Bthree}]+[\mathbf S_{\Bfork}].
+\end{equation}
+The coefficient \(\mu_D(1,4)=-1\) records exactly the overlap of the two
+images.  The epimorphism in \eqref{eq:B-direct-sum-quotient} shows directly
+that \(\CC_D\) is not quotient-closed.
+\end{example}
+
+\section{From the Auslander--Reiten quiver to a Coxeter word}
+\label{sec:word}
+
+In this section, we construct the graph \(\Delta\) and the word \(\omega_\Lambda\).
+Only the intrinsic translation-quiver geometry of pairs of
+\(\tau\)-orbits is used; no global embedding in a repetition quiver is
+assumed.
+
+\subsection{Translation orbits and the arrows between them}
+
+An arrow below means an irreducible map in the Auslander--Reiten quiver.
+The standard translation pairing says that an arrow \(Z\to X\), with \(X\)
+nonprojective, is paired with an arrow \(\tau X\to Z\).
+
+\begin{lemma}[Arrows between two orbits]
+\label{lem:two-orbit-arrows}
+Let \(\Lambda\) be a finite-dimensional representation-directed algebra
+over an algebraically closed field.  In the Auslander--Reiten quiver of
+\(\mod\Lambda\), every \(\tau\)-orbit is totally ordered by directed paths.  If
+two distinct \(\tau\)-orbits
+\[
+ \mathcal O_X=(X_0,\ldots,X_r),\qquad
+ \mathcal O_Y=(Y_0,\ldots,Y_s)
+\]
+are joined by an arrow, then, after possibly interchanging \(X\) and \(Y\),
+there is an integer \(c\) such that every arrow between the two orbits occurs
+in the sequence
+\begin{equation}\label{eq:two-orbit-arrow-pattern}
+ X_i\longrightarrow Y_{i+c}\longrightarrow X_{i+1},
+\end{equation}
+restricted to the indices for which the displayed vertices exist.  The
+integer \(c\) and the orientation are determined by any one arrow between
+the two orbits.
+There is no arrow joining two members of the same \(\tau\)-orbit.
+\end{lemma}
+
+\begin{proof}
+Write two finite translation orbits, indexed from their projective ends, as
+\[
+ \mathcal O_X=(X_0,\ldots,X_r),\qquad
+ \mathcal O_Y=(Y_0,\ldots,Y_s),
+\]
+where \(\tau X_i=X_{i-1}\) and \(\tau Y_j=Y_{j-1}\).  Such endpoints exist:
+otherwise iteration of \(\tau\), or of \(\tau^{-1}\), in the finite
+Auslander--Reiten quiver would repeat and produce a directed cycle.
+The middle term of an almost-split sequence is nonzero, so for every
+consecutive pair there is a directed path
+\[
+ X_i\longrightarrow Z\longrightarrow X_{i+1}.
+\]
+This proves the first assertion, and similarly for \(\mathcal O_Y\).
+
+For an arrow \(U\to V\) with \(V\) nonprojective, call the paired arrow
+\(\tau V\to U\) its \emph{left rotation}.  If \(U\) is noninjective, the
+inverse operation is the right rotation
+\[
+ U\longrightarrow V\quad\longmapsto\quad
+ V\longrightarrow\tau^{-1}U.
+\]
+The no-multiple-arrows theorem gives
+\(\dim_\kk\bigl(\rad_{\mod\Lambda}(X,Y)/
+\rad_{\mod\Lambda}^2(X,Y)\bigr)\leq1\) for indecomposable
+\(X,Y\) in this setting \cite[Proposition~IV.4.9]{AssemSimsonSkowronski}.
+Thus left and right rotations are mutually inverse whenever both are
+defined.
+
+Left rotation lowers by one the sum of the source and target indices.
+Repeated left rotation of any arrow therefore ends at an arrow whose target
+is projective.  An arrow inside \(\mathcal O_X\) would end at an arrow
+\(X_i\to X_0\).  For \(i>0\), this arrow and the path
+\(X_0\rightsquigarrow X_i\) form a directed cycle; for \(i=0\), it is a
+loop.  Hence there is no arrow inside a translation orbit.
+
+Every arrow between \(\mathcal O_X\) and \(\mathcal O_Y\) has a terminal
+left rotation of one of the forms
+\[
+ X_i\longrightarrow Y_0,
+ \qquad
+ Y_j\longrightarrow X_0.
+\]
+Both forms cannot occur, since the paths inside the two orbits would give a
+directed cycle
+\[
+ X_0\rightsquigarrow X_i\longrightarrow Y_0
+ \rightsquigarrow Y_j\longrightarrow X_0.
+\]
+After interchanging the orbit names, every arrow therefore rotates to an
+arrow \(X_i\to Y_0\).
+
+There is only one possible terminal index.  If
+\(X_i\to Y_0\) and \(X_{i'}\to Y_0\) occur with \(i<i'\), right rotation of
+the first gives \(Y_0\to X_{i+1}\), and hence
+\[
+ Y_0\longrightarrow X_{i+1}\rightsquigarrow X_{i'}
+ \longrightarrow Y_0
+\]
+is a directed cycle.  Together with absence of multiple arrows, this gives
+a unique terminal arrow \(X_t\to Y_0\).
+
+Every arrow between the two orbits rotates to this terminal arrow, and the
+rotations are reversible.  Thus all arrows between them are the successive
+right rotations
+\[
+ X_{t+n}\longrightarrow Y_n\longrightarrow X_{t+n+1}
+\]
+whenever the displayed vertices exist.  Taking \(c=-t\) proves
+\eqref{eq:two-orbit-arrow-pattern}; it also shows that the shift and
+orientation are determined by any one arrow.
+\end{proof}
+
+\begin{construction}[The orbit graph]\label{con:orbit-graph}
+Let \(\Lambda\) be a finite-dimensional representation-directed algebra
+over an algebraically closed field.  The vertices of \(\Delta\) are the
+\(\tau\)-orbits in \(\ind\Lambda\).  Two
+vertices are joined when their orbits are joined by an Auslander--Reiten
+arrow.  Lemma~\ref{lem:two-orbit-arrows} makes \(\Delta\) a finite simple
+graph; write \(V(\Delta)\) for its vertex
+set.  We write \(s_i\) for the simple
+reflection attached to a vertex \(i\) of \(\Delta\), and write \(i\sim j\) when the
+two vertices are adjacent; thus
+\[
+ W(\Delta)=
+ \left\langle s_i\ (i\in V(\Delta))\ \middle|\
+ s_i^2=1,\ (s_is_j)^3=1\text{ if }i\sim j,\
+ (s_is_j)^2=1\text{ if }i\neq j\text{ and }i\not\sim j
+ \right\rangle .
+\]
+\end{construction}
+
+Lemma~\ref{lem:two-orbit-arrows}, together with the directed paths inside
+each orbit, has two consequences used later.
+\begin{enumerate}
+\item The occurrences from two adjacent orbits alternate wherever both
+orbits are present.  Before the first occurrence, or after the last
+occurrence, of one orbit there may be several consecutive objects from the
+other orbit.
+\item Objects with equal or adjacent orbit labels are comparable by directed
+paths.
+\end{enumerate}
+
+\subsection{The Auslander--Reiten word}
+
+List \(X_1,\ldots,X_N\) in the Hom-compatible order fixed in
+Lemma~\ref{lem:hom-order}, and let \(i_q\) be the vertex of \(\Delta\) whose
+\(\tau\)-orbit contains \(X_q\).
+
+\begin{definition}\label{def:ar-word}
+The \emph{Auslander--Reiten word associated with the chosen order} is
+\begin{equation}\label{eq:ar-word}
+ \omega_\Lambda=s_{i_1}s_{i_2}\cdots s_{i_N}.
+\end{equation}
+Thus \(\omega_\Lambda\) contains one letter for every indecomposable module in
+\(\ind\Lambda\).
+\end{definition}
+
+Every Auslander--Reiten arrow is a nonzero morphism, so the order is a linear
+extension of the arrow order.  Conversely, a nonzero morphism between
+distinct indecomposables has a nonzero class in some radical layer and hence
+gives a path of irreducible maps.  Thus one could equivalently start with any
+linear extension of the Auslander--Reiten quiver.  Two such extensions differ
+by swaps of incomparable objects.  By the consequences above, their labels
+are distinct and nonadjacent, so the corresponding simple reflections
+commute.
+
+\begin{definition}[Projection to two labels]\label{def:two-label-projection}
+Let \(\omega\) be a word in the simple generators indexed by the vertices of a
+graph.  For vertices
+\(i\) and \(j\), write \(\omega|_{\{i,j\}}\) for the word obtained from \(\omega\) by
+deleting every generator whose label is not \(i\) or \(j\).  A
+\emph{constant block} is a maximal consecutive string of equal labels.
+
+The precise condition on words used below is the following: for every edge
+\(i-j\) of the graph, every constant block of \(\omega|_{\{i,j\}}\), except
+possibly its first and its last constant block, has length one.  Equivalently,
+the only consecutive equal labels in this two-label projection may occur
+at its beginning or at its end.  For example,
+in label notation, \(iiijijjj\) satisfies this condition, whereas
+\(ijji\) does not.
+\end{definition}
+
+For a position \(q\) of a word \(\omega\), let \(p(q)\) denote the preceding
+occurrence of the label \(j_q\), if one exists, and define
+\begin{equation}\label{eq:word-mid}
+ \operatorname{mid}_\omega(q)=
+ \begin{cases}
+ \text{for each neighbor of \(j_q\): its last occurrence strictly}\\
+ \text{\quad between \(p(q)\) and \(q\), when one exists,}
+ &p(q)\text{ exists},\\[1mm]
+ \text{the last earlier occurrence of each neighboring label},
+ &\text{otherwise}.
+ \end{cases}
+\end{equation}
+
+\begin{lemma}[The window lemma]\label{lem:window}
+Let \(\Lambda\) be a finite-dimensional representation-directed algebra
+over an algebraically closed field, ordered as in
+Lemma~\ref{lem:hom-order}, with Auslander--Reiten word \(\omega_\Lambda\).  For every
+position \(q\):
+\begin{enumerate}
+\item \(X_q\) is projective if and only if \(q\) is the first occurrence of
+its orbit label \(i_q\), and then \(p(q)\) is undefined; otherwise
+\(X_{p(q)}=\tau X_q\);
+\item every multiplicity \(m_{q,r}\) in \eqref{eq:theta-positions} equals
+one, and
+\[
+ \Theta_q=\operatorname{mid}_{\omega_\Lambda}(q);
+\]
+\item \(\omega_\Lambda\) satisfies the two-label condition of
+Definition~\ref{def:two-label-projection}; in particular, strictly between
+two consecutive occurrences of one orbit, each adjacent orbit occurs at
+most once.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+A \(\tau\)-orbit begins at its projective member and proceeds by
+\(\tau^{-1}\); the Hom order lists the orbit along its directed path
+(Lemma~\ref{lem:two-orbit-arrows}), so the first occurrence is the
+projective and the preceding occurrence of the label of a nonprojective
+\(X_q\) is \(\tau X_q\).  This proves (1).
+
+Consider a nonprojective \(X_q\) and \(\tau X_q=X_{p(q)}\).  For each
+neighboring orbit, the explicit description of the arrows in
+Lemma~\ref{lem:two-orbit-arrows} shows that precisely the last occurrence
+of that orbit in the open interval \((p(q),q)\), when one exists, has an
+arrow to \(X_q\), and that this arrow is unique.  These objects are exactly
+the indecomposable summands of \(\theta X_q\), each with multiplicity one,
+and there are no other summands.  At the projective boundary, the last
+earlier occurrence of each neighboring orbit is precisely the corresponding
+indecomposable summand of the radical.  This proves (2).  The two-label
+condition follows from \eqref{eq:two-orbit-arrow-pattern}: the arrows place
+\(Y_{i+c}\) strictly between \(X_i\) and \(X_{i+1}\) in every common range,
+so the two orbit labels alternate there.  Repetition can occur only before
+the first or after the last occurrence of the other label.
+\end{proof}
+
+For an abstract word \(\omega\) in the generators of a graph and a subset
+\(D\) of its positions, define integers \(\mu_D^{\omega}(a,x)\) by the
+word-combinatorial form of the recurrence
+\eqref{eq:occurrence-coefficient-recurrence}: replace \(\Theta_x\) by
+\(\operatorname{mid}_\omega(x)\) with all multiplicities equal to one, and use the case
+distinction ``\(p(x)\) exists or not'' in place of
+``nonprojective or projective''.  By the window lemma, the mixed
+coordinates of the standing algebra are computed by the word:
+\[
+ \mu_D(a,x)=\mu_D^{\omega_\Lambda}(a,x)
+ \qquad\text{for all }D,a,x .
+\]
+In particular the mixed coordinates are determined by the labeled word
+\(\omega_\Lambda\) alone.
+
+\subsection{The orbit graph in the three examples}
+
+\begin{example}\label{ex:fork-word}
+For the fork algebra, the translation orbits are
+\[
+ \mathcal O_1=\{\Aone,\Atwothree\},\qquad
+ \mathcal O_2=\{\Afork,\Atwo\},\qquad
+ \mathcal O_3=\{\Athree,\Atwoone\}.
+\]
+The arrows between distinct translation orbits occur in the two sequences
+\[
+ \Aone\longrightarrow \Afork\longrightarrow \Atwothree\longrightarrow \Atwo,
+ \qquad
+ \Athree\longrightarrow \Afork\longrightarrow \Atwoone\longrightarrow \Atwo.
+\]
+Hence
+\[
+ \Delta_{\exfork}:\qquad 1-2-3,
+ \qquad
+ \omega_{\exfork}=s_1s_3s_2s_1s_3s_2.
+\]
+\end{example}
+
+\begin{example}\label{ex:radical-square-zero-word}
+For \(\Lambda_{\exrad}\), label the translation orbits by
+\[
+ \mathcal O_1=\{\Ctwothree\},\qquad
+ \mathcal O_2=\{\Cthree,\Ctwo,\Cone\},\qquad
+ \mathcal O_3=\{\Conetwo\}.
+\]
+The arrows between distinct orbits occur in the two sequences
+\[
+ \Cthree\longrightarrow\Ctwothree\longrightarrow\Ctwo,
+ \qquad
+ \Ctwo\longrightarrow\Conetwo\longrightarrow\Cone.
+\]
+Thus
+\[
+ \Delta_{\exrad}:\qquad1-2-3,
+ \qquad
+ \omega_{\exrad}=s_2s_1s_2s_3s_2.
+\]
+\end{example}
+
+\begin{example}\label{ex:bound-word}
+For \(\Lambda_{\exbd}\), label the translation orbits by
+\[
+\begin{array}{c|l}
+1&\{\Btwothree,\Bfour\}\\
+2&\{\Bthree,\Bfork\}\\
+3&\{\Bfourthree,\Btwo,\Bone\}\\
+4&\{\Bonetwo\}.
+\end{array}
+\]
+The arrows between distinct translation orbits occur in the three sequences
+\[
+\begin{aligned}
+\Bthree&\longrightarrow \Btwothree\longrightarrow \Bfork
+    \longrightarrow \Bfour,\\
+\Bthree&\longrightarrow \Bfourthree\longrightarrow \Bfork
+    \longrightarrow \Btwo,\\
+\Btwo&\longrightarrow \Bonetwo\longrightarrow \Bone.
+\end{aligned}
+\]
+They give the path
+\[
+ \Delta_{\exbd}:\qquad1-2-3-4.
+\]
+The order \eqref{eq:B-order} yields
+\[
+ \omega_{\exbd}=s_2s_1s_3s_2s_3s_1s_4s_3.
+\]
+More explicitly,
+\[
+\begin{array}{c|c|c|c|c}
+q&X_q&i_q&p(q)&\operatorname{mid}_{\omega_{\exbd}}(q)\\ \hline
+1&\Bthree&2&-&\varnothing\\
+2&\Btwothree&1&-&\{1\}\\
+3&\Bfourthree&3&-&\{1\}\\
+4&\Bfork&2&1&\{2,3\}\\
+5&\Btwo&3&3&\{4\}\\
+6&\Bfour&1&2&\{4\}\\
+7&\Bonetwo&4&-&\{5\}\\
+8&\Bone&3&5&\{7\}.
+\end{array}
+\]
+The fourth and eighth rows recover the two mesh identities singled out in
+Example~\ref{ex:bound-mesh}.
+\end{example}
+
+\section{Reduced principal sets}
+\label{sec:principal-positivity}
+
+The positive half of the proof needs only the following statement: the
+selected rows of a Coxeter-reduced principal set are nonnegative.  We prove
+it directly from a finite word mesh.
+
+\subsection{Maximal selected segments of translation orbits}
+
+Fix \(D\subseteq[N]\).  Along each original \(\tau\)-orbit,
+divide the selected occurrences into maximal consecutive segments: two
+selected occurrences lie in the same segment exactly when no unselected
+occurrence of that orbit lies between them.  Let \(\Delta_D\) be the graph
+whose vertices are these segments.  Join two segments when an
+Auslander--Reiten arrow has one endpoint in each.  Reading the positions of
+\(D\) in their original order, but labeling a position by its segment, gives
+a word \(\omega_D\) in the simple generators indexed by the vertices of
+\(\Delta_D\).  The canonical map
+\begin{equation}\label{eq:segment-to-orbit-map}
+ \pi_D:V(\Delta_D)\longrightarrow V(\Delta)
+\end{equation}
+sends a selected segment to its original \(\tau\)-orbit.  Replacing the
+segment label \(B\) in \(\omega_D\) by \(\pi_D(B)\) recovers the \(D\)-subword
+of \(\omega_\Lambda\).
+
+\begin{lemma}[Segment mesh windows]
+\label{lem:compressed-euler}
+Let \(\Lambda\) be a finite-dimensional representation-directed algebra over
+an algebraically closed field, let \(\omega_\Lambda\) be its Auslander--Reiten word,
+fix \(D\subseteq[N]\), and construct
+\(\Delta_D\) and \(\omega_D\) as above.  Then:
+\begin{enumerate}
+\item for every edge \(B-C\) of
+\(\Delta_D\), the
+two-label projection \(\omega_D|_{\{B,C\}}\) alternates except possibly for its
+initial and terminal constant parts; in particular \(\omega_D\) satisfies the
+two-label condition;
+\item for \(x\in D\), position \(x\) has a preceding occurrence of its
+segment label in \(\omega_D\) exactly when \(p(x)\) exists and lies in \(D\),
+and then that occurrence is \(p(x)\);
+\item for \(x\in D\),
+\(\operatorname{mid}_{\omega_D}(x)=\Theta_x\cap D\).
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1)  The vertices \(\pi_D(B)\) and \(\pi_D(C)\) are adjacent in \(\Delta\).
+Lemma~\ref{lem:two-orbit-arrows} puts those two original orbits
+in one path order in which their occurrences alternate wherever both are
+present.  Each selected segment is consecutive inside its orbit.  Restriction
+to \(B\cup C\) therefore alternates on the common range; repetition of one
+label can occur only before the first or after the last occurrence of the
+other.
+
+(2)  If \(p(x)\in D\), then \(p(x)\) and \(x\) are consecutive selected
+occurrences of one orbit with no unselected occurrence of that orbit between
+them, so they lie in the same segment.  If \(p(x)\) does not exist or lies
+outside \(D\), then \(x\) starts its segment.
+
+(3)  Let \(r\in\Theta_x\cap D\).  By Lemma~\ref{lem:window},
+\(r\) is the last occurrence of its orbit in the window \((p(x),x)\).  Its
+segment is adjacent to the segment of \(x\) in \(\Delta_D\), because the
+Auslander--Reiten arrow \(X_r\to X_x\) joins them.  By part (1) and the
+window position of \(r\), it is the last occurrence of its segment label
+before \(x\) and after the preceding occurrence of the segment label of
+\(x\), hence belongs to \(\operatorname{mid}_{\omega_D}(x)\).  Conversely, a member of
+\(\operatorname{mid}_{\omega_D}(x)\) has segment label adjacent to that of \(x\), so an
+Auslander--Reiten arrow joins the two segments; the explicit two-orbit
+pattern of Lemma~\ref{lem:two-orbit-arrows} then makes the last occurrence
+of that neighboring segment before \(x\) an actual arrow into \(X_x\),
+that is, a member of \(\Theta_x\); and members of \(\Theta_x\) outside
+\(D\) are not positions of \(\omega_D\) at all.
+\end{proof}
+
+\subsection{Reducedness of the segment word}
+
+\begin{lemma}[Deleting an edge between separated labels]
+\label{lem:delete-separated-edge}
+Let \(\omega\) be a reduced word in a simply-laced Coxeter graph.  Suppose every
+occurrence of a label \(a\) precedes every occurrence of an adjacent label
+\(b\).  If the edge \(a-b\) is deleted, the same word remains reduced in the
+new Coxeter group.
+\end{lemma}
+
+\begin{proof}
+Write \(\omega=uv\), where no \(b\) occurs in \(u\) and no \(a\) occurs in
+\(v\).  A simple reflection changes only one simple-root coordinate, as in
+\eqref{eq:geometric-reflection-coordinate}.
+A word is reduced exactly when all its inversion roots are positive
+\cite{BjornerBrenti}.
+
+For a position in \(u\), no \(s_b\) has occurred, so the \(b\)-coordinate is
+zero throughout.  Deleting the \(z_b\)-summand from the \(s_a\)-update in
+\eqref{eq:geometric-reflection-coordinate} therefore leaves the inversion root unchanged.
+For a position in
+\(v\), first form its inversion root \(\gamma\) using only the prefix inside
+\(v\).  It is positive because \(v\) is a factor of a reduced word.  No
+\(s_a\) occurs in \(v\), hence \(\gamma_a=0\).  Put
+\(c=\gamma_b\geq0\).  While the prefix \(u\) acts, no \(s_b\) occurs, so the
+\(b\)-coordinate remains \(c\).  If \(c=0\), deleting the edge changes
+nothing.  If \(c>0\), the resulting real root cannot be negative because its
+\(b\)-coordinate is positive.  Thus every inversion root remains positive.
+\end{proof}
+
+\begin{proposition}[Reducedness after replacing orbit labels by segment labels]
+\label{prop:segment-label-reduced}
+Let \(\Lambda\) be a finite-dimensional representation-directed algebra over
+an algebraically closed field.  Fix a Hom-compatible order, its
+Auslander--Reiten word \(\omega_\Lambda\), and a set
+\(D\subseteq[N]\); construct \(\Delta_D\) and \(\omega_D\) as
+above.  If the \(D\)-subword of \(\omega_\Lambda\), with its
+original orbit labels, is reduced in \(W(\Delta)\), then \(\omega_D\) is reduced
+in \(W(\Delta_D)\).
+\end{proposition}
+
+\begin{proof}
+Let \(\widehat\Delta_D\) be the graph on the selected segments in which
+\(B-C\) is an edge exactly when \(\pi_D(B)-\pi_D(C)\) is an edge of
+\(\Delta\), whether or not an AR arrow joins the particular segments
+\(B\) and \(C\).  The assignments
+\[
+ s_B\longmapsto s_{\pi_D(B)}
+\]
+respect the Coxeter relations and define a homomorphism
+\begin{equation}\label{eq:segment-coxeter-map}
+ \widehat\pi_D:W(\widehat\Delta_D)\longrightarrow W(\Delta).
+\end{equation}
+Let \(\widehat w_D\in W(\widehat\Delta_D)\) be the element represented by
+\(\omega_D\).  Its image is the element represented by the original-label
+\(D\)-subword, which has length \(|D|\) by hypothesis.  Since
+\(\widehat\pi_D\) sends simple generators to simple generators, it cannot
+increase length.  Therefore
+\[
+ |D|=\ell\bigl(\widehat\pi_D(\widehat w_D)\bigr)
+ \leq\ell(\widehat w_D)\leq |D|.
+\]
+Thus \(\omega_D\) is reduced in \(W(\widehat\Delta_D)\).
+
+Delete an edge \(B-C\) for which no AR arrow joins the two selected
+segments.  Lemma~\ref{lem:two-orbit-arrows} gives a common path order for the
+two original orbits.  Its explicit arrow pattern shows that all occurrences
+of one segment precede all occurrences of the other.  Hence
+Lemma~\ref{lem:delete-separated-edge} preserves reducedness.  Deleting all
+such edges changes \(\widehat\Delta_D\) into \(\Delta_D\).
+\end{proof}
+
+\subsection{Reduced word-mesh positivity}
+
+For a word \(Q=s_{j_1}\cdots s_{j_m}\) satisfying the two-label condition,
+let \(e_q\) be the \(q\)-th standard basis vector, and let \([P]\) be \(1\) or
+\(0\) according as the statement \(P\) is true or false.  Define the
+\emph{word-mesh matrix} \(K_Q\) by
+\begin{equation}\label{eq:word-mesh-matrix}
+ K_Qe_q=e_q-\sum_{r\in\operatorname{mid}_Q(q)}e_r
+       +[p(q)\text{ exists}]e_{p(q)}.
+\end{equation}
+It is upper unitriangular.  Its word quiver has the positions of \(Q\) as
+vertices and an arrow \(r\to q\) for each
+\(r\in\operatorname{mid}_Q(q)\); at a repeated occurrence put
+\(\tau q=p(q)\).  The two-label condition gives the translation pairing
+\begin{equation}\label{eq:word-translation-pairing}
+ p(q)\longrightarrow r\quad\Longleftrightarrow\quad r\longrightarrow q.
+\end{equation}
+Indeed, both sides say that \(r\) is the unique occurrence of its neighboring
+label between the consecutive equal labels \(p(q),q\).  Thus the word quiver
+is a finite acyclic translation quiver.
+
+A function \(\lambda\) on the positions of \(Q\) is
+\emph{positive right-additive} when every \(\lambda(q)>0\) and its mesh
+defect
+\[
+ \lambda(q)-\sum_{r\in\operatorname{mid}_Q(q)}\lambda(r)
+ +[p(q)\text{ exists}]\lambda(p(q))
+\]
+is zero at repeated occurrences and positive at first occurrences.
+
+We use the following concrete consequence of two results of Iyama
+\cite{IyamaI,IyamaRealization}.  Let \(\mathcal W\) be the additive hull of
+the mesh category---the path category modulo the mesh relations---of a finite
+acyclic unvalued translation quiver with its standard \(\kk\)-modulation.
+Suppose its vertices admit positive values \(\lambda(X)\) whose defect
+\(\lambda(X)-\lambda(\theta X)
++[\tau X\text{ exists}]\lambda(\tau X)\)
+is zero at nonprojectives and positive at projectives, where \(\theta X\) is
+the middle object of the mesh.  Then every right mesh gives an exact complex
+\begin{equation}\label{eq:exact-mesh-complex}
+ 0\longrightarrow\Hom(-,\tau X)\longrightarrow\Hom(-,\theta X)
+ \longrightarrow\Hom(-,X)\longrightarrow\mathbf S_X\longrightarrow0,
+\end{equation}
+with the first term omitted at a projective; here \(\mathbf S_X\) is the
+simple top of \(\Hom(-,X)\).
+
+\begin{theorem}[Reduced word-mesh positivity]
+\label{thm:interval-word-positivity}
+Let \(Q\) be a word in a finite simply-laced Coxeter graph which satisfies
+the two-label condition of Definition~\ref{def:two-label-projection}.  If
+\(Q\) is reduced, then \(K_Q^{-1}\) is entrywise nonnegative.
+\end{theorem}
+
+\begin{proof}
+Put \(w_t=s_{j_1}\cdots s_{j_t}\) and
+\(\beta_q=w_{q-1}(\alpha_{j_q})\).  These inversion roots are positive
+because \(Q\) is reduced.  Suppose \(p<q\) are consecutive occurrences of a
+label \(i\).  Telescoping \(w_t(\alpha_i)\) from \(p\) to \(q-1\) gives
+\[
+ \beta_p+\beta_q
+ =\sum_{\substack{p<r<q\\j_r\sim i}}\beta_r
+ =\sum_{r\in\operatorname{mid}_Q(q)}\beta_r;
+\]
+the second equality is the two-label condition.  If \(q\) is the first
+occurrence of \(i\), telescoping from \(w_0(\alpha_i)=\alpha_i\) instead gives
+\[
+ \beta_q-\sum_{r\in\operatorname{mid}_Q(q)}\beta_r
+ =\alpha_i+
+ \sum_{\substack{r<q,\ j_r\sim i\\
+ r\text{ is not the last earlier occurrence of }j_r}}\beta_r.
+\]
+Thus \(\lambda(q)=\operatorname{ht}(\beta_q)>0\) has zero mesh defect at
+repeated occurrences and positive defect at first occurrences: it is
+positive right-additive.
+
+Take the standard unvalued modulation of that quiver and the additive hull
+\(\mathcal W_Q\) of its mesh category.  The quiver is finite and acyclic, so
+\(\mathcal W_Q\) is Hom-finite and, for an additive generator \(T\), is
+equivalent to
+\(\proj\End_{\mathcal W_Q}(T)^{\op}\).  Extend \(\lambda\) additively to
+objects of \(\mathcal W_Q\).  The preceding Iyama results make
+every complex \eqref{eq:exact-mesh-complex} in \(\mathcal W_Q\) exact.  If
+\[
+ H_Q(a,x)=\dim_\kk\Hom_{\mathcal W_Q}(a,x),
+\]
+evaluation of \eqref{eq:exact-mesh-complex} gives \(H_QK_Q=I\).  Hence
+\(K_Q^{-1}=H_Q\geq0\).
+\end{proof}
+
+\begin{theorem}[Reduced principal positivity]
+\label{thm:principal-positivity}
+Let \(D\subseteq[N]\).  If the original-label \(D\)-subword of
+\(\omega_\Lambda\) is Coxeter-reduced, then
+\begin{equation}\label{eq:principal-positivity}
+ \mu_D(a,x)\geq0\qquad(a,x\in D).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+The segment word \(\omega_D\) is reduced by
+Proposition~\ref{prop:segment-label-reduced}, satisfies the two-label
+condition by Lemma~\ref{lem:compressed-euler}(1), and has word-mesh matrix
+\[
+ K_{\omega_D}=\bigl(K_{\omega_\Lambda}\bigr)_{D,D}
+\]
+by parts (2)--(3) of that lemma.  On selected rows and columns, the coordinate
+recurrence is precisely the inverse recurrence for this principal matrix;
+hence
+\[
+ \bigl(\mu_D(a,x)\bigr)_{a,x\in D}=K_{\omega_D}^{-1}.
+\]
+Theorem~\ref{thm:interval-word-positivity} makes the right side nonnegative.
+\end{proof}
+\begin{example}\label{ex:fork-roots}
+For the fork algebra,
+\[
+ \Delta_{\exfork}:\quad1-2-3,\qquad
+ \omega_{\exfork}=s_1s_3s_2s_1s_3s_2.
+\]
+Its inversion roots are
+\[
+\begin{array}{c|c|c}
+q&X_q&\beta_q\\ \hline
+1&\Aone&\alpha_1\\
+2&\Athree&\alpha_3\\
+3&\Afork&\alpha_1+\alpha_2+\alpha_3\\
+4&\Atwothree&\alpha_2+\alpha_3\\
+5&\Atwoone&\alpha_1+\alpha_2\\
+6&\Atwo&\alpha_2.
+\end{array}
+\]
+They are all six positive roots of \(A_3\).  The root criterion therefore
+shows directly that the word is reduced; it represents the longest element
+\(w_0(A_3)\in W(A_3)\).
+\end{example}
+
+\begin{example}\label{ex:radical-square-zero-roots}
+For the radical-square-zero algebra,
+\[
+ \Delta_{\exrad}:\quad1-2-3,
+ \qquad
+ \omega_{\exrad}=s_2s_1s_2s_3s_2.
+\]
+Its inversion roots are
+\[
+\begin{array}{c|c|c}
+q&X_q&\beta_q\\ \hline
+1&\Cthree&\alpha_2\\
+2&\Ctwothree&\alpha_1+\alpha_2\\
+3&\Ctwo&\alpha_1\\
+4&\Conetwo&\alpha_1+\alpha_2+\alpha_3\\
+5&\Cone&\alpha_2+\alpha_3.
+\end{array}
+\]
+All five roots are positive, so \(\omega_{\exrad}\) is reduced.  If \(w_{\exrad}\) is the
+element it represents, then
+\[
+ w_{\exrad}(\alpha_1)=\alpha_3>0.
+\]
+Thus appending \(s_1\) gives a reduced word of length six.  Type \(A_3\)
+has exactly six positive roots, so
+\begin{equation}\label{eq:C-below-longest}
+ w_{\exrad}s_1=w_0(A_3),
+ \qquad \ell(w_{\exrad})=5.
+\end{equation}
+In particular, \([\ee,w_{\exrad}]\) is a proper Bruhat interval; this is the first
+running example in which the parameter interval is not the whole Coxeter
+group.
+\end{example}
+
+\section{Sorted supports and the main equivalence}
+\label{sec:main}
+
+\subsection{Sorted supports and the suffix criterion}
+
+\begin{definition}\label{def:left-sorted}
+Let \((W,S)\) be a Coxeter system, and let
+\(\omega=s_{j_1}\cdots s_{j_m}\) be a word in its simple generators.  For
+\(u\in W\), define its set of \emph{reduced position supports in \(\omega\)} by
+\begin{equation}\label{eq:reduced-position-supports}
+ \operatorname{RedPos}_\omega(u)
+ =\left\{
+ D=\{d_1<\cdots<d_r\}\subseteq[m]
+ \ \middle|
+ r=\ell(u),\quad s_{j_{d_1}}\cdots s_{j_{d_r}}=u
+ \right\}.
+\end{equation}
+Thus the positions in \(D\), read from left to right in \(\omega\), give a
+reduced expression for \(u\).
+
+For distinct \(D=\{d_1<\cdots<d_r\}\) and
+\(E=\{e_1<\cdots<e_r\}\) in this set, define
+\begin{equation}\label{eq:lex-position-order}
+ D<_{\lexord}E
+ \quad\Longleftrightarrow\quad
+ d_t<e_t\text{ for }t=\min\{h\mid d_h\ne e_h\}.
+\end{equation}
+If \(\operatorname{RedPos}_\omega(u)\ne\varnothing\), define
+\begin{equation}\label{eq:left-support-definition}
+ I_\omega(u)
+ :=\min_{<_{\lexord}}\operatorname{RedPos}_\omega(u).
+\end{equation}
+The subword in these positions is Armstrong's
+\(\operatorname{sort}_\omega(u)\).  A position set \(D\) is
+\emph{\(\omega\)-sorted} if it equals \(I_\omega(u)\) for the element \(u\)
+represented by its subword.  This is Armstrong's definition of a sorted
+subword \cite[Definition~3.1]{Armstrong}, written in position-set notation.
+\end{definition}
+
+\begin{example}[Computing a left-sorted support]\label{ex:left-support-computation}
+For the fork word
+\[
+ \omega_{\exfork}=s_1s_3s_2s_1s_3s_2
+\]
+the occurrences of \(s_1\) are at positions \(1,4\), and those of \(s_3\)
+are at positions \(2,5\).  Since \(s_1\) and \(s_3\) commute, the reduced
+expressions for \(u=s_1s_3\) are \(s_1s_3\) and \(s_3s_1\).  The three
+increasing pairs with label sequence \((1,3)\) are
+\((1,2),(1,5),(4,5)\), while the one with label sequence \((3,1)\) is
+\((2,4)\).  Hence
+\[
+ \operatorname{RedPos}_{\omega_{\exfork}}(u)
+ =\bigl\{\{1,2\},\{1,5\},\{2,4\},\{4,5\}\bigr\}.
+\]
+Written as increasing pairs, they satisfy
+\[
+ (1,2)<_{\lexord}(1,5)<_{\lexord}(2,4)
+ <_{\lexord}(4,5).
+\]
+Therefore
+\[
+ I_{\omega_{\exfork}}(s_1s_3)=\{1,2\}.
+\]
+Likewise,
+\[
+ \operatorname{RedPos}_{\omega_{\exfork}}(s_1)=\bigl\{\{1\},\{4\}\bigr\},
+ \qquad
+ I_{\omega_{\exfork}}(s_1)=\{1\}.
+\]
+Thus one computes \(I_\omega(u)\) by finding the reduced
+subwords for \(u\), writing their position sets as increasing tuples, and
+choosing the smallest tuple by \eqref{eq:lex-position-order}.  The next
+proposition gives a criterion which avoids listing all of them.
+\end{example}
+
+\begin{proposition}[Armstrong's recognition criterion, reformulated]
+\label{prop:Armstrong-criterion}
+Let \((W,S)\) be a Coxeter system, let
+\(\omega=s_{j_1}\cdots s_{j_m}\) be a word in its simple generators, and let
+\(D\subseteq[m]\).  Put \(D_{>a}:=D\cap\{a+1,\ldots,m\}\).  Then \(D\) is
+\(\omega\)-sorted if and only if the
+\(\{a\}\cup D_{>a}\)-subword of \(\omega\) is reduced for every \(a\in[m]\).
+\end{proposition}
+
+\begin{proof}
+Armstrong's left-descent criterion \cite[Corollary~3.4]{Armstrong} says that
+a reduced position support \(D\) is lexicographically first exactly when, for
+every \(a\notin D\), the generator \(s_{j_a}\) is not a left descent of the
+element \(v_a\) represented by the selected tail \(D_{>a}\).  Explicitly, this
+means
+\(\ell(s_{j_a}v_a)=\ell(v_a)+1\), which is precisely the reducedness of the
+\(\{a\}\cup D_{>a}\)-subword.  For \(a\in D\), that subword is a suffix of the
+reduced \(D\)-subword.  Conversely, the displayed family itself forces the
+\(D\)-subword to be reduced by taking \(a\) to be its first position; the empty
+case is immediate.  Thus the cited criterion is exactly the stated equivalence.
+\end{proof}
+
+\subsection{The lifting lemma}
+
+Restricting the mixed expansion to \(\CC_D\) kills every
+\(\mathbf S_{X_z}\), \(z\in D\), and gives
+\begin{equation}\label{eq:restricted-functor-class}
+ \bigl[\Hom_\Lambda(-,M)|_{\CC_D}\bigr]
+ =\sum_{a\notin D}\mu_D(a,M)
+   \bigl[\Hom_\Lambda(-,X_a)|_{\CC_D}\bigr].
+\end{equation}
+The representable classes on the right are linearly independent: in the
+inherited Hom order, their multiplicity matrix in the simple-functor basis is
+\[
+ \bigl(\dim_\kk\Hom_\Lambda(X_a,X_b)\bigr)_{a,b\notin D},
+\]
+which is upper unitriangular.
+\begin{lemma}[Effective restricted lifting]\label{lem:effective-restricted}
+Let \(\Lambda\) be a finite-dimensional representation-directed algebra over
+an algebraically closed field, and let \(D\subseteq[N]\).  Suppose
+\(\mu_D(a,M)\geq0\) for every \(M\in\mod\Lambda\) and every \(a\notin D\).
+Then for every \(M\) there is a morphism
+\(\rho:R\to M\), with \(R\in\CC_D\), such that
+\[
+ [R]_\oplus=\sum_{a\notin D}\mu_D(a,M)[X_a]_\oplus
+\]
+and
+\[
+ \Hom_\Lambda(\CC_D,\rho):
+ \Hom_\Lambda(-,R)|_{\CC_D}\xrightarrow{\ \sim\ }
+ \Hom_\Lambda(-,M)|_{\CC_D}.
+\]
+\end{lemma}
+
+\begin{proof}
+Induct on \(N-|D|\).  The case \(D=[N]\) is immediate.  Choose a
+Hom-minimal \(X_i\in\ind\CC_D\), meaning that
+\(\Hom_\Lambda(Y,X_i)=0\) for every other \(Y\in\ind\CC_D\).  Such an object
+exists because the finite directed graph of nonzero nonisomorphisms has no
+directed cycle.  Put
+\[
+ D'=D\cup\{i\},
+\]
+and note that
+\begin{equation}\label{eq:hom-minimal}
+ \Hom_\Lambda(\CC_{D'},X_i)=0.
+\end{equation}
+Restricting \eqref{eq:restricted-functor-class} from \(\CC_D\) to
+\(\CC_{D'}\) deletes the \(X_i\)-term.  Comparison with the same formula
+for \(D'\), using independence of the representable classes, shows that
+\[
+ \mu_{D'}(a,M)=\mu_D(a,M)\qquad(a\notin D').
+\]
+These numbers are nonnegative, so by induction there is a
+map
+\[
+ f:T\longrightarrow M,\qquad T\in\CC_{D'},
+\]
+which induces an isomorphism on \(\Hom_\Lambda(\CC_{D'},-)\), with
+\[
+ [T]_\oplus=\sum_{a\notin D'}\mu_D(a,M)[X_a]_\oplus.
+\]
+Put \(u=\mu_D(i,M)\geq0\).  Then
+\begin{equation}\label{eq:restricted-T-class}
+ [T]_\oplus+u[X_i]_\oplus
+ =\sum_{a\notin D}\mu_D(a,M)[X_a]_\oplus,
+ \qquad
+ \Hom_\Lambda(\CC_{D'},\ker f)=0.
+\end{equation}
+
+We claim that \(\Hom_\Lambda(X_i,\ker f)=0\).  Otherwise choose an
+indecomposable summand \(Z\) of \(\ker f\) receiving a nonzero map from
+\(X_i\), write \(\ker f=Z\oplus K'\), and put \(V=T/Z\):
+\begin{equation}\label{eq:quotient-kernel-summand}
+ 0\longrightarrow Z\longrightarrow T\longrightarrow V\longrightarrow0.
+\end{equation}
+The induced map \(V\to M\) has kernel \(K'\).  For every
+\(U\in\CC_{D'}\), the map
+\[
+ \Hom_\Lambda(U,T)\longrightarrow\Hom_\Lambda(U,V)
+\]
+is an isomorphism.  It is injective because
+\(\Hom_\Lambda(\CC_{D'},Z)=0\).  For surjectivity, lift the composite of
+a map \(U\to V\) with \(V\to M\) through \(f\); the difference after passing
+to \(V\) has image in \(K'\) and is zero by
+\eqref{eq:restricted-T-class}.
+
+Independence in \eqref{eq:restricted-functor-class}, first for \(D'\) and
+then for \(D\), now gives
+\[
+ \bigl[\Hom_\Lambda(-,V)|_{\CC_D}\bigr]
+ =\bigl[\Hom_\Lambda(-,T)|_{\CC_D}\bigr]
+  +v\bigl[\Hom_\Lambda(-,X_i)|_{\CC_D}\bigr],
+ \qquad v=\mu_D(i,V)\geq0.
+\]
+Evaluate this equality at \(X_i\).  Since
+\(\End_\Lambda(X_i)=\kk\),
+\begin{equation}\label{eq:dimension-comparison}
+ \dim_\kk\Hom_\Lambda(X_i,V)
+ =\dim_\kk\Hom_\Lambda(X_i,T)+v
+ \geq\dim_\kk\Hom_\Lambda(X_i,T).
+\end{equation}
+Applying \(\Hom_\Lambda(X_i,-)\) to
+\eqref{eq:quotient-kernel-summand}, the nonzero space
+\(\Hom_\Lambda(X_i,Z)\) makes the map
+\[
+ \Hom_\Lambda(X_i,T)\longrightarrow\Hom_\Lambda(X_i,V)
+\]
+noninjective.  The dimension comparison makes it nonsurjective, so
+\(\Ext_\Lambda^1(X_i,Z)\neq0\).
+
+If \(X_i\) is projective this is impossible.  Otherwise AR duality
+\cite{AuslanderReitenSmalo} gives
+\[
+ \Hom_\kk\bigl(\Ext_\Lambda^1(X_i,Z),\kk\bigr)
+ \simeq \overline{\Hom}_\Lambda(Z,\tau X_i),
+\]
+where the bar means quotienting by maps which factor through injectives.
+Hence there is a map \(Z\to\tau X_i\) which does not factor through an
+injective.  By minimality of the
+maps in the almost-split sequence
+ending at \(X_i\), every indecomposable summand \(Y\) of its middle term has
+nonzero components on both sides.  Hence
+\[
+ X_i\longrightarrow Z\longrightarrow\tau X_i
+ \longrightarrow Y\longrightarrow X_i
+\]
+is a cycle.  Deleting either of the first two arrows if it is an isomorphism
+leaves a cycle of nonzero nonisomorphisms, contrary to
+representation-directedness.  This proves the claim.
+
+Now \(\Hom_\Lambda(X_i,T)\to\Hom_\Lambda(X_i,M)\) is injective.
+Evaluating the functor-class equality underlying
+\eqref{eq:restricted-T-class} at \(X_i\) shows that its cokernel has
+dimension \(u\).  Add \(u\) maps \(X_i\to M\) representing a complement to
+\(f\).  The resulting map
+\[
+ \widetilde f:T\oplus X_i^u\longrightarrow M
+\]
+induces an isomorphism on Hom from \(X_i\), and still does so on
+\(\CC_{D'}\) by \eqref{eq:hom-minimal}.  It therefore represents the
+restricted functor on all of \(\CC_D\), and its source has the
+asserted class by \eqref{eq:restricted-T-class}.
+\end{proof}
+
+\subsection{First cancellation}
+
+The only occurrence-sensitive calculation needed below is the following
+comparison between the honest Coxeter walk and the mixed-coordinate
+recurrence.
+
+\begin{lemma}[First-cancellation identity]
+\label{lem:first-nonreduced-entry}
+Let \(Q=s_{j_1}\cdots s_{j_m}\) satisfy the two-label condition, let
+\(D\subseteq[m]\), and fix \(a\).  Start with \(\alpha_{j_a}\) immediately
+after \(a\), process the later positions in order, and reflect at the
+positions of \(D\) while doing nothing at the other positions.  Suppose this
+walk first becomes negative when the selected position \(x>a\) is processed.
+For every unselected \(e\in(a,x)\) at which the current \(j_e\)-coordinate
+is nonzero, denote it by \(c_e\).  Then \(c_e>0\) and
+\begin{equation}\label{eq:first-nonreduced-entry}
+ \mu_D^Q(a,x)=-1-\sum_e c_e\mu_D^Q(e,x).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Write \(\beta_y\) for the honest root after position \(y\).
+Immediately before \(x\) the honest root is \(\alpha_{j_x}\), and immediately
+afterwards it is \(-\alpha_{j_x}\): a simple reflection sends a positive root
+to a negative one only in this case.  All earlier roots are positive, so
+every nonzero \(c_e\) is a positive integer.
+
+Initialize both walks at \(\alpha_{j_a}\).  Compare the honest walk with the
+following pruned walk, whose coordinate at a label records the coefficient
+at its most recent processed occurrence.  At an unselected position
+\(e\), set the \(j_e\)-coordinate to zero.  At a selected position \(p\),
+replace that coordinate by
+\[
+ -z_{j_p}+
+ \sum_{r\in\operatorname{mid}_Q(p)}z_{j_r}.
+\]
+An induction using the recurrence
+\eqref{eq:occurrence-coefficient-recurrence}, in its word form following
+Lemma~\ref{lem:window}, shows that a unit injected at position \(e\) contributes
+\(\mu_D^Q(e,x)\) to the output coordinate at \(x\).
+
+At a selected position \(p\leq x\), the pruned update
+agrees with the full reflection on the honest root.  Indeed, an omitted
+neighboring coordinate is zero.  If that neighboring label has not occurred
+since \(a\), its coordinate has never changed from zero.  If it has, then
+\(p\) is a repeated occurrence and its last occurrence lies before the
+preceding \(j_p\); at a first occurrence every earlier neighbor belongs to
+\(\operatorname{mid}_Q(p)\).  The two-label condition makes the resulting
+equal \(j_p\)-block terminal, so no later occurrence of the neighboring
+label changes its coordinate.  It is therefore frozen through \(x\), and
+must be zero because the
+honest root immediately before \(x\) is \(\alpha_{j_x}\); if the neighboring
+label were \(j_x\), the occurrence at \(x\) itself would contradict
+terminality.  At \(p=x\), all neighboring coordinates are zero directly.
+This includes the possible mask at the output position.
+
+Let \(z_y\) be the state of the pruned walk after position \(y\).  For each
+unselected \(e\in(a,x)\), let \(z_y^{(e)}\) be the state obtained by
+starting immediately after \(e\) with
+\(z_e^{(e)}=\alpha_{j_e}\) and applying the same later pruned updates.
+Induction on \(y\) gives
+\[
+ z_y=\beta_y-
+ \sum_{\substack{a<e\leq y\\e\notin D}}c_ez_y^{(e)}.
+\]
+At a selected position, the preceding paragraph identifies the pruned
+update of the honest-root term with the reflection, and linearity carries
+the earlier error terms through the same update.  At an unselected position
+\(e\), the root is unchanged and the pruned update removes exactly
+\(c_e\alpha_{j_e}=c_ez_e^{(e)}\).
+
+The \(j_x\)-coordinates of \(z_x\) and \(z_x^{(e)}\) are respectively
+\(\mu_D^Q(a,x)\) and \(\mu_D^Q(e,x)\), while that of
+\(\beta_x=-\alpha_{j_x}\) is \(-1\).  Taking this coordinate in the
+displayed identity proves \eqref{eq:first-nonreduced-entry}.
+\end{proof}
+\subsection{The main equivalence}
+
+\begin{theorem}[The main equivalence]\label{thm:main}
+Let \(\Lambda\) be a finite-dimensional representation-directed algebra over an
+algebraically closed field, with a fixed Hom-compatible order and
+Auslander--Reiten word \(\omega_\Lambda\), and let \(D\subseteq[N]\).  The following
+are equivalent.
+\begin{enumerate}
+\item \(D\) is \(\omega_\Lambda\)-sorted.
+\item \(D\) is effective: \(\mu_D(a,x)\geq0\) for all \(a,x\).
+\item \(\CC_D\) is closed under quotients of its objects.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{(1) implies (2).}
+By Proposition~\ref{prop:Armstrong-criterion}, the
+\(D[a]\)-subword is reduced for every position \(a\), with \(D[a]\) as in
+\eqref{eq:augmented-selected-suffix}.  Fix
+\(a\).  By row transport
+(Lemma~\ref{lem:row-transport}), \(\mu_D(a,x)=\mu_{D[a]}(a,x)\) for every
+\(x\).  For \(x\in D[a]\), Theorem~\ref{thm:principal-positivity} applied to
+the reduced set \(D[a]\) gives \(\mu_{D[a]}(a,x)\geq0\); for
+\(x\notin D[a]\), the value is \(\delta_{a,x}\geq0\).  Hence every
+coordinate is nonnegative.
+
+\emph{(2) implies (3).}
+Effectivity and additivity of the mixed coordinates allow us to apply
+Lemma~\ref{lem:effective-restricted}.  Suppose an indecomposable
+\(Y=X_y\), with \(y\in D\), were a quotient of an object
+\(B_0\in\CC_D\).  The lemma gives a morphism \(\rho:R\to Y\), with
+\(R\in\CC_D\), which induces an isomorphism on Hom from \(\CC_D\), and
+\[
+ [R]_\oplus=\sum_{a\notin D}\mu_D(a,y)[X_a]_\oplus.
+\]
+The mixed expansion \eqref{eq:mixed-expansion} and the displayed class of
+\(R\) give
+\[
+ [\mathbf P_Y]=[\mathbf P_R]+\sum_{z\in D}\mu_D(z,y)[\mathbf S_{X_z}],
+ \qquad \mu_D(z,y)\geq0 .
+\]
+Evaluation at the regular module \(\Lambda\) is exact and
+\(\Hom_\Lambda(\Lambda,M)\simeq M\), so
+\[
+ \dim_\kk Y-\dim_\kk R
+ =\sum_{z\in D}\mu_D(z,y)\dim_\kk\mathbf S_{X_z}(\Lambda)\geq0.
+\]
+The epimorphism \(q:B_0\to Y\) lifts through \(\rho\), so \(\rho\) is epic
+and \(\dim R\geq\dim Y\).  The displayed inequality gives the reverse;
+hence \(\rho\) is an isomorphism and
+\(Y\simeq R\in\CC_D\), contradicting \(y\in D\).
+
+Finally, if a quotient of an object of \(\CC_D\) had an indecomposable direct
+summand outside \(\CC_D\), composition with the split projection onto that
+summand would give exactly the forbidden epimorphism.  Thus every quotient
+remains in \(\CC_D\).
+
+\emph{(3) implies (2).}
+Let \(Y\in\mod\Lambda\), and let \(t\subseteq Y\) be the sum of the images
+of all maps from objects of \(\CC_D\) to \(Y\).  Since \(Y\) is finite
+dimensional, \(t\) is the image of one map from an object of \(\CC_D\); by
+quotient closure, \(t\in\CC_D\).  Applying
+\(\Hom_\Lambda(-,-)\) to the inclusion
+\(t\hookrightarrow Y\) gives the exact sequence of functors
+\[
+ 0\longrightarrow\mathbf P_{t}\longrightarrow
+ \mathbf P_Y\longrightarrow F_Y\longrightarrow0 .
+\]
+Every map from an object of \(\CC_D\) to \(Y\) has image in \(t\),
+hence factors through the inclusion; so \(F_Y\) vanishes on
+\(\CC_D\).  The functor category has finite length, and a composition
+factor \(\mathbf S_{X_a}\) with \(a\notin D\) would give
+\(F_Y(X_a)\neq0\); hence
+\[
+ [\mathbf P_Y]=[\mathbf P_{t}]+\sum_{z\in D}s_z[\mathbf S_{X_z}],
+ \qquad s_z\geq0 .
+\]
+For \(Y=X_x\) this is an expansion of \([\mathbf P_{X_x}]\) with
+nonnegative coordinates in the mixed basis, and coordinates in a basis are
+unique.  Hence every \(\mu_D(a,x)\geq0\).
+
+\emph{(2) implies (1).}
+Assume \(D\) is effective and suppose \(D\) is not sorted.  By
+Proposition~\ref{prop:Armstrong-criterion} there are positions \(a\) whose
+\(D[a]\)-subword is not reduced; choose the rightmost such \(a\).  The
+selected tail \(D_{>a}\) is then reduced: if it is nonempty, it equals
+\(D[b]\) for its first element \(b>a\), which is reduced by rightmostness;
+and \(D[a]=\{a\}\) is reduced when \(D_{>a}=\varnothing\), so
+\(D_{>a}\neq\varnothing\).
+
+Run the honest root walk of Lemma~\ref{lem:first-nonreduced-entry} from
+\(a\).  After processing all positions \(\leq t\), its state is
+\(\pi_t^{-1}(\alpha_{i_a})\), where \(\pi_t\) is the product of the selected
+letters in \((a,t]\) in word order.  Since every prefix of the reduced tail
+is reduced, the state after \(t\) is negative exactly when the
+\(\{a\}\cup(D\cap(a,t])\)-subword is not reduced.  The full \(D[a]\)-subword
+is not reduced, so there is a first position \(x\) at which the state
+becomes negative, and \(x\) is selected.  By
+Lemma~\ref{lem:window}(3), \(\omega_\Lambda\) satisfies the two-label condition, so
+the first-cancellation lemma (Lemma~\ref{lem:first-nonreduced-entry}) applies and gives
+\[
+ \mu_D(a,x)=-1-\sum_e c_e\,\mu_D(e,x),
+ \qquad c_e>0 .
+\]
+Every value \(\mu_D(\cdot,x)\) on the right is a coordinate of the
+effective set \(D\), hence nonnegative; so the right side is at most
+\(-1\), while the left side is nonnegative.  This contradiction proves that
+\(D\) is sorted.
+\end{proof}
+
+\begin{remark}[The retained calculation]
+\label{rem:retained-transport}
+Only the first-cancellation identity is occurrence-sensitive in
+Theorem~\ref{thm:main}.  It cannot be dispensed with
+by working only with the selected positions: an unselected occurrence
+lying between two selected occurrences of one orbit carries the negative
+coordinate, and it is invisible in the selected principal word mesh
+(Example~\ref{ex:unselected-occurrence}).
+The remaining three implications use no occurrence-level calculation at
+all.
+\end{remark}
+
+\subsection{Two diagnostic examples}
+
+\begin{example}\label{ex:fork-operator}
+For the fork word
+\[
+ \omega_{\exfork}=s_1s_3s_2s_1s_3s_2,
+\]
+take \(D=\{4\}\).  Its subword represents \(s_1\), but
+Example~\ref{ex:left-support-computation} gives
+\(I_{\omega_{\exfork}}(s_1)=\{1\}\).  Here
+\(\{1\}\cup D_{>1}=\{1,4\}\), whose word is the nonreduced word \(s_1s_1\).  Since
+\(p(4)=1\) and \(\operatorname{mid}_{\omega_{\exfork}}(4)=\{3\}\),
+the coordinate recurrence gives
+\[
+ [\mathbf P_{\Atwothree}]
+ =[\mathbf P_{\Afork}]-[\mathbf P_{\Aone}]
+ +[\mathbf S_{\Atwothree}],
+\]
+so \(\mu_D(1,4)=-1\)
+witnesses the first nonreduced prefix.
+The category \(\CC_D\) contains \(\Afork\) but omits its quotient
+\(\Atwothree\).
+\end{example}
+
+\begin{example}[Why unselected occurrences must be retained]
+\label{ex:unselected-occurrence}
+For the bound-quiver word
+\[
+ \omega_{\exbd}=s_2s_1s_3s_2s_3s_1s_4s_3,
+\]
+take \(D=\{3,8\}\).  The selected word is
+\(s_3s_3\), but the occurrence at
+position \(5\) lies between its two selected occurrences.  They therefore
+belong to different selected segments, and the selected coordinates are
+\[
+ \mu_D(3,3)=\mu_D(8,8)=1,\qquad \mu_D(3,8)=0:
+\]
+the selected principal block contains no negative entry.
+
+The rightmost nonreduced prepended set is
+\(\{5\}\cup D_{>5}=\{5,8\}\), whose word is \(s_3s_3\), and the honest
+root walk started at \(5\) first cancels at
+position \(8\).
+Here \(p(8)=5\), \(\operatorname{mid}_{\omega_{\exbd}}(8)=\{7\}\), and
+\(5,7\notin D\).  The recurrence gives
+\[
+ [\mathbf P_{\Bone}]
+ =[\mathbf P_{\Bonetwo}]-[\mathbf P_{\Btwo}]
+ +[\mathbf S_{\Bone}],
+\]
+so \(\mu_D(5,8)=-1\).  The negative coordinate arises because position
+\(5\), although
+\(5\notin D\), is the
+preceding occurrence of the same label as position \(8\).  Restriction to
+the selected objects alone does not retain that occurrence and therefore
+does not display this coordinate.
+\end{example}
+
+\section{The opposite algebra, Bruhat order, and the rank polynomials}
+\label{sec:finish}
+
+In this section, we pass from left-sorted to right-sorted supports and finish
+the proof.  We then carry the three examples through to their complete rank
+polynomials.
+
+\subsection{Right-sorted supports}
+
+Let \(\omega_\Lambda^{\rev}\) be the reversed word.
+
+\begin{definition}\label{def:right-sorted}
+Let \((W,S)\) be a Coxeter system, and let
+\(\omega=s_{j_1}\cdots s_{j_m}\) be a word in its simple generators.  Let
+\(u\in W\) satisfy \(\operatorname{RedPos}_\omega(u)\ne\varnothing\).
+For distinct \(D=\{d_1<\cdots<d_r\}\) and
+\(E=\{e_1<\cdots<e_r\}\) in \(\operatorname{RedPos}_\omega(u)\), define
+\begin{equation}\label{eq:colex-position-order}
+ D<_{\colexord}E
+ \quad\Longleftrightarrow\quad
+ d_t<e_t\text{ for }t=\max\{h\mid d_h\ne e_h\}.
+\end{equation}
+Define the right-sorted position set in \(\omega\) by
+\begin{equation}\label{eq:right-support-definition}
+ I_\omega^{\mathrm R}(u)
+ :=\max_{<_{\colexord}}\operatorname{RedPos}_\omega(u).
+\end{equation}
+For example, the four supports in
+Example~\ref{ex:left-support-computation} give
+\[
+ I^{\mathrm R}_{\omega_{\exfork}}(s_1s_3)=\{4,5\}.
+\]
+Indeed, colex order first maximizes the second position, and then the first
+position when the second positions agree.
+
+This right support is the formal reverse of Armstrong's left support, rather
+than a second notion imported from his paper.  If
+\(\omega^{\rev}=s_{j_m}\cdots s_{j_1}\), then
+\begin{equation}\label{eq:right-as-reversed-left}
+ I_\omega^{\mathrm R}(u)
+ =\bigl\{m+1-d\mid
+ d\in I_{\omega^{\rev}}(u^{-1})\bigr\}.
+\end{equation}
+Indeed, reversing a reduced subword inverts the represented element and
+turns lexicographic minimum in the reversed word into colexicographic maximum
+in the original word.
+\end{definition}
+
+\begin{proposition}\label{prop:submodule-sorted}
+Let \(\Lambda\) be a finite-dimensional representation-directed algebra
+over an algebraically closed field, let \(\omega_\Lambda\) be its
+Auslander--Reiten word, and fix \(D\subseteq[N]\).  Then
+\[
+ \CC_D\text{ is submodule-closed}
+ \quad\Longleftrightarrow\quad
+ D=I^{\mathrm R}_{\omega_\Lambda}(u)
+\]
+for the element \(u\) represented by the \(D\)-subword.
+\end{proposition}
+
+\begin{proof}
+Vector-space duality \(\mathbb D=\Hom_\kk(-,\kk)\) is a contravariant
+equivalence \(\mod\Lambda\to\mod\Lambda^{\op}\) exchanging quotients with
+submodules; the algebra \(\Lambda^{\op}\) is again representation-directed,
+because a cycle for it would dualize to a cycle for \(\Lambda\).  Duality
+reverses every nonzero morphism, every
+Auslander--Reiten arrow, and the translation.  Thus the reverse of the
+chosen Hom-compatible order is Hom-compatible for \(\Lambda^{\op}\), and its
+orbit word is \(\omega_\Lambda^{\rev}\).
+
+A support \(D\) in \(\omega_\Lambda\) represents \(u\) if and only if the positions
+\(\{N+1-d\mid d\in D\}\) in \(\omega_\Lambda^{\rev}\) represent \(u^{-1}\).
+Now \(\CC_D\) is submodule-closed in \(\mod\Lambda\) exactly when its dual
+is quotient-closed in \(\mod\Lambda^{\op}\).  Applying
+Theorem~\ref{thm:main} to \(\Lambda^{\op}\) with the reversed order, and
+translating back by \eqref{eq:right-as-reversed-left}, gives the
+assertion.
+\end{proof}
+
+\subsection{Proof of the main theorem}
+
+\begin{proof}[Proof of Theorem~\ref{thm:intro}]
+Take \(D=[N]\).  Then \(\CC_D=0\) is quotient-closed, so
+Theorem~\ref{thm:main} makes \(D=[N]\) the left-sorted
+support of the element represented by the full word \(\omega_\Lambda\).  A sorted support
+is reduced, so \(\omega_\Lambda\) is reduced.  Let \(w_\Lambda\) be the element it represents;
+then \(\ell(w_\Lambda)=N\).
+The Bruhat Subword Property \cite{BjornerBrenti} says
+\begin{equation}\label{eq:subword-property}
+ u\leq w_\Lambda
+ \quad\Longleftrightarrow\quad
+ \text{some reduced expression of \(u\) occurs as a subword of \(\omega_\Lambda\)}.
+\end{equation}
+For each \(u\leq w_\Lambda\), the finite collection of its reduced supports has a
+unique lexicographically minimal member \(I_{\omega_\Lambda}(u)\), and, by
+Definition~\ref{def:right-sorted}, a unique right-sorted member
+\(I^{\mathrm R}_{\omega_\Lambda}(u)\).  Both have cardinality \(\ell(u)\).
+
+Theorem~\ref{thm:main} gives
+\[
+ \CC_D\text{ is quotient-closed}
+ \quad\Longleftrightarrow\quad
+ D=I_{\omega_\Lambda}(u)
+\]
+for a unique \(u\leq w_\Lambda\).  Proposition~\ref{prop:submodule-sorted} gives
+the corresponding statement with submodule-closed and \(I^{\mathrm R}_{\omega_\Lambda}(u)\).
+Since \(\CC_D\subseteq\CC_E\) exactly when \(E\subseteq D\), the
+quotient-closed classification above is an order anti-isomorphism from
+Armstrong's sorting order to \(\qcl\Lambda\).  Since \(\qcl\Lambda\) is a
+lattice, this proves the asserted lattice isomorphism.
+Thus
+\[
+ \CC_{I_{\omega_\Lambda}(u)}
+ \longmapsto
+ \CC_{I^{\mathrm R}_{\omega_\Lambda}(u)}
+\]
+is the asserted bijection.  Both sides have cardinality
+\(N-\ell(u)\), and summing over the Bruhat interval proves
+\eqref{eq:intro-formula}.
+\end{proof}
+
+\begin{remark}[The word datum is essential]
+\label{rem:sorting-word-dependence}
+The Bruhat interval \([\ee,w_\Lambda]\) determines the elements which occur and
+their Coxeter lengths, but it does not by itself determine the sorting order
+or its module-labelled realization.  Those structures use the sorted
+supports in the chosen word \(\omega_\Lambda\).  More precisely, suppose
+\(\omega'\) is obtained from \(\omega\) by exchanging two adjacent commuting
+letters, and let \(\sigma\) exchange the corresponding positions.  Armstrong's
+commutation invariance gives
+\(\sigma\bigl(I_\omega(u)\bigr)=I_{\omega'}(u)\) for every element represented
+by a subword \cite{Armstrong}.  Thus \(\sigma\)
+preserves inclusion of sorted supports, so the commutation class of
+\(\omega_\Lambda\) is sufficient.
+
+A noncommuting braid move can change the order.  In type \(A_2\), both
+\[
+ \omega=s_1s_2s_1,\qquad \omega'=s_2s_1s_2
+\]
+represent the longest element and hence give the same Bruhat interval.  For
+\(\omega\),
+\[
+ I_{\omega}(s_2)=\{2\},\qquad
+ I_{\omega}(s_1s_2)=\{1,2\},
+\]
+so \(s_2\leq_\omega s_1s_2\).  For \(\omega'\),
+\[
+ I_{\omega'}(s_2)=\{1\},\qquad
+ I_{\omega'}(s_1s_2)=\{2,3\},
+\]
+so this relation fails.  The abstract Bruhat interval alone is therefore
+not the complete datum.
+
+Any two Hom-compatible orders differ by swaps of adjacent incomparable
+objects.  As observed after Definition~\ref{def:ar-word}, their orbit labels
+commute.  Hence the sorting-lattice description in
+Theorem~\ref{thm:intro} is intrinsic after positions are identified with
+their module labels.  Applying the theorem to \(\Lambda^{\op}\) gives the
+analogous description of the submodule-closed lattice by the reversed word.
+\end{remark}
+
+\subsection{The completed fork calculation}
+
+\begin{example}\label{ex:fork-finish}
+The six inversion roots in Example~\ref{ex:fork-roots} show that
+\(w_{\exfork}=w_0(A_3)\).  Hence
+\([\ee,w_{\exfork}]=W(A_3)\).  Its Poincar\'e polynomial is
+\[
+ \sum_{u\in W(A_3)}t^{\ell(u)}
+ =(1+t)(1+t+t^2)(1+t+t^2+t^3),
+\]
+so Theorem~\ref{thm:intro} gives
+\[
+ R_Q(\Lambda_{\exfork};q)=R_S(\Lambda_{\exfork};q)
+ =1+3q+5q^2+6q^3+5q^4+3q^5+q^6.
+\]
+Since this algebra is hereditary Dynkin, its
+quotient-closed classification is the Oppermann--Reiten--Thomas
+correspondence \cite[Section~2]{ORT}, and the right-support classification is that
+correspondence for the opposite quiver transported back by duality.  The
+purpose of this example is to compare the present construction with
+the known case.  We therefore do not repeat its full sorting Hasse diagram;
+the next example gives that diagram in the first nonhereditary case, which
+lies outside the scope of their theorem.
+\end{example}
+
+\subsection{The completed radical-square-zero calculation}
+
+\begin{example}\label{ex:radical-square-zero-finish}
+The position and generator labels are
+\begin{equation}\label{eq:C-position-labels}
+\begin{array}{c|ccccc}
+q&1&2&3&4&5\\ \hline
+X_q&\Cthree&\Ctwothree&\Ctwo&\Conetwo&\Cone\\
+i_q&2&1&2&3&2.
+\end{array}
+\end{equation}
+Put
+\[
+ J=\{1,2\},\qquad
+ W_J:=\langle s_j\mid j\in J\rangle,\qquad
+ w_J=s_2s_1s_2\in W_J.
+\]
+This is the longest element of the type \(A_2\) parabolic subgroup \(W_J\),
+and
+\begin{equation}\label{eq:C-parabolic-factorization}
+ w_{\exrad}=w_Js_3s_2,\qquad \ell(w_{\exrad})=3+2=5.
+\end{equation}
+The elements \(\ee,s_3,s_3s_2\) are the minimal representatives of their
+left cosets modulo \(W_J\).  Parabolic length additivity
+\cite{BjornerBrenti} therefore gives
+\[
+ \ell(vs_3)=\ell(v)+1,\qquad
+ \ell(vs_3s_2)=\ell(v)+2
+ \qquad(v\in W_J).
+\]
+The Bruhat Subword Property applied to
+\(w_{\exrad}=w_Js_3s_2\) now gives the disjoint decomposition
+\begin{equation}\label{eq:C-interval-decomposition}
+ [\ee,w_{\exrad}]
+ =W_J\sqcup W_Js_3\sqcup W_Js_3s_2.
+\end{equation}
+Therefore
+\begin{equation}\label{eq:C-interval-polynomial}
+ \sum_{u\leq w_{\exrad}}t^{\ell(u)}
+ =(1+t)(1+t+t^2)(1+t+t^2)
+ =(1+t)(1+t+t^2)^2.
+\end{equation}
+Theorem~\ref{thm:intro} now gives
+\begin{equation}\label{eq:C-QS-polynomial}
+ R_Q(\Lambda_{\exrad};q)=R_S(\Lambda_{\exrad};q)
+ =(1+q)(1+q+q^2)^2
+ =1+3q+5q^2+5q^3+3q^4+q^5.
+\end{equation}
+In particular, the proper interval \([\ee,w_{\exrad}]\) has \(18\) elements.
+
+The two nonsimple projectives give the quotient conditions
+\begin{equation}\label{eq:C-Q-rules}
+ \Ctwothree\Rightarrow\Ctwo,
+ \qquad
+ \Conetwo\Rightarrow\Cone,
+\end{equation}
+and the corresponding radical inclusions give the submodule conditions
+\begin{equation}\label{eq:C-S-rules}
+ \Ctwothree\Rightarrow\Cthree,
+ \qquad
+ \Conetwo\Rightarrow\Ctwo.
+\end{equation}
+There are no further conditions because each length-two indecomposable is
+uniserial: its only nonzero proper quotient and submodule are the ones
+displayed above.
+
+We next record its complete sorting-lattice structure.  By
+\eqref{eq:C-Q-rules} and the position labels
+\eqref{eq:C-position-labels}, \(\CC_D\) is quotient-closed exactly when
+\begin{equation}\label{eq:C-left-support-conditions}
+ 3\in D\Longrightarrow2\in D,
+ \qquad
+ 5\in D\Longrightarrow4\in D.
+\end{equation}
+Theorem~\ref{thm:intro} says that these are exactly the left-sorted supports.
+Equivalently, position \(1\) is free, the choice on \(\{2,3\}\) is one of
+\[
+ \varnothing,\quad\{2\},\quad\{2,3\},
+\]
+and the choice on \(\{4,5\}\) is one of
+\[
+ \varnothing,\quad\{4\},\quad\{4,5\}.
+\]
+Thus Armstrong's sorting lattice is
+\begin{equation}\label{eq:C-sorting-product}
+ \bigl([\ee,w_{\exrad}],\leq_{\omega_{\exrad}}\bigr)
+ \simeq C_2\times C_3\times C_3,
+\end{equation}
+where \(C_r\) denotes a chain with \(r\) elements.  This is the sorting
+order, not Bruhat order.  Theorem~\ref{thm:intro} identifies the
+quotient-closed lattice with its opposite.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+  x=1.38cm,
+  y=1.12cm,
+  hasse/.style={
+    draw,
+    rounded corners=1pt,
+    fill=white,
+    inner sep=2.2pt,
+    font=\scriptsize
+  },
+  cover/.style={draw=black!65,line width=.35pt}
+]
+ \coordinate (de) at (0,5);
+
+ \coordinate (d4) at (-2,4);
+ \coordinate (d1) at (0,4);
+ \coordinate (d2) at (2,4);
+
+ \coordinate (d45) at (-4,3);
+ \coordinate (d14) at (-2,3);
+ \coordinate (d24) at (0,3);
+ \coordinate (d12) at (2,3);
+ \coordinate (d23) at (4,3);
+
+ \coordinate (d145) at (-4,2);
+ \coordinate (d245) at (-2,2);
+ \coordinate (d124) at (0,2);
+ \coordinate (d234) at (2,2);
+ \coordinate (d123) at (4,2);
+
+ \coordinate (d1245) at (-2,1);
+ \coordinate (d2345) at (0,1);
+ \coordinate (d1234) at (2,1);
+
+ \coordinate (d12345) at (0,0);
+
+ \foreach \u/\v in {
+   de/d1,de/d2,de/d4,
+   d1/d12,d1/d14,
+   d2/d12,d2/d23,d2/d24,
+   d4/d14,d4/d24,d4/d45,
+   d12/d123,d12/d124,
+   d14/d124,d14/d145,
+   d23/d123,d23/d234,
+   d24/d124,d24/d234,d24/d245,
+   d45/d145,d45/d245,
+   d123/d1234,
+   d124/d1234,d124/d1245,
+   d145/d1245,
+   d234/d1234,d234/d2345,
+   d245/d1245,d245/d2345,
+   d1234/d12345,d1245/d12345,d2345/d12345}{
+   \draw[cover] (\u)--(\v);
+ }
+
+ \node[hasse] at (de) {$\CC_\varnothing$};
+
+ \node[hasse] at (d4) {$\CC_{\{4\}}$};
+ \node[hasse] at (d1) {$\CC_{\{1\}}$};
+ \node[hasse] at (d2) {$\CC_{\{2\}}$};
+
+ \node[hasse] at (d45) {$\CC_{\{4,5\}}$};
+ \node[hasse] at (d14) {$\CC_{\{1,4\}}$};
+ \node[hasse] at (d24) {$\CC_{\{2,4\}}$};
+ \node[hasse] at (d12) {$\CC_{\{1,2\}}$};
+ \node[hasse] at (d23) {$\CC_{\{2,3\}}$};
+
+ \node[hasse] at (d145) {$\CC_{\{1,4,5\}}$};
+ \node[hasse] at (d245) {$\CC_{\{2,4,5\}}$};
+ \node[hasse] at (d124) {$\CC_{\{1,2,4\}}$};
+ \node[hasse] at (d234) {$\CC_{\{2,3,4\}}$};
+ \node[hasse] at (d123) {$\CC_{\{1,2,3\}}$};
+
+ \node[hasse] at (d1245) {$\CC_{\{1,2,4,5\}}$};
+ \node[hasse] at (d2345) {$\CC_{\{2,3,4,5\}}$};
+ \node[hasse] at (d1234) {$\CC_{\{1,2,3,4\}}$};
+
+ \node[hasse] at (d12345) {$\CC_{[5]}$};
+\end{tikzpicture}
+\caption{The quotient-closed lattice of
+\(\Lambda_{\exrad}=\kk(1\to2\to3)/\rad^2\).  Each node \(\CC_D\) is labelled
+by its omitted position set \(D\); larger subcategories lie higher.
+Thus the top is \(\mod\Lambda_{\exrad}\), the bottom is \(0\), and the vertical rank is
+\(|\ind\CC_D|=5-|D|\).  Reading the same graph downward gives Armstrong's
+\(\omega_{\exrad}\)-sorting order.}
+\label{fig:C-quotient-Hasse}
+\end{figure}
+
+Every edge in Figure~\ref{fig:C-quotient-Hasse} deletes one omitted position:
+\(\CC_D\lessdot\CC_{D\setminus\{q\}}\) adds the indecomposable \(X_q\).
+The six rank sizes \(1,3,5,5,3,1\) reproduce
+\eqref{eq:C-QS-polynomial}.  Appendix~\ref{sec:radical-square-zero-table}
+lists all \(18\) left and right supports.  For example,
+\[
+ I_{\omega_{\exrad}}(s_2)=\{1\},
+ \qquad
+ I^{\mathrm R}_{\omega_{\exrad}}(s_2)=\{5\}.
+\]
+Accordingly, \(\CC_{\{1\}}\) is quotient-closed and
+\(\CC_{\{5\}}\) is submodule-closed, as can also be read directly from
+\eqref{eq:C-Q-rules} and \eqref{eq:C-S-rules}.
+\end{example}
+
+\subsection{The completed larger nonhereditary calculation}
+
+\begin{example}\label{ex:bound-finish}
+Put \(J=\{1,2,3\}\), let
+\(W_J:=\langle s_j\mid j\in J\rangle\), and set
+\[
+ w_J=s_2s_1s_3s_2s_3s_1\in W_J.
+\]
+This is the six-letter prefix of the reduced word \(\omega_{\exbd}\).  Since the
+parabolic subgroup \(W_J\) has type \(A_3\), whose longest length is six,
+\(w_J\) is its longest element.  The full word gives
+\begin{equation}\label{eq:B-parabolic-factorization}
+ w_{\exbd}=w_Js_4s_3,
+ \qquad
+ \ell(w_{\exbd})=6+2=8.
+\end{equation}
+
+The elements \(\ee,s_4,s_4s_3\) are the minimal representatives of their
+left cosets modulo \(W_J\).  Parabolic length additivity
+\cite{BjornerBrenti} gives
+\begin{equation}\label{eq:B-coset-lengths}
+ \ell(vs_4)=\ell(v)+1,
+ \qquad
+ \ell(vs_4s_3)=\ell(v)+2
+ \qquad(v\in W_J).
+\end{equation}
+
+The same Bruhat-subword argument used to prove
+\eqref{eq:C-interval-decomposition} gives the disjoint decomposition
+\begin{equation}\label{eq:B-interval-decomposition}
+ [\ee,w_{\exbd}]
+ =W_J\sqcup W_Js_4\sqcup W_Js_4s_3
+ =\bigsqcup_{v\in W_J}\{v,\,vs_4,\,vs_4s_3\}.
+\end{equation}
+The Poincar\'e polynomial of \(W_J\simeq W(A_3)\) is
+\[
+ \sum_{v\in W_J}t^{\ell(v)}
+ =(1+t)(1+t+t^2)(1+t+t^2+t^3).
+\]
+Combining this with \eqref{eq:B-interval-decomposition} and
+\eqref{eq:B-coset-lengths} gives
+\[
+\begin{aligned}
+ \sum_{u\leq w_{\exbd}}t^{\ell(u)}
+ &=(1+t+t^2)(1+t)(1+t+t^2)(1+t+t^2+t^3)\\
+ &=(1+t)^2(1+t^2)(1+t+t^2)^2.
+\end{aligned}
+\]
+At \(t=1\), the interval has \(3\cdot2\cdot3\cdot4=72\) elements.
+Reversing the coefficients and applying Theorem~\ref{thm:intro} gives
+\begin{equation}\label{eq:B-Q-polynomial}
+\begin{aligned}
+ R_Q(\Lambda_{\exbd};q)=R_S(\Lambda_{\exbd};q)
+ &=(1+q)^2(1+q^2)(1+q+q^2)^2\\
+ &=1+4q+9q^2+14q^3+16q^4+14q^5+9q^6+4q^7+q^8.
+\end{aligned}
+\end{equation}
+
+For one nontrivial support pair, take \(u=s_2s_4s_3\).  In the
+module-position order \eqref{eq:B-order},
+\[
+ I_{\omega_{\exbd}}(u)=\{1,7,8\},
+ \qquad
+ I^{\mathrm R}_{\omega_{\exbd}}(u)=\{4,7,8\}.
+\]
+The associated subcategories are
+\[
+\begin{aligned}
+\ind\CC_{I_{\omega_{\exbd}}(u)}
+ &=\{\Btwothree,\Bfourthree,\Bfork,\Btwo,\Bfour\},\\
+\ind\CC_{I^{\mathrm R}_{\omega_{\exbd}}(u)}
+ &=\{\Bthree,\Btwothree,\Bfourthree,\Btwo,\Bfour\}.
+\end{aligned}
+\]
+Theorem~\ref{thm:intro} identifies the first as quotient-closed and the
+second as submodule-closed.
+\end{example}
+
+\section{Use of the hypotheses}
+\label{sec:hypotheses}
+
+Finite dimensionality supplies Hom-finiteness, Krull--Schmidt
+decompositions, almost-split sequences, and the abelian structure of
+\(\mod\Lambda\).  Representation-finiteness makes the Auslander--Reiten quiver,
+the Grothendieck groups, and all coordinate arrays finite, and makes the
+categorical radical nilpotent.
+
+The no-cycle condition is used in three places: to choose a Hom-compatible
+order in Lemma~\ref{lem:hom-order}; to exclude the cycle produced by AR
+duality in Lemma~\ref{lem:effective-restricted}; to prove the two-orbit
+arrow pattern in Lemma~\ref{lem:two-orbit-arrows}.  The later Coxeter arguments use representation-directedness
+only through these facts.  The same condition is preserved by passage to
+\(\Lambda^{\op}\).
+
+Algebraic closedness gives \(\End_\Lambda(X)=\kk\) for every indecomposable
+\(X\), so Hom dimensions give literal multiplicities and the
+Auslander--Reiten quiver is unvalued; it is used explicitly in the lifting
+lemma's dimension comparison.  Basicness is only the usual Morita
+normalization of the rank problem.
+
+\appendix
+
+\section{The complete radical-square-zero
+\texorpdfstring{\(A_3\)}{A3} support table}
+\label{sec:radical-square-zero-table}
+
+This appendix gives the full bijection in
+Example~\ref{ex:radical-square-zero-finish}.
+The first column writes each Coxeter element by the reduced subword on its
+left-sorted support, so the element and its support can be read together.
+A support string such as \(245\) means the position set \(\{2,4,5\}\).
+The module and generator labels of the positions are recorded in
+\eqref{eq:C-position-labels}.
+The last two columns use the same position-string convention; the superscript
+\({}^{c}\) means complement in \([5]\).  Thus those columns record the
+positions of the indecomposables retained by
+\(\CC_{I_{\omega_{\exrad}}(u)}\) and
+\(\CC_{I^{\mathrm R}_{\omega_{\exrad}}(u)}\), respectively.
+
+\small
+\begin{longtable}{C C C C C C}
+\toprule
+\text{reduced word from }I_{\omega_{\exrad}}(u)&\ell(u)&I_{\omega_{\exrad}}(u)&I^{\mathrm R}_{\omega_{\exrad}}(u)&I_{\omega_{\exrad}}(u)^c&I^{\mathrm R}_{\omega_{\exrad}}(u)^c\\
+\midrule
+\endfirsthead
+\toprule
+\text{reduced word from }I_{\omega_{\exrad}}(u)&\ell(u)&I_{\omega_{\exrad}}(u)&I^{\mathrm R}_{\omega_{\exrad}}(u)&I_{\omega_{\exrad}}(u)^c&I^{\mathrm R}_{\omega_{\exrad}}(u)^c\\
+\midrule
+\endhead
+\ee&0&\varnothing&\varnothing&12345&12345\\
+s_2&1&1&5&2345&1234\\
+s_1&1&2&2&1345&1345\\
+s_3&1&4&4&1235&1235\\
+s_2s_1&2&12&12&345&345\\
+s_2s_3&2&14&34&235&125\\
+s_1s_2&2&23&25&145&134\\
+s_1s_3&2&24&24&135&135\\
+s_3s_2&2&45&45&123&123\\
+s_2s_1s_2&3&123&125&45&34\\
+s_2s_1s_3&3&124&124&35&35\\
+s_2s_3s_2&3&145&345&23&12\\
+s_1s_2s_3&3&234&234&15&15\\
+s_1s_3s_2&3&245&245&13&13\\
+s_2s_1s_2s_3&4&1234&1234&5&5\\
+s_2s_1s_3s_2&4&1245&1245&3&3\\
+s_1s_2s_3s_2&4&2345&2345&1&1\\
+s_2s_1s_2s_3s_2&5&12345&12345&\varnothing&\varnothing\\
+\bottomrule
+\end{longtable}
+\normalsize
+
+\begin{thebibliography}{99}
+
+\bibitem{AuslanderReitenSmalo}
+M.~Auslander, I.~Reiten, and S.~O.~Smal{\o},
+\emph{Representation Theory of Artin Algebras}.
+
+\bibitem{AssemSimsonSkowronski}
+I.~Assem, D.~Simson, and A.~Skowro{\'n}ski,
+\emph{Elements of the Representation Theory of Associative Algebras.
+Vol.~1: Techniques of Representation Theory}.
+
+\bibitem{IyamaI}
+O.~Iyama,
+\emph{\(\tau\)-Categories I: Ladders}.
+
+\bibitem{IyamaRealization}
+O.~Iyama,
+\emph{The Relationship Between Homological Properties and Representation
+Theoretic Realization of Artin Algebras}.
+
+\bibitem{ORT}
+S.~Oppermann, I.~Reiten, and H.~Thomas,
+\emph{Quotient Closed Subcategories of Quiver Representations}.
+
+\bibitem{CFY}
+F.~Campanini, F.~Fedele, and E.~Y{\i}ld{\i}r{\i}m,
+\emph{Lattices of Pretorsion Classes}.
+
+\bibitem{Armstrong}
+D.~Armstrong,
+\emph{The Sorting Order on a Coxeter Group}.
+
+\bibitem{BjornerBrenti}
+A.~Bj{\"o}rner and F.~Brenti,
+\emph{Combinatorics of Coxeter Groups}.
+
+\end{thebibliography}
+
+\end{document}

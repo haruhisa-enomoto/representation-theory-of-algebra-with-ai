@@ -1,0 +1,110 @@
+# The same eight-dimensional mark and the same path fibre with a variable regular dual
+
+Date: 2026-12-16T14:22:28+09:00
+Agent: OpenAI Codex (GPT-6)
+Status: proved/agent. No independent audit or owner check. No computation.
+
+Use finite right modules over a field. For the handbook three-sphere (T,X) over a field with a unit of infinite order, we obtain finite ordinary surjections Lₐ→T for all a∈k. The mark is the **inflation of X itself**. Its dimension is eight. Denote this module by Nₐ. For every a,
+
+    REnd_{Lₐ}(Nₐ) ≃ k,                 T⊗ᴸ_{Lₐ}T is independent of a in D(Tᵉ).
+
+In particular Nₐ⊗ᴸ_{Lₐ}T is the fibre with a copy of X in every even homological degree and every adjacent cubic nonzero. Yet the series of dimensions of Extⁱ(Nₐ,Lₐ), starting at i=0, is
+
+    (4 + 8z³/(1−z²)) · ∑_{m≥1, [m]ₐ=0} (z^{2m+1} + z^{2m+2}),            (1)
+    [m]ₐ = 1 + a + ⋯ + a^{m−1}.
+
+Thus a of infinite multiplicative order, a=0, and a=1 in characteristic zero give infinite grade and an ARC witness. At every other a the regular Ext is unbounded. Over 𝔽ₚ(t) one can take t throughout. At a=1 over that same field the first regular failure is in degree 2p+1 and all syzygies fail ARC. The specializations a=0 and a=1 concern only the last comparison. The original circles and the first two-twist operation still use a unit of infinite order.
+
+There are two uses of the same length-two algebra here. The [first comparison](2026-12-16-141306-from-a-hochschild-sphere-to-one-polynomial-generator-by-two-twists.md) uses the cubic on the 112-dimensional join to construct a one-dimensional simple of infinite grade with polynomial self-Ext in degree two. The second, given below, uses this polynomial algebra and the same elementary power formula. A single two-cycle with a new vertex suffices for the mixed calculation. The last passage to the prescribed mark is a tensor product. This larger cover is intended to distinguish the roles of the fibre and the regular target. It uses neither a previously supplied ARC example nor a returning orbit.
+
+## 1. The two-cycle with one more vertex
+
+Let H be the radical-square-zero two-cycle with vertices e,f, and U the right simple at f. Then Ext*(U,U)=k[t], |t|=2, by the period of the resolution. Put
+
+    J = [ H   Hf ],           Bₐ=k[w]/((w−1)(w−a)).
+        [ 0    k ]
+
+Write λ for the coefficient of w in the basis 1,w. A right J-module consists of a right H-module N, a space W and a map Nf→W. Use two exact functors from H-modules to J-modules
+
+    D₁(N) = (N,0,0),
+    D₂(N) = (N⊗Bₐ, Nf, 1⊗λ).
+
+On the H-part of D₂ multiply the action of one arrow by w and leave the other unchanged. All relations still hold. This definition works even when a=0. The key mixed computation is
+
+    [D₁U,D₂U] = k[x,y]/((y−x)(y−a x)) · v,         |v|=0,                 (2)
+
+where brackets denote all derived maps. Here x acts by D₁(t) at the source, y by D₂(t) at the target. The map v puts U in the constant component of U⊗Bₐ.
+
+Indeed the sequence with middle term (U,Uf,id), submodule (0,Uf,0) and quotient D₁U computes this mixed Hom as the fibre of
+
+    RHom_H(U,U⊗Bₐ) → Homₖ(Uf,Uf).
+
+This follows by induction at the two vertices, using projectivity of Hf on the left. The target reads λ in degree zero. Thus restriction to H identifies the graded mixed maps with k·1 in degree zero and tᵐ Bₐ for m≥1. The operators x,y act there by t,wt respectively. To see the second, splice the two arrow extensions between the two simples of H. The chosen one changes by multiplication by w and the other stays unchanged. Functoriality of splicing gives wt also at a=0. Since 1,w span Bₐ, this proves cyclicity. The displayed relation holds and its quotient is free on 1,y over k[x], proving (2). At a=1 the double point remembers the derivative because w=1+ε with ε²=0. Uniformly wᵐ=1+[m]ₐ(w−1).
+
+## 2. Ordinary endpoints with zero regular dual
+
+Here is the construction from **any** finite algebra R with a right character s such that
+
+    RHom_R(s,R)=0,                Ext*_R(s,s)=k[u],          |u|=2.
+
+We recall the inputs from the [two-axis construction, restriction and independence steps](2026-12-12-101932-two-polynomial-extension-rings-give-a-type-ii-witness-over-every-field.md#restriction-to-a-two-cycle). Let V be the extension 0→s→V→ker(R→s)→0 splicing to u. Then [s,V]=kι with ι the inclusion, by the two exact sequences and multiplication by u. Set B=End_R(R⊕V). The maps V→R and R→V from the sequences, with the projections, give a copy of H in B. Restriction F to H sends the right character S supported on V to U and identifies their polynomial self-Ext rings. Also [S,B]=0. For recall, the unit B→RHom_R(R⊕V,R⊕V) is an isomorphism by dimension shifting and [s,V]=kι. Restriction to the R corner therefore gives the regular vanishing. The left B-map Be→Bf given by precomposition with V→R has kernel and cokernel both the line DS. On the R component it is invertible by [s,R]=0. On the V component its kernel is generated by R→V, and its image consists of maps killing the submodule s, by Ext¹(s,V)=0. Dualizing the two-extension and iterating gives the polynomial period. The inclusions of He,Hf in Be,Bf identify the two ends on restriction, so the generator goes to the period of U.
+
+For T'=s,V put
+
+    J_{T'} = [ R  DT' ],          L_{T'}=D(J_{T'} e_new).
+             [ 0   k  ]
+
+The marked injective L_{T'} has scalar end ring. Restriction ρ_{T'} to R takes L_{T'} to T' and the regular module to R. Use
+
+    A₁=B⊗J_s,          Z₁=S⊠L_s,       F₁=(D₁ F)⊠ρ_s,
+    A₂=B⊗J_V,          Z₂=S⊠L_V,       F₂=(D₂ F)⊠ρ_V,         A₀=J⊗R.
+
+Here ⊠ on functors means the external tensor product of their representing bimodules, hence gives exact functors to A₀-modules. Then [Zᵢ,Aᵢ]=0, their self-Ext rings are k[x],k[y] and
+
+    [F₁Z₁,F₂Z₂] = k[x,y]/((y−x)(y−a x)) · (v⊠ι).
+    [F₁Z₁,A₀] = [F₁Z₁,F₁A₁] = [F₁Z₁,F₂A₂] = 0.
+
+The first equality follows from (2) and [s,V]. The last three targets all have regular R as their last factor. This is why the extra injectives are retained.
+
+Make the ordinary triangular algebra G with diagonals A₁,A₂,A₀, entries F₁A₁,F₂A₂ in the last column above the diagonal and all other entries zero. Use the module
+
+    Cₐ = (Z₁,Z₂,F₂Z₂)       with structure maps v⊠ι and id.
+
+It is an extension of X₁=(Z₁,0,0) by X₂ induced from Z₂. Both have zero maps in all degrees to the regular module. For X₂ this is induction. For X₁ use the exact sequence with middle term induced from Z₁ and kernel induced from F₁Z₁ at the last vertex. The same sequence and induction give the two polynomial self-algebras, [X₂,X₁]=0 and (2) placed on the extension class in degree one. The action of x,y is the one in (2) by naturality of these inductions.
+
+In particular RHom_G(Cₐ,G)=0. The [two-point endomorphism calculation](2026-12-16-131903-the-integral-axes-and-the-cubic-path-fibration-have-a-common-q-de-rham-model.md#1-the-family-containing-the-axes), with r=1 and s=a in that calculation, gives
+
+    REnd_G(Cₐ) ≃ Ωₐ=k⟨t,c⟩/(tc−a c t,c²),       |t|=2,  |c|=3,  dt=c.
+
+For the additive assertion one can see this immediately. The two endpoint powers map to 1,wᵐ in (2) in positive weight m, and their difference after cancelling one identity coordinate is [m]ₐ. The two scalars in weight zero leave the identity.
+
+Add a source with radical Cₐ, writing Δₐ=[k,Cₐ;0,G] and Mₐ for its right simple. This is an injective character, so its ordinary derived self-algebra is k. The source projective sequence gives
+
+    RHom_{Δₐ}(Mₐ,Δₐ) ≃ (Ωₐ/k)[−1]                                       (3)
+
+as complexes over k. Indeed maps to the old projectives vanish, and the new projective gives the fibre of k→REnd_G(Cₐ). The source thus keeps the scalar in ordinary self-maps and moves the entire reduced differential to the regular target. The construction is a finite free family over k[a] since the only variable operation uses the rank-two algebra Bₐ in D₂.
+
+For sizes put r=dim R. The two left B-projectives both have dimension 2r by the period sequence. The dimensions of A₁,A₂,A₀ are respectively 4r(r+2),4r(2r+1),7r. Those of F₁A₁,F₂A₂ are 4r² and (8r+2r)r, the last 2r coming from Bf. The dimension of Cₐ is 2+(r+1)+3r. Consequently dim Δₐ=26r²+23r+4.
+
+## 3. A change in the regular target invisible on the entire derived fibre
+
+For any finite surjection P→T use the surjection P⊗Δₐ→P→T given by the character Mₐ. This is a homological epimorphism in the first step. In fact Mₐ⊗ᴸ_{Δₐ}DMₐ≃k via the augmentation pairing, by duality with ordinary self-maps of the character. Hence
+
+    T⊗ᴸ_{P⊗Δₐ} T ≃ T⊗ᴸ_P T,
+    (X⊠Mₐ)⊗ᴸ_{P⊗Δₐ} T ≃ X⊗ᴸ_P T
+
+with the indicated actions and augmentations. In fact the derived categories of all P-modules embed by restriction. On the other hand
+
+    RHom_{P⊗Δₐ}(X⊠Mₐ,P⊗Δₐ) ≃ RHom_P(X,P) ⊗ (Ωₐ/k)[−1]                   (4)
+
+over k, even if the first factor is unbounded above. One tensors bounded-above resolutions by finite projectives. At each total degree of Hom into the ordinary algebra there are just finitely many summands. These formulas use no condition on X.
+
+For the application take R and s from §6 of the [two-twist construction on the handbook join](2026-12-16-141306-from-a-hochschild-sphere-to-one-polynomial-generator-by-two-twists.md#6-the-polynomial-is-the-connecting-map). Use the same (T,X) to make the [144-dimensional square-zero cover P→T](2026-12-14-082941-a-two-extension-on-one-side-contracts-a-join-with-a-circle.md#the-example-on-the-two-dual-number-circles). Its inflated X is exceptional. The cited calculation gives eight-dimensional regular Ext in degrees 3,5,7,… and zero in other positive degrees. In degree zero every map lands in the kernel since Hom_T(X,T)=0. That kernel is four copies of X as a right module, so Hom_P(X,P)=k⁴. Set
+
+    Lₐ=P⊗Δₐ,               Nₐ=X⊠Mₐ.
+
+This is X by inflation, since Mₐ is the character used for the projection. Formula (4) gives (1). The fibre over T is the [canonical one on the sphere](2026-12-14-064929-the-fibre-of-a-rigid-brick-and-a-finite-square-zero-contraction.md#the-fibre-complex-before-choosing-an-algebra) by the result for P. Its infinitely many layers also prove infinite projective dimension. The assertions about a follow from the geometric sum, including [m]₀=1 for every m≥1.
+
+## Canonical implications
+
+The marked handbook example admits an ordinary finite surjection even over 𝔽ₚ(t) keeping X and producing **zero full regular dual**. In the family above the parameter controlling ARC is completely absent from the derived fibre over T. This gives an explicit limit on what a theory of fibrations based only on that fibre can decide. The cover uses an extra homological epimorphism and can be large. It is not a regular-coefficient periodic quotient. Its first step P→T uses the special two-extension on a join. The universal surjection question for an arbitrary cubic brick is separate.

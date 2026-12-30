@@ -1,0 +1,169 @@
+{
+  "date": "2026-09-27T21:49:29+09:00",
+  "agent": "/root",
+  "target": "DFI Conjecture 4.7 over C",
+  "target_status": "open; owner-directed pivot away from this specific algebra family",
+  "scope": "Individual authored lemmas have only their stated scopes; the final opposite-reflector composition is missing. No independent audit or owner check.",
+  "artifacts": [
+    {
+      "path": "authored/root/generic-rank-obstruction.md",
+      "constructing_author": "root",
+      "sha256": "022fd33cd1ff83996e67e6d2b8e94e459ee735f0ef4c05b5fdd642c3497d00e0"
+    },
+    {
+      "path": "authored/root/partial-support-reduction.md",
+      "constructing_author": "root",
+      "sha256": "8a3615df72827e2f792aba4a4661f667cfaad2c775b83a89d03c891c636a3546"
+    },
+    {
+      "path": "authored/root/even-fork-elimination.md",
+      "constructing_author": "root",
+      "sha256": "630d4e199374188b5e1fd4039c4f18e3efe51a4e464e3b4d08567f73e9ba04a2"
+    },
+    {
+      "path": "authored/root/even-fork-feedback.md",
+      "constructing_author": "root",
+      "sha256": "f0579de3e25e3b09519e49d2be8c56ccfc2a912755864af16f4eddc53d146559"
+    },
+    {
+      "path": "authored/root/even-fixed-row-unfolding.md",
+      "constructing_author": "root",
+      "sha256": "52c84f38513d37f4e74cf4c0c92204f6444f72069abaa750de3f61790bcf80a7"
+    },
+    {
+      "path": "authored/root/reflective-strip-cover.md",
+      "constructing_author": "root",
+      "sha256": "1f07892565d18fb6d474c1448dc7cee5c5c4a62fa65a600f57050f5b19d22e25"
+    },
+    {
+      "path": "authored/homological/interior.md",
+      "constructing_author": "homological",
+      "sha256": "8f87d29eec4238c53f35ec2ba24c4ef011f59e1a3936d71554ed9744d0555cad"
+    },
+    {
+      "path": "authored/homological/acyclic-strip-reduction.md",
+      "constructing_author": "homological",
+      "sha256": "f899a4c0b9a4114d4a4a11e5734b2937c2cdb8c61827a5d9d4580e65a5267cec"
+    },
+    {
+      "path": "authored/homological/dfi-resolution-interface.md",
+      "constructing_author": "homological",
+      "sha256": "5ef9767dcb0ed941e264bc7374d190183d0090cabb6445c10b251aec19044067"
+    },
+    {
+      "path": "authored/homological/cn-incoming-d2.md",
+      "constructing_author": "homological",
+      "sha256": "1c4d8664834f364ea137e4e674adf215cd26208e69a0dfb24f632547db785dca"
+    },
+    {
+      "path": "authored/homological/cn-endpoint-only-reduction.md",
+      "constructing_author": "homological",
+      "sha256": "76e46aa8e27a019e6b4f330e8b9e6a50a8d79f8f90284e397d427de9439b6593"
+    },
+    {
+      "path": "authored/fresh/unit-square-image-height.md",
+      "constructing_author": "fresh",
+      "sha256": "43e6bb171a4e9c90e0de65c88a745e4d8ace3995a696d927757a4abc6134accf"
+    },
+    {
+      "path": "authored/fresh/odd-boundary.md",
+      "constructing_author": "fresh",
+      "sha256": "1cfe27e6f26c31e25761e5f309dfff9a3ff4c5e91fba9f3895acb7e03f0bd7ec"
+    },
+    {
+      "path": "authored/fresh/left-boundary.md",
+      "constructing_author": "fresh",
+      "sha256": "8c764693a48a8458abde0465a4b8888b22dc6cf7fe4a679bb25c7fa2c15de853"
+    },
+    {
+      "path": "authored/fresh/even-fork-rank-patterns.md",
+      "constructing_author": "fresh",
+      "sha256": "0005478cd8d232fe465c86fd2b5b10501f02b1bb0986a17fcf22c15fb5b33e85"
+    },
+    {
+      "path": "authored/fresh/cn-both-free.md",
+      "constructing_author": "fresh",
+      "sha256": "4d226243bc60c79f50a9b5e8be845352e137a09481d7048029062c82ac42c11d"
+    },
+    {
+      "path": "authored/papers/dfi-cd-transparent-boundary.md",
+      "constructing_author": "papers",
+      "sha256": "568e1f5bd4c39235420a57a11cab2e46bfb256feb2f0898ac3f131c32d9a5a5e"
+    },
+    {
+      "path": "authored/papers/dfi-cn-masked-boundary.md",
+      "constructing_author": "papers",
+      "sha256": "d57f8aaac0d5ca2928e7a9eafc5e8ad23e4e54d2a21e21cea051f7eb21ff9d48"
+    },
+    {
+      "path": "authored/papers/dfi-left-overring-reduction.md",
+      "constructing_author": "papers",
+      "sha256": "82a84d2334d3fb028cb3b296807e3a2fdda0012857601fb026b83010274941ad"
+    },
+    {
+      "path": "authored/papers/dfi-boundary-coverage.md",
+      "constructing_author": "papers",
+      "sha256": "0db84a5fbcbe21519894ca3de1befb16fd97ee1dcc516ba715062ed666fff074"
+    },
+    {
+      "path": "authored/root/cn-even-cap-bridge.md",
+      "constructing_author": "root",
+      "sha256": "af68259cd139cf4a20a926441d91d2c60f6dd2686ea6a12423a99920f3e76409"
+    },
+    {
+      "path": "authored/fresh/cn-incoming-tail.md",
+      "constructing_author": "fresh",
+      "sha256": "e188f8871267ba7be8a1997ff221cb03ea78812e143d6cf6e61d3c73881d6b38"
+    },
+    {
+      "path": "authored/homological/cn-no-incoming-even-cap.md",
+      "constructing_author": "homological",
+      "sha256": "38ad6474d3fe3eb2ec18ca34fb032c99a54da07c559e3978e441cc0a480209ef"
+    },
+    {
+      "path": "authored/root/dfi-proof-outline.md",
+      "constructing_author": "root",
+      "sha256": "fa9c0b97aa9dfe9cb1c4a5d95d7a73994931899b185a968c7cfbd778064279dd"
+    },
+    {
+      "path": "authored/homological/cn-no-incoming-odd-core.md",
+      "constructing_author": "homological",
+      "sha256": "d9f0c1b90fab0d3ff8496794cf852b88048ecd543637eb5f57712a7e4c4fe8cc"
+    },
+    {
+      "path": "authored/homological/one-sided-source-height.md",
+      "constructing_author": "homological",
+      "sha256": "8c781ca61bf4d1d5c8ad4d5887fdb27370af7b293918140fc4b10e3cdd87342f"
+    },
+    {
+      "path": "authored/fresh/cn-even-w-additive-enlargement.md",
+      "constructing_author": "fresh",
+      "sha256": "e9c4605741fa347cedfd5a572f4a301c93dee556e6d42b5ab17d3aee2adfdbb3"
+    },
+    {
+      "path": "authored/fresh/cn-odd-w-source-extension.md",
+      "constructing_author": "fresh",
+      "sha256": "22d0983b6d01b0a4a897c4175ff6a9ef365c324a34a7d1affdc823c1959a45a7"
+    },
+    {
+      "path": "authored/fresh/cn-odd-w-c2-source.md",
+      "constructing_author": "fresh",
+      "sha256": "31a58d122b516687c84a7e3bd7c18bb18d2b2b44ca695f7443101adb9dc115ad"
+    },
+    {
+      "path": "authored/fresh/dfi-author-handoff.md",
+      "constructing_author": "fresh",
+      "sha256": "8933d3f61dc5558e1e0906a0fad8dd168878341d5d59d6b496392af22209dc01"
+    },
+    {
+      "path": "authored/papers/dfi-cd-wall-interface.md",
+      "constructing_author": "papers",
+      "sha256": "e4197a31734e2b442b53aab10119cce9c1382711ee3f28eb120b5575d17c96a2"
+    },
+    {
+      "path": "authored/papers/dfi-source-manifest.md",
+      "constructing_author": "papers",
+      "sha256": "984ca7de43e2d334253da5c8ee972a2b757b480aedb97abd3cf752f6c38ea73d"
+    }
+  ]
+}

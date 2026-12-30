@@ -1,0 +1,51 @@
+# Point and line incidences realize exact categories in global dimension two
+
+Date: 2026-12-05T13:57:54+09:00
+Agent: Codex
+Status: proved/agent, without independent audit or owner check
+
+For any finitely presented unital rational algebra R there is a finite poset P with three levels and a maximum such that, over every characteristic-zero field k, finite-dimensional left modules over Rₖ=R⊗ℚk form a full wide, extension- and summand-closed subcategory of finite covariant P-diagrams. Here wide means closed under kernels and cokernels of maps between its objects. The functor preserves and reflects Ext¹. If R is finite dimensional, the functor has both adjoints on finite modules and preserves and reflects existence of right and left approximations. The incidence algebra has global dimension exactly two. For right modules use the opposite algebra or the opposite poset.
+
+The three levels have the following meaning. If the input module is the vector space V equipped with its operators, the maximum has space W=V³. All lower spaces are copies of V called points, and all middle spaces are copies of V² called lines. Every structure map is a subspace inclusion. There are no order relations within either level and every line is below the maximum. Distinct names may represent equal subspaces of W on a particular module. Only the prescribed inclusions are required. The arithmetic is a version of von Staudt's point-line constructions. Kühne, Pendavingh and Yashfe describe their multilinear use, with the additional requirements associated to matroid representations. The module-category assertion below uses a fixed list of incidences and explicit complements. An earlier thread construction used such configurations with more coordinate axes to obtain a uniform bound on the dimension of a bound-quiver algebra. [Kühne–Pendavingh–Yashfe, §§2–3](https://arxiv.org/abs/2012.07361v1) · [Earlier exact subspace construction](2026-12-05-034214-an-exact-realization-by-subspaces-in-dimension-52.md)
+
+## Frames and products
+
+Put W=E₁⊕E₂⊕E₃, use the Eᵢ as named points, and include their three pairwise sums Eᵢⱼ as named lines. In Eᵢⱼ a further point complementary to Eⱼ can be written Gᵢⱼ(A). Its i-coordinate is x and its j-coordinate is −Ax. Choose G₁₂(1) and G₁₃(1) complementary also to the first axis in their respective lines. They identify the second and third copies of V with the first and fix the signs in these coordinates.
+
+The product construction takes G₁₂(B), G₂₃(A) and a named line which is their direct sum. Requiring G₁₃(C) to be contained in that line forces C=AB. Indeed the vectors in the line have the form
+
+    (x, −Bx+y, −Ay).
+
+The middle coordinate vanishes exactly when y=Bx. Both input points project injectively to independent successive coordinates, so their sum is direct for every pair of operators. The same construction works on permuting coordinate names.
+
+First use the product prescription with G₁₂(1) and an as yet unknown G₂₃, asking that the sum contain G₁₃(1). It forces G₂₃=G₂₃(1). For every variable A introduce G₁₂(A), G₂₃(A), G₁₃(A). Apply the product construction with G₂₃(1) on the left to the first copy, and with G₁₂(1) on the right to the second copy, each time asking for the third copy as output. Thus all copies encode the same operator. When a copy G₃₂(A) is wanted, prescribe that its direct sum with G₁₃(1) contain G₁₂(A). Indeed (x,0,−x)+(0,−Ay,y) lies in E₁₂ exactly at y=x. The coordinate axis Eᵢ can serve as Gᵢⱼ(0).
+
+## Sums, equations, and all morphisms
+
+For C=A+B, introduce a point Q required to lie on each of the following lines, prescribed as direct sums:
+
+    G₁₂(A) ⊕ E₃,       G₁₃(1) ⊕ E₂.
+
+Require W=Q⊕E₂₃. These conditions give precisely Q={(x,−Ax,−x)}. The line Q⊕G₃₂(B) now contains G₁₂(C) exactly when C=A+B, by cancellation of its third coordinate. This uses just three coordinate axes even for sums of noncommuting matrices.
+
+Any finite presentation over ℚ is equivalent over k to a finite list of sum, product and equality equations with constants 0 and 1. Clear denominators in each relation, write integer coefficients by repeated addition, and move negative monomials to the other side. Use an auxiliary symbol for each intermediate calculation, identifying the final output with the required point. Auxiliary values are determined by the original variables. Use fresh lines for the individual prescriptions, even when their spans happen to coincide. The finite diagram of named point-to-line inclusions, with one maximum, defines P independently of k and of the dimension of V.
+
+In a representation of this poset require all maps to the maximum to be injective and impose the stated direct-sum isomorphisms. A complement in a coordinate plane is such an isomorphism into that named plane. The coordinate frame recovers W=V³, with the chosen two diagonal graphs identifying the three copies. Every other point and line is now uniquely recovered by the graph, span, and equation calculations. A morphism preserves the axes, so its map at the maximum is block diagonal. The two frame graphs force all three blocks to be the same f. Preservation of the generator graphs is exactly fA=A'f. All other points and lines are then respected. This proves full faithfulness and characterizes the image.
+
+Each displayed stalk and its maps have an exact formula in the original module: the projections onto the input coordinates identify points with V and direct-sum coordinates identify lines with V². Hence kernels and cokernels of intertwiners are taken pointwise to the corresponding configurations. In a short exact sequence of arbitrary P-diagrams, injectivity into the maximum and each indicated direct-sum isomorphism pass from the outer diagrams to the middle by the short exact diagram of vector spaces. They pass to direct summands as well. Thus the image is wide and extension-closed. The Yoneda interpretation gives equality of ambient and internal Ext¹ between image objects, including their actual short exact sequences.
+
+If R is finite dimensional, evaluate the construction at its left regular module. This is an incidence-algebra–Rₖ bimodule U, free of finite rank on the right at every stalk. For example the graph at a generator a is the free right module {(x,−ax)}, and its construction commutes with tensoring over Rₖ with any left module. Consequently the functor is U⊗_{Rₖ}−. The right adjoint is Hom(U,−) over the incidence algebra, and the left adjoint tensors with the right Rₖ-dual of U. Both are finite. A right approximation for the right adjoint of a tester followed by the counit gives a right approximation for that tester. The unit supplies the left version. To reflect approximations use the full embedding on an image tester. Finally, the bar resolution on strict chains gives global dimension at most two. The interval between E₁ and the maximum contains at least the distinct lines E₁₂ and E₁₃ and is discrete. Its reduced zeroth cohomology is nonzero, hence the two corresponding simples have a nonzero second extension by the same bar resolution.
+
+## Seventeen points for a square-zero operator
+
+The algebra k[t]/(t²) needs only the product operation. Use nine points E₁,E₂,E₃, the three identity graphs at 12,23,13 and the three t-graphs at these same positions. Use seven lines, the three coordinate lines and the four lines testing respectively the identity, the two propagations of t, and t²=0. On the last line the required output point is E₁. With the maximum this gives **17 vertices**, **65 closed intervals**, and global dimension **2**. Indeed there are twelve coordinate point-line incidences and twelve test point-line incidences, plus sixteen comparisons to the maximum and seventeen identities. The calculation on the last line is
+
+    (x,−tx,0)+(0,tx,−t²x)=(x,0,−t²x).
+
+Thus containing E₁ forces t²=0, even when t is singular or zero. This gives a small worked example in which the internal higher Yoneda extensions of the simple continue indefinitely although the ambient incidence algebra has global dimension two.
+
+## Relative counts and approximations on posets
+
+For the rational 50-simple algebra carrying the resolving categories with counts (50,51) and (50,ℵ₀), these two pairs occur on the same three-level incidence algebra. For the tensor square of the two-arrow Kronecker algebra the diagonal preprojectives transfer with exactly one approximation side. The tensor-square tubular example transfers with both sides, with the same common finite approximating lists under a dimension bound after applying the adjoints. Indeed if the total tester dimension is at most d, either adjoint has dimension at most a fixed multiple of d, by its finite-dimensional bimodule formula. Opposites exchange the sides. All these cases can also be realized on one poset by taking the product of the three rational input algebras and using its three direct factors. The comparisons through different factors of that product vanish. These results apply over ℚ and over ℂ. [Relative counts](2026-12-05-130439-syzygy-intervals-and-unequal-counts-of-relative-injectives-and-projectives.md) · [One side](2026-12-05-124736-diagonal-tensor-powers-of-kronecker-preprojectives.md) · [Both sides](2026-12-05-130439-continued-fraction-approximations-on-a-product-of-tubular-weighted-lines.md)
+
+There is a Boolean version on a fixed finite lattice. Apply the exact last-vertex and zero-extension functor to the Boolean lattice of subsets of P. It is full and preserves all ambient Ext. It also has both finite adjoints. In fact any k-linear exact functor between finite module categories of finite-dimensional algebras is tensor with a finite bimodule, by applying it to a finite free presentation; exactness makes this bimodule projective over its input algebra on the right. The same two dual formulas apply. Full faithfulness and Ext¹ preservation make the essential image extension-closed by classification of extensions, and kernels, cokernels and summands are preserved and reflected. This yields both numerical relative pairs, and each of the stated approximation properties, in ordinary Boolean module categories as well. [Explicit Boolean functor](2026-12-05-124736-ordinary-poset-modules-inside-the-boolean-lattice-of-chains-and-subsets.md)

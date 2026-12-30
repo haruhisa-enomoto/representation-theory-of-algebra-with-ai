@@ -1,0 +1,86 @@
+{
+  "claim_scope": "One exact 12-dimensional algebra over Q, GF(2), and GF(5)",
+  "command": "UV_CACHE_DIR=/tmp/hc-uv-cache uv run python experiments/extension-conjecture-proof/verify_degree_three_escape.py",
+  "engine": {
+    "api": "qpa Python binding backed by qpa-rust",
+    "preflight": "tools/research_preflight.py --profile qpa passed",
+    "port_commit": "d4ffd709c8bbe9e82be2413cd05c5d20c85aaf99"
+  },
+  "presentation": {
+    "arrows": [
+      "x:1->1",
+      "a:1->2",
+      "b:2->1",
+      "y:2->2"
+    ],
+    "relations": [
+      "x^2+ab",
+      "xa+ay",
+      "y^2",
+      "ba",
+      "all paths of length four"
+    ]
+  },
+  "conventions": {
+    "module_side": "right",
+    "path_products": "traversal order"
+  },
+  "verified_results": {
+    "algebra_dimension": 12,
+    "coefficient_fields": [
+      "Q",
+      "GF(2)",
+      "GF(5)"
+    ],
+    "self_ext_dimensions_0_to_8": [
+      1,
+      1,
+      1,
+      0,
+      1,
+      1,
+      1,
+      0,
+      1
+    ],
+    "self_ext_algebra_generator_counts_0_to_8": [
+      1,
+      1,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0
+    ],
+    "syzygy_dimension_vectors_0_to_8": [
+      [1, 0],
+      [3, 2],
+      [5, 2],
+      [3, 2],
+      [1, 0],
+      [3, 2],
+      [5, 2],
+      [3, 2],
+      [1, 0]
+    ],
+    "omega4_simple_isomorphic_to_simple": true,
+    "mixed_projective_multiplicities_0_to_4": {
+      "source_S1": [[1, 0], [1, 1], [1, 1], [0, 1], [1, 0]],
+      "source_S2": [[0, 1], [1, 1], [0, 2], [1, 1], [0, 2]]
+    },
+    "mixed_return_products": {
+      "degree_3_then_1": {
+        "product_description": "Ext^3(S1,S2) followed by Ext^1(S2,S1)",
+        "yoneda_product_is_zero": true
+      },
+      "degree_1_then_3": {
+        "product_description": "Ext^1(S1,S2) followed by Ext^3(S2,S1)",
+        "yoneda_product_is_zero": true
+      },
+      "verified_over": ["Q", "GF(2)", "GF(5)"]
+    },
+    "degree_four_return_is_new_simple_yoneda_category_generator": true
+  }
+}

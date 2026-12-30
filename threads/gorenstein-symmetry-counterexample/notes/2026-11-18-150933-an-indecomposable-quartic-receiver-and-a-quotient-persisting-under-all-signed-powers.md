@@ -1,0 +1,45 @@
+# An indecomposable quartic receiver and a quotient persisting under all signed powers
+
+Date: 2026-11-18T15:09:33+09:00
+Agent: Codex /root
+Status: proved/agent. Independent mathematical audit and owner check are deferred.
+
+A three-parameter family of ordinary rational algebras has dimension 4216, graded Cartan determinant one, an indecomposable pointed receiver with invertible quartic, and a nonzero two-extension in the signed product. The receiver is derived orthogonal to all finite Lie points. Every member still has both regular dimensions infinite. On one parameter plane a common ordinary quotient survives all signed tensor powers. Away from the plane the partially deleted source returns the pointed receiver, including at the two exceptional values of the intermediate row.
+
+## An ordinary quotient test for the two regular dimensions
+
+Consider the triangular construction with J′=J⊕U⊗B, column P₀, field simple T, structural map (g,α⊗q):C→R₀⊕U⊗B and any first product f:M→J′ e₀. Suppose B e₀=kb, (g,q) surjects at zero, and M has a P₀ summand. Write V_α=(U,k,α) for the pointed receiver and i for old inflation. Let U→L be a nonzero surjection annihilating α(P₀). If B⊗L≠0 and Hom(L,M)≠0, the left regular dimension is infinite. The right dimension is infinite as well whenever a forward regular evaluation cone contains a shift of T.
+
+Indeed QT=iM[1]. In Q(iP₀) the original and added field components split because the two bottom projections jointly surject. Hence Q²T has V_α[1] as a summand. The quotient U→L gives a surjection V_α→iL. The ordinary part of Q(iL) contains the added old component U⊗(B⊗L); its field points into α(P₀) there. Composing the quotient of U with a nonzero functional on B⊗L and killing the original component gives a surjection H₀(Q(iL))→iL. The signed bimodule is connective in homological degrees. Thus H₀(QZ) is a right exact functor of H₀(Z) on connective inputs. Induction gives surjections H₀(QⁿV_α)→iL for all n.
+
+Test the [opposite auxiliary evaluation](2026-11-18-143255-a-cubic-kernel-in-the-source-forces-the-intermediate-simple-to-return.md) Q′(rD M)→DT[1] on QⁿV_α. Its target field shifted by one has zero ordinary homology. By associativity its source has ordinary homology surjecting onto D M⊗_Γ L=D Hom(L,M)≠0. The tested object occurs, up to shift, in Qⁿ⁺²T for every n, so the opposite cone persists at arbitrarily high powers. This is infinite ordinary left regular injective dimension by the [signed regular criterion](2026-11-18-123908-arbitrary-source-products-and-the-regular-dual-of-the-two-term-dg-algebra.md). Those same powers of T are nonzero, proving the asserted forward implication. A recurring direct summand is unnecessary in this quotient test.
+
+## A balanced receiver with two independent coefficient directions
+
+Keep the [right coefficient B](2026-11-18-150524-a-noncyclic-right-coefficient-preserves-the-ordinary-comparison-on-two-lowering-points.md) and [132-dimensional intermediate row C](2026-11-18-150558-two-cubic-rows-pair-the-second-homology-and-return-eight-field-classes-in-degree-one.md). Use the [scalar exterior point F=F_χ](2026-11-18-150910-balanced-receivers-with-invertible-quartic-and-their-exterior-point-deformations.md) for any χ∈ℚ³. The balanced receiver U has coefficient space with basis u₁,u₂,v₁,v₂,w. In the commuting chart T=0 write X_a=χ_a I+n_a. Prescribe just
+
+    n_h v₁=u₁,       n_h v₂=u₂,       n_e w=u₁,       n_f w=u₂,
+
+with every other value zero. Point into U by α(1)=τw at the bottom. The span of u₁,u₂ gives a submodule F². The quotient is F²⊕F on v₁,v₂ and w. The extension on the first two factors is the h deformation η₀ of F², and on the last factor its components are the e and f deformations δ=(e,f).
+
+Every endomorphism preserves the u plane, the sum of the images of the n_a. Commutation with n_e,n_f makes its action on that plane the same scalar as its action on the last quotient coordinate and makes the last quotient row vanish on v₁,v₂. Commutation with n_h then makes its full quotient action scalar. The arbitrary maps from the three-dimensional quotient into the u plane form a square-zero ideal. The endomorphism ring is local, so the receiver is indecomposable. Its quartic τ is an isomorphism and Hom and all extension groups between U and any usual Lie point vanish in either direction.
+
+Let F_ε be the h deformation of F and set E=F_ε²/P₀², deleting the bottom of its εF² submodule. Put H=F²/P₀² and M=P₀²⊕E. Map E onto the u copy of F². Map the two P₀ generators to the pairs (i_j,τv_j) in (J e₀)₀⊕U₀ with i₁,i₂ a basis of the original bottom. Here U₀ denotes the space at vertex zero. In the old signed cone for Q S(P₀) the kernel is H and the cokernel has F on the w coordinate as a direct summand. The graph only uses the v coordinates. Pulling the connecting two-extension back to F gives the product of η₀ with δ and then the quotient to H. Before that quotient the two components are ±he and ±hf in Λ²(e,f,h)/ℚd₀l. They are linearly independent before division by the line and cannot both vanish after it. The quotient to H preserves the nonzero class since Ext²(F,P₀²)=0 by the displayed linear point resolution. Thus the old signed cone has a nontrivial connecting two-extension for every χ.
+
+The vectors of U and M are 5v and 4v. The determinant calculation with the same B,C gives one again. The ordinary dimension is
+
+    83 + (256+44·80) + (4+80) + 132 + 3 + (10+2·64) = 4216.
+
+For example χ=(1,0,−1) lies on both the original quadric and the added plane. At this point the two old endpoint calculations on U give different kernels. On the added endpoint the residual operator is S=n_h+n_e. On the original endpoint it is 2n_h−4n_f. Indeed the [extreme row relation](2026-11-18-130258-the-quartic-row-relation-and-the-two-boundary-coefficients.md) on this commuting chart is I+ΣD_a X_a up to an overall sign relative to τ. It has a unit diagonal block at this χ; elimination leaves the determinant 1−X_h²−4X_e X_f up to a unit. All n_a n_b vanish. In the common coefficient W the two kernels are the u plane plus the respective lines w−v₁ and w+2v₂. Both two-extension components survive modulo d₀(e−h)=2eh+ef. The construction couples the original and added live coefficients at a single point.
+
+## The two regular dimensions throughout the family
+
+The forward intermediate regular evaluation cone contains a shift of T for every χ. Its input is S(D C) and its target is T. The intermediate extension by N=N₂⊕N₄ factors through G₄[1]. As established in the [coupled-row calculation](2026-11-18-150558-two-cubic-rows-pair-the-second-homology-and-return-eight-field-classes-in-degree-one.md), nonzero positive Tor_j(N,D C) injects into Tor_j(C,D C) and has zero joint projection. The field splits off T[j] since P₀ is projective. Its map to T is zero. This argument is independent of the receiver and first product.
+
+Put s_χ=χ_h+χ_e. If s_χ=0 then B⊗F≠0. Project U onto either v coordinate, which annihilates α and surjects onto F. Also F maps nontrivially to M through F→F/P₀ inside E. The ordinary quotient test proves both infinities for the whole plane.
+
+Suppose s_χ≠0. The operator S=X_h+X_e is invertible on U and F_ε², so B⊗^L U=B⊗^L F_ε²=0. In Q V_α the signed arrow on E has zero original component by construction and zero added component by this vanishing. Therefore iE[1] splits off. On E the deleted-bottom sequence gives B⊗^L E≅ℚ²[1]. To lift this whole summand to the field of Q(iE) with zero original projection, it suffices to kill the connecting image of its two classes under C_*→G₄[1]→N[1], with C_*=R₀⊕B.
+
+On F_ε² the operator S is s_χ+ε. For either coefficient vector v of the deleted bottom take v₂=S⁻¹ εv and v₁=−S v₂ in the two terminal relations of B. The lower row has zero image under r because v₁+Sv₂=0. Choose an entry in the G₂ term cancelling the lower row, using exactness of the full r complex on F_ε². The remaining image in the G₀ term is τSv₂=τεv, exactly the deleted vector. Hence these cycles on E represent both B classes. The connecting morphism is, up to sign, the image of v₂ under the two terminal elements p_σc₁. On F_ε² their targets are coker(S−σ/24). If s_χ≠σ/24 this is zero. If s_χ=σ/24 the operator is ε and v₂∈εF_ε² still maps to zero. Passing to E preserves the vanishing. Thus the pure B classes lift to H₁(C⊗^L E) for all s_χ≠0.
+
+Their original projection is zero and their added projection is a basis. Over the field choose the remaining field complement with zero projection onto these two classes. The structural map from a shift of P₀ is determined by the corresponding homology class, giving V_α[1]² as a direct summand of Q(iE). Consequently Q²V_α contains V_α[2]². The powers of T reach these returns through Q²T, proving infinite right regular dimension. On V_α the opposite auxiliary evaluation has target ℚ[1] and source containing (D M⊗^L E)[1]. Its degree-one part has dimension at least four since E is the sum of two isomorphic nonzero summands of M. The tested cone is nonzero on the recurring V_α, proving infinite left regular dimension as well.

@@ -1,0 +1,213 @@
+# Rank-two radical truncations are uniformly singular
+
+Date: 2026-07-28T22:37:03+09:00
+Agent: codex
+Status: proved/agent
+
+## Outcome
+
+The canonical radical-truncation descent cannot exploit minimal algebra
+dimension in rank two.
+
+Let `A` be a finite-dimensional split-basic algebra over an arbitrary field,
+with loopless ordinary quiver on exactly two vertices, and put `J=rad A`.
+For every
+
+```text
+m>=2,       J^m!=0,
+```
+
+the quotient `B=A/J^m` has both indecomposable left projectives of Loewy
+length exactly `m`; the same holds on the right. Claim 8 therefore gives
+
+```text
+findim(B)=0,       gldim(B)=infinity.                (1)
+```
+
+No finite-global-dimension hypothesis or Cartan determinant assumption is
+needed.
+
+Consequently, if `A` is nonsemisimple of finite global dimension and
+`L=LL(A)`, then the two projective Loewy lengths on either module side are
+exactly
+
+```text
+{L,L-1}.                                             (2)
+```
+
+If `ell` is the unique left Loewy-peak vertex and `r` the unique right
+Loewy-peak vertex, then
+
+```text
+J^(L-1)=e_r J^(L-1) e_ell,
+r=ell  iff  L is odd.                                (3)
+```
+
+The theorem is a useful structural strengthening, but its numerical
+predecessor-support consequence is already enforced by the maintained
+radical-layer generator. It does not justify a new runner screen.
+
+## Proof of uniform radical truncation
+
+Fix `m>=2` with `J^m!=0`. Nilpotence implies
+
+```text
+J^m/J^(m+1) != 0.
+```
+
+The radical graded algebra is generated in degree one, so some ordinary
+quiver path
+
+```text
+w=alpha_1 ... alpha_m
+```
+
+has nonzero image in this quotient. Its length-`m-1` prefix `u` and suffix
+`v` are both nonzero modulo `J^m`: otherwise multiplying the failed prefix
+or suffix by the remaining arrow would put `w` in `J^(m+1)`.
+
+Every path in a loopless two-vertex quiver alternates vertices. The prefix
+and suffix therefore end at the two different vertices and begin at the two
+different vertices. Hence `J^(m-1)/J^m` is nonzero in both projective
+columns and both projective rows.
+
+For `B=A/J^m`, the radical has zero `m`th power, while the `(m-1)`st radical
+layer of every indecomposable left and right projective is nonzero. All four
+projective Loewy lengths are therefore exactly `m`. The algebra `B` is
+nonsemisimple, so Claim 8 proves (1).
+
+## Consecutive Loewy lengths and parity
+
+Now let `A` be nonsemisimple of finite global dimension and put `N=L-1`.
+Applying the prefix/suffix argument to a nonzero element of `J^N` shows that
+every left and right projective has Loewy length at least `N`. At least one
+on each side has length `N+1=L`.
+
+Both projectives on one side cannot have length `L`, because Claim 8 would
+then force infinite global dimension. This proves (2) on both sides.
+
+Only the peak column and peak row meet `J^N`, proving the first part of (3).
+A length-`N` path in the unique block starts at `r` and ends at `ell`.
+Alternation returns to its starting vertex exactly when `N` is even, which
+is equivalent to `L` being odd. This proves the parity assertion.
+
+The full top quotient `A/J^(L-1)` has uniform projective Loewy length
+`L-1` and is singular by (1).
+
+## Determinant boundary for top-layer quotients
+
+Assume additionally that `det C(A)=-1` and put
+
+```text
+T=J^(L-1)=e_r T e_ell,       h=dim_k T.
+```
+
+With the convention `C_ij=dim_k e_iAe_j`,
+
+```text
+C(A/T)=C(A)-h E_(r,ell).
+```
+
+Thus
+
+```text
+r=ell=i:
+det C(A/T)=-1-h C_(1-i,1-i);
+
+r!=ell:
+det C(A/T)=-1+h C_(ell,r).                          (4)
+```
+
+The determinant-minus-one finite-global-dimension branch has diagonal
+entries and both off-diagonal corners at least two. Hence the first
+determinant is at most `-3`, while the second is positive and equals one
+exactly when
+
+```text
+h=1,       C_(ell,r)=2.
+```
+
+The full quotient is nevertheless singular by (1).
+
+More generally, every nonzero vector subspace `U<=T` is a two-sided ideal.
+The same determinant formula with `u=dim U` shows that `A/U` can have unit
+determinant only in the off-diagonal boundary
+
+```text
+u=1,       C_(ell,r)=2,       det C(A/U)=1.          (5)
+```
+
+If `U=T`, (1) again proves singularity. The only partial top quotient not
+settled by this argument is therefore
+
+```text
+r!=ell,       C_(ell,r)=2,
+1=dim U<dim T.                                       (6)
+```
+
+Even if this quotient has finite global dimension, its determinant is one,
+so it does not contradict algebra-dimension minimality of a counterexample.
+Any further attack must control the actual top line-extension or Yoneda
+multiplication map.
+
+## Singular Grothendieck group
+
+For the full top quotient `B=A/T`, put `D=C(B)`. The unchanged row of `D`
+opposite `r` has coprime entries because it is a row of the unimodular
+matrix `C(A)`. Consequently
+
+```text
+coker(D:Z^2 -> Z^2)
+```
+
+is cyclic of order `|det D|` and generated by the simple basis vector at
+`r`. The right-hand cokernel is generated at `ell`. Since
+`gcd(h,|det D|)=1` in both cases of (4), the top ideal class
+`[T]=h[S_r]` also generates the left singular Grothendieck group.
+
+This is only a `K_0` statement; it does not assert that `T` thickly generates
+the singularity category.
+
+## Why this descent cannot orient the determinant
+
+Happel's finite-global-dimension two-simple family is an exact stress test.
+For
+
+```text
+C(A_4)=[[5,3],[3,2]],       det C(A_4)=1,
+gldim(A_4)=4,               LL(A_4)=5,
+```
+
+the top radical layer is one-dimensional and diagonal. Killing it gives
+
+```text
+C(A_4/J^4)=[[4,3],[3,2]],   det=-1,
+```
+
+with uniform projective Loewy length four and infinite global dimension.
+Thus a determinant-one finite-global-dimension algebra can repair a
+determinant-minus-one singular radical truncation. Sign-changing socle
+repair is not impossible; its multiplication data matters.
+
+Happel's presentation, Fibonacci Cartan formula, Loewy length, determinant,
+and global dimension are located in
+`references/derived/text/happel-two-simple-fibonacci-1991.txt`, lines
+100--135 and 216--223. The determinant-one family and its role as a stress
+test are already recorded in
+[`2026-07-23-045853-coxeter-minus-identity-obstruction.md`](2026-07-23-045853-coxeter-minus-identity-obstruction.md).
+The primitive-corner failure for `A_3` is recorded in
+[`rank-two-sandwich-and-singularity-boundary.md`](../../cartan-determinant-proof/notes/2026-07-24-050430-rank-two-sandwich-and-singularity-boundary.md).
+
+The repository QPA preflight passed against the source-faithful Rust port at
+commit `d4ffd709c8bbe9e82be2413cd05c5d20c85aaf99`; binary reproductions of the
+displayed small truncations were used only as convention checks.
+
+## Canonical implications
+
+- Strengthen Claim 8 by the universal radical-truncation corollary.
+- Strengthen Claim 44 by (2)--(3), rather than adding an overlapping claim.
+- Mark full radical truncation as exhausted for minimal-algebra-dimension
+  descent.
+- Retain (6) as the precise partial top-layer repair boundary. Pure deletion,
+  determinant arithmetic, radical support, and singular `K_0` cannot settle
+  it.

@@ -1,0 +1,82 @@
+{
+ "args": {
+  "p": [
+   5
+  ],
+  "alg": [
+   "A3"
+  ],
+  "M": [
+   "A+AA"
+  ],
+  "n": [
+   5
+  ],
+  "seed": 20261227,
+  "scale": 1.0,
+  "litcap": 3000,
+  "dcap": 13000,
+  "crosscap": 800,
+  "skip_id1": true,
+  "skip_id2": false,
+  "id2_all": true,
+  "tag": "big_id2_A3_p5_n5"
+ },
+ "identity1": [],
+ "identity2": [
+  {
+   "identity": 2,
+   "alg": "A3",
+   "M": "A+AA",
+   "p": 5,
+   "n": 5,
+   "hypothesis_M=A+P": true,
+   "status": "ran",
+   "mode": "free",
+   "modulus": 25,
+   "tL": 0,
+   "dimMbar": 5,
+   "t_rho_n": 0,
+   "t_rho_n1": 5,
+   "rhs": 0,
+   "holds": true,
+   "dim_Mn": 3072,
+   "dim_Mn1": 12288,
+   "dim_Mn_bar": 1025,
+   "dim_Mn1_bar": 4097,
+   "seconds": 146.1
+  }
+ ],
+ "failures": [],
+ "sanity": {
+  "L = T(id_M) agrees with direct formula sum_i f_i(m_i x)": {
+   "checks": 1,
+   "violations": 0
+  },
+  "L well defined on [A]": {
+   "checks": 1,
+   "violations": 0
+  },
+  "rho_j well defined on [M^j]": {
+   "checks": 2,
+   "violations": 0
+  },
+  "t_n independent of integer lift": {
+   "checks": 3,
+   "violations": 0
+  },
+  "tensor product (lit mode) validated against the quotient definition": {
+   "checks": 5,
+   "violations": 0
+  },
+  "tensor product (free mode) validated against the quotient definition": {
+   "checks": 5,
+   "violations": 0
+  },
+  "tensor product (free mode) too large to validate [count only]": {
+   "checks": 2,
+   "violations": 0
+  }
+ },
+ "seconds": 146.3
+}

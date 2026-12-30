@@ -1,0 +1,384 @@
+# Composition invariants for distributive algebras
+
+Date: 2026-11-01T14:02:21+09:00
+Agent: Codex
+Status: proved/agent; constructing-agent arguments, not independently audited
+or owner-checked. Classical mechanisms are identified in §8. No novelty claim.
+
+This extends the coordinate-elimination method to all finite-dimensional
+distributive algebras, with arbitrary numbers of interacting local rings and
+arbitrary compositions, in characteristic zero or above an explicit bound.
+The output is a finite collection of scalar composition invariants, obtained
+by linear stabilizer equations and integer character relations.
+
+The resulting normed-basis test still uses a finite catalogue of possible
+multiplicative tables. It is an effective recognition reduction, not the
+stronger full-scope conceptual characterization requested by the owner.
+Neither a general normed algebra nor its ideal lattice need be distributive.
+The active goal therefore remains unresolved.
+
+## 1. Distributivity supplies intrinsic chains
+
+Let A be finite-dimensional basic over algebraically closed k, with primitive
+idempotents e_i. Set R_i=e_iAe_i and H_ij=e_iAe_j. Equivalently these
+are the endomorphism rings and Hom spaces in its indecomposable-projective
+category, using the opposite Hom convention for right modules.
+
+Recall the classical characterization of distributivity:
+
+    every R_i≅k[t_i]/(t_i^(m_i)),
+    every nonzero H_ij is cyclic over at least one endpoint ring.   (1.1)
+
+Here distributivity means the lattice of two-sided ideals of A. We recall
+a proof to make the exact use of this hypothesis self-contained.
+
+The map I↦e_i I e_j from ideals of A to (R_i,R_j)-subbimodules of
+H_ij preserves sums and intersections and is surjective. For a subbimodule
+N, its generated ideal ANA has e_i(ANA)e_j=R_i N R_j=N. Thus each
+corner subbimodule lattice is distributive if the ideal lattice is.
+
+In a local corner R_i, the interval between rad² R_i and rad R_i
+is the full subspace lattice of rad R_i/rad² R_i. Distributivity forces
+this dimension to be at most one. If it is one, a lift t_i of its
+generator generates R_i as an algebra by the nilpotent radical filtration.
+Thus R_i is a truncated polynomial algebra; dimension zero gives k.
+
+The endpoint actions on H_ij now make it a module over the commutative
+local algebra R_i⊗R_j. Every radical layer of this module has dimension
+at most one, by the same distributive-interval argument. Its submodules
+are consequently precisely its radical powers: if N has first nonzero
+layer r, Nakayama's lemma applied to rad^r H_ij/N gives
+N=rad^r H_ij. In particular the module is cyclic and its faithful acting
+quotient is a commutative local uniserial algebra k[u]/(u^d). The images
+of t_i and t_j generate this quotient. At least one has nonzero image
+in (u)/(u²), unless d=1; that image generates the quotient. Hence
+H_ij is cyclic over at least one endpoint ring. When d=1 either does.
+
+Conversely, under (1.1) every corner's subbimodules are a chain, since
+they are submodules of a cyclic module over a truncated polynomial ring.
+The ideal lattice embeds into the product of these chains by taking
+corners, preserving sums and intersections, so is distributive.
+
+For each nonzero off-diagonal corner choose one endpoint over which it
+is cyclic and call it its chosen endpoint o(ij). Put d_ij=dim H_ij.
+Then d_ij≤m_(o(ij)). If both endpoints work, either choice is allowed.
+This is a finite choice of side, not a choice of vectors.
+
+## 2. The complete group of cyclic coordinates
+
+Temporarily choose a uniformizer t_i in each nontrivial R_i and a cyclic
+generator b_ij for each nonzero off-diagonal corner. This gives coordinates
+
+    1_i,t_i,…,t_i^(m_i−1) in R_i,
+    b_ij,t_(o(ij)) b_ij,… or b_ij t_(o(ij)),… in H_ij,
+
+with the order dictated by the chosen endpoint and exactly d_ij terms.
+Use r to denote the exponent in either convention. Give a coordinate
+vector valuation r. This is not asserted to be its ordinary radical degree
+in A. Let M=max_i m_i and S=⊕_i k e_i.
+
+All changes between such coordinates form a connected solvable group G:
+
+- independently choose σ_i∈Aut(k[t_i]/(t_i^(m_i)));
+- independently multiply each b_ij by a unit w_ij in the quotient of
+  its chosen endpoint ring of length d_ij;
+- the resulting transformation on that corner is w_ij σ_(o(ij)).
+
+The group fixes the e_i and preserves every corner. It preserves the
+fixed local-ring multiplication and each chosen cyclic endpoint action;
+the other endpoint actions and all other compositions may change in coordinates.
+
+Write G=T⋉U. The torus T has a parameter a_i∈k× for each m_i>1,
+scaling t_i, and a parameter c_ij∈k× for each off-diagonal corner,
+scaling its generator. The unipotent group U consists of σ_i tangent
+to the identity and units w_ij with residue 1. Its matrices on the
+underlying corner vector spaces are identity plus terms of larger valuation.
+
+The infinitesimal coordinate operators L for U are generated by:
+
+1. t_i^(n+1)∂_(t_i), 1≤n≤m_i−2, acting on R_i and simultaneously
+   on every corner with chosen endpoint i;
+2. multiplication by t_(o(ij))^n on a single off-diagonal corner,
+   1≤n<d_ij, and zero on all other corners.
+
+Their span is closed under commutators. These are coordinate operators,
+not necessarily derivations of A. Every one raises valuation and fixes S.
+
+Any isomorphism of two labelled algebras with the same data (1.1), fixing
+their primitive idempotents, has exactly this form in cyclic coordinates:
+its local restrictions are σ_i, and a semilinear map between cyclic
+modules is determined by the image of their generator, which is a unit
+multiple of a generator. Thus G accounts for all coordinate freedom in
+the labelled problem, not merely a selected subgroup of it.
+
+## 3. A triangular action on the entire composition tensor
+
+Let V be the vector space of all S-bilinear multiplication tensors on
+the underlying corner vector space, without imposing associativity. A
+coordinate of V records an output basis vector for a pair of composable
+input basis vectors. Its integer valuation weight is
+
+    output valuation − first input valuation − second input valuation.
+
+These weights lie between −2(M−1) and M−1. Order all coordinates
+by increasing weight, with fixed ties. G acts by transport of product:
+
+    g⋅μ=g μ(g^(-1)−,g^(-1)−).                      (3.1)
+
+On the dual input factors a triangular change decreases the input index;
+therefore U is unitriangular in this ordering of V. Its infinitesimal
+operator on a tensor ν is
+
+    N_L(ν)=Lν−ν(L⊗1)−ν(1⊗L).                      (3.2)
+
+It strictly increases valuation weight. At an associative multiplication μ,
+this is −δ_μL, the negative Hochschild coboundary. The allowed L are
+specified by the cyclic-coordinate structure, not all one-cochains.
+
+Let 𝔲 be the span of the N_L on V and set
+
+    b=3(M−1).                                      (3.3)
+
+**Lemma 3.1.** In characteristic zero, or characteristic p>b, the
+image of U on V is exactly exp(𝔲). Each operator in 𝔲 has nilpotence
+index at most b+1. If M=1, U is trivial and no characteristic restriction
+is needed.
+
+**Proof.** On the underlying corner spaces, exp and log identify the
+unipotent coordinate group with the operators in §2. For the local blocks
+this is the usual finite correspondence between substitutions tangent to
+the identity and valuation-increasing derivations. On a cyclic corner
+the logarithm of a weighted substitution is multiplication by a radical
+element plus the induced derivation from its chosen endpoint. The common
+derivation across all corners with that endpoint is forced by their
+common substitution. The proof by polynomial one-parameter identities is
+the same as Lemma 4.1 of the composition-kernel note, with quotients of
+the endpoint rings as appropriate.
+
+These identities are universal finite polynomial identities over
+Z[1/(M−1)!]. They therefore hold whenever p≥M. On the tensor space
+the valuation-weight interval has width b and (3.2) raises weight,
+so its exponentials use denominators at most b!. The characteristic-zero
+identity between transporting exp L and exponentiating N_L reduces over
+Z[1/b!] when M>1. This proves the assertion for p>b, independently
+of dim A and its ordinary Loewy length. For M=1 all the generators
+in §2 are absent. □
+
+In particular this bound does not depend on the number of vertices or on
+how many middle objects participate in a composition.
+
+## 4. Intrinsic scalar invariants after eliminating U and T
+
+Assume the characteristic range of Lemma 3.1. For a tensor x, apply
+successive-stabilizer normalization in the fixed weight order. At coordinate
+j, solve the linear equations
+
+    (Nx)_l=0 for l<j,       N∈𝔲.
+
+If the resulting subspace permits (Nx)_j≠0, choose (Nx)_j=1 and
+replace x by exp(−x_jN)x; otherwise retain x_j. Denote the output by
+NF(x). The proof in §3 of the weighted-cycle note applies without change:
+the logarithms detect every prefix stabilizer, and the next coordinate
+changes linearly under its action. Consequently NF is independent of the
+linear-system solutions and is a complete U-orbit invariant.
+
+For a multiplication tensor these equations use the successive Hochschild
+coboundaries (3.2) of the current product. Replacing them by the initial
+HH² group would not retain the full action.
+
+Now give each underlying corner vector its T-character. Write ε_i for
+the character of a_i and ζ_ij for that of c_ij. Then
+
+    wt(t_i^r)=r ε_i,
+    wt(b_ij t_(o(ij))^r)=ζ_ij+r ε_(o(ij)),           (4.1)
+
+using the analogous left-sided notation when necessary; identities have
+weight zero. The character χ_j of a tensor coordinate is its output
+character minus the two input characters. This is a vector of integers,
+distinct from the single valuation weight used for ordering coordinates.
+
+The torus normalizes U and rescales each coordinate line. Hence
+
+    NF(t⋅x)=t⋅NF(x) for t∈T.                        (4.2)
+
+One proves this by conjugating the normalization operators and using
+uniqueness of NF. Zeroing a coordinate is preserved by diagonal rescaling.
+
+Let C be the support of NF(x). Form the integer character homomorphism
+
+    Φ_C:Z^C→X*(T),       e_j↦χ_j.
+
+Choose an integer basis λ¹,…,λ^s for its kernel. The associated scalars
+
+    I_a(x)=∏_(j∈C) NF(x)_j^(λ^a_j),    1≤a≤s,     (4.3)
+
+are nonzero and invariant under the entire G-action. Define the invariant
+signature to be C and this tuple of scalars.
+
+**Theorem 4.1.** For fixed local lengths, corner dimensions, labels and
+chosen cyclic endpoints, these signatures are complete G-orbit invariants
+of composition tensors in the characteristic range of Lemma 3.1. On actual
+algebras they classify labelled isomorphism classes. A finite vertex
+permutation comparison removes the labels when needed.
+
+**Proof.** Normalize the two tensors. Equality of supports is necessary.
+For common support C, equality in (4.3) says that the coordinate ratios
+y_j/x_j satisfy every relation in ker Φ_C. Those are exactly the
+relations defining the image of the torus homomorphism
+
+    T→(k×)^C,       t↦(χ_j(t))_j.
+
+This can be checked directly by Smith normal form of Φ_C: after integral
+coordinate changes, the remaining equations are independent power equations
+in k×, all solvable over algebraically closed k, including in positive
+characteristic. Thus the normal forms differ by T precisely when their
+signatures agree. Equation (4.2) and completeness of NF give the full
+G-orbit statement. Section 2 identifies these orbits with the labelled
+algebra isomorphisms. □
+
+To calculate NF choose a deterministic pivot rule in each linear system.
+There are finitely many pivot cases. On each resulting constructible stratum,
+its coordinates and the invariants (4.3) are rational functions of the
+original composition coefficients. Thus this is a finite scalar calculation,
+not an existential search for cyclic generators. It is not an assertion
+that all these rational functions extend regularly across every stratum.
+
+Changing the temporary local and cyclic coordinates lies in G, so does not
+change the signature. Choosing another cyclic endpoint, when both work,
+changes the coordinate model but not the isomorphism or recognition test.
+An equivalence of module categories transports the projective category and
+therefore the construction after passage to a basic representative.
+
+## 5. Normed bases and a finite catalogue of signatures
+
+The intrinsic length data specify a finite coordinate set from §2. Form
+a finite list T of tensors as follows. Fix the identity products, local
+power products and chosen cyclic endpoint actions. For each remaining
+composable pair choose either zero or one basis vector in the output corner,
+with coefficient 1. If both inputs are nonidentity radical vectors, restrict
+the output to the nonidentity radical vectors. No field parameters occur.
+One may discard nonassociative tensors, but doing so is not needed for
+the recognition statement.
+
+**Theorem 5.1.** A distributive algebra A in the characteristic range of
+Lemma 3.1 has a normed multiplicative basis if and only if its signature
+from §4 equals the signature of a tensor in the finite list T.
+
+**Proof.** Suppose A is normed. Align its primitive idempotents with the
+given ones. Each local corner then has its power basis for some uniformizer.
+In an off-diagonal corner, choose a basis element outside its radical for
+the chosen cyclic endpoint action. Its nonzero products with the local
+uniformizer powers have distinct valuations and exhaust that corner's
+basis. Such an element exists because the module radical is itself spanned
+by products of basis elements. Thus the normed basis is a cyclic-coordinate
+basis of precisely the form in §2. Its product belongs to T, and all
+changes from the temporary coordinates lie in G. The signatures agree.
+
+Conversely equal signatures give g⋅μ=τ for some g∈G and τ∈T by
+Theorem 4.1. Transport of multiplication makes τ associative and unital.
+The subspace spanned by nonidentity radical vectors is G-stable, so it
+is the radical of τ, as it is for μ. Its coordinate basis is closed
+under products up to zero by construction of T. Every radical power is
+spanned by products and hence by a subset of that basis. Transporting
+back gives the required normed basis of A. □
+
+This yields a finite recognition algorithm using field arithmetic, finite
+nilpotent exponentials and integer kernel calculations. The finite table
+catalogue may be very large; no complexity bound is claimed. Any actual
+implementation of algebra operations remains subject to the repository's
+QPA computation rules. No such implementation or computation is claimed here.
+
+For a fixed length profile and normal-form support, all accepted invariant
+tuples (4.3) lie in a finite subset of the prime field. Indeed T is defined
+over that field, and normalization and (4.3) use only field arithmetic and
+invertible integer denominators. Therefore an invariant outside the prime
+field is an immediate obstruction. Membership in the prime field alone
+is not asserted sufficient: the accepted set is the computed finite list.
+
+## 6. The Schurian case and the meaning of the reduction
+
+If M=1, every corner has dimension at most one. U is trivial, in every
+characteristic, and NF does nothing. For a fixed nonzero-composition support,
+the relevant tensor in T has every nonzero coefficient equal to 1.
+Equation (4.3) therefore says that all scalar composition-cycle products
+are 1. This recovers the familiar scalar-rescaling obstruction, expressed
+in the thread's earlier Schurian and composition-line criteria.
+
+For M>1, the new step is to remove the nonlinear changes of uniformizers
+and cyclic module generators before applying the same character argument.
+It includes arbitrary interactions between the one-sided cyclic Hom spaces;
+no zero-product, forest, single-middle-object or surjective-composition
+hypothesis is imposed.
+
+Nevertheless the finite target set T still records possible multiplicative
+tables. The result has eliminated continuous generator choices and produced
+scalar invariants, but has not replaced the acceptable tables by a familiar
+homological or categorical property. It should be assessed as an effective
+solvable-group reduction in a large intrinsic class, not as completion of
+the requested stronger characterization.
+
+Outside the distributive class the projective Hom spaces need not have
+intrinsic cyclic chains. Changes of their generators can include general
+linear groups rather than the solvable group G above. The kernel theorem
+handles certain such spaces by removing their target-basis freedom, but
+does not remove arbitrary interacting noncyclic source freedoms. That is
+a specific remaining obstruction to extending this calculation globally.
+
+## 7. Evidence scope and next use
+
+The bound p>3(M−1) is sufficient, not asserted optimal. The scalar and
+kernel criteria remain useful because they have sharper bounds and, in
+the kernel case, include non-distributive algebras. No claim in small
+characteristic is obtained merely by applying the same tangent equations.
+
+The reusable conclusion is that, once intrinsic projective chains restrict
+all coordinate changes to this solvable group, the continuous part of
+recognition reduces to successive Hochschild-coboundary equations and integer
+characters. The remaining catalogue question and the absence of such chains
+for general algebras are not being hidden in a completion claim.
+
+## 8. Literature comparison
+
+The characterization (1.1) is classical, attributed to Jans and Kupisch
+in Klaus Bongartz, *On representation-finite algebras and beyond*,
+[arXiv:1301.4088v2](https://arxiv.org/abs/1301.4088v2). Local source
+`references/items/arxiv/1301.4088v2/source/arxiv-source.tex`, identity
+lines 42–51, statement lines 168–179, and Kupisch bibliography line 1694.
+It cites Kupisch, *Symmetrische Algebren mit endlich vielen unzerlegbaren
+Darstellungen. I*, J. Reine Angew. Math. 219 (1965), 1–25, Satz 1.1.
+The original 1965 article was not inspected in this run; §1 gives the
+needed argument directly. No novelty is claimed for the characterization.
+
+Triangular unipotent normalization retains the precise Böhm–Papadakis
+`orbitparam.lib` and Corwin–Greenleaf comparison in §8 of the weighted-cycle
+note. The explicit characteristic bound here uses the valuation width of
+the composition-tensor representation, not the dimension of that space.
+
+For broader canonical-form context, Vladimir V. Sergeichuk,
+*Canonical matrices for linear matrix problems*, Linear Algebra Appl.
+317 (2000), 53–102, author version
+[arXiv:0709.2485v1](https://arxiv.org/abs/0709.2485v1), develops
+Belitskii's algorithm for a broad class of matrix problems. Local source
+`references/items/arxiv/0709.2485v1/source/arxiv-source.tex`, identity
+lines 12–17, scope lines 25–40 and 83–105, precise matrix-problem
+definition lines 1736–1770. This is precedent for successive stabilizer
+reduction. The cited scope concerns systems of linear maps and representations;
+it is not being cited as an unverified identification of our entire
+multiplication-tensor problem with his specified matrix problems.
+
+The torus test is elementary integer character theory, with its Smith
+normal-form proof supplied in §4. The finite multiplicative-table condition
+is the classical basis condition itself. A focused search did not identify
+the exact combined package, but no exhaustive priority audit or novelty
+claim is made.
+
+## Canonical implications
+
+- Record the solvable coordinate group and complete scalar composition
+  invariants for the full distributive class in the stated characteristic
+  range, including arbitrary local interactions and compositions.
+- Record the resulting finite-catalogue normed-basis test as algorithmic
+  progress, with its dependence on multiplicative-table patterns explicit.
+- Retain the more structural and sharper-characteristic special criteria;
+  they are not displaced by an exponentially large general catalogue.
+- Keep the stronger full-scope characterization goal unresolved and active.

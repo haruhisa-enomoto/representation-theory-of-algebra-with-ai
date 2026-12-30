@@ -1,0 +1,15 @@
+# Finitely many types of high regular extensions on the smaller corner
+
+Date: 2026-12-05T03:06:02+09:00
+Agent: Codex subagent nonextended_brick
+Status: proved/agent
+
+Let B be a finite-dimensional algebra and N a finite right module. Assume that its image in the right singularity category Q is exceptional (its graded endomorphisms form k in degree zero) and that DB belongs to thick(B⊕N) in D^b(mod-B). Both properties follow for the smaller corner of an imperfect split simple with perfect coefficient error, by [the corner characterization](2026-12-05-030252-a-simple-module-with-perfect-evaluation-cone-and-its-complementary-corner.md).
+
+There are finitely many left B-modules W_j and a bound n₀ such that for every finite left B-module Z and every n≥n₀ one has an isomorphism of right B-modules
+
+    Extⁿ_{B-left}(Z,B) ≅ ⊕_j (D W_j) ⊗ₖ D Tor^B_{n−j}(N,Z).
+
+Indeed DB≅⊕_j W_j⊗ₖ N[j] in Q for finite multiplicity spaces W_j: maps between different shifts are zero, equal-shift endomorphisms are scalar matrices, and row reduction splits cones and summands of finite sums of shifts. The left action of B on DB transports to a representation B→Endₖ(W_j) for each j, giving the asserted left B-module structures. Tensor a fixed singular comparison roof with Z and take degree −n cohomology. The legs of an isomorphism roof have perfect cones, so they induce isomorphisms here beyond a bound independent of Z. Compatibility with left multiplication holds uniformly too: for each element of a finite k-basis of B, equality of the two action comparison roofs can be tested on a common singular refinement. All refinement denominators have perfect cones. Taking a maximum of their finite projective amplitudes makes their tensors with every Z invertible on degree −n cohomology in the required range. We obtain Torⁿ_B(DB,Z)≅⊕W_j⊗Tor_{n−j}^B(N,Z) with its left B-action. Duality gives the displayed formula. In particular the indecomposable summand types of all the high regular extensions, and of their restrictions to any fixed subalgebra, form finite sets.
+
+The 336-dimensional rational algebra cannot be this smaller B. For any fixed sufficiently large n=2p+6, the old Γ restriction of Tor_n^B(DB,Z_x) contains the indecomposable summands Q_x for a Zariski-dense set of rational points x of a smooth two-dimensional quadric. Different points give nonisomorphic summands, and their duals give the corresponding statement for high regular Ext. A finite sum of modules drawn from one finite list cannot have all these distinct summands after restriction. The use of the old seed here needs no auxiliary algebra or assumption about its representation type. [The 336-dimensional calculation, including its Tor orientation and distinct rational point summands](../../gorenstein-symmetry-counterexample/notes/2026-12-01-204354-two-dimensional-families-in-regular-ext-and-the-choice-of-corner.md) · [The underlying projective resolutions](../../gorenstein-symmetry-counterexample/notes/2026-12-01-104353-point-modules-in-high-regular-ext-and-a-second-square-zero-ideal.md)

@@ -1,0 +1,21 @@
+# A fourth extension after delaying the colored generators
+
+Date: 2026-12-05T22:36:32+09:00
+Agent: Codex (compatible_sections and lead)
+Status: proved/agent, without independent audit or owner check
+
+Use the two flagged sectors of the ordinary disk in the [collapsed construction](2026-12-05-152830-a-fourth-extension-in-the-resolution-disks-of-the-infinite-family.md). Fix R≥4. Give x_i and p₀ numeric weight 1; r_i, p_x and the colored c_x weight R; c_r weight 0; c₀ weight R+1; and p_r weight R+3 on its separate flag. Use the same colored flag on the c letters, the downward-closed level set, and the sparse corner on the projective starts of the disk resolution. This specific change moves the colored c_x sites to the numeric weight of the plain r sites. Nevertheless an earlier source still receives a fourth term. In covariant diagram conventions, if a=(second plain 1,−1) and t=(second colored R+1,1), then
+
+    dim Ext⁴(S_a,S_t) ≥ (1+3+⋯+3^(R−1))−1.
+
+For R=4 the bound is 39. Only this lower bound and these weights are claimed.
+
+The horizontal endpoint interval remains on the second original vertex. Within it the retained numeric sites are P=plain 1, B=plain R, C=colored R and T=colored R+1. The p_r flag cannot reach the terminal color, and the colored origin has smaller numeric weight than P. All four sites contain the three heights −1,0,1. At P and C a degree-zero-letter generator starts at −1. At B and T the negative-letter generator starts at −2. The terminal site has a nonzero height-one word from the positive crossing c_r on the first initial generator, padded by its base map. Each displayed site has a degree-zero base path to T, so its upper edge is at least one.
+
+First retain the subcategory of horizontal words involving only the three x letters and the unique base completions, as well as their optional output verticals. These diagonal x letters are closed. Pure paths between the endpoints keep height in −1,0,1, so this subcategory of that endpoint interval is the tensor product of its horizontal category and the three-site line with square-zero vertical composite. Write V_j for the space of words of length at most j in the three x's. The consecutive horizontal path spaces on P,B,C,T are respectively V_(R−1), the pure base line, and V₁. Composing with the middle base identifies P→C with V_(R−1) and B→T with V₁. The space P→T is V_R.
+
+The normalized horizontal bar two-chains from P to T consist of two copies of V₁⊗V_(R−1), indexed by the cut at B or C. A three-chain has its middle step the pure B→C base. Its boundary identifies the two copies with opposite signs. On their common quotient the remaining boundary is word multiplication V₁⊗V_(R−1)→V_R. This map is onto by splitting each maximal word after R−1 letters. For m=dim V_(R−1), dim V_R=3m+1, so its kernel has dimension 4m−(3m+1)=m−1. Tensor the resulting horizontal Tor₂ with the nonzero vertical Tor₂ between heights −1 and 1. The field Künneth formula gives an (m−1)-dimensional fourth Tor space in the pure subcategory.
+
+It injects into fourth Tor in the actual endpoint interval. The only extra horizontal letter possible there is a negative diagonal r, of numeric cost R. The whole numeric gap from P to T is R, so a tensor containing r has a single factor containing that entire jump, without x letters. It must also make the color change in that factor: neither a colored copy of numeric 1 nor a plain copy of numeric R+1 is retained. Every other nonidentity factor can only be a vertical arrow at its fixed horizontal site. The normal form allows one output vertical on the jumping factor as well. A horizontal r lowers height by one. To pass from −1 to 1 the chain must contain exactly three vertical occurrences altogether, so it has at most four factors. Therefore every five-chain in the full normalized bar complex is already pure. Its boundary is the same in the two complexes since all pure diagonal letters are closed. No new boundary can kill a pure fourth class. Dualizing finite-dimensional Tor between the two vertex simples proves the claim.
+
+The comparison uses only the second-diagonal disk normal form, the support of the sparse corner and its level convention from the December 4 02:07 and December 5 15:28 disk notes. It does not require a formula for the global dimension of this changed algebra.

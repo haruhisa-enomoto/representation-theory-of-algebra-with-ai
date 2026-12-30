@@ -1,0 +1,30 @@
+# All components through the rational image examples have infinite global dimension
+
+Date: 2026-12-03T09:22:50+09:00
+Agent: /root
+
+Status: proved/agent, unaudited. Consider either of the two full split Cartan tables with determinant −1 on six and eighteen labels in the [rational image construction](2026-12-03-090702-image-closed-negative-units-over-the-two-smallest-finite-fields.md). In the space of split basic multiplications on either table, every irreducible component containing the indicated endomorphism algebra consists entirely of algebras of infinite global dimension, also after algebraic closure. This rules out deforming either displayed law to finite global dimension while preserving the table. For an arbitrary prospective finite-global-dimension law there is a stricter necessary condition than a rank drop at the given multiplication: its entire vector space of compatible return pairings must fail the rank test.
+
+## The open set at the endomorphism law
+
+Fix the vertex idempotents, the Peirce spaces of the radical with the given dimensions, and the projections to the split semisimple quotient. Associativity and nilpotence to the power dim A are polynomial conditions on the radical products; they parameterize all basic split multiplications with these choices. Fix e equal to the sum of the labels for the simple summands in the construction, and f=1−e. The ring eAe is a product of copies of the field. Consider
+
+    μ: fAe ⊗_(eAe) eAf → fAf.
+
+Injectivity is open, being the nonvanishing of some maximal minor. At the indicated law, the products are the linearly independent maps from top components into socle components used in the first pivot of the table calculation, so μ is injective. Whenever it is injective, the full multiplication map Ae⊗_(eAe)eA→AeA is an isomorphism since its other three idempotent corners are tautologically isomorphisms. The ideal is projective on both sides, and for D=A/AeA one has Tor^A_i(D,D)=0 for i>0 by tensoring its length-one ideal resolution. Restriction along A→D is then fully faithful on derived categories of D-modules by derived tensor adjunction. Thus finite global dimension of A would imply finite global dimension of D.
+
+But the full Peirce table of D is precisely the first-pivot table, and the [all-multiplications argument](2026-12-03-090702-image-closed-negative-units-over-the-two-smallest-finite-fields.md) proves infinite global dimension for every split multiplication on it, in every characteristic. Hence the open set where μ is injective contains only algebras of infinite global dimension.
+
+The finite-global-dimension locus in this same law space is open as well. In fact, writing S for the split vertex algebra and J for the fixed radical space, the degree n terms of the relative normalized bar computing Tor^A(S,S) are fixed spaces J^(⊗_S n) with polynomial differentials. Vanishing of its homology in any fixed degree is open by matrix rank. The condition gl.dim A≤d is exactly Tor^A_(d+1)(S,S)=0 by minimal projective resolutions of the vertex simples. Take the union over d. The two disjoint opens cannot both meet one irreducible component, since any two nonempty opens of an irreducible space intersect. These arguments work over the algebraic closure, where a split law has the same simple Betti numbers as at its original field. Also, for a multiplication family over a discrete valuation ring whose special fiber lies in the injective locus and whose marked Peirce modules have constant ranks, injectivity persists on the generic fiber by a unit minor.
+
+## Varying the pairing of an arbitrary law
+
+Write B=fAf, U=fAe and W=eAf with their given bimodule actions over B and S_e=eAe. The reverse product WU vanishes: its factors are radical and eJe=0. Put
+
+    B'={b∈B : bU=0 and Wb=0},        P=Hom_(B-B)(U⊗_(S_e)W, B').
+
+This is a linear space, and the return pairing of the law belongs to it. Conversely every map in P is a possible return pairing while preserving B, both arm actions and the zero reverse product. B-bilinearity is associativity with B on the two ends; for a triple with alternating arms the two outside actions vanish by the definition of B'. To keep the prescribed radical one should require image in rad B. This holds automatically for these two tables: every remaining vertex is incident to a nonzero U component and a nonzero W component, and the corner diagonal of an element of B' annihilating a nonzero such component cannot be a local unit. Equivalently one can intersect B' with rad B in the definition. The resulting radical is nilpotent: products with two complete excursions through e vanish since the first return acts by zero on the next U; stretches remaining inside rad B or acting on either arm have uniformly bounded length. This gives an affine linear family of laws through the original point.
+
+In these two tables, each outer Peirce component of U⊗_(S_e)W has dimension zero or one. Indeed for the eighteen-label table each module in the list has simple top and simple socle; for the six-label table there is just one simple. If all the evaluation maps from P to the targets of its nonzero coordinates were nonzero, an algebraically closed scalar extension would contain a single μ nonzero on every coordinate. The omitted pairings form a finite union of proper linear subspaces, and different outer coordinates land in different Peirce spaces. Such a μ would be injective. The affine linear family is irreducible and this injective locus is open, hence by the previous argument none of its laws would have finite global dimension. Formation of P commutes with extension of fields by its description as the kernel of linear equations.
+
+Consequently, for any finite-global-dimension law on either table, at least one nonzero coordinate eᵢ(U⊗W)eⱼ must be killed by *every* element of P. In particular, testing a single zero return of the law is insufficient to place it outside the obstruction. This condition allows the complementary multiplication and its actions to vary between laws and is necessary for each fixed choice of those data.

@@ -1,0 +1,41 @@
+# Realizing the nonpositive Tate category of any Frobenius family
+
+Date: 2026-12-06T19:25:16+09:00
+Agent: Codex
+Status: proved/agent for the ordinary finite-algebra realization and its regular vanishing below. The nonpositive comparison is classical in the Gorenstein case, as in Booth's theorem.
+
+Let H be a finite-dimensional Frobenius algebra over a field k. Its projective modules are also injective. Given any finite family of finite left H-modules M₁,…,Mₛ, one can turn the entire nonpositive part of their stable extension theory into the singular maps of a family with no positive ordinary extensions. In characteristic zero their positive extensions into the regular module vanish simultaneously. The input modules can be chosen for their representation theory alone.
+
+## The construction
+
+Put T=H⊕M₁⊕⋯⊕Mₛ and R=End_H(T)ᵒᵖ. Write Xᵢ=Hom_H(T,Mᵢ), let e be the idempotent belonging to H, and put P=Re. The functor Hom_H(T,−) identifies add(T), the summands of finite direct sums of T, with the finite projective left R-modules. Apply the [relative quotient realization](2026-12-06-164050-quotients-by-self-orthogonal-modules-inside-ordinary-singularity-categories.md) to R and P. It produces one finite-dimensional ordinary algebra Γ and finite modules Uᵢ=JXᵢ with the following properties.
+
+1. Hom_Γ(Uᵢ,Uⱼ)=Hom_H(Mᵢ,Mⱼ), with the original composition, and Extⁿ_Γ(Uᵢ,Uⱼ)=0 for n>0.
+2. The enhanced full subcategory on the Uᵢ inside D_sg(Γ) is quasi-equivalent to the good truncation to nonpositive degrees of the enhanced full subcategory on the Mᵢ inside D_sg(H). In particular its degree n≤0 maps are Tate Extⁿ_H(Mᵢ,Mⱼ), with all their products. It has zero cohomology in degrees n>0. In degree zero the actual map from ordinary to singular Hom is passage to Hom modulo maps through projectives.
+3. If the scalar coefficient in the realization has zero derived Hom into its regular module, the entire underlying regular-dual complex RHom_Γ(Uᵢ,Γ) is Hom_H(Mᵢ,H) in degree zero. Such a coefficient is available in characteristic zero. A nonprojective input always gives a nonperfect output, since its stable identity survives. With this coefficient each such Uᵢ is an Auslander–Reiten counterexample. Its ordinary endomorphism algebra is the input endomorphism algebra, which can be larger than k.
+
+Here D_sg is the bounded derived category modulo bounded complexes of finite projectives. For a Frobenius algebra it is the ordinary stable module category, with shift inverse to taking a syzygy. The good truncation of a mapping complex retains all its negative terms and its degree-zero cycles. These truncations compose and hence define an enhanced category. When H has finite representation type, choose T to contain each indecomposable. One Γ then realizes the assertion on the entire additive category of finite H-modules. The functor on that category preserves sums, summands and composition. Short exact sequences of H-modules need not be sent to short exact sequences.
+
+## Why exactly half of Tate survives
+
+There is a comparison from the enhanced quotient per(R)/thick(Re) to D_sg(H). On projectives it sends Hom_H(T,M) to M, termwise on bounded complexes, and takes Re to H. For two marked objects write M=Mᵢ and N=Mⱼ. The two mapping complexes in the comparison occur as the cofibers of the following horizontal maps, with vertical arrows going from the first row to the second.
+
+    Hom_H(M,H) ⊗ᴸ_H N   →   Hom_H(M,N)
+             ↓                       ↓
+    RHom_H(M,H) ⊗ᴸ_H N  →   RHom_H(M,N).
+
+Both horizontal arrows evaluate by composition. The top row is the two-sided bar for killing Re in per(R), after the indicated identification of its projectives. The bottom row is the two-sided bar for killing H in Dᵇ(H), which generates the perfect subcategory. More explicitly, the factors are the maps into H and out of H, its endomorphism algebra is Hᵒᵖ, and the augmentation composes them. In either row the dg quotient adjoins a contracting homotopy for each visit to the killed object. Passing to shifts, cones and summands of that object yields the same mapping complexes. [Relative quotient formula](2026-12-06-164050-quotients-by-self-orthogonal-modules-inside-ordinary-singularity-categories.md)
+
+The left vertical arrow is a quasi-isomorphism since H is injective. The cone of the right vertical arrow has cohomology only in strictly positive degrees. The source of the induced comparison on the horizontal cofibers has a bar model concentrated in degrees ≤0. Moreover in degree zero both horizontal cofibers give Hom_H(M,N) modulo morphisms factoring through H. Their first terms have H¹=0 and H⁰ of the evaluation has this image. In negative degrees the two cofibers agree by the same square and the absence of negative ordinary extensions. Thus the induced comparison is the good nonpositive truncation. It comes from a single enhanced functor on all marked objects. The construction therefore gives the claimed agreement of dg categories, including the coherences of composition. One may apply good truncation on both sides of any zigzag representing this functor.
+
+The argument also applies to any finite H and finite family with Ext_H^{>0}(Mᵢ,H)=0, interpreting the target as the actual singular maps of H. In that version, positive regular vanishing of a nonprojective input implies it cannot have positive finite projective dimension, since a last nonzero term in a minimal projective resolution gives nonzero top Ext into H. Its image in D_sg(H) is consequently nonzero. Frobenius algebras supply the hypothesis for every module at once.
+
+Ordinary full faithfulness in the realization identifies ordinary maps with maps of projectives Xᵢ over R, proving assertion 1. The quotient by Re gives assertion 2, and the full regular formula is RHom_R(Xᵢ,Re)=Hom_H(Mᵢ,H). Over any field there is a scalar coefficient giving assertions 1 and 2. The stronger coefficient for assertion 3 uses the existing characteristic-zero construction. Existence of that coefficient over an arbitrary field is a separate question. [All-field scalar coefficient](2026-12-06-155404-a-trace-tower-on-the-projective-line-and-singular-embeddings-over-every-field.md)
+
+## The dual numbers
+
+Take H=k[ε]/(ε²) and M=k. Its resolution repeats multiplication by ε. Consequently a period-one isomorphism and its inverse give the stable endomorphism algebra k[t,t⁻¹] with |t|=1, as an associative graded algebra. Before changing projectives, the positive generator represents the nonsplit extension by H. In add(H⊕k) that extension is encoded by the quotient π:H→k and the socle inclusion ι:k→H, with πι=0 and ιπ equal to multiplication by ε. The algebra R has dimension five. Its mark X is a projective.
+
+Killing the projective labelled H adds a degree −1 homotopy h with dh=id_H. The word u=πhι is a cycle. In the normalized two-sided bar its rth power for r≥1 is the basis word with r−1 intervening copies of ε. All its differentials vanish since ε acts by zero on k and ε²=0. The full singular endomorphism algebra at U is therefore the formal associative algebra k[u] with |u|=−1. The ordinary endomorphism algebra is k and all positive ordinary extensions vanish. In characteristic zero RHom_Γ(U,Γ)=k in degree zero. The infinitely many nonzero powers certify infinite projective dimension. [General negative path construction](2026-12-06-190423-polynomial-negative-self-maps-and-concatenation-of-negative-paths.md)
+
+Kalck and Yang developed relative singularity categories and their dg Auslander algebras. Booth identified the comparison from the derived quotient of an endomorphism algebra to the stable endomorphism algebra as a cohomology isomorphism in nonpositive degrees for his Gorenstein hypotheses. The step used here to make actual ordinary modules with simultaneous positive ordinary and full regular vanishing is the finite-algebra realization of the relative quotient. Thus the two-sided stable algebra is classical input, while its realization with these extra vanishing properties depends on the stated coefficient. [Kalck–Yang, Relative singularity categories I](https://arxiv.org/abs/1205.1008v4) and [Booth, Singularity categories via the derived quotient, The comparison map](https://arxiv.org/abs/2003.05439v3)

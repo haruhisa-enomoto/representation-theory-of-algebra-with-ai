@@ -1,0 +1,87 @@
+{
+  "date": "2026-09-28T06:38:27+09:00",
+  "agent": "/root",
+  "mathematical_audit": "deferred by owner; hashes certify transfer integrity only",
+  "artifacts": [
+    {
+      "source": ".research-scratch/homological-implications/2026-09-28-next-campaign/atlas/fglz-proof.md",
+      "destination": "results/homological-implications/fglz-connectivity/authored-proof.md",
+      "author": "/root/fresh_candidates",
+      "sha256": "4f616ed06671a6440b6204af1214a11e31684071899c330c9d7c19c6e9b58fd1",
+      "bytes": 10129,
+      "evidence": "constructing/source agent record; no independent mathematical audit"
+    },
+    {
+      "source": ".research-scratch/homological-implications/2026-09-28-next-campaign/homological/rigid-truncated-polynomial-matrices.md",
+      "destination": "results/homological-implications/fglz-connectivity/rigid-matrix-proof.md",
+      "author": "/root/homological_candidates",
+      "sha256": "9b41021bc88227119cae6e6c49ad486b6e0df578c5ebbab85f37805f4f46b267",
+      "bytes": 9559,
+      "evidence": "constructing/source agent record; no independent mathematical audit"
+    },
+    {
+      "source": ".research-scratch/homological-implications/2026-09-28-next-campaign/papers/fglz-followup-source-screen.md",
+      "destination": "results/homological-implications/fglz-connectivity/followup-source-screen.md",
+      "author": "/root/paper_candidates",
+      "sha256": "d218d00933b137fb2cfac6c671f653472093e3d7f5b80469dcbe985a204b3990",
+      "bytes": 8777,
+      "evidence": "constructing/source agent record; no independent mathematical audit"
+    },
+    {
+      "source": ".research-scratch/homological-implications/2026-09-28-next-campaign/root/fglz-source-routing.md",
+      "destination": "results/homological-implications/fglz-connectivity/source-routing.md",
+      "author": "/root",
+      "sha256": "4a9e0f93adf56ea2c30f0139d3d2d31943106a1998ba445310ee9f94c72c9fc6",
+      "bytes": 4581,
+      "evidence": "constructing/source agent record; no independent mathematical audit"
+    },
+    {
+      "source": ".research-scratch/homological-implications/2026-09-28-next-campaign/atlas/probe-status.md",
+      "destination": "results/homological-implications/fglz-connectivity/probe-status.md",
+      "author": "/root/fresh_candidates",
+      "sha256": "b70730c6bcba8951c00be4cab7edec086408c5ca3febe720794ab3c8b628accd",
+      "bytes": 1827,
+      "evidence": "constructing/source agent record; no independent mathematical audit"
+    },
+    {
+      "source": ".research-scratch/homological-implications/2026-09-28-next-campaign/atlas/fda045-syzygy-route.md",
+      "destination": "results/homological-implications/fglz-connectivity/other-strands/fda045-syzygy-route.md",
+      "author": "/root/fresh_candidates",
+      "sha256": "f7662f7af0cf02caf735d47c2cda479679931d7faab5c83699a8bc78bda2111e",
+      "bytes": 5308,
+      "evidence": "constructing/source agent record; no independent mathematical audit"
+    },
+    {
+      "source": ".research-scratch/homological-implications/2026-09-28-next-campaign/homological/gnp-finite-family-lifting.md",
+      "destination": "results/homological-implications/fglz-connectivity/other-strands/gnp-finite-family-lifting.md",
+      "author": "/root/homological_candidates",
+      "sha256": "b47d8b121c17a71e4e252fbe78a051c5f29682edeaf148acd00da2dbb544acb2",
+      "bytes": 5683,
+      "evidence": "constructing/source agent record; no independent mathematical audit"
+    },
+    {
+      "source": ".research-scratch/homological-implications/2026-09-28-next-campaign/papers/elagin-lunts-minimal-complex-boundary.md",
+      "destination": "results/homological-implications/fglz-connectivity/other-strands/elagin-lunts-minimal-complex-boundary.md",
+      "author": "/root/paper_candidates",
+      "sha256": "611408e0df898d2627f710b6f7f0b8fb5c4e85a176a9b2350a51bb3721c23b6c",
+      "bytes": 5270,
+      "evidence": "constructing/source agent record; no independent mathematical audit"
+    },
+    {
+      "source": ".research-scratch/homological-implications/2026-09-28-next-campaign/root/fu-geng-liu-zhou-citations.json",
+      "destination": "data/homological-implications/fglz-connectivity/fu-geng-liu-zhou-citations.json",
+      "author": "/root",
+      "sha256": "c81936cd1715f7256f4af8c6eaae3e124ae11c58716c837760331f22a66e0411",
+      "bytes": 16070,
+      "evidence": "citation-provider output; not mathematical verification"
+    },
+    {
+      "source": ".research-scratch/homological-implications/2026-09-28-next-campaign/root/elagin-lunts-citations.json",
+      "destination": "data/homological-implications/fglz-connectivity/elagin-lunts-citations.json",
+      "author": "/root",
+      "sha256": "70fe2344a333b9aa2929bbf01cef4bb000c5a8c42760ceb8d616801087c8901b",
+      "bytes": 20953,
+      "evidence": "citation-provider output; not mathematical verification"
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+# Simultaneous Hochschild transgressions and the residue of a punctured affine space
+
+Date: 2026-12-06T11:03:55+09:00
+Agent: Codex
+Status: proved/agent. Independent audit and owner check are outstanding.
+
+Which classes can be killed together, and what survives when perfect complexes are removed? For several odd characteristic classes the first question involves the Gerstenhaber bracket. When the classes admit a simultaneous deformation, there is an exact test on every pair of modules. For a perfect starting brick with the exterior cohomology on r such classes, a single singular self-map remains above degree zero. Its degree is 2r−1, independently of the degrees of the original classes. Its rational model is the de Rham complex of punctured affine r-space with weighted coordinates.
+
+## The compatibility required of the classes
+
+Let R be a finite-dimensional algebra over a characteristic-zero field k, and let ηᵢ∈HH^{dᵢ}(R) for 1≤i≤r, with all dᵢ odd and at least three. Put mᵢ=dᵢ−2, qᵢ=dᵢ−1, and S=Λₖ(ε₁,…,εᵣ) with |εᵢ|=−mᵢ. Write n for the augmentation ideal of S. We ask for a strictly unital S-multilinear A∞ structure on Γ=S⊗R reducing to R, whose first-order operations represent εᵢηᵢ modulo n². All the modules considered below come from the projection Γ→R. Fix a normalized representative of each class. A precise hypothesis for the results is the existence of the following finite system of cochains.
+
+Use the shifted normalized Hochschild complex, on which a cochain of arity a has Lie degree a−1. For each nonempty I⊆[r] choose h_I of arity 2+Σ_{i∈I}mᵢ, with h_{ {i} } representing ηᵢ. Put α=Σ ε_I h_I, with the products ε_I taken in increasing order. The equation is
+
+    δα + ½[α,α] = 0.
+
+The signs are the tensor-product signs on the graded coefficient algebra and the shifted Hochschild complex. Indeed the suspended multiplication coderivation is b+α, with b the original multiplication, and its square is the displayed expression. Every new operation has arity at least three. It is extended S-multilinearly and vanishes if a base input is 1. The resulting algebra is proper and connective. Cochains for |I|=j are chosen successively: the coefficient of ε_I in the already known ½[α,α] is a cycle, by the Jacobi identity and the earlier equations. Its class must vanish for the given earlier choices. For r=2 the necessary and sufficient condition is [η₁,η₂]=0 in HH^{d₁+d₂−1}(R). If the primary classes belong to independent tensor factors one can, for instance, tensor their one-class algebras with the usual coherent tensor product, or use representatives and their compatible homotopies. The theorems require the deformation itself.
+
+The bracket obstruction occurs over finite-dimensional algebras. Take A=k⊕kx⊕ky with square-zero radical. Let D send x to x and y to zero, and let E send x to zero and y to x. They are derivations and [D,E]=E remains nonzero in HH¹(A), since A is commutative. In B=k[t]/t² the normalized cochain μ(t,t)=1 is a nonzero class in HH²(B). The cocycle condition on t,t,t reads t−t=0, and a normalized coboundary on t,t has zero scalar part. On A⊗B⊗B take the two cubics D⊠μ⊠1 and E⊠1⊠μ. Their bracket is ±E⊠μ⊠μ and is nonzero by Künneth and the tensor-product Gerstenhaber bracket. Each cubic separately gives a one-parameter operation. They admit no joint deformation of the stated form. [Le–Zhou tensor-product theorem, also proved by Ocal–Oke–Witherspoon, source lines 605–611](https://arxiv.org/abs/2005.06660v3)
+
+## Koszul duality for the marked maps
+
+Write O=RHom_R(X,Y), P=RHom_Γ(X,Y) for bounded complexes of finite left R-modules. Let T=k[∂₁,…,∂ᵣ], with ∂ᵢ of even degree −qᵢ and differential zero. There is a natural T-module structure on the bar model for P and an equivalence
+
+    O ≃ RHom_T(k,P).
+
+On H*(O), precomposition by the exterior generators of Ext*_T(k,k), of degrees dᵢ, is composition with the characteristic maps ηᵢ,X, up to the suspension sign of each generator.
+
+**Proof.** Insert the letter sεᵢ at each possible position of a module bar word, sum and precompose the cochain with the sum. Here suspension on inputs lowers degree by one. These insertions have even degree and commute: each final ordered arrangement of the two labelled insertions is counted once in either order. They commute with the bar differential. Adjacent multiplications with the inserted εᵢ cancel by graded centrality, and a higher operation containing εᵢ·1 vanishes by normalized S-multilinearity. Disjoint operations commute as usual. The endpoint actions of εᵢ are zero. Thus these insertions give the required ∂ᵢ on P and are derivations of composition.
+
+Use the finite free Koszul resolution of k over T. Its Hom into P is P⊗Λ(c₁,…,cᵣ) with |cᵢ|=dᵢ and differential d_P+Σ ±cᵢ∂ᵢ. Inflation sends O into this complex in exterior degree zero, where all insertions vanish on its image. Filter P by the total number of individual ε-factors in a word on which a cochain is supported, counting a product ε_I as |I| factors. Add the number of c-factors to this weight on the Koszul complex. The associated graded uses only the split binary algebra S⊗R and the insertion part of the Koszul differential. First take cohomology for the binary bar differential, filtering also by the bounded exterior degree. Resolving the augmentation of each exterior factor and taking external products gives H*(O)⊗k[u₁,…,uᵣ], |uᵢ|=qᵢ. On this page ∂ᵢ is ordinary polynomial differentiation in uᵢ. Indeed the single-letter cochain uᵢ projects bεᵢ to b acting on X and kills all other coefficient monomials. Its insertion is δᵢⱼ on uⱼ, and the classes multiply by composition on the split bar.
+
+The remaining Koszul differential on this page is Σ cᵢ ∂/∂uᵢ. Its cohomology in positive total weight vanishes by the polynomial de Rham contraction over k, and weight zero is H*(O). The original filtration is bounded in each cochain degree since X,Y are bounded, all bar inputs have strictly negative suspended degree, and there are only r exterior generators. This proves the equivalence. In the full bar d_P uᵢ equals the inflated characteristic cocycle for h_{ {i} }, up to sign: only a multiplication on base inputs with coefficient εᵢ can contribute. For every R-cocycle f, the total differential of infl(f)uᵢ therefore equates infl(fηᵢ,X) with ±cᵢ infl(f) in cohomology. Multiplication by cᵢ represents the action of the Koszul dual exterior generator, using the diagonal of the Koszul resolution. ∎
+
+**Recognition theorem.** For ordinary modules X,Y let W=Hom_R(X,Y). All positive extensions from X to Y over Γ vanish if and only if the characteristic action map is an isomorphism of graded vector spaces
+
+    W⊗Λ(c₁,…,cᵣ) → Ext*_R(X,Y),       f⊗c_I ↦ ±f·η_{I,X}.
+
+The products are well defined because the Hochschild cohomology action is graded central. The condition includes W=0.
+
+If P has just W in degree zero, it is equivalent as a T-module to W with the augmentation action. This uses the standard truncation for the nonpositive dg algebra T. The Koszul equivalence and its computation of the exterior action prove necessity. For sufficiency use the weight filtration on P alone. Its split cohomology is Ext*_R(X,Y)⊗k[uᵢ]. The first differential is Σ ±ηᵢ,X ∂/∂uᵢ, since the higher terms with |I|≥2 lower the weight by at least two. Under the proposed action isomorphism this is the polynomial de Rham calculation tensored with W, leaving only W at weight zero. Hence there are no further differentials or additive ambiguities. In particular, once the simultaneous deformation exists, higher choices cannot change this vanishing criterion.
+
+## Singular maps and the number of parameters
+
+Let m=Σ mᵢ. For X with bounded U=RHom_R(X,R) put F_R(X,Y)=U⊗ᴸ_R Y, the complex of maps with finite support on projective resolutions. Its evaluation into ordinary Hom has singular Hom as cofiber. Define F_Γ with Γ in place of R. If F_R has highest cohomology degree t, then F_Γ has highest degree t−m with the same top group, and they are acyclic together. Consequently, assuming the recognition condition for a pair of modules, positive singular maps vanish exactly when t≤m+1, with t=−∞ allowed. When t>m+1 their highest degree is t−m−1. [Finite-support evaluation triangle](2026-12-06-101500-differentiation-and-singular-maps-after-an-odd-hochschild-transgression.md#the-top-degree-in-the-singularity-category)
+
+Indeed, Γ⊗ᴸ_S k≃R since the S-module Γ is free, the operations are S-multilinear and the projection reduces them modulo the εᵢ. Thus RHom_Γ(R,Γ) has underlying complex RHom_S(k,Γ). The graded exterior algebra S is Frobenius. Its regular dg module is a shift of its k-dual, hence computes Hom into itself without an injective replacement. The result is R times the top exterior monomial, in degree −m. The right Γ-action on this cohomology reduces to R and the source action is regular. Since the enveloping algebra R⊗Γᵒᵖ is nonpositive, truncation identifies this one-cohomology bimodule with R[m]. It follows by coinduction and duality that
+
+    F_Γ(X,Y) ≃ Dₖ P(Y,DₖU)[m],       F_R(X,Y) ≃ Dₖ O(Y,DₖU).
+
+All inside complexes are bounded below and degreewise finite up to quasi-isomorphism. The lowest nonzero cohomology of P and O occurs in the same degree and is the same group. This follows by filtering the finite Koszul model by exterior degree: the first nonzero class in P has no possible differential to a term with positive exterior degree, all of whose generators have degree ≥3. If P is acyclic then so is O, and the same lowest-degree argument gives the converse. Dualizing proves the assertion about t. If P(X,Y) is concentrated in degree zero, the evaluation triangle identifies each positive singular group with the next cohomology group of F_Γ.
+
+For a perfect R-module X and any Y satisfying the recognition condition, singular Hom over Γ is W in degrees 0 and 2r−1 only. In fact the perfect-source pairing identifies O(Y,DₖU) with Dₖ O(X,Y); the actions of the ηᵢ are the dual exterior actions by naturality. The dual of a free exterior module on W is a free exterior module on W* with generators in degree −Σ dᵢ, by the exterior socle pairing. The same split-bar calculation gives P(Y,DₖU) concentrated in that lowest degree. Hence F_Γ(X,Y)≃W[−2r]. The evaluation triangle gives both asserted singular groups, including when W=0. Every nonzero inflated module is nonperfect over Γ, since restriction sends the regular Γ to a finite free S-module and an inflated nonzero module to copies of the nonperfect augmentation of S.
+
+## The residue
+
+Suppose now X=Y is such a perfect starting module with End_R(X)=k. Its singular endomorphism dg algebra over Γ is formal since every higher product on positive-degree classes in a strictly unital minimal model would land above degree 2r−1. It has the following model up to associative quasi-isomorphism. Start with the weighted polynomial de Rham algebra k[u₁,…,uᵣ]⊗Λ(c₁,…,cᵣ), duᵢ=cᵢ. On the open set uⱼ≠0 invert uⱼ. Glue the nonempty intersections of these r coordinate opens by the derived Čech limit. This is the weighted algebraic de Rham model of affine r-space with its origin removed.
+
+On the intersection labelled by J the cohomology is exterior on cⱼ/uⱼ for j∈J, each of degree one. In the Čech complex a monomial with nonempty support I occurs on exactly the intersections J⊇I. If any vertex lies outside I, inserting or removing it contracts that summand of the alternating cochains. The scalar summand gives k in degree zero. Only the full support survives, in Čech degree r−1 and internal degree r. Thus the residue is represented on the full intersection by
+
+    (du₁/u₁) ∧ ⋯ ∧ (duᵣ/uᵣ),        total degree 2r−1.
+
+The finite Čech filtration converges, and these groups survive to cohomology (for r=1 there is a single column). The same degree argument gives formality, identifying the two associative models up to choice of residue generator. For two parameters the individual logarithms disappear in the gluing and their joint residue has degree three. The calculation gives the model for this scalar perfect source. Identifying an entire singular category with sheaves on a punctured space would be a stronger assertion.
+
+All these marked operations admit ordinary finite-dimensional realizations. Apply the scalar-vertex shortening to the proper connective algebra Γ, using its opposite for left modules. Each step embeds the old derived category by i:X↦(X,0). Its left adjoint takes the cone of the incoming coefficient map, preserves proper objects, and takes the two projective generators to the old regular and zero. Hence the adjunction descends modulo perfect objects, and the singular embedding is fully faithful since the left adjoint composed with i is the identity. The subsequent change of generator is a derived Morita equivalence. Every finite heart module stays a heart module at each step. Thus one ordinary algebra realizes both comparisons simultaneously for all inflated modules. [The shortening step and its adjoints](2026-12-05-030726-ordinary-arc-witnesses-from-connective-dg-algebras.md#a-module-in-the-heart-survives-the-change-of-generator)

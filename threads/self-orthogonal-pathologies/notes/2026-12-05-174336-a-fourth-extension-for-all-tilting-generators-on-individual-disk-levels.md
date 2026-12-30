@@ -1,0 +1,28 @@
+# A fourth extension for every tilting generator supported level by level
+
+Date: 2026-12-05T17:43:36+09:00
+Agent: Codex
+Status: proved/agent, without independent audit or owner check
+
+In the [collapsed disk algebra D](2026-12-05-152830-a-fourth-extension-in-the-resolution-disks-of-the-infinite-family.md) let j=h−h₀ be the four-valued rank of a disk. Suppose T is a tilting generator in the bounded derived category such that the cohomology of each indecomposable summand is supported in a single rank. Assume RHom_D(L_n,T) is concentrated in degree zero for one marked disk module L_n, allowing a common shift of T. Then the endomorphism algebra of T has global dimension at least four. The conclusion applies to anti-Yoneda realizations by arbitrary tilting choices at each rank, including different orientations of the color arrows at different numeric sites.
+
+Every rank slice is a disjoint union of scalar vertices and copies of the one-arrow algebra H. Indeed the only nonidentity rank-preserving arrows in D are the plain-to-colored transitions at the same numeric site and height. The slice is convex, so extensions between its modules agree with extensions in the slice. A derived object whose cohomologies are supported there belongs to its fully faithful bounded derived category by finite truncation. Since H is hereditary, every indecomposable summand of T is a shift of one indecomposable slice module. The jth term of the disk resolution of L_n has a projective generator at every retained vertex of rank j with positive multiplicity. All other terms are supported on generators of different rank. For every nonzero slice module V at j this gives
+
+    Ext_D^p(L_n,V) = 0 for p≠j,       Ext_D^j(L_n,V) ≠ 0.
+
+Consequently each shift in T is j under the stated normalization. At a two-vertex component write S=(k→0), W=(0→k), X=(k→k) with identity arrow. Both S and W cannot occur at that component since Ext¹_H(S,W)=k. At most two indecomposables occur there, and at most one at an isolated point. Since a tilting generator has as many nonisomorphic summands as D has simples, every bound is attained. The possible pairs are P={X,W}, the projectives, and I={S,X}, the injectives.
+
+Use the convex subcategory on the entire second numeric sector in both colors. It is C⊗H, where C is the single-color category on numeric sites 0,1,R with their respective heights. Derived morphisms between summands supported here are computed in this subcategory. Moreover its corresponding full subcategory of End(T) is convex. A Hom between shifted slice modules on distinct numeric sites requires a path in the original direction between their support vertices, as seen from the relative bar complex. No path between the second numeric sites can leave for the first original vertex or the terminal arm and return. Thus the simple extensions computed in this full subcategory are also extensions over End(T). Passing to an opposite algebra exchanges the arguments and gives the same global dimension.
+
+At a site i of C the local summands are S_i[j_i] tensored with the pair P or I, where S_i is the vertex simple of C. Their union generates the derived category of C⊗H, since each pair generates the corresponding copy of Dᵇ(H); all the ordinary simples are thereby generated. It is tilting by the assumed shifted-Hom vanishing for T. For any arrow of C from i to i′ with j_{i′}−j_i=1 it is impossible to choose I at i and P at i′. Indeed Ext¹_C(S_i,S_{i′}) and Ext¹_H(S,W) give a nonzero second extension by the tensor product formula, hence a positive first shifted Hom for those summands of T.
+
+Let l=(0,0) have rank zero, and h=(R,+1) have rank three. The ordinary base transitions through (1,0) and (R,0), followed by the vertical differential to h, give a nonzero morphism l→h: the normal form is the base word with one output differential. These maps have rank increase one each. The one-color category has no nonidentity maps of equal rank, hence they represent arrows (or nonzero linear combinations of arrows). The preceding constraint shows that the choices along this path go from P to I at most once. In particular the combination I at l and P at h cannot occur.
+
+The following describes the simple modules under RHom(T,−) on this convex subcategory. Write I_i^C for the injective envelope of S_i in C. The two simples indexed by the summands at site i are represented by I_i^C[j_i]⊗Z, with Z in the following list:
+
+    pair P at i: Z=S,W;
+    pair I at i: Z=X,W[1].
+
+Indeed Hom from a site simple into I_i^C is scalar only at i and all higher Ext into it vanish. At i, applying Hom from the indicated H-pair to the two listed Z gives exactly the corresponding one-dimensional vertex module in degree zero. In the second line this uses Hom_H(S,X)=0 and Ext¹_H(S,W)=k. Thus these are ordinary simples in the tilted category.
+
+The nonzero map l→h in C gives Hom_C(I_h^C,I_l^C)≠0 by injective duality. In each permitted combination of pairs at h,l choose Z_h,Z_l with Hom_{D(H)}(Z_h,Z_l[1])≠0. For P,P use S,W. For I,I use W[1],X, since W includes into X. For I at h and P at l use W[1],W. Tensoring with the injective Hom gives an extension in degree 3+1 between the tilted simples at h and l. This proves the lower bound. The source and target both occur on the second numeric sector, though the ordinariness test uses the full L_n. [The numeric product](2026-12-05-171521-the-color-map-over-all-numeric-sites-has-projective-cokernel.md) · [Koszul intervals over a semisimple degree-zero algebra](2026-12-05-172705-linear-resolutions-of-length-three-and-the-four-levels-of-the-koszul-dual.md)

@@ -1,0 +1,52 @@
+# One degree-two comparison suffices for odd-cycle insertion
+
+Date: 2026-12-08T19:44:23+09:00
+Agent: OpenAI Codex
+Status: proved/agent. This proof uses the recorded ordinary predecessor and the one-coordinate relation calculation.
+
+The insertion in the [odd-cycle square](2026-12-08-094743-a-finite-odd-cycle-square-with-the-endomorphism-algebra-of-the-three-sphere.md) can be verified on the full chart in one coordinate. Once the ordinary predecessor is known, it suffices to compare one degree-two extension group there. Both unbounded derived equivalences, including the one on the punctured square, follow. All statements below are over an arbitrary field k. We use left modules, cohomological shifts and the full linear dual D.
+
+## How to detect full faithfulness on ordinary modules
+
+Let f:A→B be a map of nonpositive dg algebras. Put T=H⁰(B), and give DT its left module structure by dualizing the right regular module. Then restriction F:D(B)→D(A) is fully faithful if and only if the canonical comparison
+
+    RHom_B(T,DT) → RHom_A(FT,FDT)                                     (1)
+
+is a quasi-isomorphism. The ordinary modules in (1) may be infinite-dimensional.
+
+Indeed let K be the cone of multiplication B⊗ᴸ_A B→B. It is bounded above. In the two-sided bar resolution terms of length p have their internal degrees lowered by p, and every factor is nonpositive. By tensor–Hom adjunction, the fiber of (1) is RHom_(Bᵉ)(K,Hom_k(T,DT)). Here Hom_k(T,DT) is the dual of the right regular module of Tᵉ=T⊗Tᵒᵖ. Explicitly the pairing is φ↦[y⊗xᵒᵖ↦φ(x)(y)]. This identifies the outer actions since (aφb)(x)(y)=φ(bx)(ya). The tensor–Hom identification itself follows by applying the adjunction to each free term of the bar, with its augmentation. [Derived tensor and restriction](https://stacks.math.columbia.edu/tag/09LP).
+
+For any nonpositive dg algebra E, D(H⁰E) detects bounded-above modules by maps into its shifts. If Z has highest nonzero cohomology in degree j, truncation gives Z→Hʲ(Z)[−j]. Choose a linear functional λ nonzero on one class v of Hʲ(Z). The H⁰E-linear map w↦[a↦λ(aw)] to D(H⁰E) is nonzero at v, by evaluation at 1. Its composite with truncation is nonzero on Hʲ. Apply this with E=Bᵉ, for which H⁰(E)=Tᵉ. Thus (1) detects K=0. Tensoring the multiplication map with any B-module gives the adjunction counit, so K=0 gives full faithfulness on all modules. The converse follows directly from full faithfulness.
+
+The same proof works when A and B have finitely many vertices and f sends each vertex to an unshifted finite sum of B-vertices. Take T and DT for the algebra on the sum of all B-vertices. In the bar above replace the outside B factors by the two graphs of f: at a vertex a their values are the corresponding sum of left B-representables and its B-projective dual. Contraction against these duals evaluates a module on f(a). The bar augmentation is composition on B, and the termwise adjunction gives exactly (1). Both graphs are nonpositive.
+
+Suppose also that F induces an equivalence of ordinary module categories. Then (1) implies that F is an equivalence on all dg modules. Write L for its left adjoint. For any source representable P, the cone Z of P→FLP is bounded above: LP is represented by the finite sum f(P), and F evaluates at finite unshifted sums. Full faithfulness gives LZ=0 by the adjunction identities. The ordinary cogenerator D(H⁰A) is in the image of F by hypothesis, so all maps from Z to its shifts vanish by adjunction. Detection gives Z=0. The objects on which the unit is invertible are closed under triangles and arbitrary coproducts, since both L and F preserve them. They contain all representables, which generate D(A). This proves essential surjectivity.
+
+## The only extension group to compare on the full chart
+
+Write S for the one-coordinate full chart, S' for its further derived localization inverting the two matrices that recognize the image of insertion, and F for insertion D(S)→D(S'). Restriction D(S')→D(S) along that localization is fully faithful, so comparisons on local pairs can be computed before localizing. Both charts are connective, since a derived inversion of a degree-zero matrix has a connective model, and its ordinary heart is obtained by ordinary inversion. The [ordinary predecessor](2026-12-08-094743-a-finite-odd-cycle-square-with-the-endomorphism-algebra-of-the-three-sphere.md) gives an equivalence on these hearts.
+
+For ordinary pairs the cochains on S have only three columns, in degrees 0, 1 and 2. Before the matrix inversions these columns come from vertices, degree-zero arrows and degree-minus-one relations. In the bimodule resolution the relative differential module of a free graded quiver is free as a graded bimodule on its arrows and relation symbols. Its inclusion into the two vertex factors, followed by multiplication, resolves the diagonal; the differential on a relation symbol differentiates its relator. This gives the indicated columns. Inverting the prescribed matrices retains this computation for local pairs by full faithfulness of derived localization. The extra absolute relation on S has degree minus one as well. [Three-column computation](2026-12-08-075949-strict-state-transport-relative-cochains-and-predecessors-for-odd-cycle-insertion.md).
+
+Negative Ext vanishes on the heart. Degree zero is fixed by the ordinary equivalence. Degree one is fixed as well: in any heart, Yoneda short exact sequences classify maps X→Y[1], and the equivalence of hearts here is exact. Degrees above two vanish on both sides. Consequently, for T=H⁰(S), the only remaining test is the map
+
+    Ext²_S(T,DT) → Ext²_(S')(FT,FDT).                                 (2)
+
+Ext here is calculated over the dg chart. A direct verification of (2) is already furnished by the relative computation: after common rows cancel the two differentials on the distinguished vertex spaces are β↦βK₊ and α↦K₋α. The full relation sets c=0 on ordinary modules, and the two K matrices are invertible there. Composition with their inverses contracts both summands. This applies to T and DT over every field. The reduction to (2) uses equality of the actual comparison map up to quasi-isomorphism; comparing numerical dimensions would not prove it.
+
+## Why the punctured square follows
+
+The common chart R and the full chart are related by S=R⟨η⟩ with |η|=−1 and dη=c at a distinguished vertex e. Write U=S⊗S, C=(S⊗R) ∐ᴸ_(R⊗R) (R⊗S), and rX=(e⊗e)X. For arbitrary U-modules X,Y there is a natural triangle
+
+    RHom_k(rX,rY)[−4] → RHom_U(X,Y) → RHom_C(X|C,Y|C)
+                       → RHom_k(rX,rY)[−3].                            (3)
+
+For a single coordinate let V=S⊗ᴸ_R S. Filtering words by the number of η's shows that S is homotopically flat on either side over R: the associated pieces are sums of shifts of induced vertex modules with vector-space complexes as coefficients. Thus ordinary tensor computes V. The kernel of V→S is the bimodule of relative differentials. It is S e⊗e S[1], freely generated by the difference η⊗1−1⊗η, which is closed since dη lies in R. Equivalently, in a word containing m copies of η the m differences between consecutive cuts freely generate the kernel of summing the m+1 cuts. Hence cone(V→S)=S e⊗e S[2].
+
+At each face of the square the induced diagonal U⊗ᴸ_face U is the exterior product of the two indicated choices V or S. The total cofiber of this bimodule square is the exterior square of cone(V→S): take the cofiber one coordinate at a time. Applying derived bimodule Hom into Hom_k(X,Y) turns this into the total fiber of the facewise mapping complexes, by the same bar adjunction as above. Maps over the derived pushout C are the homotopy pullback of the three proper-face mapping complexes, by the universal property of dg modules on that pushout. Evaluation of the two external vertex bimodules gives (3). This extends the [marked relative-cell computation](2026-12-08-115217-one-socle-relation-and-its-exterior-square-produce-the-three-sphere.md) to the ordinary test pair needed for full faithfulness, without requiring X or Y to decompose as an exterior product.
+
+Insertion fixes the distinguished vertex and sends η to η. It therefore sends its relative differential to itself. In particular the map on the first term of (3) is the identity, including the chosen generator and its coefficient. On the middle term it is an equivalence: the graph counit for insertion in two coordinates is the exterior square of the one-coordinate graph counit, hence invertible. The map on the third term follows by the triangle.
+
+Finally H⁰(C)=H⁰(U) canonically. Taking H⁰ of the connective proper-face pushout imposes c=0 in each coordinate of H⁰(R)⊗H⁰(R), giving precisely H⁰(S)⊗H⁰(S). Thus every ordinary C-module, including the regular module and its full dual in (1), comes from U. The same ordinary predecessor works on these hearts after the two inversions in each coordinate: each step is functorial for the commuting action in the other coordinate. Applying the detection result to C after those inversions gives the required unbounded equivalence onto the image. The full square has the same ordinary image description. This proof uses one ordinary predecessor and the two invertible one-coordinate root operations. The separate unbounded truncation argument and a separate cochain comparison on punctured faces are eliminated.
+
+For exterior marks the first arrow of (3) is the tensor square of the one-coordinate arrow Hom_k(eX,eY)[−2]→RHom_S(X,Y), by the cofiber construction. For distinct indices the cone of this one-coordinate arrow is RHom_R(X|R,Y|R)=0 by common-chart orthogonality. Thus its square is invertible, and the punctured marks at those indices are orthogonal. At a marked diagonal, the full square mark is exceptional and has one-dimensional distinguished vertex. The first map of (3) is then k[−4]→k, hence zero, and the punctured mark has one copy of k in each of degrees 0 and 3. For ordinary ARC the [two-vertex calculation](2026-12-08-072625-turning-positive-self-extensions-into-negative-self-maps-with-two-vertices.md) uses just this graded cohomology, the root and orthogonality. The [stabilized compact lift](2026-12-08-172928-three-cones-and-a-two-vertex-auxiliary-construct-an-actual-compact-successor.md) and the [passage to the finite-dimensional ordinary algebra](2026-12-08-071020-a-one-dimensional-auslander-reiten-counterexample-over-every-finite-field.md) remain separate inputs.

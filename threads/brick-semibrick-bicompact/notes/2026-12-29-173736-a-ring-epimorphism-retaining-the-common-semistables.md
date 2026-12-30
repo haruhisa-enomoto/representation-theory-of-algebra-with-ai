@@ -1,0 +1,42 @@
+# The epimorphism and the finite quotient after adjoining the common semistables
+
+Date: 2026-12-29T17:37:36+09:00
+Agent: OpenAI Codex, geometry discovery agent, 2026-12-29 campaign
+Status: proved/agent. No independent audit or owner check.
+
+Use [triple signs](2026-12-29-173736-both-strict-signs-after-retaining-the-common-semistables.md) with C⊆S⊆F ranging through a cofinal chain. Keep the notation R_∞=colim R_S and A_S. The homomorphism Γ₀→R_∞ is a ring epimorphism. Its essential image on all modules consists exactly of the triples
+
+    W=0,         V admits an F-action.
+
+These conditions use the original finite presentations defining V,W, extended to arbitrary modules. At this level the data of the action can be omitted because C→F is a ring epimorphism.
+
+For clarity we also consider H'_∞=colim H'_S, Morita equivalent to R_∞ since q is already full at finite stages. Write p for the idempotent selecting the V-component. Then
+
+    p H'_∞ p = F,             H'_∞ / H'_∞ p H'_∞ ≃_Morita C'/C'eC'.
+
+In fact the second quotient is canonically the endomorphism algebra of the fixed underlying-space functor on the semistables U, by using the sum of the two components as in [triple gluing](2026-12-29-173736-retaining-the-common-semistables-at-a-stage.md). This assertion retains all common semistables and does not presume their visibility on reduced lifts.
+
+## Arbitrary modules at a finite stage
+
+For a fixed finite S, consider the category with the same definition as A_S allowing arbitrary S- and Γ-modules. The equivalence with H'_S-modules extends to this category. Here are details to justify the use of arbitrary modules. First, V,W commute with filtered colimits and sums. For V one can also use the representation
+
+    V(Z)=Hom_Γ(Λ(C),Z)
+
+from [triple cuts](2026-12-29-173736-the-two-ordinary-modules-of-an-arrow-and-the-two-cuts.md). For W use its finite cokernel computation, or the six-term cohomology sequence. The condition W=0 is closed under quotients and extensions by the same six-term sequence, which extends to arbitrary short exact sequences by taking filtered colimits. The arguments on signs needed here only concern inclusions from the fixed positive generator of W into a module restricted from S. These vanish also on arbitrary S-modules by finite generation.
+
+Each arbitrary triple Z with W=0 and V(Z) an S-module is a directed union of finite subobjects in A_S. To see this, take finite S-submodules B⊆V(Z) and use the corresponding maps Λ(B)→Z by the left adjunction. The adjunction on a finite B extends to arbitrary targets by filtered colimits. The images Z_B are finite triples with W=0. The map V(Z_B)→V(Z) is monic with image exactly B. Indeed by the six-term sequence the quotient of this image by B is a W-term, which has no nonzero map into V(Z)/B as remarked above. Thus each Z_B is a subobject of the required kind. These form a directed union Z₀ with V(Z₀)=V(Z) and W(Z₀)=0. The quotient Z/Z₀ has V=W=0.
+
+Every triple with V=W=0 is a directed union of finite objects of U. One way to see this without a change of heart on infinite modules is to use a fixed nearby g with tilting generator M_g. The isomorphism test for the arrow under Hom(M_g,−) is exactly invertibility of the map obtained from the fixed two-term presilting Z_g. On arbitrary modules this remains equivalent to V=W=0. Indeed its two-term complex is Hom derived from the perfect M_g applied to the cone of the arrow, by filtered colimits of finite triples. Vanishing implies vanishing of ordinary cohomology because M_g generates the perfect category, and conversely. The following finite-dimensional description of that invertibility category is useful. Complete the two-term presilting to a two-term silting complex with the same weak positive class, take the tilted finite heart for that silting, and its corresponding endomorphism algebra. A module perpendicular to Z_g is in that heart and supported off the Z_g-summands under testing by the full silting. The argument extends to arbitrary modules as follows. An arbitrary module with invertible test is in the weak positive class by surjectivity, since this is the degree-one Hom vanishing for Z_g. The completion with this positive class can be obtained by adding the fiber of a right add Z_g-approximation Z_g^m→Γ₀[1]. Applying Hom into the arbitrary module shows degree-one vanishing also for this fiber. Degree-minus-one vanishing is automatic for two-term projective complexes tested on ordinary modules. For the resulting whole silting complex P, the evaluation Hom(P,−) is then in degree zero, supported on the complementary summands. The passage to arbitrary objects is justified by the explicit argument below.
+
+## Finite approximation in a two-term perpendicular
+
+Let P be that completion. The ring End(P) is finite-dimensional and all modules over its quotient killing the original summands are unions of finite submodules. For a finite such submodule D of Hom(P,Z) there exists a finite ordinary object Z_D∈U with Hom(P,Z_D)=D. Indeed the finite silting heart is identified with finite modules over End(P) by Hom(P,−), and its Serre subcategory supported on the complementary summands consists of the ordinary perpendiculars. For the last assertion the weak positive class is the torsion part of that heart. A shifted negative object has a nonzero map from Z_g unless zero, because its degree-one test for Z_g is nonzero, which suffices by taking the shifted quotient in the heart.
+
+The inclusion D→Hom(P,Z) is induced by a unique map Z_D→Z. Here is a direct argument.
+Indeed replace P by its ordinary degree-zero object M=H⁰P in maps to ordinary modules. Then M generates the finite weak positive class and is Ext-projective there. For the finite Z_D choose an epimorphic right add M-approximation M₀→Z_D with kernel K₀ in the same weak positive class. This follows either from the two-term presentation test or as follows. The test Hom(P,−) is onto under the chosen approximation, and Hom(P,M₀[1])=0, giving Hom(P,K₀[1])=0. Choose M₁→K₀ in the same way. For any ordinary module Z with Hom(P,Z[1])=0, an End(P)-module map from Hom(P,Z_D) to Hom(P,Z) is induced by a unique ordinary map Z_D→Z. To see this, Hom(P,−)=Hom(M,−) on ordinary modules, and End(P) maps onto End(M) by lifting through a projective presentation. The given map on the Hom spaces therefore gives a map M₀→Z vanishing on M₁, by evaluation at the representables in add M. It descends uniquely as required. In particular this reasoning applies to Z and all the finite objects Z_D. The compatible maps give a map colim Z_D→Z inducing an isomorphism under Hom(P,−). For all other degrees both tests vanish since P is perfect. The cone is therefore zero since P generates the perfect category. Inclusions of the finite D give monomorphisms on the corresponding ordinary objects because U is wide and this equivalence on U is exact. This proves the required union.
+
+## Conclusion
+
+Given a finite subobject U₀ in Z/Z₀, the extension of U₀ by Z₀ is obtained by pushout from an extension by some finite Z_B, since Ext¹_Γ(U₀,−) commutes with filtered colimits. The latter extension is a subobject by the monicity of Z_B→Z₀. It has W=0 and V=B by exactness and hence belongs to A_S. This suffices for finite coverage. Given several elements, choose U₀ containing all their images, then enlarge B to include their differences from chosen lifts. Sums of finite subobjects are again such by the same kernel and cokernel argument as in [triple gluing](2026-12-29-173736-retaining-the-common-semistables-at-a-stage.md). Thus the category with arbitrary modules is exactly the closure under filtered colimits of A_S, with the equivalence to H'_S-Mod since the finite objects on both sides are finitely presented for these colimits.
+
+Finally modules over the directed union or colimit of the rings amount to compatible module structures. The constructions above use the same underlying vector spaces, and restriction simply changes S-actions by restriction. Thus the limiting category consists of the indicated triples with chosen F-action on V. This proves both the essential image and the full faithfulness, using the ring epimorphism C→F on morphisms. The corner statements follow from the finite stages by filtered colimits, since the quotient actions on U do not change. In particular the finite quotient claim uses the represented semistable category at every stage and the identity functor on that category on restriction.

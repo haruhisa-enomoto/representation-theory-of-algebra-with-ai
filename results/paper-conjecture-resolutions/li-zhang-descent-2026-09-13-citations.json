@@ -1,0 +1,116 @@
+{
+  "date": "2026-09-13T09:51:17+09:00",
+  "scope": "Uncapped forward-citation queries; provider failures retained",
+  "commands": [
+    {
+      "command": "uv run python tools/reference_citations.py arxiv:2512.08194v2 --json",
+      "report": {
+        "query": {
+          "raw": "arxiv:2512.08194v2",
+          "arxiv_id": "2512.08194v2",
+          "doi": "10.48550/arxiv.2512.08194",
+          "title": "The locally complexified-gentle algebras"
+        },
+        "providers": [
+          "semantic-scholar",
+          "openalex"
+        ],
+        "provider_reports": {
+          "semantic-scholar": {
+            "status": "error",
+            "error": "HTTP 429 from provider: {\"message\": \"Too Many Requests. Please wait and try again or apply for a key for higher rate limits. https://www.semanticscholar.org/product/api#api-key-form\", \"code\": \"429\"}",
+            "retrieved": 0,
+            "complete": false
+          },
+          "openalex": {
+            "status": "ok",
+            "target_id": "W7114786090",
+            "reported_citation_count": 0,
+            "retrieved": 0,
+            "pages": 1,
+            "complete": true
+          }
+        },
+        "resolved_targets": {
+          "openalex": {
+            "title": "The locally complexified-gentle algebras",
+            "authors": [
+              "Li, Jie",
+              "Zhang, Chao"
+            ],
+            "year": 2025,
+            "publication_date": "2025-12-09",
+            "venue": "arXiv (Cornell University)",
+            "arxiv_id": null,
+            "doi": "10.48550/arxiv.2512.08194",
+            "url": "https://doi.org/10.48550/arxiv.2512.08194",
+            "semantic_scholar_id": null,
+            "openalex_id": "https://openalex.org/W7114786090",
+            "sources": [
+              "openalex"
+            ]
+          }
+        },
+        "citation_count": 0,
+        "citations": [],
+        "complete": false,
+        "coverage_note": "Complete means every enabled provider paginated successfully; no scholarly graph guarantees complete citation coverage."
+      }
+    },
+    {
+      "command": "uv run python tools/reference_citations.py \"The locally complexified-gentle algebras\" --json",
+      "report": {
+        "query": {
+          "raw": "The locally complexified-gentle algebras",
+          "arxiv_id": "2512.08194v2",
+          "doi": "10.48550/arxiv.2512.08194",
+          "title": "The locally complexified-gentle algebras"
+        },
+        "providers": [
+          "semantic-scholar",
+          "openalex"
+        ],
+        "provider_reports": {
+          "semantic-scholar": {
+            "status": "error",
+            "error": "HTTP 429 from provider: {\"message\": \"Too Many Requests. Please wait and try again or apply for a key for higher rate limits. https://www.semanticscholar.org/product/api#api-key-form\", \"code\": \"429\"}",
+            "retrieved": 0,
+            "complete": false
+          },
+          "openalex": {
+            "status": "ok",
+            "target_id": "W7114786090",
+            "reported_citation_count": 0,
+            "retrieved": 0,
+            "pages": 1,
+            "complete": true
+          }
+        },
+        "resolved_targets": {
+          "openalex": {
+            "title": "The locally complexified-gentle algebras",
+            "authors": [
+              "Li, Jie",
+              "Zhang, Chao"
+            ],
+            "year": 2025,
+            "publication_date": "2025-12-09",
+            "venue": "arXiv (Cornell University)",
+            "arxiv_id": null,
+            "doi": "10.48550/arxiv.2512.08194",
+            "url": "https://doi.org/10.48550/arxiv.2512.08194",
+            "semantic_scholar_id": null,
+            "openalex_id": "https://openalex.org/W7114786090",
+            "sources": [
+              "openalex"
+            ]
+          }
+        },
+        "citation_count": 0,
+        "citations": [],
+        "complete": false,
+        "coverage_note": "Complete means every enabled provider paginated successfully; no scholarly graph guarantees complete citation coverage."
+      }
+    }
+  ]
+}

@@ -1,0 +1,103 @@
+{
+  "date": "2026-09-28T07:47:06+09:00",
+  "agent": "/root",
+  "audit": "No independent mathematical audit or lead proof recheck; transfer hashes and structural checks only.",
+  "artifacts": [
+    {
+      "path": "results/paper-conjecture-resolutions/serre-formal-rp2/authored-proof.md",
+      "source": ".research-scratch/homological-implications/2026-09-28-twenty-fifth/fresh/proof.md",
+      "author": "/root/fresh_candidates",
+      "sha256": "cffc535d38f0b4700013d99dcdbb42f7ea89ec139113fe9e6c4cf7b3a2ce7032",
+      "bytes": 13267
+    },
+    {
+      "path": "experiments/paper-conjecture-resolutions/serre-formal-rp2/verify_certificate.py",
+      "source": ".research-scratch/homological-implications/2026-09-28-twenty-fifth/fresh/serre_formal_rp2_counterexample.py",
+      "author": "/root/fresh_candidates",
+      "sha256": "ca4f5411f7214d90159c2500a4da739fd73ed5fe22658194f31293f3fba0473c",
+      "bytes": 9028
+    },
+    {
+      "path": "data/paper-conjecture-resolutions/serre-formal-rp2/certificate.json",
+      "source": ".research-scratch/homological-implications/2026-09-28-twenty-fifth/fresh/serre-formal-rp2-counterexample.json",
+      "author": "/root/fresh_candidates",
+      "sha256": "f242f867f99ffb9afac9792fd8b85f35f57925852e455e8ed3995b6aa2502ac9",
+      "bytes": 226472
+    },
+    {
+      "path": "results/paper-conjecture-resolutions/serre-formal-rp2/author-verification-output.json",
+      "source": ".research-scratch/homological-implications/2026-09-28-twenty-fifth/fresh/verification-output.json",
+      "author": "/root/fresh_candidates",
+      "sha256": "98525a0fc1102643c19b0e6c5808cf9e01d883f7780d5e46512472909d52f078",
+      "bytes": 713
+    },
+    {
+      "path": "results/paper-conjecture-resolutions/serre-formal-rp2/author-manifest.json",
+      "source": ".research-scratch/homological-implications/2026-09-28-twenty-fifth/fresh/manifest.json",
+      "author": "/root/fresh_candidates",
+      "sha256": "f6009b178cc22863a91aaba1bca2a70ca53202ca28232d03eba18233316c1517",
+      "bytes": 1546
+    },
+    {
+      "path": "results/paper-conjecture-resolutions/serre-formal-rp2/source-screen.md",
+      "source": ".research-scratch/homological-implications/2026-09-28-twenty-fifth/root/serre-source-screen.md",
+      "author": "/root",
+      "sha256": "bb207cc59754f70553924bf36969c7957478c340bf7c60fa9d5366b883d377b8",
+      "bytes": 3116
+    },
+    {
+      "path": "results/paper-conjecture-resolutions/serre-formal-rp2/other-strands/source-screen.md",
+      "source": ".research-scratch/homological-implications/2026-09-28-twenty-fifth/root/other-source-screen.md",
+      "author": "/root",
+      "sha256": "073228ff4845b55cd55257b8b317b6ec749b014c9f0f1dd33735febbb316e382",
+      "bytes": 2338
+    },
+    {
+      "path": "results/paper-conjecture-resolutions/serre-formal-rp2/other-strands/quasihereditary-handoff.md",
+      "source": ".research-scratch/homological-implications/2026-09-28-twenty-fifth/papers/HANDOFF.md",
+      "author": "/root/paper_candidates",
+      "sha256": "da50b128d6b99084dbfbeb31db4e6fc1524164d02b578e4e5ff9c62ec81cbebd",
+      "bytes": 6961
+    },
+    {
+      "path": "results/paper-conjecture-resolutions/serre-formal-rp2/other-strands/homological-handoff.md",
+      "source": ".research-scratch/homological-implications/2026-09-28-twenty-fifth/homological/selection-and-sun-handoff.md",
+      "author": "/root/homological_candidates",
+      "sha256": "d7cb755462c2bfc9d7fe461a5ef6ee67be1aed3d2f655ff2efef581d07b1d938",
+      "bytes": 7294
+    },
+    {
+      "path": "data/homological-implications/serre-formal-lattice/citations.json",
+      "author": "/root",
+      "role": "source-status data; not mathematical verification",
+      "sha256": "b4b439af7de9d45bbdab01a0ad58d0fd9a2d27ebb039e97661f631c826081a9a",
+      "bytes": 1980
+    },
+    {
+      "path": "data/homological-implications/quasihereditary-lattice/citations.json",
+      "author": "/root",
+      "role": "source-status data; not mathematical verification",
+      "sha256": "3a756e5094ee16d95ac78059c04a1ff76c0116d27e91f5421915e0cced469855",
+      "bytes": 9548
+    },
+    {
+      "path": "data/homological-implications/sun-realization/citations.json",
+      "author": "/root",
+      "role": "source-status data; not mathematical verification",
+      "sha256": "df206a3083c32bf59d7186f826ca728d4e44da8030f7e3d87730af1e7f124fbc",
+      "bytes": 5706
+    },
+    {
+      "path": "results/paper-conjecture-resolutions/serre-formal-rp2/README.md",
+      "author": "/root",
+      "sha256": "a73d3633d7c7a7c8651a32627eaa61af8c7921071df6ef5828d62d22c247031c",
+      "bytes": 1102
+    },
+    {
+      "path": "results/paper-conjecture-resolutions/serre-formal-rp2/existing-target-record.json",
+      "author": "/root",
+      "sha256": "4fa2c030c102a2b8e239b73c9778a42b4f00ad6ebd9c8b8162ad52ae0f1a45f5",
+      "bytes": 936
+    }
+  ]
+}

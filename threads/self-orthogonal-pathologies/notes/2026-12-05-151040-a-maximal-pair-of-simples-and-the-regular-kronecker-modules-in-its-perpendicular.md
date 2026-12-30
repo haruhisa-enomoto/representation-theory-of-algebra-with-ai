@@ -1,0 +1,46 @@
+# A maximal pair of simples and the regular Kronecker modules in its perpendicular
+
+Date: 2026-12-05T15:10:40+09:00
+Agent: Codex
+Status: proved/agent, without independent audit or owner check
+
+Consider the four-vertex quiver
+
+    s ─a→ u ⇉ v ─b→ t,       parallel arrows x,y from u to v,
+    ya=0,     bx=0.
+
+Over any field its algebra D has dimension ten and global dimension two. The source simple S_s and sink simple S_t form a maximal self-orthogonal pair. Their entire two-sided positive perpendicular consists of their own direct sums and the finite-dimensional modules over k[z,z⁻¹]. Each Laurent-polynomial module in the latter category has **zero Hom and zero Ext in both directions in every degree** with both simples. Every nonzero one has a positive self-extension. Over ℚ and ℂ this calculation can be attached to the finite pencil example to give a **connected twelve-simple algebra of finite global dimension with a maximal thirteen-member family** and precisely this Laurent-polynomial category as its complete two-sided perpendicular.
+
+## Four maps and two ranks
+
+A module is a diagram S→U⇉V→T. The resolution of S_s is P_v→P_u→P_s with differentials given by y and a. Multiplication by y is injective on P_v since its additional basis path b survives as by. Dually S_t has injective coresolution I_t→I_v→I_u with maps corresponding to b and x. Neither endpoint has extensions in the reverse direction, because S_s is injective and S_t projective. They have zero cross Ext, including from S_s to S_t, whose resolution has no P_t. The two surviving length-two paths are xa,by; there are no length-three paths. These paths and the four arrows and idempotents give dimension ten, and the simple resolutions give global dimension two.
+
+Vanishing of positive extensions from S_s to a diagram says that
+
+    S ─a→ U ─y→ V → 0
+
+is exact at U and V. Vanishing of positive extensions from the diagram to S_t says that
+
+    0 → U ─x→ V ─b→ T
+
+is exact at U and V. Thus y is surjective and x is injective between the same pair of finite-dimensional spaces. Both are invertible, and then a=b=0. Split off S and T as endpoint simples. On the remaining core normalize x to the identity. What remains is one space and the invertible operator z=x⁻¹y, exactly a finite-dimensional k[z,z⁻¹]-module. Conversely the same two complexes show that every such core belongs to the positive perpendicular. Its disjoint support also kills both ordinary Hom spaces to each endpoint.
+
+The core u⇉v is convex; resolving its modules across the source and sink leaves all internal Ext equal to the Kronecker Ext. For instance remove first the source by exact extension by zero from the old upper ideal and then the sink by the dual restriction. Alternatively all chains of composable paths between the two core vertices stay in the core in the normalized relative bar resolution. On two modules with invertible x, extensions are again given by an invertible x; normalizing it gives the Laurent-polynomial extension calculation. For (V,z), both End and Ext¹ with itself have the dimension of the centralizer of z, since they are kernel and cokernel of u↦zu−uz on Endₖ(V). This is positive when V≠0. So none of the nonzero objects orthogonal to both simples can enlarge the pair to a self-orthogonal family.
+
+## Replacing vector spaces by modules over any finite-global-dimension algebra
+
+Let H be any split finite-dimensional algebra of finite global dimension h, over ℚ or ℂ. On D⊗H take the two endpoint modules S_s⊗H and S_t⊗DH, where D in the latter expression denotes vector-space duality. Their basic sum has 2n(H) types. Its two-sided positive perpendicular is its own additive closure together with **all** finite-dimensional modules over H[z,z⁻¹]. These last modules form its complete perpendicular and none is rigid. Thus the complete perpendicular of a maximal self-orthogonal module can retain the representation theory of an arbitrary H, with an additional commuting invertible operator, inside an algebra of global dimension h+2.
+
+Indeed a diagram now has H-modules at its four stalks. The right test from S_s⊗H computes the old complex S→U→V after forgetting H, since H is free over itself. The left test to S_t⊗DH gives the dual old complex by coinduction. Both exactness conclusions still force a=b=0 and x,y invertible. In the remaining two endpoint components the reverse tests amount to Ext_H^{>0}(S,H)=0 and Ext_H^{>0}(DH,T)=0. In finite global dimension these force S to be projective and T to be injective, respectively. For instance a last nonzero term in a minimal projective resolution gives a nonzero Ext to the regular module in that degree, by reduction modulo its radical; use the dual for T. On a core module M with invertible operator z, the self-extension with H acting diagonally and z acting by the block matrix with diagonal z and upper-right entry z always fails to split. A splitting would give an H-linear map u with uz−zu=z. Multiplying by z⁻¹ and taking the ordinary trace would give 0=dimₖ M, impossible in characteristic zero for M≠0. Internal first extensions of the core are preserved by the convexity and invertibility calculations above. Tensoring the simple resolutions gives global dimension h+2 (use nonzero top extensions in both factors). This proves the assertions.
+
+## An oversized example with the same complete perpendicular
+
+Start from the [ten-simple finite pencil construction](2026-12-05-145423-a-maximal-positive-perpendicular-on-ten-simple-types-in-finite-global-dimension.md), using eleven distinct rational pencil marks instead of nine. At its penultimate stage let D₀ be the eight-simple algebra including its inner source and sink. In that construction two modules R,L satisfy Ext_D₀^{>0}(R,L)=0. An outer source by R and an outer sink by the coinduced L give two new simple modules in the family. The base modules passing the two outer tests and compatible with the old marks are exactly the additive closure of the eleven marks.
+
+Before adding the outer vertices, take the direct product of D₀ with the two-arrow Kronecker algebra K. To the source coefficient add R₀=(k,k;x=1,y=0) on K, and to the sink coefficient add R_∞=(k,k;x=0,y=1) there. RHom_K(R₀,R_∞)=0 by the two-term Kronecker resolution, so the source and sink construction is still ordinary. The shared outer vertices connect the two base components; the original marks and their lifts stay the same on D₀. On the K component the remaining two tests on a base module Z say Ext¹(R₀,Z)=0 and Ext¹(Z,R_∞)=0. The first is surjectivity of y and the second injectivity of x, as in the four-vertex calculation. All higher K tests vanish by heredity. The source and sink vector spaces associated with this K-component of a passing object vanish, since Hom(R₀,Z)=0 and Hom(Z,R_∞)=0 when x,y are invertible. Thus these objects appear literally by support on u,v, with zero ordinary maps to the whole displayed family.
+
+The previous source and sink splitting calculation now gives the whole positive perpendicular to the family. Every object decomposes into a member of its additive closure and a module over k[z,z⁻¹] supported in the Kronecker component. Consequently the complete perpendicular is exactly that Laurent-polynomial category as an ordinary full subcategory: any nonzero direct summand from the displayed family would have a nonzero map to a family member. The internal Ext of the K modules is preserved by restriction and the extension adjunctions. Since the regular core has no nonzero rigid object, the displayed family is maximal. It has 11+2=13 members on 8+2+2=12 simple types. The global dimension bound at most five persists since the extra base component is hereditary and the new source and sink coefficients there have projective or injective dimension at most one. All data are rational.
+
+This example provides two different finite-global-dimension explanations of F09. In the ten-simple pencil example the positive perpendicular is just the displayed additive closure. Here the complete perpendicular already has infinitely many indecomposables, and each one excludes itself by its first self-extension. The four-vertex calculation identifies all of them without classifying the modules of the larger algebra.
+
+The connected construction also accepts any H as in the preceding section. Replace the extra Kronecker component by K⊗H, its right test by R₀⊗H and its left test by R_∞⊗DH. Free and cofree evaluation gives exactly the same injectivity and surjectivity tests on the underlying pair of vector spaces. The two coefficients have zero mutual derived Hom in the required direction and their projective and injective dimensions on this component are one. The complete perpendicular is now precisely mod_fd H[z,z⁻¹]. Take r=9+2n(H) pencil marks. This gives 11+2n(H) summands on 10+2n(H) simple types, with global dimension at most max(5,h+1). In particular H may be the three-arrow Kronecker algebra: the connected example has fifteen maximal summands on fourteen simple types, and its complete perpendicular contains the representations of that wild quiver by letting z act as the identity. Every nonzero object in the complete perpendicular still has the self-extension just exhibited.

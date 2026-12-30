@@ -1,0 +1,35 @@
+{
+  "inventory": ".research-scratch/homological-implications/2026-09-27-ninth-campaign/papers/local-formal-conjectures.json",
+  "zero_based_entry": 60,
+  "entry": {
+    "id": "1909.10151v3",
+    "title": "Combinatorics of F-polynomials",
+    "source": "references/items/arxiv/1909.10151v3/source/Combinatorics-of-F-polynomials-07-31-21.tex",
+    "conjectures": [
+      [
+        204,
+        "\\begin{conjecture}[{Conjecture \\ref{conj:Fvertex}}] Let $F=\\sum_{\\gamma}c_\\gamma \\b{y}^\\gamma$ be the $F$-polynomial of a cluster monomial (of any cluster algebra). \tThen $\\gamma$ is a vertex of the Newton polytope of $F$ if and only if $c_\\gamma=1$. \\end{"
+      ],
+      [
+        245,
+        "\\begin{conjecture}[{Conjecture \\ref{conj:saturation}}] The support of the $F$-polynomial of a cluster monomial (of any cluster algebra) is saturated. \\end{"
+      ],
+      [
+        790,
+        "\\begin{conjecture} \\label{conj:onept} For finite-dimensional Jacobian algebras and $M=\\Coker(\\delta)$, \t$\\Gr_\\gamma(M)$ is a point if and only if $\\gamma\\in {\\V}(M)$. \\end{"
+      ],
+      [
+        825,
+        "\\begin{conjecture} \\label{conj:vertex} Suppose that $M$ is $\\E$-birigid and $L\\hookrightarrow M$. Then $L$ is a vertex subrepresentation if and only if $\\Hom(L,M/L)=0$. \\end{"
+      ],
+      [
+        909,
+        "\\begin{conjecture} \\label{conj:Fvertex} Let $F=\\sum_{\\gamma}c_\\gamma \\b{y}^\\gamma$ be the $F$-polynomial of a cluster monomial (of any cluster algebra). \tThen $\\gamma$ is a vertex of the Newton polytope of $F$ if and only if $c_\\gamma=1$. \\end{"
+      ],
+      [
+        939,
+        "\\begin{conjecture} \\label{conj:saturation} The support of the $F$-polynomial of a cluster monomial (of any cluster algebra) is saturated. \\end{"
+      ]
+    ]
+  }
+}

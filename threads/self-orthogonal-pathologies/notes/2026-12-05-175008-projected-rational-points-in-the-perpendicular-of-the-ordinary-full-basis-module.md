@@ -1,0 +1,24 @@
+# Complexes missed by the ordinary full-basis module, one for each point
+
+Date: 2026-12-05T17:50:08+09:00
+Agent: Codex
+Status: proved/agent for the rational specialization and its transfer to the complete derived perpendicular of the ordinary module. The complex-surface Hom calculation is proved/literature in Mattoo. The stated interpolation ranks are verified-computationally.
+
+In the [130-simple example](2026-12-05-173947-both-derived-perpendiculars-of-the-faithful-full-basis-module.md) one can exhibit nonzero complexes invisible from the faithful module M. Every rational point of the blown-up plane gives one, including the lifts of the affine points (0,0) and (1,0). There are infinitely many over ℚ and continuum many over ℂ. They are distinguished even by the ordinary degree-zero morphisms in the derived category. Write Z_x for the complex belonging to x. The dimensions of Hom(Z_x,Z_y[j]) are
+
+| Points | j=0 | j=1 | j=2 | j=3 | j=4 |
+|---|---:|---:|---:|---:|---:|
+| x=y | 1 | 14 | 92 | 139 | 60 |
+| x≠y | 0 | 13 | 92 | 139 | 60 |
+
+All other degrees vanish. In particular these are indecomposable complexes. Each Z_x is completely right orthogonal to M and has zero class in the ambient Grothendieck group. The two alternating sums in the table both vanish. Their self-extensions in degree one also explain why they do not supply new members of a self-orthogonal family.
+
+## The construction at a point
+
+Mattoo uses the reversed duals of Krah's thirteen line bundles. Starting from the skyscraper sheaf at x, project into their right perpendicular: take successive cones of the evaluation from the graded maps out of each exceptional line bundle, working from the last member back to the first. Each cone kills the maps from that line bundle while preserving vanishing for the ones already treated. Derived dual followed by tensoring with the canonical line carries this right perpendicular contravariantly to Krah's. The tilting bundle then carries it to the thirteen-simple surface algebra, and the terminal-position embedding carries it into the full right perpendicular of M. These functors, the point sheaf, and the projections are defined over the ground field for every rational point. The contravariant step reverses the two point labels and preserves the degree of the corresponding Hom group. Mattoo's dimensions are symmetric in those labels. [Mattoo, TeX lines 99–156, 255–293 and 350–422](https://arxiv.org/abs/2510.26107v1) · [The terminal-position embedding](2026-12-05-173947-both-derived-perpendiculars-of-the-faithful-full-basis-module.md)
+
+For the table it suffices that all forward groups between the different line-bundle blocks of Mattoo's collection are concentrated in degree two, with dimensions 1, 2, 3, 5, 6 as appropriate, and the ten different middle bundles are mutually orthogonal. Mattoo's filtered projection computes the displayed dimensions under exactly this input. Each point has a one-dimensional fiber in each line bundle, and two distinct skyscrapers have zero mutual extensions. At a single point its ordinary local Koszul resolution gives dimensions 1,2,1. The only differential in the projection computation that can be nonzero is the evaluation onto the one-dimensional local degree-two group in that case. It is onto by Serre duality or by evaluating the nonzero line-bundle fiber. The rest follows from finite sums of products of the listed dimensions. These steps commute with field extension. In particular the table over ℂ yields it over ℚ for rational data after the following finite check.
+
+## The additional finite check at the chosen ten integer points
+
+For a forward difference L among Dᵢ, F−Dᵢ, F, 2F−Dᵢ, 2F the plane degree is negative, so H⁰(L)=0. Serre duality identifies H²(L) with the dual space of plane forms for K_X−L. All exceptional multiplicities in these five systems are nonnegative. Their degrees and multiplicities are respectively three with multiplicity one away from i and zero there, ten with multiplicity three except four at i, sixteen with multiplicity five everywhere, twenty-nine with multiplicity nine except ten at i, and thirty-five with multiplicity eleven everywhere. The corresponding numbers of monomials minus conditions are 1,2,3,5,6. At the ten integer points all 32 matrices have full row rank modulo 1,009. Therefore the characteristic-zero kernels have exactly those sizes. Surface Riemann–Roch gives the same Euler characteristics (or use the class isometry fixing K_X). It follows that H¹(L)=0. The differences between the distinct middle terms have zero cohomology by the previous calculation. Dualizing line bundles identifies Mattoo's ordered forward groups with these groups. This verifies the input for his graded dimensions at the same explicit points over both fields. [All 32 maximal minors with reproducible calculation](../../../results/self-orthogonal-pathologies/krah-ten-rational-points-forward.md)

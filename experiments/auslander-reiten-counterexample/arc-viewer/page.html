@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Λ &amp; Z · The ARC counterexample explorer</title>
+<style id="app-style">@@STYLE@@</style>
+</head>
+<body>
+<header class="masthead">
+  <div class="brand"><span class="brand-symbol">Λ<span>+Z</span></span><div><p class="eyebrow">A COUNTEREXAMPLE YOU CAN EXPLORE</p><h1>The ARC counterexample</h1><p class="subtitle">Over ℚ. Eight vertices. One 110-dimensional witness.</p></div></div>
+  <div class="header-actions"><label class="theme-control" for="theme-select">Theme <select id="theme-select"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></label><button id="about-open" class="quiet">Evidence &amp; conventions <span aria-hidden="true">↗</span></button></div>
+</header>
+<section class="stats" aria-label="Algebra and module dimensions">
+ <div><strong>7,708</strong><span>dimension of Λ</span></div><div><strong>110</strong><span>dimension of Z</span></div><div><strong>43</strong><span>arrows</span></div><div><strong>106</strong><span>irredundant relations</span></div><div><strong>439</strong><span>nonzero matrix entries</span></div>
+</section>
+<section class="tour" aria-label="Guided starting points"><span>TRY A LITTLE TOUR</span><button id="tour-bridge">① A connecting arrow</button><button id="tour-relation">② Watch a relation cancel</button><button id="tour-loop">③ Inside a loop</button></section>
+<main class="workspace">
+ <aside class="catalog panel" aria-label="Object catalog">
+   <div class="panel-heading"><h2>Explore</h2><button id="clear-search" class="small quiet">Clear</button></div>
+   <label class="sr-only" for="search">Search arrows, vertices, or relations</label><input id="search" type="search" placeholder="Search l0, b15, L3, R2…" autocomplete="off">
+   <div class="tabs" aria-label="Catalog type"><button data-tab="arrows" aria-pressed="true">Arrows</button><button data-tab="relations" aria-pressed="false">Relations</button><button data-tab="vertices" aria-pressed="false">Vertices</button></div>
+   <div class="catalog-filter"><label for="layer">Layer</label><select id="layer"><option value="all">Everything</option><option value="L">Lower · L</option><option value="U">Upper · U</option><option value="B">Connecting</option></select></div>
+   <p id="catalog-count" class="muted small" aria-live="polite"></p>
+   <div id="catalog-list" class="catalog-list"></div>
+ </aside>
+ <section class="diagram panel" aria-label="Interactive quiver">
+   <div class="diagram-toolbar"><div class="segmented"><button id="mode-algebra" aria-pressed="false">Λ · algebra</button><button id="mode-module" aria-pressed="true">Z · witness</button></div><label class="check"><input id="only-nonzero" type="checkbox" checked> Nonzero actions only</label></div>
+   <div class="diagram-heading"><h2 id="diagram-title">The witness Z</h2><p id="orientation-note"></p></div>
+   <div class="canvas-wrap"><svg id="quiver" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 700" aria-label="Draggable quiver diagram" role="group"></svg><div class="canvas-tools"><button id="zoom-out" aria-label="Zoom out">−</button><button id="zoom-in" aria-label="Zoom in">+</button><button id="fit-view">Fit view</button><button id="reset-layout">Reset layout</button><button id="overview">Overview</button></div></div>
+   <div class="diagram-footer"><span><i class="dot lower"></i>Lower R</span><span><i class="dot upper"></i>Upper R</span><span><i class="dot bridge"></i>Connecting</span><span id="visible-count"></span></div>
+   <p class="hint">Drag vertices to arrange them; drag the background to pan; scroll to zoom. Select an arrow or vertex. Focused vertices also move with the arrow keys.</p>
+   <div class="dimension-strip" id="dimension-strip" aria-label="Vertex dimensions"></div>
+   <div class="export-row"><button id="save-svg" class="quiet">Save diagram · SVG</button><button id="save-data" class="quiet">Download exact data · JSON</button></div>
+ </section>
+ <aside class="inspector panel" aria-label="Selected object details"><div id="inspector"></div></aside>
+</main>
+<footer class="page-footer"><span>Exact rational data. A presentation of the recorded construction, not a new proof or an Ext calculator.</span><button id="about-footer" class="text-button">Sources &amp; evidence status</button></footer>
+<dialog id="about"><div class="dialog-top"><p class="eyebrow">WHAT YOU ARE LOOKING AT</p><button id="about-close" aria-label="Close evidence and conventions">✕</button></div><h2>One algebra. One explicit witness.</h2>
+ <p>Λ is the recorded 7,708-dimensional rational ARC construction. Z is its recorded 110-dimensional indecomposable nonprojective left-module witness. The all-degree assertion is that every positive self-Ext and regular Ext group of Z vanishes.</p>
+ <div class="status-box"><strong>Evidence is not all of one kind.</strong><p>The algebra presentation and module matrices have exact finite QPA certificates. Their identification with the construction, indecomposability, and all-degree ARC argument retain <b>proved/agent</b> status: not independently audited or owner-checked. No direct Ext computation is included here.</p></div>
+ <h3>Two directions, intentionally different</h3><p>Paths multiply in traversal order: <code>a*b</code> means first a, then b. For a quiver arrow <code>a:s→t</code>, its <em>left-module action</em> is <code>Z_t→Z_s</code>. The algebra diagram shows the original arrows; the witness diagram reverses them to show the actual linear maps. Vertices keep the same names.</p>
+ <p>Matrices act on columns, with one-based row and column indices. The basis at v is <code>e(v,1), …, e(v,dim Z_v)</code>. A path acts from right to left on a vector. Rational coefficients in the interactive illustrations use exact integer fractions, not floating-point arithmetic.</p>
+ <h3>Read the actual records</h3><ul class="source-links"><li><a href="arc-expanded-bound-quiver.md">All vertices, arrows, and 106 relations</a></li><li><a href="arc-expanded-witness.md">All 43 witness matrices</a></li><li><a href="arc-explicit-presentation.md">Algebra identification and finite certificate</a></li><li><a href="arc-explicit-witness.md">Witness construction and finite certificate</a></li><li><a href="arc-relation-minimality.md">Why the relations are irredundant</a></li><li><a href="arc-counterexample-viewer.md">Viewer instructions and regeneration</a></li></ul>
+ <p class="small muted">The viewer itself works offline as a single HTML file. These relative source links require the adjacent repository files. Layout changes are temporary and do not alter any mathematical data.</p><details><summary>Embedded source fingerprints</summary><div id="fingerprints" class="fingerprints"></div></details>
+</dialog>
+<noscript><p class="no-script">Enable JavaScript for the interactive viewer. The <a href="arc-expanded-bound-quiver.md">quiver</a> and <a href="arc-expanded-witness.md">matrix list</a> are also available as plain text.</p></noscript>
+<script id="arc-data" type="application/json">@@DATA@@</script>
+<script>@@SCRIPT@@</script>
+</body>
+</html>

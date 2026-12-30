@@ -1,0 +1,286 @@
+# A cubic-zero loop forces a third or fourth self-extension
+
+Date: 2026-09-05T09:59:10+09:00
+Agent: codex
+Status: proved/agent
+
+## Statement
+
+Let `A` be a finite-dimensional split basic algebra over a field of
+characteristic zero. Let `p` be primitive, `S` its simple, and `J=rad(A)`.
+Assume
+
+```text
+dim_k Ext_A^1(S,S)=1,
+x in pJp,       x notin pJ^2p,       x^3=0.
+```
+
+Then
+
+```text
+Ext_A^3(S,S) != 0  or  Ext_A^4(S,S) != 0.                 (1)
+```
+
+There is no restriction on `dim Ext_A^2(S,S)`, and eventual vanishing is
+not a hypothesis. The degree-four endpoint is necessary: the explicit
+12-dimensional algebra below has `x^2!=0`, `x^3=0`, and a four-periodic
+simple with self-Ext dimensions `1,1,1,0,1,...`.
+
+Consequently the single-interval terminal case `M=2` of Claims 78--81
+cannot have a cubic-zero representative of its nonzero loop direction.
+Every such representative in that hypothetical case has nilpotency index
+at least four. This is a partial obstruction, not the Extension Conjecture.
+
+## The elementary dg obstruction
+
+Put
+
+```text
+D=k<<X,Y>>,       |X|=0,       |Y|=-1,       dY=X^2,
+B=k[X]/(X^2),    eta=[XY-YX].
+```
+
+Completion is in word length. The signed Koszul-dual calculation in
+the [terminal-parity note](2026-09-05-091800-noncentral-derived-loop-actions-and-terminal-parity.md)
+gives, through degree minus two,
+
+```text
+H^0(D)=B,       H^-1(D)=B eta,       H^-2(D)=B eta^2,
+eta X=-X eta,
+```
+
+with both displayed negative modules free of rank one on the indicated
+generators. This also follows from the alternating `u,u^2` resolution of
+the residue over `k[u]/(u^3)`, `|u|=1`. The representatives matter:
+`d(Y^2)=X^2Y-YX^2` gives the sign. At word weight six, assigning weights
+one to `X` and two to `Y`, the only possible degree-minus-three boundary
+is `d(Y^3)=X^2Y^2-YX^2Y+Y^2X^2`; it does not kill `(XY-YX)^2`.
+
+Let `C` be a nonpositive dg algebra and suppose `x in C^0`, `y in C^-1`
+satisfy
+
+```text
+x^3=0,       dy=x^2.
+```
+
+Suppose there is a multiplicative map from `H(C)` in degrees `0,-1,-2`
+to the displayed part of `H(D)`, sending `[x]` to `X` and
+`[xy-yx]` to `eta`. Only products whose total degree is at least minus
+two are required. We show that this is impossible.
+
+Since `x^3=0`, both `xy` and `yx` are cycles. Let `a,b` be their images
+in `H^-1(D)`. Then
+
+```text
+a-b=eta,       X a=b X,
+```
+
+where the second equality follows from `d(y^2)=x^2y-yx^2`. Write
+
+```text
+a=A eta+B_1 X eta,
+b=(A-1)eta+B_1 X eta.
+```
+
+The relation `eta X=-X eta` and nonvanishing of `X eta` give
+`A=1-A`, hence `A=1/2`. Therefore
+
+```text
+a^2=eta^2/4.                                            (2)
+```
+
+But `yxy` is also a cycle, since
+`d(yxy)=x^3y-yx^3=0`. If `z` is its image in `H^-2(D)`, multiplicativity
+gives `a^2=Xz`. Equation (2) puts the free generator `eta^2` inside
+`X H^-2(D)`, which is impossible over the dual numbers.
+
+The lemma itself only needs characteristic different from two. We keep
+the main theorem in characteristic zero, where the explicit dg homotopy
+used below has its ordinary polynomial de Rham interpretation.
+
+## Why vanishing in degrees three and four supplies the required map
+
+Put `f=1-p`, `Q=A /^L AfA`, and use the strict augmented model `C` of
+Claim 27. In particular `C^0=pAp`; the chosen `x` retains its strict
+equation `x^3=0`. Its augmentation ideal is nilpotent in each fixed
+degree, so evaluations of completed power series below are defined.
+
+First suppose `H^0(C)=A/AfA` is the dual numbers. Assume for contradiction
+that `Ext_A^3(S,S)=Ext_A^4(S,S)=0`.
+
+Let `E` be a strictly unital minimal augmented A-infinity model of
+`RHom_A(S,S)`. Its continuous bar dual `F` is a complete semifree model
+of `C`. A basis of `Ext_A^i(S,S)^*` supplies its generators in degree
+`1-i`; its differential has no linear terms. This is the bar-dual
+construction, not a deduction that `E` is formal. The derived-quotient
+identification is Claim 1. For the completed tensor construction and its
+degree-zero relation formula, see Matt Booth, *The derived deformation
+theory of a point*, arXiv:2009.01590v2, `part1.tex` lines 691--739 and
+774--787; the derived-quotient identification is at lines 1570--1604.
+The usual complete semifree lifting realizes the resulting equivalence
+by a dg map `F->C`. The differential of each generator uses only generators
+of strictly higher degree, so the semifree lifting applies in this model.
+
+Thus `F` has one degree-zero generator `X`, degree-minus-one generators
+`Y_1,...,Y_r`, no generators in degrees minus two or minus three, and
+all remaining generators in degrees at most minus four. Here
+`r=dim Ext_A^2(S,S)` is unrestricted. We have
+
+```text
+dY_i=f_i(X),       (f_1,...,f_r)=(X^2) in k[[X]].
+```
+
+Choose a generator whose differential is `X^2` times a unit. Multiplying
+it by the inverse unit and subtracting multiples of it from the other
+generators gives
+
+```text
+dY_1=X^2,       dY_i=0 for i>1.                          (3)
+```
+
+Let `G` be the complete dg subalgebra generated by these `X,Y_i`.
+Since all omitted generators have degree at most minus four, `G->F`
+is an isomorphism on chains in degrees zero through minus three. It
+therefore induces isomorphisms on cohomology in degrees `0,-1,-2`.
+Projection
+
+```text
+G -> D,       X |-> X,       Y_1 |-> Y,       Y_i |-> 0 (i>1)
+```
+
+is a dg map by (3). Combining it with the inverse of `H(G)->H(C)` gives
+the required multiplicative map on these three cohomological degrees,
+provided the image of `X` in `C` is the prescribed cubic-zero element.
+
+Here is the check of that last point. Rescale `X` initially so its image
+`x_0` represents `[x]` in the dual numbers. There is then `h in C^-1`
+with `dh=x-x_0`. If `y_0` is the image of `Y_1`, replace its image by
+
+```text
+y=y_0+x_0 h+h x_0+h dh.
+```
+
+It satisfies `dy=x^2`. Keep the images of the closed `Y_i`, `i>1`,
+unchanged. These assignments define a new dg map `G->C` which is
+homotopic to the old one. Explicitly, with `t` of degree zero and `dt`
+of degree one written on the left, the homotopy in `C[t,dt]` sends
+
+```text
+X |-> x_0+t dh+dt h,
+Y_1 |-> y_0+t(x_0h+h x_0)+t^2 h dh-t dt h^2.
+```
+
+The total differential of the first expression is zero, and the total
+differential of the second is the square of the first. Its endpoints
+are precisely the old and new assignments. Completeness causes no issue:
+the degree-zero coefficients lie in the nilpotent radical of `C^0`,
+and each fixed total degree has a uniform finite word-length bound.
+Thus the new map still induces the same cohomology isomorphisms in
+degrees `0,-1,-2`. It sends `XY_1-Y_1X` to `xy-yx`, so the elementary
+dg obstruction applies. This proves (1) when the vertex quotient is the
+dual numbers.
+
+For completeness, the one-loop vertex quotient is `k[z]/(z^d)` with
+`d>=2`. The chosen nonzero loop class maps to a radical generator and
+its cube vanishes, so `d` is either two or three. If `d=3`, choose a
+bound-quiver presentation taking the loop arrow to the specified `x`.
+Its pure cube is a minimal relation: after deleting excursion paths,
+the relation ideal is `(X^3)`, whereas the image of
+`Q_+ I+I Q_+` is contained in `(X^4)`. Liu--Morin's pure-power
+propagation theorem, recorded with its exact locator in Claim 12,
+then gives nonzero self-Ext in every positive degree. This covers the
+remaining case. Passing to the opposite algebra preserves all hypotheses
+and the self-Ext dimensions, so the proof applies to either module side.
+
+## A sharp four-periodic example
+
+Use right modules and traversal-order products. Take vertices `p,f`,
+loops `x:p->p`, `t:f->f`, and arrows `a:p->f`, `b:f->p`. Set
+
+```text
+A=kQ/(x^2-ab, xa-at, bx+tb, ba-t^2, t^3).
+```
+
+Over any field of characteristic different from two this has basis
+
+```text
+pA:  p, x, x^2, a, at, at^2,
+fA:  f, t, t^2, b, tb, t^2b.                            (4)
+```
+
+Indeed `x^3=xab=atb=-abx=-x^3`, so `x^3=atb=0`.
+The relations then reduce every path to the displayed span. Independence
+can be seen from the following 12-dimensional Morita context: the two
+diagonal rings are `k[x]/(x^3)` and `k[t]/(t^3)`; the bridge generated
+by `a` has `xa=at`, and the bridge generated by `b` has `bx=-tb`.
+Their pairings are `ab=x^2`, `ba=t^2`, and vanish whenever either
+argument has positive loop degree. These pairings satisfy the two Morita
+context associativity identities (multiplication by a square kills all
+positive loop degrees). This constructs an algebra in which (4) is a
+basis and all displayed presentation relations hold.
+
+Write `P=pA` and `T=fA`. The following is a minimal projective prefix
+for `S_p`:
+
+```text
+P_0=P,
+P_1=P direct-sum T,       d_1(r,s)=xr+as,
+P_2=P direct-sum T,       d_2(r,s)=(xr+as,-br-ts),
+P_3=T,                   d_3(s)=(as,-ts),
+P_4=P,                   d_4(r)=t^2br.
+```
+
+The relations give all adjacent products zero. In the bases (4),
+`im d_1=rad P` has dimension five. The image of `d_2` has dimension
+seven: independent generators are
+
+```text
+(x,-b), (x^2,tb), (x^2,-tb), (0,t^2b),
+(at,-t^2), (at^2,0), (a,-t).
+```
+
+Hence `im d_2=ker d_1`. The image of `d_3` has dimension five, with
+independent generators
+
+```text
+(a,-t), (at,-t^2), (at^2,0), (x^2,-tb), (0,t^2b),
+```
+
+so it is `ker d_2`. Finally `ker d_3=k t^2b`, a copy of `S_p`,
+and `ker d_4=rad P`. The prefix therefore repeats every four degrees.
+All entries are radical, so it is minimal. Consequently
+
+```text
+Omega_A^4(S_p) ~= S_p,
+dim Ext_A^n(S_p,S_p) = 0 if n=3 mod 4, and 1 otherwise.
+```
+
+The exact QPA check over `Q` and `GF(5)` confirms the dimension, strict
+loop nilpotency index, minimal projective tops in degrees zero through
+four, and the fourth syzygy. Its
+[computation manifest](../../../results/extension-conjecture-proof/cubic-loop-fourth-return.md)
+records reproduction and software provenance. The explicit resolution
+above, rather than finite computation alone, proves the arbitrary-degree
+statement.
+
+## Remaining obstruction
+
+For a strictly fourth-power-zero loop, `xy` and `yx` need not be cycles:
+their differential is `x^3`. Thus the coefficient argument forcing
+`a=eta/2+B_1 X eta` no longer applies. Instead `yx^2y` is a cycle,
+since its differential is `x^4y-yx^4`; the present identities do not
+force its degree-minus-two class into the radical. A new argument must
+control this class or subsequent operations using the actual finite corner.
+
+The theorem gives a finite return, not recurrence of infinitely many
+returns. It does not settle Extension even for all cubic-zero loop
+representatives, because the third or fourth return has not been shown
+to reproduce the same hypothesis on a later syzygy.
+
+## Canonical implications
+
+- Add the sharp third-or-fourth-return theorem as Claim 82.
+- In the `M=2` single-interval branch, restrict the unresolved Artinian
+  realization problem to loop representatives of nilpotency index at least
+  four. No zero-Euler or terminal-parity assertion is used or restored.
+- The full Extension campaign remains open.

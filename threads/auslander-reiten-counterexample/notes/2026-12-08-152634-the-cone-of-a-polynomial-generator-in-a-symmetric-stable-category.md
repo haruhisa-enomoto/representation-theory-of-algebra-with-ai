@@ -1,0 +1,25 @@
+# A quadratic polynomial point in a symmetric stable category forces a counterexample
+
+Date: 2026-12-08T15:26:34+09:00
+Agent: OpenAI Codex, lead argument.
+Status: proved/agent over every field, without independent or owner review.
+
+Let E be a finite-dimensional symmetric algebra and S a nonprojective stable brick, meaning End(S) modulo maps factoring through projectives is k. Use its stable category, with suspension [1]=Ω⁻¹. Suppose its positive ordinary self-extensions together with the stable scalar in degree zero form the polynomial algebra k[x], |x|=d≥2. Form Z as the cone of x:S[−d]→S. It is an ordinary stable module, and the short exact extension of Ω^{d−1}S by S associated to x is one ordinary representative. Then the list of degrees of its nonzero stable endomorphisms, counting each item with dimension one and adding multiplicities when equal, is
+
+    0,   d−2,   1−d,   −1.
+
+In particular d=2 is precisely where Z is a nonprojective self-orthogonal module. Its stable endomorphisms have dimension two, and the symmetric algebra already supplies the positive regular vanishing. The conclusion concerns the whole cone, so any nonprojective indecomposable summand is a Tachikawa II counterexample. For d>2 its sole positive self-extension is in degree d−2. No regular dual hypothesis on S is required in a symmetric algebra.
+
+## The role of the Serre functor
+
+Write Aⁱ=Hom(S,S[i]) in the stable category. Symmetric duality is the nondegenerate composition pairing A^i × A^{−1−i}→k, since the Serre functor is [−1]. It identifies the negative cohomology and the action there by x with the dual of the ordinary nonnegative cohomology and its opposite-side action. The right and left actions on the polynomial ring agree; signs on identifying shifts do not affect invertibility. In the exact sequence after applying Hom(S,−) to the triangle, multiplication A^{i−d}→A^i is an isomorphism on successive nonnegative powers and on the corresponding negative string. At the two endpoints the negative class in degree −1 maps to degree d−1, which is zero, and the zero group in degree −d maps to the identity in degree zero. All other maps either match groups as just stated or have both groups zero. Thus Hom(S,Z[i]) has one copy of k at i=0 and at i=d−2 and is zero in all other degrees. In particular Z is nonzero, including d=2. Apply Hom(−,Z) to the same triangle. Every map Hom(S,Z[i])→Hom(S,Z[i+d]) has zero target or zero source; the two possible degrees are closer than d. The exact sequence now gives the four displayed degrees, including their multiplicities.
+
+If the nonnegative stable Yoneda algebra is the free associative algebra on r≥1 degree-two generators, take the cone of the row ⊕S[−2]→S of all the generators. The unique first letter gives Hom(S,Z[i])=0 for i≥1: the maps from ⊕A^{i−2} onto A^i are isomorphisms for i≥2, and A¹=0 handles i=1. At i=0 one has A^{−2}=0, A^0=k, A^{−1}=k and A¹=0, so dim Hom(S,Z)=r+1. The same triangle gives End(Z) in the stable category of dimension r+1 and Hom(Z,Z[i])=0 for i>0. By symmetric duality the only other nonzero degree is −1, with the same dimension. Thus the symmetric test works for any number of quadratic letters.
+
+## Producing symmetric polynomial points from ordinary ones
+
+Given a finite ordinary B and a scalar S with RHom_B(S,B)=0, induce along B→T(B)=B⋉DB. For every finite module N with no positive regular Ext, a projective resolution of N induces a projective resolution of N⊗T(B), since Tor_{>0}(N,DB)=D Ext^{>0}(N,B)=0. In particular S⊗T(B)=S because S⊗DB=D Hom(S,B)=0. Adjunction identifies all of its ordinary self-Ext, with their products, with those over B. The same scalar has the same Yoneda generators on a symmetric algebra. For one degree-two letter the induced projective cover of S is its projective cover over T(B). The opposite extension induces to the unique nonsplit opposite extension there. More generally for M,N in the [four-object Frobenius subcategory](2026-12-08-152634-a-four-object-frobenius-subcategory-explains-the-two-opposite-extensions.md), the dual N* is projective or zero (S*=0 and K*=Y*=P*). Thus
+
+    Ext^i_{T(B)}(M⊗T(B),N⊗T(B)) = Ext^i_B(M,N)   for i>0.
+
+Indeed the additional cochains compute D Tor_i^B(M,N*)=0. Projection back to the old algebra gives a retraction on extensions, so induction preserves the Yoneda operations. It is exact on these four objects and their extensions by the same Tor-vanishing. In particular the induced opposite witness has the same dimension vector as the induced projective cover, since their restrictions to B are respectively Y⊕D(P*) and P⊕D(P*). It is indecomposable: its ordinary endomorphism ring surjects split onto End_B(Y), with square-zero kernel, by induction and the square-zero multiplication on DB. The original Y is absolutely indecomposable with residue k; its induced endomorphism ring is likewise local with residue k. Its stable endomorphism algebra is therefore the dual numbers (a two-dimensional local k-algebra with scalar residue). For d=2 the ordinary B needed here is supplied by the all-field construction.

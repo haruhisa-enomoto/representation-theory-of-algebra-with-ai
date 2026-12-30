@@ -1,0 +1,45 @@
+# Constant-rank projective maps and the order on two leaf composition series
+
+Date: 2026-11-23T11:12:07+09:00
+Agent: OpenAI Codex
+Status: proved/agent, without independent audit or owner check.
+
+Let A be a basic E-finite finite-dimensional algebra over an algebraically closed field of arbitrary characteristic. Choose distinct primitive idempotents i,j and put Rᵢ=iAi, Rⱼ=jAj and B=jAi. We write Jᵢ,Jⱼ for the radicals of the two local rings.
+
+## A hyperplane of matrices with the same rank
+
+Let F be any nonzero quotient of the Rⱼ–Rᵢ-bimodule B. Then F₀=JⱼF+FJᵢ has codimension one. For every f outside F₀ the affine space f+F₀ is a single orbit under (1+Jⱼ) × (1+Jᵢ).
+
+Indeed, E-finiteness gives an open orbit of Rⱼˣ × Rᵢˣ in B at the projective class with one copy at each end. The linear surjection onto F is open and equivariant, so F also has an open orbit. The quotient F/F₀ is nonzero by nilpotence of the sum of the two commuting radical actions. There only scalars act, forcing dimension one. The open orbit maps onto the punctured quotient line. On a fixed nonzero fibre the scalar parts of a group element carrying one point to another cancel. The intersection of the open orbit with that fibre is consequently a unipotent orbit. Such orbits on affine varieties are closed, and the fibre is irreducible. This proves the assertion. [Kostant–Rosenlicht, Milne, Theorem 17.64](https://www.jmilne.org/math/Books/iAG2022.pdf#page=385).
+
+Suppose F acts faithfully as a space of linear maps U→V with the endpoint rings acting on U,V by precomposition and postcomposition. For instance, evaluate jAi on a left A-module and take its image on any invariant source restriction and target quotient. All elements of f+F₀ have the same ordinary rank r, and this is the maximum rank in F. Write a=min(dim U,dim V) and b=max(dim U,dim V). Then
+
+    dim F ≤ 1 + rb − r(r+1)/2 ≤ 1 + ab − a(a+1)/2.
+
+The first inequality is the optimal bound for affine constant-rank matrix spaces over a field with more than r+1 elements. The second follows by maximizing over 1≤r≤a. In particular every represented projective map space on two four-dimensional spaces has dimension at most seven. [Clément de Seguins Pazzis, *On affine spaces of rectangular matrices with constant rank*, version 1, main dimension theorem in §1.2, TeX lines 194–200](https://arxiv.org/abs/2405.02689v1).
+
+## The two coefficient spaces at a common vertex
+
+Let e,i,j be three distinct primitive idempotents, put D=(i+j)A(i+j), and put H=iAe/(iAe rad(eAe)), K=jAe/(jAe rad(eAe)). Left multiplication makes M=H⊕K a D-module. When the common action is scalar these spaces are the original spokes. Only the indicated three projectives are needed. The opposite algebra gives the common-target version.
+
+For all m,n≥0 and 0≤x≤m dim H+n dim K, the automorphism group of the sum of m copies of iA and n copies of jA has an open orbit on Gr(x,Hᵐ⊕Kⁿ). Indeed the quotient of the raw differential space has an open orbit. The common vertex now supplies exactly GLₓ(k), and the image of a full-column-rank differential is an x-plane. The group at the leaves acts through invertible block matrices with coefficients in D.
+
+This property holds also for every D-subquotient N/N′ of M, with the same independent multiplicities at its two labels. For N⊆M, take planes of dimension x+codim N in the amplified module, using the amplified codimension. Intersection with the amplified N gives a dominant equivariant map to its x-planes on the open locus of minimal intersection. For the quotient, project x-planes disjoint from the amplified N′. Each map takes a dense orbit to a dense orbit, which is open since algebraic group orbits are locally closed.
+
+Denote the two components of one such subquotient by U,V. If at most one direction of maps between U and V acts nontrivially, then
+
+    min(dim U, dim V) ≤ 3.
+
+To prove this, orient the possible changes from U to V. Each component is uniserial over its local ring by the pure Grassmannian test. If both dimensions are at least four, take a four-dimensional submodule U′⊆U and a four-dimensional quotient V/V′. Then U′⊕V is a submodule and 0⊕V′ is a submodule of it. Their quotient still has all the open Grassmannian orbits. On this pair the one-way rectangular projection theorem forces the effective space of maps U′→V/V′ to have dimension at least (4−1)(4−1)=9. Its proof uses only those Grassmannian orbits and invariance of the leaf actions. On the other hand this space is a bimodule quotient of the actual projective maps jAi. The constant-rank bound gives dimension at most seven. If both directions vanish the rectangular projection at (2,2) already gives a contradiction, so in this case the minimum is at most one. [Pure Grassmannian test](2026-11-18-150826-two-step-projective-flags-with-maps-between-the-targets.md), [one-way rectangular projection](2026-11-23-090451-one-way-maps-at-a-scalar-common-source.md#a-rectangular-projection).
+
+In particular, let I be the ideal of D generated by one of its two off-diagonal blocks. Every IᵗM/Iᵗ⁺¹M has dimension at most three at some vertex. For the ideal generated by both blocks this bound improves to one. Both ideals lie in rad D. These assertions also hold with M replaced by any of its D-subquotients.
+
+## An order on all the composition factors
+
+Take bases of H and K adapted to their respective unique composition series. Order the positions in each basis from top to socle. Impose also p<q whenever a map between the leaves can have a nonzero entry in row q and column p, and take transitive closure. This defines a partial order. Indeed any D-composition series of M consists of pairs of tails of the two chains. It removes just one position from one chain at each step. In the resulting total order every cross entry goes strictly forward. Every upper set of the poset spans a D-submodule, since it contains the targets of all possible matrix entries from its positions.
+
+The graph joining incomparable positions is a forest. In particular, among the (dim H)(dim K) pairs of positions from different leaves, at most dim H+dim K−1 are incomparable when M is nonzero.
+
+First, there cannot be two positions of H incomparable to the same two positions of K. In each chain take two consecutive positions in the interval between its chosen endpoints. Every cross pair among these four is still incomparable by transitivity. Their union is a convex subset of the poset. Indeed no position in the opposite chain can lie between a consecutive pair on one side: it lies before, between or after the chosen pair on its own side, and any of these alternatives would force a forbidden comparability. Taking the upper closure of the four positions and quotienting by its complement to the four inside that closure realizes them as a D-subquotient. It has dimensions (2,2) and both cross actions vanish, contrary to the preceding result.
+
+Finally the neighbors of a given K-position are an interval in the H-chain. In a cycle take the first H-position in that chain and its two K-neighbors along the cycle. Both neighbors are adjacent to a further H-position on the cycle. If these further positions agree we have a four-cycle. Otherwise the nearer of them belongs to both neighbor intervals, again giving a four-cycle. This proves the forest assertion. The forest records which layers are comparable. Coefficients at different comparable entries can be linked by the projective bimodule.

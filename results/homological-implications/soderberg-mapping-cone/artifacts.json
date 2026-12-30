@@ -1,0 +1,68 @@
+{
+  "created_at": "2026-09-28T10:05:10+09:00",
+  "status": "proved/agent; independent audit and owner checking deferred",
+  "constructing_author": "/root/homological_candidates",
+  "proof_source": ".research-scratch/homological-implications/2026-09-28-twenty-seventh/homological/soderberg-proof.md",
+  "proof_copied_without_mathematical_revision": true,
+  "independent_audit": false,
+  "lead_proof_recheck": false,
+  "computational_dependencies": [],
+  "note": "threads/homological-implications/notes/2026-09-28-100510-soderberg-mapping-cone.md",
+  "artifacts": [
+    {
+      "path": "results/homological-implications/soderberg-mapping-cone/README.md",
+      "sha256": "9ae39feb10f10a6cc917c98ed332a2b6a81628f1f3772377e7eea6cb291157f6",
+      "bytes": 1122
+    },
+    {
+      "path": "results/homological-implications/soderberg-mapping-cone/authored-proof.md",
+      "sha256": "c2e6ac641e4b3a8b75b20e79b8a56ecf7974bda3267dce66b12559330303920d",
+      "bytes": 10557
+    },
+    {
+      "path": "results/homological-implications/soderberg-mapping-cone/existing-target-record.json",
+      "sha256": "9a8e51a5be385e4ab50ed6184997b6ce20cdac60d4399ee0bfe22de5642a6efc",
+      "bytes": 984
+    },
+    {
+      "path": "results/homological-implications/soderberg-mapping-cone/other-strands/fkr-handoff.md",
+      "sha256": "841150db9ed8b4b115233d48df5fe0ab9953fc96d3bb3ad2a20c8bb2eff18f05",
+      "bytes": 3631
+    },
+    {
+      "path": "results/homological-implications/soderberg-mapping-cone/other-strands/fkr-root-order.md",
+      "sha256": "c58d14aa906dd4e8547289264484b47fbaccd2b4887f4d6e9ab5485c66950ad2",
+      "bytes": 6831
+    },
+    {
+      "path": "results/homological-implications/soderberg-mapping-cone/other-strands/graded-gentle-handoff.md",
+      "sha256": "9f64d2bdedeae4a5ed3eab8aac74fae8b5ae11a4d0dff31821b054cce2190458",
+      "bytes": 4837
+    },
+    {
+      "path": "results/homological-implications/soderberg-mapping-cone/source-status.md",
+      "sha256": "f2499e39517d38873205e3e80a503560cad7a43990a9d92f2f755b497658fd47",
+      "bytes": 5098
+    }
+  ],
+  "data_outputs": [
+    {
+      "path": "data/homological-implications/soderberg-mapping-cone/citations.json",
+      "sha256": "5e3fc4f33e9468172734049838f28e42624384b24ca976cb3f83fc8d6a122ac5"
+    },
+    {
+      "path": "data/homological-implications/soderberg-mapping-cone/journal-citations.json",
+      "sha256": "e2b467acdc5e860fe37e28d6de814fb0f69dc016ba3cb960a0f8c76936f0c49e"
+    },
+    {
+      "path": "data/homological-implications/graded-gentle-closure/citations.json",
+      "sha256": "e4a86d300a8cdb914bc42af7dc97404711f1bd8a6639162265115814fa1e2471"
+    }
+  ],
+  "other_strand_authors": {
+    "fkr-root-order.md": "/root/paper_candidates",
+    "fkr-handoff.md": "/root/paper_candidates",
+    "graded-gentle-handoff.md": "/root/fresh_candidates"
+  },
+  "integrity_scope": "Hashes attest byte identity only, not mathematical correctness."
+}

@@ -1,0 +1,212 @@
+# One finite-length correction controls both defects of realization
+
+Date: 2026-12-16T18:24:52+09:00
+Agent: Codex
+Status: proved/agent. No independent audit or owner check.
+
+Use the [geometric lift criterion](2026-12-16-182221-periodic-complexes-in-the-pro-category-and-a-geometric-lift-criterion.md#4-the-diagonal-as-a-geometric-criterion-for-a-lift)
+for an exact fully faithful embedding F preserving first extensions
+and having positive multiplicities. The coherent category is 𝓗,
+the pair category 𝓗₂=𝓗 ⊠ 𝓗ᵒᵖ, with twist Ψ. Take a lift through
+degree three with period l, and let 𝓥 be its triangulated union.
+The heart is 𝓗 since taking every l-th stage is cofinal. Write
+
+    Δ = the pro-diagonal of 𝓗,
+    𝓟 → Δ = its periodic correction from the lift,
+    𝓩 = H₂ 𝓟.
+
+We work in the pro-category of 𝓗₂. The object 𝓩 has finite length
+and a return 𝓩≃Ψ^l 𝓩. Put T=Y⊠Xᵒᵖ for coherent X,Y. There is a
+natural exact sequence
+
+    0 → Ext²_𝓗(X,Y) → Hom_𝓥(X,Y[2]) → Hom(𝓩,T)
+      → Ext³_𝓗(X,Y) → Hom_𝓥(X,Y[3]).                                 (1)
+
+In particular the two defects, the cokernel in degree two and
+the kernel in degree three, are respectively a subspace of and
+the quotient by that subspace in a **single** Hom space.
+
+There is a second exact sequence on the predecessor algebra E.
+Write R=Eᵉ, P for the corresponding periodic perfect R-complex
+and M=H₂ P. By [the periodic partial diagonal theorem](2026-12-16-172423-a-fully-faithful-lift-through-degree-three-is-a-periodic-partial-diagonal.md),
+M is H^{−1} of the derived predecessor algebra. For a finite
+partial diagonal K of the chosen lift over A, set Z=H₂ K.
+The E-bimodule M has a natural presentation
+
+    0 → Tor₃^A(E,E) → R⊗_{Aᵉ} Z → M → 0.                             (2)
+
+The middle term is finitely presented. There is also a version
+with the **stable image** in Tor₃ on the left. Namely use
+
+    Γ=Q⊗ᴸ_A−⊗ᴸ_A C,                       Γ₀=Q⊗_A−⊗_A C
+    I = eventual image of Γ₀^{hl} Z → Z as h increases,
+
+where the map comes from the comparison on the fibre of K→A.
+If W is the eventual image in Tor₃^A(E,E) under the change of
+middle ring from earlier stages, then
+
+    0 → W → im(R⊗_{Aᵉ} I → R⊗_{Aᵉ} Z) → M → 0.                      (3)
+
+This gives another realization of the [normalized dimension](2026-12-16-180826-a-dimension-formula-for-the-first-infinite-yoneda-degree.md)
+of the surviving extensions. The middle term in (3) has precisely
+that dimension, for **every** lift.
+
+In particular in the [original construction with a terminal sum](2026-12-16-180609-a-padded-equation-forces-infinite-third-extensions-in-the-five-levels.md),
+every nonzero external pair gives a countably infinite Hom in (1).
+Even for **every nonzero coherent T** in the pair category, the
+finite-length object 𝓩 has countably infinitely many independent
+maps into T. A single periodic **simple factor** of 𝓩 already has
+this property, simultaneously for all such T. This includes
+corrections from arbitrary periods.
+
+## 1. The geometric exact sequence
+
+Write K=A⊗ᴸ_L A for the finite reduced diagonal, with L the
+connective algebra of the lift. The counit comparisons give
+Γ^l K≃K compatibly with K→A. In degree zero this is exactly the
+usual counit on A. The corresponding 𝓟 in the pro-category is
+formed from K with the adjoint chain map K→F₂^l K, for
+F₂=C⊗_A−⊗_A Q. The map to A is the degree-zero projection and
+commutes with this tower. It gives 𝓟→Δ, the projection onto H₀.
+
+For T=Y⊠Xᵒᵖ the maps Hom(𝓟,T[j]) are exactly Hom_𝓥(X,Y[j]).
+Use (1) of [the pro-complex theorem](2026-12-16-182221-periodic-complexes-in-the-pro-category-and-a-geometric-lift-criterion.md) and
+RHom_{Aᵉ}(K,Y⊗ₖ D X)≃RHom_L(X,Y) at a common stage. Precomposing
+with 𝓟→Δ gives the realization map by this identification,
+because the change of rings L→A gives exactly K→A. The fibre
+of 𝓟→Δ has homology only in degrees two and three. Its maps
+to T[1] vanish and its maps to T[2] are Hom(𝓩,T). This proves
+(1) by the long exact sequence. For a general T in 𝓗₂ the same
+argument holds with Hom(Δ,T[j]) and Hom(𝓟,T[j]) at the two
+ends of the comparison.
+
+## 2. A presentation and its stable submodule
+
+Write J_s for two-sided derived induction to E at stage s in
+Morita coordinates. Let B be the fibre of K→A, so H₂ B=Z and
+B has no lower homology. Apply J₀ to the triangle. This gives
+
+    H₃ P → Tor₃^A(E,E) → R⊗_{Aᵉ} Z → H₂ P → 0.
+
+Here P=J₀ K, the tensor in the middle is ordinary by connectivity,
+and Tor₂^A(E,E)=0 by [the partial resolution criterion](2026-12-16-170833-yoneda-finiteness-partial-diagonals-and-the-two-novikov-directions.md#3-when-the-errors-die)
+since the lift bounds Yoneda groups through degree two.
+
+The first arrow is zero. Indeed at stages 0,l,2l,… the diagram
+commutes with change of middle ring on Tor, and with the
+isomorphisms on P obtained from Γ^l K≃K. The colimit of these
+positive Tor groups is zero by the two-sided bar resolution.
+Since H₃ P is finitely generated by [finite length on restriction](2026-12-16-175435-forgetting-the-return-preserves-finite-length-and-a-trace-gcd-counts-the-summands.md),
+some transition kills the entire image. The same arrow at the
+later stage is therefore zero by the isomorphism on the source.
+It is the Morita translate of the original arrow, which is thus
+zero too. This proves (2).
+
+The fibre B has a comparison Γ^l B→B induced by those of K
+and A. On H₂ this is Γ₀^l Z→Z since there is no lower homology.
+Use the diagram of (2) from stage −hl to stage zero, taking
+negative stages by translation, i.e. applying J₀ Γ^{hl} to the
+original triangle in the top row. The middle vertical image is
+
+    im(R⊗_{Aᵉ} I_h → R⊗_{Aᵉ} Z),       I_h=im(Γ₀^{hl} Z→Z),
+
+by right exactness. The right vertical map is invertible, so the
+sequence of the three images is exact. The I_h decrease and
+stabilize. The left image stabilizes to W by [the uniform bound](2026-12-16-173631-the-first-infinite-yoneda-degree-and-the-first-novikov-homology.md).
+This proves (3).
+
+Finally M has normalized R-dimension zero. It is finitely generated,
+so of finite dimension in this normalization, and is isomorphic
+to its l-th Morita translate, multiplying dimension by λ^{−2l}.
+Thus additivity gives the dimension assertion. In particular
+both (2) and (3) have middle term of positive normalized dimension
+in the example, while M has finite length and is not finitely
+presented. The inclusion in the first arrow of (2) is a statement
+about the actual Tor module, before quotienting by any objects of
+dimension zero.
+
+## 3. A simple factor having maps into every coherent object
+
+We detail the passage to a single simple since different pairs
+could a priori use different factors. Keep the finite coaction
+Z→F₂^l Z from K. For a finite system U with coaction of the same
+kind and a finite Aᵉ-module T let
+
+    d_m(U,T) = dimension contributed at step m to
+               colim_i Hom_{Aᵉ}(U,F₂^{il} T).
+
+Transitions apply F₂^l and precompose with the coaction of U.
+Equivalently this is the filtration on Hom(Z_U,π₀ T) from
+[the periodic pro-object formula](2026-12-16-181819-periodic-subobjects-of-coherent-objects-and-the-predecessor-algebra.md), now using the pair
+substitution and period l. For U=Z we have Z_U=𝓩.
+
+Use first T=Homₖ(A,DA), the dual regular of Aᵉ. At step m take
+the ordinary triangle B→K→A with coefficients F₂^{ml} T. The
+term Hom_{Aᵉ}(Z,F₂^{ml} T) maps to third extensions. The cokernel
+embeds into Hom_{D(Aᵉ)}(K,F₂^{ml} T[3]) of fixed finite dimension,
+by periodicity. All maps are compatible with advancing m. Thus
+the dimension contributed at this step to the third Yoneda group
+is bounded by d_m(Z,T) plus a constant. The overlap estimate gives
+
+    limsup_m λ^{−2ml} d_m(Z,T) > 0.                                    (4)
+
+Now for a short exact sequence U′→U→U″ of finite systems we have
+
+    d_m(U,T) ≤ d_m(U′,T) + d_{m+a}(U″,T)                               (5)
+
+for a fixed a depending only on U′. Indeed a map vanishing in the
+colimit after restriction to U′ vanishes on U′ after a steps,
+where a is the stabilization time of im(Γ₀^{al} U′→U′).
+This equivalence is ordinary adjunction. The new map then factors
+through U″, proving (5). Take a composition series in finite
+systems. Nilpotent factors contribute zero, so some nonnilpotent
+simple system S satisfies (4). It is a subquotient in the coaction
+category, hence Z_S is a subquotient of 𝓩 after applying the
+exact tower construction.
+
+For S the adjoint Γ₀^l S→S is onto. Thus the maps in the colimit
+for d_m(S,T) are injective. These dimensions are just those of
+Hom_{Aᵉ}(S,F₂^{ml} T). The [rank estimate](2026-12-16-130847-infinite-predecessors-a-simple-ring-and-the-von-neumann-continuous-factor.md#3-the-rank-estimate)
+on the pair system applied to a finite presentation of S gives
+
+    dim Hom_{Aᵉ}(S,F₂^{ml} T′)
+       = λ^{2ml} p₂(T′) c(S) + O(θ^{ml} dimₖ T′),                    (6)
+
+where p₂ is the positive left Perron functional normalized on
+the right Perron vector of sum one, θ<λ² and c(S)≥0 is independent
+of T′. This follows by subtracting the rank of one matrix from
+its domain dimension. By (4) the constant is positive.
+
+After forgetting the return Z_S is semisimple. In fact it has
+finite length in the ambient category. Its socle is invariant
+under the return, hence by [the equivalence](2026-12-16-181819-periodic-subobjects-of-coherent-objects-and-the-predecessor-algebra.md) is the
+entire object since the equivariant object is simple. The return
+permutes its finitely many isotypic summands. In each isotypic
+summand choose one copy of the simple. It has a return of some
+positive period, by using the power taking that isomorphism class
+to itself. For h divisible by the permutation order, use periodic
+models of these individual simples at period hl, each repeated
+with the given multiplicity. This choice only has to recover the
+underlying object. It does not have to recover its original return.
+
+The tower of Z_S at levels divisible by h is isomorphic on a
+tail to the direct sum of the normalized towers of those copies,
+as towers without return. This follows from the eventual
+isomorphisms in §2 of the pro-object note, using F₂^{hl}. Hence
+the left side of (6) at m divisible by h is a sum of the
+corresponding dimensions for these simple objects, computed
+on their finite spaces. At least one such simple has a positive
+coefficient. Its maps to every π₀ T′ with T′ nonzero have
+countably infinite dimension by (6) and injectivity of the
+transition maps for normalized towers. Its own periodicity moves
+any coherent target to one of this form.
+
+For 𝓩 itself use (3) and the rank calculation from (1) of
+[the dimension formula](2026-12-16-180826-a-dimension-formula-for-the-first-infinite-yoneda-degree.md). Explicitly the maps
+surviving from stage m are tested by restriction from Z to I,
+by the same adjunction as for (5). Their dimension is the rank
+of this restriction on Hom into F₂^{ml} T′. Using presentations
+of I and Z and the block rank formula, or their finite projective
+resolutions in degree zero, the leading coefficient is
+p₂(T′) dim_R im(R⊗_{Aᵉ} I→R⊗_{Aᵉ} Z). By (3) it is positive.
+This proves the assertion for 𝓩 and all coherent targets too.

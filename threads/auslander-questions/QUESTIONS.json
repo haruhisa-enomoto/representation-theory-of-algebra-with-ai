@@ -1,0 +1,788 @@
+{
+  "date": "2026-09-12T18:59:06+09:00",
+  "agent": "/root",
+  "homological_status_reconciled": "2026-10-12T16:48:54+09:00",
+  "homological_status_evidence": "notes/2026-10-12-164854-three-catalog-status-and-remaining-questions.md",
+  "records": [
+    {
+      "id": "AUS-001",
+      "title": "Finiteness of representation dimension",
+      "source": "AUS-F093",
+      "locator": "PDF pp. 55–56",
+      "statement": "Is the representation dimension of every Artin algebra finite?",
+      "status": "Resolved: proved/literature",
+      "assessment": "Iyama proves the stronger quasi-hereditary completion theorem for every finite module over every Artin algebra; see IY in SOURCES.md.",
+      "related": ""
+    },
+    {
+      "id": "AUS-002",
+      "title": "Representation dimension under arbitrary quotients",
+      "source": "AUS-F093",
+      "locator": "PDF p. 56, question 1",
+      "statement": "For every two-sided ideal I of an Artin algebra A, is repdim(A/I) ≤ repdim(A)?",
+      "status": "Resolved: refuted/literature",
+      "assessment": "Already the square-zero example in AUS-003 refutes this. See OP and RI in SOURCES.md. Parts II–III of hexagon:2612.00441v1 also give a commutative local symmetric example in characteristic two. Its square-zero socle quotient raises representation dimension from 4 to 5, using Claim 66 for the quotient upper bound.",
+      "related": ""
+    },
+    {
+      "id": "AUS-003",
+      "title": "Representation dimension under square-zero quotients",
+      "source": "AUS-F093",
+      "locator": "PDF p. 56, question 2",
+      "statement": "Does repdim(A/I) ≤ repdim(A) hold whenever I²=0?",
+      "status": "Resolved: refuted/literature",
+      "assessment": "Take the hereditary three-vertex quiver with three arrows on each of two successive edges and quotient by the commutativity relations. Its representation dimension is 3; the Beilinson quotient has representation dimension 4. All relations have length two and there are no paths of length four, so I²=0. Oppermann Example 7.3 and Example A.8 give the quotient value; Ringel explicitly records this counterexample. Parts II–III of hexagon:2612.00441v1 also give a commutative local symmetric example in characteristic two. Its square-zero socle quotient raises representation dimension from 4 to 5, using Claim 66 for the quotient upper bound.",
+      "related": ""
+    },
+    {
+      "id": "AUS-004",
+      "title": "Finiteness descending to quotients",
+      "source": "AUS-F093",
+      "locator": "PDF p. 56, questions 3–4",
+      "statement": "Does finite repdim(A) imply finite repdim(A/I), for arbitrary I and, separately, for I²=0?",
+      "status": "Resolved: proved/literature",
+      "assessment": "Both clauses follow from Iyama’s theorem for all Artin algebras, independently of the hypothesis on A.",
+      "related": ""
+    },
+    {
+      "id": "AUS-005",
+      "title": "Removing the last radical layer",
+      "source": "AUS-F093",
+      "locator": "PDF p. 58, first remark; convention on PDF p. 55",
+      "statement": "If J=rad A has nilpotency index n, does repdim(A) ≤ 1+repdim(A/J^(n−1)) hold? The source assigns representation dimension 1 to semisimple algebras.",
+      "status": "Refuted, including corrected normalization; proved/agent",
+      "assessment": "Tang’s audited hexagon:2611.00137v2 gives the commutative local algebra B₃ of dimension 33 with radical cube zero and representation dimension 5. Its last-radical-layer quotient has radical square zero and representation dimension 3 over every field. Thus even repdim(B) ≤ max(3,1+repdim(B/rad² B)) fails. This is Claim 68, an agent consequence of the audited source theorem; the earlier semisimple-normalization defect remains historical.",
+      "related": ""
+    },
+    {
+      "id": "AUS-006",
+      "title": "Representation dimension versus global dimension",
+      "source": "AUS-F093",
+      "locator": "PDF p. 58, final remarks (a)",
+      "statement": "Does repdim(A) ≤ gldim(A)+2 hold for every Artin algebra A?",
+      "status": "Refuted; proved/literature over algebraically closed fields of characteristic two, proved/agent over every field",
+      "assessment": "Claim 69 constructs C_L=End_(B_L)(⊕_(i=1)^L B_L/rad^i B_L)^op from Tang's commutative local algebra. Over every field, gldim C_L≤L and repdim C_L≥2L−1. The L=4 algebra has dimension 1290 and four simples, giving representation dimension at least seven and global dimension at most four. The proof transfers Tang's audited projective/injective parameter detector and uses Auslander's radical-quotient global-dimension bound. This constructing-agent proof is not independently audited or owner-checked; publication priority and the source's forward-citation identity remain uncertified. The hereditary and conditional Xi positive cases remain valid. Part I of hexagon:2612.00441v1 proves the same inequalities over algebraically closed fields of characteristic two.",
+      "related": ""
+    },
+    {
+      "id": "AUS-007",
+      "title": "Representation dimensions greater than three",
+      "source": "AUS-F093",
+      "locator": "PDF pp. 58–59",
+      "statement": "Can an Artin algebra have representation dimension greater than 3? What values can occur?",
+      "status": "Resolved: proved/literature",
+      "assessment": "Rouquier proves repdim(∧k^n)=n+1 for every field k and n≥2. Thus every integer at least 3 occurs, and the source’s universal ≤3 possibility is false. With the source normalization, 1 and 2 are supplied by semisimple and nonsemisimple representation-finite algebras.",
+      "related": ""
+    },
+    {
+      "id": "AUS-008",
+      "title": "Representation equivalence and representation dimension",
+      "source": "AUS-F093",
+      "locator": "PDF p. 62, remark (a); definition on PDF pp. 21–22",
+      "statement": "If mod A and mod B are joined by a finite zigzag of full dense additive functors reflecting isomorphisms (the source’s representation equivalences), must repdim(A)=repdim(B)?",
+      "status": "Resolved: refuted by agent corollary",
+      "assessment": "No over C: the Kronecker algebra and the exterior algebra on three generators have representation-equivalent module categories in this sense, but representation dimensions 3 and 4. Claim 1 gives the precise semisimplification argument. Dugas’s positive stable-equivalence theorem answers a different statement.",
+      "related": ""
+    },
+    {
+      "id": "AUS-009",
+      "title": "Representation dimension for additive categories",
+      "source": "AUS-F093",
+      "locator": "PDF p. 62, remark (b)",
+      "statement": "Extend representation dimension to skeletally small additive R-categories with finitely generated R-modules of morphisms, where R is commutative Artinian.",
+      "status": "Open-ended; substantial later framework",
+      "assessment": "Rouquier gives a categorical definition for abelian categories, and subsequent recollement literature treats abelian Krull–Schmidt categories. This does not certify a unique extension with all desired properties for every additive category in the source’s scope. See RO and PS.",
+      "related": ""
+    },
+    {
+      "id": "AUS-010",
+      "title": "Representation dimension of corners",
+      "source": "AUS-F093",
+      "locator": "PDF p. 69, question (a)",
+      "statement": "How are repdim(A) and repdim(End_A M) related? In particular, is repdim(End_A M) ≤ repdim(A) when M is projective or injective?",
+      "status": "Refuted over every field; audited external theorem",
+      "assessment": "Tang’s audited hexagon:2611.00137v2 constructs Frobenius algebras A_L with commutative local corners B_L, repdim(A_L)=L+1 and repdim(B_L)=2L−1 for L≥3 over every field. The same projective-injective module A_Le refutes both requested inequalities. See Claim 66 and the 2026-11-08 audit; the more general request for quantitative comparisons is not exhausted by this refutation.",
+      "related": ""
+    },
+    {
+      "id": "AUS-011",
+      "title": "Representation dimensions of triangular matrix rings",
+      "source": "AUS-F093",
+      "locator": "PDF p. 69, question (b)",
+      "statement": "Determine which values of repdim(T₂(A)) occur relative to repdim(A), where T₂(A) is the ring of two-by-two triangular matrices over A.",
+      "status": "Open-ended; partial bounds",
+      "assessment": "The source reports the Fossum–Griffith–Reiten bound repdim(T₂(A)) ≤ repdim(A)+2. Yin–Zhang prove ≤3 for hereditary Dynkin algebras and 3≤repdim(T₂(A))≤4 for representation-infinite hereditary algebras over an algebraically closed field. This is not an arbitrary-Artin-algebra classification. See YZ.",
+      "related": ""
+    },
+    {
+      "id": "AUS-012",
+      "title": "Triangular matrices over Z/pⁿ",
+      "source": "AUS-F093",
+      "locator": "PDF pp. 69–70, question (b)",
+      "statement": "For a prime p and n≥4, is repdim(T₂(Z/pⁿZ)) equal to 3 or 4?",
+      "status": "Historical question; current status not certified",
+      "assessment": "The source establishes the two-value boundary, and Ringel repeats the question in 2008. The checked Yin–Zhang theorem concerns algebras over algebraically closed fields and cannot settle this mixed-characteristic Artin-ring question.",
+      "related": ""
+    },
+    {
+      "id": "AUS-013",
+      "title": "Representation dimension of Auslander algebras",
+      "source": "AUS-F093",
+      "locator": "PDF p. 70, question (c)",
+      "statement": "If A is representation-finite and M is the sum of one copy of each indecomposable A-module, determine repdim(End_A M).",
+      "status": "Open-ended; current classification not certified",
+      "assessment": "The source identifies when this endomorphism algebra is representation-finite, through T₂(A). General representation dimension beyond that case is a separate problem.",
+      "related": ""
+    },
+    {
+      "id": "AUS-014",
+      "title": "Auslander algebra versus triangular matrix algebra",
+      "source": "AUS-F093",
+      "locator": "PDF p. 70, question (c)",
+      "statement": "For representation-finite A and an additive generator M of mod A, is repdim(End_A M)=repdim(T₂(A))?",
+      "status": "Historical question; current status not certified",
+      "assessment": "The source proves equality in the finite-representation-type case. Finiteness of both numerical invariants is insufficient to prove their equality.",
+      "related": ""
+    },
+    {
+      "id": "AUS-015",
+      "title": "Finite representation type of T₂(A)",
+      "source": "AUS-F093",
+      "locator": "PDF p. 70, question (d); AUS-F039, PDF pp. 1–2 and §3",
+      "statement": "Characterize representation-finite Artin algebras A for which T₂(A) is representation-finite.",
+      "status": "Classified by literature over algebraically closed fields; general Artin scope uncertified",
+      "assessment": "Leszczyński–Skowroński (2000), printed pp. 264 and 266, Theorem 4, give the full classification in the finite-dimensional algebraically closed setting: finite type of T₂(A) forces A standard, and the standard case is characterized by forbidden convex subcategories of the simply connected cover. The general Artin scope is not certified. See notes/2026-09-12-183312-triangular-finite-type-is-classified-over-algebraically-closed-fields.md",
+      "related": ""
+    },
+    {
+      "id": "AUS-016",
+      "title": "A radical-square-zero obstruction for T₂",
+      "source": "AUS-F093",
+      "locator": "PDF p. 70, final part of (d); AUS-F039, §3",
+      "statement": "Is there a representation-finite Artin algebra A with (rad A)²=0 for which T₂(A) is representation-infinite?",
+      "status": "Resolved: affirmative in later source",
+      "assessment": "Auslander–Reiten 1976, Theorem 3.2 and its necessity argument, supply such hereditary split examples. For example, orient D₄ with all three arrows leaving the central vertex: T₂(kD₄) has a quotient given by the four-leaf affine D₄ quiver. See the audit note for this explicit reading of the obstruction.",
+      "related": ""
+    },
+    {
+      "id": "AUS-017",
+      "title": "Uniform iteration of triangular matrices",
+      "source": "AUS-F093",
+      "locator": "PDF p. 70, question (e)",
+      "statement": "Does repeated application of T₂ eventually give representation-infinite type for every nonzero Artin ring? Can the number of iterations be bounded independently of the ring?",
+      "status": "Resolved: proved/literature",
+      "assessment": "Auslander–Reiten 1976, Theorem 3.4: three iterations suffice for every nonzero Artin ring, and two do not suffice uniformly since T₂²(k) is representation-finite for a field k.",
+      "related": ""
+    },
+    {
+      "id": "AUS-018",
+      "title": "Auslander–Gorenstein conjecture",
+      "source": "AUS-F036",
+      "locator": "PDF p. 2 and p. 25",
+      "statement": "If an Artin algebra A is k-Gorenstein for every k (pd I^i≤i in the minimal injective resolution of the regular module), must A be Iwanaga–Gorenstein?",
+      "status": "Refuted; audited external witness",
+      "assessment": "The audited infinite-dominant-dimension algebra has projective regular injective terms but infinite self-injective dimension. See the October 12 reconciliation and the AUS-018 dossier for field scope and provenance.",
+      "related": "FDA23-019; openai-homological-counterexample-audit:4"
+    },
+    {
+      "id": "AUS-019",
+      "title": "Generalized Nakayama conjecture",
+      "source": "AUS-F038",
+      "locator": "PDF pp. 1–2",
+      "statement": "Does every indecomposable injective module occur as a summand of a term of the minimal injective resolution of the regular module of an Artin algebra?",
+      "status": "Refuted; audited external witness",
+      "assessment": "The audited algebra omits a nonprojective indecomposable injective from its regular injective resolution. See the AUS-019 dossier and October 12 reconciliation.",
+      "related": "ARS C9; FDA23-033–034; openai-homological-counterexample-audit:4"
+    },
+    {
+      "id": "AUS-020",
+      "title": "Auslander–Reiten conjecture",
+      "source": "AUS-F038",
+      "locator": "PDF p. 2; also AUS-F034, PDF p. 35 and AUS-F012, PDF pp. 11–12",
+      "statement": "If a finite A-module M satisfies Ext^i_A(M,M⊕A)=0 for every i>0, must M be projective? Equivalently, must a self-orthogonal finite generator be projective?",
+      "status": "Refuted over every field (proved/agent), with a separately audited external witness over F₂(q,H₁,H₂) and its extensions",
+      "assessment": "The integral augmentation gives a one-dimensional simple ARC witness over every field (proved/agent). The external audit has separate field scope. See the AUS-020 dossier.",
+      "related": "ARS C10; FDA23-053; openai-homological-counterexample-audit:1; auslander-reiten-counterexample:1"
+    },
+    {
+      "id": "AUS-021",
+      "title": "Gorenstein symmetry",
+      "source": "AUS-F034",
+      "locator": "PDF p. 40",
+      "statement": "For an Artin algebra A, does finite injective dimension of the left regular module imply finite injective dimension of the right regular module?",
+      "status": "Refuted over every field (proved/literature)",
+      "assessment": "Gorenstein-symmetry-counterexample claim 255 gives finite left and infinite right regular injective dimension over each field. See hexagon:2612.01488v1, Theorem A and hexagon:2612.01633v2.",
+      "related": "FD Atlas FDA23-018; ARS C13; homological-implications"
+    },
+    {
+      "id": "AUS-022",
+      "title": "Little finitistic dimension",
+      "source": "AUS-F034",
+      "locator": "PDF pp. 19–20 and 40; AUS-F069, §6",
+      "statement": "For every Artin algebra A, is the supremum of pd_A M over finitely generated modules M of finite projective dimension finite?",
+      "status": "Refuted; audited complex witness and every-field agent extension",
+      "assessment": "The external complex counterexample has an independent agent audit; the separate every-field extension is proved/agent, including over finite fields. See the AUS-022 dossier.",
+      "related": "ARS C11; FDA23-029; openai-homological-counterexample-audit:3,5"
+    },
+    {
+      "id": "AUS-023",
+      "title": "Nakayama conjecture",
+      "source": "AUS-F038",
+      "locator": "PDF p. 1; AUS-F012, PDF p. 11",
+      "statement": "If every term of the minimal injective resolution of the regular module of an Artin algebra is projective, is the algebra self-injective?",
+      "status": "Refuted; audited external witness",
+      "assessment": "The audited nonselfinjective algebra has infinite dominant dimension. See the AUS-023 dossier and October 12 reconciliation for scope and provenance.",
+      "related": "ARS C8; FDA23-031–032; openai-homological-counterexample-audit:4"
+    },
+    {
+      "id": "AUS-024",
+      "title": "Auslander’s bounded Ext-vanishing conjecture",
+      "source": "Later attribution: JS",
+      "locator": "Jorgensen–Şega, arXiv math/0306001v2, source lines 129–167",
+      "statement": "For each finite module M over an Artin algebra A, does an integer b_M exist such that, for every finite N, eventual vanishing of Ext^i_A(M,N) implies its vanishing for every i≥b_M?",
+      "status": "Resolved: refuted/literature",
+      "assessment": "Jorgensen–Şega construct commutative finite-dimensional self-injective Koszul counterexamples over any field not algebraic over a finite field, including C. For a fixed M, modules N_q have nonzero Ext precisely in degrees 0,q−1,q. Their attribution points to Selected Works p. 795; an original question statement was not located in the imported Benson works. This is distinct from the Auslander–Gorenstein condition.",
+      "related": ""
+    },
+    {
+      "id": "AUS-025",
+      "title": "Rank bound for self-orthogonal modules",
+      "source": "AUS-F034",
+      "locator": "PDF p. 35",
+      "statement": "Must the number ν(T) of nonisomorphic indecomposable summands of a self-orthogonal finite A-module T be at most the number ν(A) of simple A-modules? What if id T is finite?",
+      "status": "Refuted, including finite injective dimension (proved/agent)",
+      "assessment": "The new interval algebra has finite global dimension and a self-orthogonal module with more summands than simples, so it also refutes the finite-injective-dimension bound. The earlier audited symmetric pair refuted the unrestricted assertion. See the AUS-025 dossier.",
+      "related": "FD Atlas FDA23-048 and FDA23-049"
+    },
+    {
+      "id": "AUS-026",
+      "title": "Rank of general cotilting modules",
+      "source": "AUS-F034",
+      "locator": "PDF pp. 34–35",
+      "statement": "For a self-orthogonal T with C=^⊥T contravariantly finite and add T=C∩C^⊥, must ν(T)=ν(A)? Here both perpendiculars mean vanishing of all positive Ext groups.",
+      "status": "Open branch; finite-type cases known",
+      "assessment": "These are the source’s general cotilting modules, now called AR cotilting modules. Finite injective dimension is not assumed. Enomoto’s finite-perpendicular-category theorem proves rank equality under that extra finiteness condition; the general rank problem belongs to the existing maximal-self-orthogonal/Proj=Inj branch.",
+      "related": "homological-implications Claims 19–21; Enomoto arXiv 2301.13498v2"
+    },
+    {
+      "id": "AUS-027",
+      "title": "Perpendiculars of summands of general cotilting modules",
+      "source": "AUS-F034",
+      "locator": "PDF p. 35, first question paragraph",
+      "statement": "If T is a direct summand of a general cotilting module in the sense of AUS-026, is ^⊥T contravariantly finite?",
+      "status": "Resolved: refuted/literature",
+      "assessment": "Happel–Unger, Partial tilting modules and covariantly finite subcategories (1994), Section 1, p. 1724, explicitly refute the dual question. Their one-point extension of the Kronecker algebra has global dimension two and a simple injective tilting summand whose right Ext perpendicular is not covariantly finite. Duality gives a simple projective summand of the regular cotilting module over the opposite algebra whose left perpendicular is not contravariantly finite. See HU in SOURCES.md and the checked source note. This literature correction adds no campaign allocation or resolution.",
+      "related": ""
+    },
+    {
+      "id": "AUS-028",
+      "title": "Finite Ext-injectives in a perpendicular category",
+      "source": "AUS-F034",
+      "locator": "PDF p. 35",
+      "statement": "If T is self-orthogonal and ^⊥T is contravariantly finite, does ^⊥T have only finitely many isomorphism classes of indecomposable Ext-injective objects?",
+      "status": "Resolved: proved/literature",
+      "assessment": "Enomoto's Bongartz-completion theorem (arXiv:2301.13498v2, source lines 595–623), together with the finite-cover proposition (467–474), answers this affirmatively by Artin duality. No finite injective dimension is needed. More generally, finite cogeneration of ^⊥T under ordinary embeddings suffices to give a finite Ext-injective cogenerator. If E→D(A_A) is a minimal right ^⊥T-approximation, the Ext-injectives are exactly add(E⊕T). See Claim 12 and the source/proof note. This literature correction adds no campaign allocation or resolution.",
+      "related": "Auslander Claim 12; EN in SOURCES.md; notes/2026-09-08-073918-finite-ext-injectives-from-bongartz-completion.md"
+    },
+    {
+      "id": "AUS-029",
+      "title": "Full rank and finite injective dimension imply cotilting",
+      "source": "AUS-F034",
+      "locator": "PDF p. 40",
+      "statement": "If T is self-orthogonal, id T<∞, and ν(T)=ν(A), must T be a cotilting module?",
+      "status": "Resolved: refuted/literature",
+      "assessment": "Dualizing Chang–Tang’s faithful full-rank pretilting counterexample gives a counterexample over C. The exact source and proof checks are owned by the existing Atlas and homological dossiers; finite-dimensional field scope suffices to refute the Artin-algebra assertion.",
+      "related": "FD Atlas FDA23-054; homological-implications Claim 67"
+    },
+    {
+      "id": "AUS-030",
+      "title": "Contravariant finiteness of modules of finite projective dimension",
+      "source": "AUS-F034",
+      "locator": "PDF pp. 2 and 19; AUS-F035, PDF p. 32",
+      "statement": "Characterize Artin algebras A for which P^∞(A), the category of finite modules of finite projective dimension, is contravariantly finite.",
+      "status": "Open-ended; proper classes and failures known",
+      "assessment": "The source proves finite finitistic dimension under this assumption and gives approximation-theoretic structure. It also explicitly distinguishes the condition from a property of all Artin algebras. The characterization problem is retained without claiming it is equivalent to FDC.",
+      "related": ""
+    },
+    {
+      "id": "AUS-031",
+      "title": "The left perpendicular to modules of projective dimension at most one",
+      "source": "AUS-F034",
+      "locator": "PDF p. 22 (printed p. 132), after Corollary 4.3 and before Proposition 4.4",
+      "statement": "Describe the finite modules X such that Ext¹_A(X,Y)=0 for every finite module Y with pd Y≤1.",
+      "status": "Answered in algorithmic form over algebraically closed and finite fields",
+      "assessment": "Claim 9 gives a bounded criterion over every Artin algebra: with a=length_R A and d=length_R Ext²_A(X,A), check Ext¹_A(X,A)=0 and injectivity of Ext²_A(X,u) for every monomorphism u:A^d→A^(ad). Over algebraically closed fields this is an explicit finite polynomial-ideal test; over finite fields it is a finite enumeration. Failure has a witness of length at most max{a,a(a−1)d}. This is an algorithmic description, not a filtration classification. The source question precedes Proposition 4.4 and requires only Ext¹ vanishing.",
+      "related": ""
+    },
+    {
+      "id": "AUS-032",
+      "title": "Relative finitistic dimension",
+      "source": "AUS-F069",
+      "locator": "PDF pp. 44–46, §6 and Proposition 6.1",
+      "statement": "For an Artin algebra A and each finite-type additive subcategory C⊆mod A containing the projectives, let F_C consist of short exact sequences remaining exact under Hom_A(C,−), and let findim_F A=sup{pd_F M | M finite, pd_F M<∞}. Must rel.findim A=sup_C findim_F_C A be finite?",
+      "status": "Resolved: refuted (agent proof; literature-covered)",
+      "assessment": "The uniform supremum is infinite already for the Kronecker algebra over every field, even using only finite generator-cogenerators. Claim 2 supplies explicit modules of relative projective dimension n for every n≥1. Dlab–Ringel (2008), Theorem 1 and Lemma 1, already imply the failure. Auslander–Solberg Lemma 6.2 supports the universal pointwise relative FDC equivalence, but does not supply a uniform bound as the printed Proposition 6.1 requires. See DR in SOURCES.md and the uniform-quantifier correction note. This literature-covered correction is not counted as a campaign resolution.",
+      "related": ""
+    },
+    {
+      "id": "AUS-033",
+      "title": "Approximations over infinity-Gorenstein algebras",
+      "source": "AUS-F036",
+      "locator": "PDF p. 25, final paragraph",
+      "statement": "If A is k-Gorenstein for all k, is P^∞(A) contravariantly finite?",
+      "status": "Refuted; agent consequence of audited witness",
+      "assessment": "The audited infinite-dominant-dimension algebra satisfies every Gorenstein inequality but has infinite little finitistic dimension. Contravariant finiteness of P^∞ would imply finite finitistic dimension. See the October 12 consequence proof and AUS-033 dossier.",
+      "related": ""
+    },
+    {
+      "id": "AUS-034",
+      "title": "Almost split sequences in P^∞",
+      "source": "AUS-F036",
+      "locator": "PDF p. 25, final sentence",
+      "statement": "For every Artin algebra A and every indecomposable nonprojective M in P^∞(A), is there an almost split sequence in P^∞(A) ending in M?",
+      "status": "Resolved: refuted by agent proof",
+      "assessment": "Claim 8 gives, over every field, an eleven-dimensional split basic connected monomial algebra with finitistic dimension one and a simple module S_0 of projective dimension one admitting no right almost split morphism in P^∞. The algebra has arrows d:0→1, a,b:1→2, c:2→2 and composition-order relations ca=c²=0. Every finite-projective-dimension module E has a_E injective; a Jordan-chain test of length n>dim E_1 defeats any proposed nonsplit E→S_0. All test modules have projective dimension one. This answers the exact arbitrary-Artin-algebra question negatively, while leaving the separate infinity-Gorenstein question unchanged. QPA verifies n=1,...,8 over Q and F_2; the unbounded and all-field assertions use the proof. The nonapproximation techniques are classical, and publication novelty is uncertified.",
+      "related": "homological-implications: finite finitistic dimension does not imply relative almost-split existence; Auslander Claim 8 owns the result"
+    },
+    {
+      "id": "AUS-035",
+      "title": "Exhausting relative projectives by approximating the regular module",
+      "source": "AUS-F035",
+      "locator": "PDF p. 36, paragraph before Proposition 4.9",
+      "statement": "Let Y be covariantly finite and coresolving in mod A. In the sequence 0→A→T⁰→T¹→… obtained by successive minimal left Y-approximations, does every indecomposable Ext-projective of Y occur as a summand of some T^i?",
+      "status": "Refuted; agent consequence of audited GNC witness",
+      "assessment": "Take Y=inj Γ for the audited GNC witness. It is covariantly finite and coresolving, all its objects are relatively projective, and its minimal approximation sequence omits an indecomposable injective. Claim 60 retains its representation-finite and simple-detection scopes. See the October 12 consequence proof and AUS-035 dossier.",
+      "related": ""
+    },
+    {
+      "id": "AUS-036",
+      "title": "Finiteness of relative projectives and injectives",
+      "source": "AUS-F062",
+      "locator": "PDF p. 10, problem (a)",
+      "statement": "If C⊆mod A is extension-closed and functorially finite, are there only finitely many indecomposable Ext-projective objects and only finitely many indecomposable Ext-injective objects of C?",
+      "status": "Partial: class theorems and finite-Ext-detector criterion; general assertion unresolved",
+      "assessment": "Claim 37 reduces the question to finite type of functorially finite rigid subcategories. Claim 65 gives an explicit generator when their filtered-colimit closure equals W^perp1 on all modules for a finite W; finite coherent axiomatization suffices when the injectives are included. Existence of such a detector is not proved generally. Earlier repdim-at-most-three and defined-Krull-Gabriel-dimension class theorems retain their stated scopes. The owner renewed a positive directed attack on October 12.",
+      "related": ""
+    },
+    {
+      "id": "AUS-037",
+      "title": "Equality of the numbers of relative projectives and injectives",
+      "source": "AUS-F062",
+      "locator": "PDF p. 10, problem (a), final clause",
+      "statement": "For an extension-closed functorially finite C⊆mod A, if its sets of indecomposable Ext-projectives and Ext-injectives are finite, must they have the same cardinality?",
+      "status": "Open branch; finite-type case known",
+      "assessment": "Enomoto proves equality for extension-closed categories with finitely many indecomposable objects, a stronger finiteness assumption. His general Proj=Inj formulation is related, but exact existence and scope conditions must be matched before transporting an implication.",
+      "related": "homological-implications Claim 19; Enomoto arXiv 2301.13498v2, source lines 704–733 and 1021–1035"
+    },
+    {
+      "id": "AUS-038",
+      "title": "Constructing relative Auslander–Reiten translation",
+      "source": "AUS-F062",
+      "locator": "PDF p. 10, problem (b)",
+      "statement": "For extension-closed functorially finite C⊆mod A, construct the left endpoint from the right endpoint, and conversely, of an almost split sequence in C by a method analogous to DTr and TrD.",
+      "status": "Open-ended; relative homology supplies later methods",
+      "assessment": "Auslander–Solberg’s imported relative-homology trilogy and later relative AR duality provide approaches. This audit does not certify a single formula in the full scope of this source request; an exact structural theorem should be selected before an attack.",
+      "related": ""
+    },
+    {
+      "id": "AUS-039",
+      "title": "A converse for images of adjoint functors",
+      "source": "AUS-F035",
+      "locator": "PDF p. 7, remark after Corollary 1.4",
+      "statement": "For an adjunction F:C→D, G:D→C with F left adjoint, does G(Im F)=Im G imply that the inclusion Im F→D has a right adjoint? Images are full essential-image subcategories.",
+      "status": "Resolved: refuted by agent proof",
+      "assessment": "Over every field, induction and restriction between mod k and add_R(R⊕Hom_k(R,k)), for R=k[x,y]/(x,y)², satisfy the image equality but the free-module inclusion has no right adjoint. Both categories are Hom-finite and idempotent-complete. A separate exact Frobenius example has F⊣G⊣F. See Claim 6 and its source-scope audit; publication novelty is not certified.",
+      "related": ""
+    },
+    {
+      "id": "AUS-040",
+      "title": "A module outside short chains and its composition factors",
+      "source": "AUS-F037",
+      "locator": "PDF p. 16",
+      "statement": "Let M,N be indecomposable finite modules over an Artin algebra with the same composition factors, including multiplicities. If there is no short chain X→M→τX of nonzero maps with X indecomposable, must M≅N?",
+      "status": "Resolved: proved/literature",
+      "assessment": "Happel–Liu 1994, Lemma 1 (PDF p. 2, printed p. 372), proves over every Artin algebra that an indecomposable lies on a short cycle if and only if it is the middle of a short chain. Combining this with Reiten–Skowroński–Smalø Corollary 2.2(a) gives the asserted uniqueness. Jaworska–Malicki–Skowroński explicitly records the conclusion in arXiv:1112.3464v1, source lines 94–101. See RSS, HL and JMS. The earlier RSS short-chain corollary alone had an extra hypothesis, removed by HL.",
+      "related": ""
+    },
+    {
+      "id": "AUS-041",
+      "title": "Modules which do not start short chains",
+      "source": "AUS-F037",
+      "locator": "PDF p. 16",
+      "statement": "If neither indecomposable M nor indecomposable N is the start X of a short chain X→Y→τX, and [M]=[N] in K₀(mod A), must M≅N?",
+      "status": "Literal formulation refuted; nonprojective variant not certified",
+      "assessment": "The literal printed question does not exclude projectives. Over every field, the two indecomposable projectives of k(1⇄2)/J² have identical composition factors and different tops; neither starts a short chain because τP=0. This projective seed is explicit in Cao (2025), Example ex:A2. The elementary short-chain consequence is proved/agent, with no new allocation. The source has a projective qualification problem in Example 4.2(a); a possibly intended nonprojective version is not silently substituted or certified. See the projective-defect source audit.",
+      "related": ""
+    },
+    {
+      "id": "AUS-042",
+      "title": "Hom-length functions determined by composition factors",
+      "source": "AUS-F037",
+      "locator": "PDF p. 16, last paragraph",
+      "statement": "Suppose M,N are indecomposable and both functions X↦length_R Hom_A(M,X) and X↦length_R Hom_A(N,X), on indecomposable X, depend only on [X] in K₀(mod A). Does [M]=[N] imply M≅N? Here R is the Artin base.",
+      "status": "Literal formulation refuted; nonprojective variant not certified",
+      "assessment": "The literal printed question does not exclude projectives. For the two indecomposable projectives P_i of k(1⇄2)/J², dim Hom(P_i,X)=[X:S_i] for every finite X. Both functions depend only on composition factors, but the projectives have the same composition factors and are nonisomorphic. The seed is explicit in Cao (2025), Example ex:A2; this application is an elementary agent corollary and is not a new allocation. A nonprojective variant is not certified. See the projective-defect source audit.",
+      "related": ""
+    },
+    {
+      "id": "AUS-043",
+      "title": "A nonprojective tau-rigid module and its composition factors",
+      "source": "AUS-F037",
+      "locator": "PDF p. 17, first paragraph",
+      "statement": "If M is indecomposable nonprojective and Hom_A(M,τM)=0, must every indecomposable N with [N]=[M] be isomorphic to M?",
+      "status": "Resolved: refuted by agent proof",
+      "assessment": "Claim 3 gives, over every field, two nonisomorphic nonprojective tau-rigid bricks of projective dimension one with composition class [S_1]+[S_2], over a seven-dimensional radical-square-zero algebra. More generally there can be r such bricks with one square-free composition class, for every r≥2, over an algebra depending on r. Ordinary Hom and the nonprojective hypotheses were checked against the original source. Both modules satisfy the hypotheses; this construction does not establish the separate algebra-wide premise of AUS-044, now refuted by Claim 7 using another algebra. See the all-field proof and QPA verification. Cao (2025) contains the identical projective two-cycle seed. The focused literature audit did not locate the nonprojective construction in print; publication novelty is not certified.",
+      "related": "brick-conjectures: dimension-vector and rigidity questions; no preprojective-algebra-specific allocation"
+    },
+    {
+      "id": "AUS-044",
+      "title": "Global tau-rigidity of nonprojectives and composition factors",
+      "source": "AUS-F037",
+      "locator": "PDF p. 17, first paragraph",
+      "statement": "If every indecomposable nonprojective A-module M satisfies Hom_A(M,τM)=0, are indecomposable nonprojective modules uniquely determined, among themselves, by their composition factors?",
+      "status": "Resolved: refuted by agent proof",
+      "assessment": "Claim 7 refutes the exact global hypothesis over every field. The radical-square-zero algebra on the doubled line with n≥4 vertices has n² indecomposables, all bricks and τ-rigid; the two alternating full-interval modules have identical composition factors and are both nonprojective and noninjective. The n=4 witness has algebra dimension ten and 16 indecomposables. The analytic proof uses the string classification and a direct projective-presentation difference map; QPA checks all 16 representatives over Q and F_2, with an exhausted AR census over F_2. The original ordinary-Hom question on printed p. 296 was visually checked. The algebra class is classical; exact publication novelty is uncertified.",
+      "related": ""
+    },
+    {
+      "id": "AUS-045",
+      "title": "Four middle summands in finite representation type",
+      "source": "AUS-F056",
+      "locator": "PDF p. 27; definitions on PDF pp. 1–2",
+      "statement": "For a representation-finite Artin algebra A, does every almost split sequence have at most four indecomposable middle summands, counted with multiplicity?",
+      "status": "Resolved: proved/literature",
+      "assessment": "Bautista–Brenner, On the number of terms in the middle of an almost split sequence, introductory theorem (PDF p. 1), proves the bound for every Artin algebra of finite representation type. The source image explicitly confirms n≤4, with multiplicities, and a projective-injective summand when n=4. See BB.",
+      "related": ""
+    },
+    {
+      "id": "AUS-046",
+      "title": "Three nonprojective middle summands in finite type",
+      "source": "AUS-F056",
+      "locator": "PDF p. 27; definitions on PDF pp. 1–2",
+      "statement": "For a representation-finite Artin algebra A, are there at most three nonprojective indecomposable middle summands in every almost split sequence, and likewise over A^op?",
+      "status": "Resolved: proved/literature",
+      "assessment": "The Bautista–Brenner theorem gives at most four middle summands and a projective-injective summand if there are four. Hence at most three are nonprojective. Applying the same full Artin-algebra theorem to A^op proves the other half of β(A)≤3. See BB, PDF p. 1.",
+      "related": ""
+    },
+    {
+      "id": "AUS-047",
+      "title": "A local consequence of the bound alpha at most two",
+      "source": "AUS-F056",
+      "locator": "PDF p. 32",
+      "statement": "Assume α(A)≤2, where α counts all indecomposable middle summands in almost split sequences. For indecomposable projective P and a direct summand U of rad P, must α(P/U)≤1 whenever P/U is nonprojective?",
+      "status": "Historical question; current status not certified",
+      "assessment": "The source asks this without representation-finiteness and gives positive examples. It also asks whether finite type can be removed from its Theorem 4.6; that broader formulation is retained in READING-AUDIT.md until all structural hypotheses are transcribed.",
+      "related": ""
+    },
+    {
+      "id": "AUS-048",
+      "title": "Stable equivalence and the number of nonprojective simples",
+      "source": "AUS-F056",
+      "locator": "PDF p. 37; also AUS-F047 and ARS C5",
+      "statement": "Do stably equivalent Artin algebras have the same number of isomorphism classes of nonprojective simple modules?",
+      "status": "Open at existing catalog scope",
+      "assessment": "The dedicated stable-simple-rank thread owns the ongoing full-resolution campaign and its source audit. This import creates a cross-reference, not a new allocation or a resumption.",
+      "related": "ARS C5; stable-simple-rank"
+    },
+    {
+      "id": "AUS-049",
+      "title": "Irreducible paths from projectives",
+      "source": "AUS-F046",
+      "locator": "PDF p. 15, final paragraph before §3",
+      "statement": "If every indecomposable finite A-module can be reached from an indecomposable projective by a finite path of irreducible maps, must the Artin algebra A be representation-finite?",
+      "status": "Historical question; current status not certified",
+      "assessment": "The question does not assume that the composite along the path is nonzero. The preceding finite-type result uses a nonzero composite; adding that premise would change the target.",
+      "related": ""
+    },
+    {
+      "id": "AUS-050",
+      "title": "Preprojective or preinjective exhausts the indecomposables",
+      "source": "AUS-F065",
+      "locator": "PDF p. 20",
+      "statement": "If every indecomposable finite module over an Artin algebra is preprojective or preinjective in the Auslander–Smalø partition sense, must the algebra be representation-finite?",
+      "status": "Resolved: proved/literature",
+      "assessment": "Skowroński–Smalø (1995), Artin algebras with only preprojective or preinjective modules are of finite type, unnumbered theorem on p. 9, proves the exact assertion for every Artin algebra in the Auslander–Smalø partition sense. The theorem was visually checked. This literature correction adds no campaign allocation or resolution.",
+      "related": ""
+    },
+    {
+      "id": "AUS-051",
+      "title": "Irreducible maps and strongly preprojective modules",
+      "source": "AUS-F066",
+      "locator": "PDF pp. 60–61, converse question after Theorem 10.8",
+      "statement": "If there is no irreducible map from a preprojective indecomposable to an indecomposable in the residual class P_∞, is every preprojective module strongly preprojective? Strongly preprojective means that M_∞=∩_{i<∞} tr_{P_i}(M) is contained in rad M.",
+      "status": "Historical question; current status not certified",
+      "assessment": "Theorem 10.8 proves the opposite implication. Here tr_{P_i}(M) is the sum of images of maps from objects in the finite partition layer P_i to M; see the definition on PDF p. 56. The source also asks for a classification of algebras where all preprojectives are strongly preprojective; that classification is grouped here.",
+      "related": ""
+    },
+    {
+      "id": "AUS-052",
+      "title": "Equal lengths of preprojective and preinjective partitions",
+      "source": "AUS-F071",
+      "locator": "PDF p. 25",
+      "statement": "Characterize representation-finite Artin algebras whose preprojective and preinjective partitions have equally many nonempty layers.",
+      "status": "Open-ended; failures of universal equality known in source",
+      "assessment": "The source already reports Riedtmann’s examples with unequal lengths and Zacharia’s positive theorem for algebras stably equivalent to hereditary algebras. The classification request survives those examples.",
+      "related": ""
+    },
+    {
+      "id": "AUS-053",
+      "title": "Triangular matrices when all indecomposables are projective, injective or simple",
+      "source": "AUS-F039",
+      "locator": "PDF p. 5",
+      "statement": "If every indecomposable finite module over an Artin algebra A is projective, injective or simple, must T₂(A) be representation-finite?",
+      "status": "Resolved: refuted/literature",
+      "assessment": "Leszczyński–Simson (1979), final example on pp. 401–402, gives a radical-square-zero diamond algebra R whose indecomposables are projective, injective or simple but T₂(R) has infinite type. This also refutes AUS-054. See LS in SOURCES.md. Excluded from new campaign allocation.",
+      "related": ""
+    },
+    {
+      "id": "AUS-054",
+      "title": "Stable invariance of finite type for triangular matrices",
+      "source": "AUS-F039",
+      "locator": "PDF p. 5",
+      "statement": "If Artin algebras A and B are stably equivalent, is T₂(A) representation-finite if and only if T₂(B) is representation-finite?",
+      "status": "Resolved: refuted/literature",
+      "assessment": "Leszczyński–Simson (1979), final example on pp. 401–402, explicitly gives stably equivalent R,R′ with T₂(R) infinite type and T₂(R′) finite type. See LS in SOURCES.md. Excluded from new campaign allocation.",
+      "related": ""
+    },
+    {
+      "id": "AUS-055",
+      "title": "Semisimplicity of Ext with a simple second argument",
+      "source": "AUS-F040",
+      "locator": "PDF p. 26, final question",
+      "statement": "Characterize Artin algebras A for which Ext¹_A(C,S) is semisimple as an End_A(C)-module for every indecomposable finite C and every simple S.",
+      "status": "Partial: Artin-wide finite-type obstruction and socle criterion. Structural classification remains open",
+      "assessment": "Over every Artin algebra, uniform bounds on the endomorphism-module Loewy lengths of Ext¹(C,S) characterize finite representation type, by Tang’s theorem and the comparison in Claim 4. Semisimplicity forces finite type and is equivalent to rad End(N) killing soc N for every indecomposable N. The five-dimensional finite-type example in Claim 5 fails this condition. The effective decision procedure applies over effectively presented algebraically closed fields. The structural classification remains open.",
+      "related": ""
+    },
+    {
+      "id": "AUS-056",
+      "title": "Localizing subcategories described by a finite module",
+      "source": "AUS-F094",
+      "locator": "PDF p. 31, note following Proposition 7.3",
+      "statement": "Characterize rings Γ for which every localizing subcategory L of Mod Γ has the form {X | Hom_Γ(P,X)=0} for some finitely generated Γ-module P.",
+      "status": "Resolved by a literature-based corollary",
+      "assessment": "Exactly the right perfect rings, for left modules. Golan (1974) proves the finitely generated projective version; the finite-module premise yields left semiartinianity and product-closed localizing subcategories, so Dlab (1970) gives right perfectness. The source-match note retains this reduction. Excluded from new allocation.",
+      "related": ""
+    },
+    {
+      "id": "AUS-057",
+      "title": "Minimal Wedderburn projectives",
+      "source": "AUS-F094",
+      "locator": "PDF pp. 36–37, questions following the definition of Z(Γ)",
+      "statement": "Characterize rings Γ for which Z(Γ)={X | Hom_Γ(X,I⁰Γ⊕I¹Γ)=0} equals {X | Hom_Γ(P,X)=0} for some finitely generated projective P. Here I⁰Γ,I¹Γ begin the minimal injective resolution of Γ.",
+      "status": "Open-ended; universal existence refuted in source",
+      "assessment": "The source gives regular local rings of dimension at least two as negative examples and semiprimary and hereditary Noetherian rings as positive classes. The surviving request is the characterization, not universal existence.",
+      "related": ""
+    },
+    {
+      "id": "AUS-058",
+      "title": "Abstract characterization of radical-layer endomorphism algebras",
+      "source": "AUS-F094",
+      "locator": "PDF p. 41, paragraph after Theorem 10.3",
+      "statement": "Characterize abstractly the rings End_A(G)^op, where A is an Artin algebra, J=rad A has nilpotency index n, and G=⊕_{i=1}^n A/J^i, allowing Morita equivalence.",
+      "status": "Answered by an intrinsic finite criterion: proved/agent",
+      "assessment": "Claim 10 recognizes ADR algebras up to Morita equivalence in full Artin scope. Hom and Ext¹ from simples select a canonical corner; simple tops, composition lengths and a Loewy-length count characterize the required radical quotients. The corner recovers the original algebra. Canonical recovery is classical; publication novelty of the recognition criterion is uncertified.",
+      "related": ""
+    },
+    {
+      "id": "AUS-059",
+      "title": "Almost split relations and finite lattice type",
+      "source": "AUS-F026",
+      "locator": "PDF p. 13, converse question after Proposition 2.2",
+      "statement": "Let R be a complete regular local ring and A an R-order regular outside the closed point. If the kernel of K₀^split(L(A))→K₀(mod A) is generated by [L₂]−[L₁]+[L₀] from almost split sequences 0→L₂→L₁→L₀→0 of A-lattices, must A have finite lattice type?",
+      "status": "Partial; full-scope status not certified",
+      "assessment": "Enomoto, Relations for Grothendieck groups and representation-finiteness, arXiv:1806.07650v1, source lines 741–760, proves the converse for Gorenstein orders and for orders of finite global dimension. Lines 829–835 give finite type of the syzygy category under the general hypothesis. His remark explicitly leaves the unrestricted order case open at that source date. These extend the original Proposition 2.3 and the commutative results of Hiramatsu and Kobayashi; see ENR. No general settlement after that source was certified here.",
+      "related": ""
+    },
+    {
+      "id": "AUS-060",
+      "title": "Classification of finite Cohen–Macaulay type",
+      "source": "AUS-F098",
+      "locator": "PDF p. 3",
+      "statement": "Classify complete Cohen–Macaulay local rings k[[x₁,…,x_n]]/I of finite Cohen–Macaulay representation type, with k algebraically closed.",
+      "status": "Open-ended; major source subclass classifications",
+      "assessment": "The ICM account discusses the hypersurface classification with its characteristic restriction and quotient-singularity results in dimension two. Those do not exhaust arbitrary complete Cohen–Macaulay local rings, dimensions and characteristics; a current classification audit remains necessary.",
+      "related": ""
+    },
+    {
+      "id": "AUS-061",
+      "title": "Injectivity of the Brauer map to the fraction field",
+      "source": "AUS-F014",
+      "locator": "PDF p. 22, remark after Theorem 7.2",
+      "statement": "Characterize integral domains R for which Br(R)→Br(Frac R) is injective.",
+      "status": "Open-ended; regular case proved in source",
+      "assessment": "Theorem 7.2 already proves injectivity for regular domains in every dimension. The same page gives a singular-domain counterexample. This is not a remaining question about injectivity for regular domains.",
+      "related": ""
+    },
+    {
+      "id": "AUS-062",
+      "title": "Removing the dimension restriction in Brauer purity",
+      "source": "AUS-F014",
+      "locator": "PDF p. 23, question after Proposition 7.4",
+      "statement": "For every regular Noetherian domain R with fraction field K, is Br(R)=∩_{ht p=1} Br(R_p) inside Br(K), without the source restriction dim R≤2?",
+      "status": "Resolved: proved/literature",
+      "assessment": "Česnavičius proves the corresponding theorem for regular integral Noetherian schemes and explicitly identifies its affine case with Auslander–Goldman’s question. The source’s terminology “minimal prime” here means height-one prime, not a minimal prime of Spec R in modern terminology. See CE.",
+      "related": ""
+    },
+    {
+      "id": "AUS-063",
+      "title": "Projective maximal orders over regular local rings",
+      "source": "AUS-F013",
+      "locator": "PDF p. 20, paragraph before the appendix",
+      "statement": "If R is a regular local ring of dimension at least three with fraction field K, does every central simple K-algebra contain a maximal R-order that is projective as an R-module?",
+      "status": "Historical question; current local status not certified",
+      "assessment": "The source already supplies nonprojective maximal orders, which do not exclude the existence of another projective one. Global regular-affine examples concerning Azumaya maximal orders do not automatically answer this local, R-projective formulation.",
+      "related": ""
+    },
+    {
+      "id": "AUS-064",
+      "title": "The highest-Tor depth formula without extra hypotheses",
+      "source": "AUS-F084",
+      "locator": "PDF p. 4, remark after Corollary 1.3",
+      "statement": "Let R be commutative Noetherian local, M,N nonzero finite R-modules with pd M<∞, and q=max{i | Tor_i^R(M,N)≠0}. Must depth N=depth Tor_q^R(M,N)+pd M−q?",
+      "status": "Resolved: refuted/literature",
+      "assessment": "Murthy, Modules over regular local rings (1963), Section 3, final example p. 565, exactly refutes the question. Over R=k[[x,y,z]], take M=R/(x) and N=R/(x)⊕R/(y,z). Then pd M=q=1, depth N=1 and depth Tor₁(M,N)=2. This is a literature correction and excluded from new campaign allocation; see MU in SOURCES.md.",
+      "related": ""
+    },
+    {
+      "id": "AUS-065",
+      "title": "Tor rigidity of torsion-free modules over ramified regular local rings",
+      "source": "AUS-F084",
+      "locator": "PDF p. 6, remark after Corollary 2.2",
+      "statement": "Over every regular local ring R, is each finite torsion-free module M Tor-rigid: for every finite N and i≥1, does Tor_i^R(M,N)=0 imply Tor_j^R(M,N)=0 for all j≥i?",
+      "status": "Historical question; current ramified status not certified",
+      "assessment": "Corollary 2.2 proves this for unramified regular local rings, including equal characteristic. The unresolved scope in the original request is ramified mixed characteristic; imposing k=C would discard it.",
+      "related": ""
+    },
+    {
+      "id": "AUS-066",
+      "title": "Classifying Tor-rigid modules",
+      "source": "AUS-F084",
+      "locator": "PDF p. 6, same remark",
+      "statement": "For arbitrary commutative Noetherian local rings, or at least regular local rings, characterize finite modules M whose projective resolutions are rigid after tensoring with every finite module.",
+      "status": "Open-ended; current classification not certified",
+      "assessment": "This is the broader classification request surrounding AUS-065, not an assertion that every module over every local ring is Tor-rigid.",
+      "related": ""
+    },
+    {
+      "id": "AUS-067",
+      "title": "Finite semisimple quotient from finite algebra dimension",
+      "source": "AUS-F087",
+      "locator": "PDF p. 1, first question after Theorem I",
+      "statement": "Let A be a semiprimary K-algebra and Γ=A/rad A. If gldim A=pd_{A⊗_K A^op} A<∞, must dim_K Γ be finite?",
+      "status": "Resolved: refuted/literature",
+      "assessment": "Zaks, Semiprimary hereditary algebras (1971), §3 Example 1, pp. 132–133, gives the triangular algebra with diagonal k and k(t) and lower-left entry k(t). Its global dimension and bimodule projective dimension are both one, while its semisimple quotient k×k(t) has infinite k-dimension. Section 4, p. 134, explicitly records the negative answer. See ZA in SOURCES.md. This is a literature-covered selection correction, not a new campaign resolution.",
+      "related": ""
+    },
+    {
+      "id": "AUS-068",
+      "title": "Separability without a finite-dimensional algebra hypothesis",
+      "source": "AUS-F087",
+      "locator": "PDF p. 1, second question after Theorem I",
+      "statement": "Let A be a semiprimary K-algebra with pd_{A⊗_K A^op} A<∞ and dim_K(A/rad A)<∞. Must A/rad A be separable over K without assuming dim_K A<∞?",
+      "status": "Historical question; current status not certified",
+      "assessment": "The source proves equality of global and bimodule projective dimensions under these hypotheses, and asks whether the known finite-dimensional separability conclusion also extends. Assuming K algebraically closed would trivialize separability here and is not a substantive campaign restriction.",
+      "related": ""
+    },
+    {
+      "id": "AUS-069",
+      "title": "Two middle summands without representation-finiteness",
+      "source": "AUS-F056",
+      "locator": "PDF pp. 31–32, Theorem 4.6 and the question of omitting finite representation type",
+      "statement": "If an Artin algebra A satisfies α(A)≤2, must the radical of every nonuniserial indecomposable projective left A-module or left A^op-module be a direct sum of two uniserial modules? Here α counts all indecomposable summands, including projectives and multiplicities, in almost split middle terms.",
+      "status": "Resolved: refuted by agent corollary",
+      "assessment": "For every algebraically closed characteristic-zero field k and c≥3, the exterior algebra E_c has α(E_c)=2, while rad E_c is indecomposable with c-dimensional top. Its representation dimension is c+1. The proof uses Bergh–Erdmann’s stable AR-quiver theorem, counts the exceptional projective-containing middle term, and credits the representation-dimension formula to Rouquier. This refutes the extension question; publication novelty is uncertified.",
+      "related": "AUS-047 is the separate neighboring quotient question; Auslander Claim 11."
+    },
+    {
+      "id": "AUS-070",
+      "title": "Removing the projective-syzygy exception for uniserial functors",
+      "source": "AUS-F056",
+      "locator": "PDF p. 8, question following Corollary 1.4; Proposition 1.3(a)(iii)",
+      "statement": "For an indecomposable nonprojective finite module C over an Artin algebra A, does uniseriality of underline Hom_A(−,C), with maps through projectives factored out, imply that the first minimal syzygy ΩC is uniserial even when ΩC is projective?",
+      "status": "Resolved: proved/agent",
+      "assessment": "Claim 13 proves the full Artin-algebra assertion by identifying D Ext¹(C,−) with ordinary Hom(−,DTr C) in projective dimension one, then applying Proposition 1.5 to top ΩC. Publication novelty is uncertified.",
+      "related": "Auslander Claim 13"
+    },
+    {
+      "id": "AUS-071",
+      "title": "Minimal extensions for indecomposable proper quotients",
+      "source": "AUS-F042",
+      "locator": "Section 1, printed p. 452; retyped PDF p. 5, definition on p. 3",
+      "statement": "Let C be an indecomposable nonprojective finite module over an Artin algebra Λ and V an indecomposable proper quotient of C. Must Ext¹_Λ(V,τC) contain a nonzero class whose restriction to every proper submodule of V is zero?",
+      "status": "Refuted by agent proof over every field",
+      "assessment": "The nine-dimensional Dynkin D₄ path algebra of 1→3←2, 3→4 has C of dimension vector (1,1,2,1) and V of dimension vector (1,1,1,0), with τC=P₃. Two proper submodules cover V and intersect in S₃. Hom(S₃,P₃)=0 makes restriction on Ext¹ injective, excluding every nonzero minimal class although dim Ext¹(V,P₃)=2. See Claim 54 and the source-audited proof note. Publication priority is not certified.",
+      "related": ""
+    },
+    {
+      "id": "AUS-072",
+      "title": "Composition-factor inheritance of local module properties",
+      "source": "AUS-F037",
+      "locator": "Section 4, printed p. 296, PDF p. 17; preceding properties on pp. 295–296",
+      "statement": "Do the nine local properties in the dossier pass from an indecomposable M to every indecomposable N whose composition factors occur among those of M? They are starting no short chain, being the middle of no short chain, ordinary or stable Hom(M,τM) vanishing, determination by composition factors, a division endomorphism ring, determination by the minimal-presentation g-vector, a Hom-length function depending only on composition factors, and absence of cycles of irreducible maps.",
+      "status": "Refuted for all nine properties by an agent corollary",
+      "assessment": "Over every algebraically closed field, the Kronecker preprojective M of dimension (2,3) has a proper regular quotient N of dimension (2,2). M satisfies all nine properties and N none. The actual quotient covers both support and multiplicity readings. Both modules are nonprojective and noninjective. See Claim 55 and the source-audited proof using classical Kronecker structure. No novelty is claimed.",
+      "related": "Auslander Claim 55"
+    },
+    {
+      "id": "AUS-073",
+      "title": "Realizing the valued end-loop diagram",
+      "source": "AUS-F032",
+      "locator": "Printed pp. 89–90, PDF pp. 3–4; last diagram on p. 90",
+      "statement": "Can the valued chain with ranks 1,2,…,2, first edge (2,1), all later edges (1,1), and a single terminal loop of valuation (1,1), occur as the AR graph of finite reflexive modules over a complete nonregular normal two-dimensional noetherian Gorenstein local domain of finite Cohen–Macaulay type, without an algebraically closed residue field?",
+      "status": "Resolved affirmatively: proved/agent",
+      "assessment": "Claim 56 realizes every chain length over ℝ with R_n=ℝ[[x,y,z]]/(x²+y²−z^(2n+1)), n≥1. The indecomposable reflexives have ranks 1,2,…,2 and endomorphism residue division rings ℝ,ℂ,…,ℂ. Equivariant Koszul complexes give the complete almost split middle terms and exact valuations. This is an agent corollary of classical quotient-singularity methods; no novelty is claimed.",
+      "related": "Auslander Claim 56"
+    },
+    {
+      "id": "AUS-074",
+      "title": "Traces of radical endomorphisms without a domain hypothesis",
+      "source": "AUS-F033",
+      "locator": "Printed p. 93, PDF p. 6, question before Proposition 1.5; conventions on printed p. 91",
+      "statement": "Let (S,m) be a commutative noetherian local S₂-ring and M a finite S₂-module that is free at every prime of height at most one. For Γ=End_S(M), does its canonical trace t satisfy t(rad Γ)⊆m without assuming S is a domain? Does h(rad Γ)⊆m hold for every S-linear h:Γ→S?",
+      "status": "Resolved affirmatively: proved/agent, including nonreduced rings",
+      "assessment": "Claim 57 removes the domain hypothesis from both conclusions. A radical element satisfies a monic polynomial reducing to a power of X; a field representation at a minimal prime and lying over force its trace into m. The canonical trace pairing gives the assertion for all linear functionals. No characteristic or reducedness restriction is used. Proof and literature boundary: notes/2026-09-12-132623-traces-of-radical-endomorphisms-without-a-domain-hypothesis.md",
+      "related": ""
+    },
+    {
+      "id": "AUS-075",
+      "title": "Uniqueness of the Auslander–Rim trace",
+      "source": "AUS-F059",
+      "locator": "Section 4, printed p. 580, PDF p. 15, remark after Proposition 4.1; definition on p. 579",
+      "statement": "For a commutative R-algebra S, put C=Ann_{S⊗_R S}(ker μ), where μ(a⊗b)=ab. If an R-linear f:S→R satisfies ∑f(a_i)b_i=∑a_i b_i for every ∑a_i⊗b_i∈C, must f be unique?",
+      "status": "Refuted: proved/agent",
+      "assessment": "Claim 58 proves that for S=R⊕R^r with square-zero second summand, r≥2, all scalar multiples of the augmentation are traces in the proposed sense. Over a field, uniqueness holds exactly for Frobenius algebras. The explicit proof refutes the original arbitrary-algebra question even for a three-dimensional local algebra; publication priority is uncertified.",
+      "related": "Auslander Claim 58"
+    },
+    {
+      "id": "AUS-076",
+      "title": "Projective summands of ideals beyond semiperfect and hereditary rings",
+      "source": "AUS-F079",
+      "locator": "Section 2, Note after Proposition 2.5, printed p. 157 (PDF p. 7); standing assumptions on p. 154",
+      "statement": "Does there exist a semilocal ring A such that every left ideal J not contained in rad A has a nonzero projective direct summand, although A is neither semiperfect (S.B.I. in the source) nor left hereditary?",
+      "status": "Resolved affirmatively: proved/agent",
+      "assessment": "Claim 59 constructs connected rings A=[[D,k^m],[0,k]], where D is k[t] localized at the two maximal ideals (t) and (t−1), and m≥1. They are finite over their noetherian center, satisfy the required condition for every left ideal, fail idempotent lifting, and have left global dimension two. Publication priority is uncertified.",
+      "related": "Auslander Claim 59"
+    },
+    {
+      "id": "AUS-077",
+      "title": "Continuing the Auslander–Carlson Green-ring resolution",
+      "source": "AUS-F011",
+      "locator": "Printed p. 134, PDF p. 13, remark after Proposition 4.10",
+      "statement": "Let G be a finite group with Sylow p-subgroup of order p and k a field of characteristic p. Let R be the split Grothendieck ring of kG, S its ordinary Grothendieck ring, P the ideal of projective classes, and u=[k]+[Ω²k]−[E] from the almost split sequence ending in k. Can the sequence 0→P→R→R→S→0 of Proposition 4.10 be explicitly continued to a full projective resolution of S over R?",
+      "status": "Affirmative over algebraically closed fields: proved/agent; arbitrary fields not treated",
+      "assessment": "Claim 61 explicitly constructs an invertible R-module L and maps j:L→R, v:R→L giving the exact resolution …→R→L→R→L→R→R→S→0, with the original first differential u. The positive tail is two-periodic and locally minimal on V(uR+P). The proof covers every algebraically closed k and all G in the original class. Publication priority is not certified. See notes/2026-09-12-183107-a-periodic-projective-resolution-over-the-green-ring.md",
+      "related": "Auslander Claim 61"
+    },
+    {
+      "id": "AUS-078",
+      "title": "Recognizing pairs admitting minimal extensions",
+      "source": "AUS-F042",
+      "locator": "Printed p. 452; retyped PDF p. 5, last paragraph of §1",
+      "statement": "For indecomposable finite modules A and V over an Artin algebra Λ, when does Ext¹_Λ(V,A) contain a nonzero class whose pullback to every proper submodule of V is zero?",
+      "status": "Answered in effective form over algebraically closed fields: proved/agent",
+      "assessment": "Claim 62 identifies the entire space, with zero included, with the degree-one part of the radical of a maximal-minor ideal formed from Hom_Λ(Tr DA,V). This gives a terminating ideal-theoretic test over effectively presented algebraically closed fields and a criterion over every algebraically closed field. For simple-top V, existence is equivalent to V being a quotient of Tr DA. This answers the general pairwise question in effective form, not a structural classification of algebras; the general Artin-ring scope and publication priority remain uncertified.",
+      "related": "AUS-071 is the following distinct proper-quotient assertion, already refuted."
+    }
+  ]
+}

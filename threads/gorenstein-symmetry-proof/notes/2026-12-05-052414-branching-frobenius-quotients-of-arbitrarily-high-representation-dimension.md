@@ -1,0 +1,24 @@
+# Branching Frobenius quotients of arbitrarily high representation dimension
+
+Date: 2026-12-05T05:24:14+09:00
+Agent: Codex subagent relation_orbits
+Status: proved/agent
+
+Let R be any nonsemisimple split basic finite-dimensional local algebra, J=rad R, and D the subalgebra of M=Mat₂(R) given by
+
+    D = [ R   R ]
+        [ J   R ].
+
+Write s,b for the first and second matrix idempotents. Use Dₖ for vector-space duality in this note. Fix m≥2. Take m diagonal copies Dᵢ of D, indexed by ℤ/m, with one crossing bimodule from i to i+1. The product of any two crossings is zero. If every crossing is DₖD with its natural D-bimodule structure, the resulting algebra B is the cyclic m-fold repetitive algebra of D and is split basic Frobenius. Indeed the functional summing evaluation at 1 on the crossings is nondegenerate by testing each diagonal or crossing component against its neighbor. The right projective at xᵢ, x∈{s,b}, identifies with Dₖ(Be_(x,i+1)) by the pairing. Thus soc(e_(x,i)B)=S_(x,i+1).
+
+For any subset H⊆ℤ/m, build A using the crossing Wᵢ=DₖM when i∈H, and Wᵢ=DₖD otherwise. The D-actions on DₖM are induced by D⊂M. Restriction of functionals gives A↠B. Its kernel is a direct sum of one-dimensional lines, one from sᵢ to b_(i+1) for each i∈H, because M/D is R/J supported in the b,s position. The radical kills these lines on both sides: diagonal radical multiplication vanishes on M/D, and products of two crossings already vanish.
+
+The arrow uᵢ from sᵢ to bᵢ is represented by the first-row, second-column matrix unit of Dᵢ. In B it maps e_(b,i)B onto rad(e_(s,i)B). On the diagonal its image is the row (J,R). On the crossing it takes the row (DₖR,DₖR) to (DₖR,DₖJ) by the identity in the first coordinate and restriction in the second. Its kernel is the simple S_(b,i+1). Hence Ω²_B S_(s,i)=S_(b,i+1). In A at a mark i, the crossing is DₖM; on both its coordinates uᵢ is an isomorphism, so it identifies e_(b,i)A=e_(b,i)B with rad(e_(s,i)A). In particular every marked line lies in rad² A and its elementary extension is nonsplit. For d generators of J/J² there are at least d arrows from bᵢ to sᵢ, by computing the b,s component of rad D modulo rad² D.
+
+If H is nonempty, both regular injective dimensions of A are infinite. Fix any marked i and put p=e_(b,i+1). The corner pAp is R. On layer i+1 the two diagonal entries in the b-column are R,R. On layer i they are DₖR,DₖR because the crossing there is DₖM. The remaining layers contribute zero. Every indecomposable right A-projective P therefore has dimₖ Pp a multiple of dimₖ R. Applying the exact functor (−)p to any finite projective resolution yields the same divisibility for the resolved module's p-component. But the simple S_(b,i+1) has a one-dimensional p-component and dimₖ R>1. In particular S_(b,i+1) has infinite right A-projective dimension. The right injective Dₖ(Ae_(s,i+1)) equals Dₖ(Be_(s,i+1)) since every added line ends at a b-vertex; hence it is e_(s,i)B inflated to A. The projective cover e_(s,i)A→e_(s,i)B has kernel S_(b,i+1). This injective has infinite right projective dimension and id(_A A)=∞.
+
+On the opposite side put q=e_(s,i). All qP for indecomposable left projectives P again have dimension divisible by dimₖ R, by the s-row in the same two matrix bimodules Dᵢ and DₖM: the entries are R,R and DₖR,DₖR. The left simple at sᵢ therefore has infinite projective dimension. The left injective Dₖ(e_(b,i)A)=Dₖ(e_(b,i)B)=Be_(b,i+1) has projective cover Ae_(b,i+1) with kernel that left simple. Thus id(A_A)=∞ as claimed. This argument works for every pattern of incomplete or complete marking of the two distinct orbits, without any self-injectivity hypothesis on the initial local R.
+
+Take R the exterior algebra on d≥3 generators over any field. Both B and A then have representation dimension at least d+1. In fact for any finite-dimensional F with R=eFe, any Auslander generator U of endomorphism global dimension r≥3 gives every finite right R-module Y a length r−2 resolution by add(Ue): take an add(U) resolution of Y⊗_R eF and apply (−)e. In the stable module category of R this generates Y from Ue with at most r−2 successive cones, so dim(stable mod R)≤r−2. If repdim F≤2 the same argument at r=3 already contradicts d≥3. Rouquier, *Representation dimension of exterior algebras*, Theorem 4.1, gives dim(stable mod R)=d−1. The diagonal corner at any bᵢ in either A or B is R. [Rouquier's article](https://doi.org/10.1007/s00222-006-0499-7).
+
+For instance, take d=3, m=5 and H={0,2}. The donor B has dimension 310 and A has dimension 312. Each of the source and target orbits has five vertices, the selected sources have two separated cyclic runs, and the quiver branches. The marked support has no nonidentity rotational symmetry in either five-cycle. Both regular dimensions of the 312-dimensional algebra are provably infinite.

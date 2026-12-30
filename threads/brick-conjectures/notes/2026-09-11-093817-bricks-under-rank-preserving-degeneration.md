@@ -1,0 +1,188 @@
+# Bricks under degeneration with the number of simples fixed
+
+Date: 2026-09-11T09:38:17+09:00
+Agent: /root
+Evidence status: proved/agent
+
+Let k be algebraically closed. Algebras are finite-dimensional and
+basic, and modules are finite-dimensional right modules. Write
+A↝B when B lies in the closure of the orbit of A in the variety of
+unital algebra structures of their common vector-space dimension.
+
+## Theorem
+
+Suppose A↝B and A and B have the same number n of simple classes.
+If B is brick-finite, then A is brick-finite. After an appropriate
+labelling of the primitive idempotents of A, the g-fan of A coarsens
+the g-fan of B. In particular A has no more bricks or basic two-term
+silting objects than B.
+
+The converse implication is false, even for two-point algebras of
+dimension five, in every characteristic. Without the equal-rank
+hypothesis the forward implication is also false.
+
+This strengthens the degeneration consequence of
+[Claim 27](../CLAIMS.md#27-brick-finiteness-in-families-and-uniform-bounds):
+the degeneration need not be supplied with fixed primitive idempotents
+or a fixed radical decomposition.
+
+## Lifting idempotents
+
+Let X be the variety of unital algebra structures on a fixed
+d-dimensional vector space, and let Y→X parametrize ordered tuples
+of n nonzero orthogonal idempotents with sum 1. This morphism is
+smooth. Here is a direct infinitesimal verification, valid in all
+characteristics.
+
+For a ring R and a square-zero ideal I, an idempotent in R/I lifts
+to R. Indeed choose a lift x and put r=x²−x in I. The elements x
+and r commute, and
+
+    e = x + (1−2x)r
+
+satisfies e²−e=0, since r²=0 and (2x−1)²r=r. A complete orthogonal
+tuple lifts by first lifting its first idempotent and then working
+recursively in the corner (1−e)R(1−e). The last member is the
+complement of their sum. This applies to the algebra over any
+square-zero extension of the commutative base ring, because its
+base-change kernel is square zero. Nonzeroness is an open condition
+and persists across the infinitesimal lift. Thus Y→X is formally
+smooth. Its defining equations are finite, so the infinitesimal
+criterion gives smoothness, and in particular openness.
+
+Over Y, each space e_i A e_j is the image of the idempotent linear
+operator a↦e_i a e_j on the universal algebra bundle. These images
+are vector bundles and their ranks are locally constant. Near a
+chosen tuple over B, restrict to the open-and-closed rank locus
+matching that tuple. All the Hom bundles between specified sums of
+the projectives e_i A then have the fixed ranks needed for Claim 27's
+presilting argument. No radical bundle is required here.
+
+## Transporting the finite fan
+
+Choose the primitive idempotents of B and representatives of all
+the rays in its finite complete g-fan. Over the just described open
+part of Y, take the vector bundle of all their possible two-term
+differentials. The conditions
+
+    End(P^-) ⊕ End(P^+) → Hom(P^-,P^+),
+    (u,v) ↦ d u − v d
+
+being surjective, for the direct sum over each old maximal cone,
+define an open subset containing the tuple from B. Its image in Y
+is open, and its image V in X is open by the preceding lifting
+argument. In particular B lies in V. Since B lies in the orbit
+closure of A, the open set V meets that orbit.
+
+At a point of this intersection we obtain n nonzero orthogonal
+idempotents in an algebra isomorphic to A. These are primitive:
+their images modulo the radical are n nonzero mutually orthogonal
+idempotents of k^n with sum 1, so each selects exactly one simple
+factor. A nonzero idempotent cannot lie in a nilpotent radical.
+
+We can therefore apply verbatim the fan-containment argument of
+Claim 27. For every maximal old cone the deformed sum is presilting
+with n independent g-vectors, hence its basic version is silting and
+its cone contains the old cone. Completeness and the intersection
+property show that there are finitely many new cones and that the
+new fan coarsens the old one. Relabelling the idempotents identifies
+this new fan with the g-fan of A. This proves the theorem.
+
+Each new maximal cone contains an old maximal cone, so the number
+of maximal cones cannot increase. Each new ray is an old ray, as
+proved in Claim 27. The number of bricks of a brick-finite algebra
+is the number of indecomposable τ-rigid modules, which is its number
+of fan rays minus n (the shifted indecomposable projectives).
+Thus the brick count cannot increase either.
+
+## A five-dimensional converse counterexample
+
+For s in k, define C_s on the basis e,f,t,a,b. The unit is e+f.
+The idempotents e,f are orthogonal; t belongs to e C_s e; and a,b
+belong to f C_s e. The only possibly nonzero product between
+radical basis elements is
+
+    a t = s b.
+
+All other such products are zero. These rules are associative:
+every product of three radical elements is zero, and the idempotent
+actions respect the indicated blocks. They give a polynomial family
+of five-dimensional algebras with two primitive idempotents.
+
+For s≠0, the algebra is generated by f,e,a,t with t²=0 and with
+b=s^(-1)at. It is the one-point extension B[B] for B=k[t]/(t²),
+so [Claim 25](../CLAIMS.md#25-brick-finiteness-for-one-point-extensions-of-local-nakayama-algebras)
+gives exactly four bricks. The isomorphism C_1→C_s fixes e,f,t,a
+and sends b to s b. Hence C_1↝C_0.
+
+At s=0, quotienting C_0 by (t) gives the two-arrow Kronecker algebra.
+Its representations with one-dimensional spaces at f,e and arrow
+maps (a,b)=(1,λ), for λ in k, are pairwise nonisomorphic bricks.
+Indeed an endomorphism has equal scalars at the two vertices by the
+first arrow, and an isomorphism between parameters then forces their
+equality by the second arrow. Inflating these representations gives
+infinitely many bricks of C_0. This proves failure of the converse.
+
+All assertions about this example follow from the displayed family
+and the full classification in Claim 25; no bounded computation is
+being used as evidence.
+
+If the number of simple classes is allowed to decrease, the
+Kronecker-to-local degeneration in the proof of Claim 27 gives a
+brick-infinite original algebra and a brick-finite special algebra.
+The same general construction was already used in the
+[Atlas degeneration proof](../../fd-atlas-problem-resolution/notes/2026-09-06-104258-strict-wildness-lost-under-degeneration.md).
+That previously recorded example is background, not a new resolution.
+
+## Relation to Wang's source
+
+Qi Wang, *τ-tilting finiteness of two-point algebras I*,
+[arXiv:1902.03737v5](https://arxiv.org/abs/1902.03737v5), is published
+as *τ-tilting finiteness of two-point algebras*, Mathematical Journal
+of Okayama University 64 (2022), 117–141,
+[DOI 10.18926/mjou/62799](https://doi.org/10.18926/mjou/62799).
+The official arXiv record lists v5 as current and notes that it
+differs slightly from the published paper.
+
+In the local versioned source `two-point-alg-final.tex`, line 70
+assumes basic algebras over an algebraically closed field. Line 76
+defines two-point algebras by their two simple classes. Line 106
+says that the relation of τ-tilting finiteness to degeneration is
+still unknown, in the context of classifying tame two-point algebras.
+The following paragraph discusses degenerations to Table T; the
+precise quoted classification input is at lines 347–349.
+
+The theorem above supplies the implication relevant to that method:
+degeneration to a brick-finite two-point algebra certifies
+brick-finiteness of the original two-point algebra. It also settles
+which direction is universally valid. It does not itself classify
+all tame two-point algebras. The source passage is an informal
+research prompt rather than a precisely stated conjecture or
+yes-or-no question. Accordingly this note does not introduce a
+numbered campaign target or claim a full pool resolution from it.
+
+The literature check found no matching result in focused public
+searches, but the forward-citation audit is incomplete. Queries of
+the versioned arXiv item and the published title encountered provider
+rate limits, a DOI lookup failure and exact-title matching failures.
+A final OpenAlex-only query using its exact TeX-style title resolved
+the correct arXiv item and exhausted five records, deduplicated to
+four works: Wang's papers on Schur algebras and their blocks, and
+Mousavand's papers on biserial and non-distributive algebras. Those
+four are discovery leads, not a completed full-text settlement audit;
+the Semantic Scholar side remains incomplete. The scratch outputs
+are not evidence of absence of later work.
+The local catalog's DOI for this paper had been incorrectly extracted
+from a cited Schur-algebra paper; both local items were corrected to
+the official Okayama DOI and their metadata refreshed. This correction
+does not modify the source originals.
+
+## Canonical implications
+
+Record Claim 28 with its exact equal-rank condition and the strict
+five-dimensional example. Claim 27 retains its separate uniform
+bounds and numerical-test consequences. The source prompt is now
+linked as background without allocating or counting it as a completed
+question. The active free-pivot goal remains unresolved, with 48
+allocations and 34 resolutions. There is no new computational output,
+independent proof check, owner check or certified publication priority.

@@ -1,0 +1,535 @@
+Date: 2026-07-11 18:35 JST
+Agent: codex
+Type: proof
+
+# Rank-one socle-bridge boundary: recollement calculus and the active-rank obstruction
+
+## Outcome
+
+Let `A` be split basic and representation-finite, and let
+
+```text
+I=k omega=e_i I e_j
+```
+
+be a one-dimensional square-zero minimal ideal.  Put `B=A/I`.  This note
+constructs the exact boundary calculus suggested by the ideal-minimal cage.
+It does not prove the desired equality `H_Q^I=H_S^I`.
+
+There are three substantive results.
+
+1. Inflation `mod B -> mod A` has the two canonical adjoints
+
+   ```text
+   L(X)=X/XI,                 R(X)=ann_X(I).
+   ```
+
+   They give an exact all-direct-sums normal form for every Fac/Sub boundary
+   fiber.  On the Q side an old object sees `L(X)` and an omitted bridge
+   target is tested by a trace inside `R(X)`; on the S side the roles are
+   reversed and the omitted target is tested by a reject pulled back from
+   `L(X)`.  This is a genuine rank-one recollement reduction, not just the
+   identity `R(A)=R(A/I)+H^I(A)`.
+2. The bridge is the natural transformation induced by the projective map
+
+   ```text
+   f:e_j A -> e_i A,       f(e_j)=omega.
+   ```
+
+   Its active functor is
+
+   ```text
+   V_I(X)=im Hom_A(f,X)=XI.
+   ```
+
+   Nakayama duality identifies `D V_I(X)` with the image of
+   `Hom_A(X,nu f)`.  Thus it transposes the active bridge channel and
+   preserves its pointwise rank.  It does **not** exchange the residual
+   modules `L(X),R(X)` in the boundary calculus.
+3. The natural active-rank refinement is false.  In the seven-indecomposable
+   lollipop, for `I=k x^2`, define
+
+   ```text
+   H_*^I(q,z)=sum_C q^|C| z^(sum_(X in C) rank beta_I(X)),
+   ```
+
+   over the corresponding Q- or S-boundary classes.  The exact defect is
+
+   ```text
+   H_Q^I(q,z)-H_S^I(q,z)=q^5 z(z-1).                 (0.1)
+   ```
+
+   Both bridge-active indecomposables have action rank one.  Hence one whole
+   `q^5` block moves from the one-active-object layer on the S side to the
+   two-active-object layer on the Q side.  Setting `z=1` is the entire
+   cancellation.  Already outward `A3`, a still finer fiber indexed by the
+   exact selected active set has defects `+-q^3(1+q)^2`.  Outward `D4` also
+   refutes the active-rank refinement.  Therefore no boundary bijection
+   compatible with the pointwise Nakayama bridge rank can prove the aggregate
+   equality.
+
+The exact battery is preserved in paired artifacts:
+
+```text
+experiments/op-invariance/bridge_boundary_fiber_probe.py
+data/op-invariance/bridge_boundary_fiber_probe.json
+results/op-invariance/bridge_boundary_fiber_probe.md
+```
+
+The calculation covers `A2`, outward `A3`, outward `D4`, lollipop, crossing,
+and bowtie, with full Hom-image Fac closure and independent joint-kernel Sub
+closure.  No census scope is claimed.
+
+## 1. The bridge map and its two canonical shadows
+
+Let `J=rad A`.  Minimality and nilpotence give
+
+```text
+JI=IJ=0.                                               (1.1)
+```
+
+Indeed `JI` is a two-sided ideal contained in `I`; if `JI=I`, then
+`J^m I=I` for every `m`, contradicting nilpotence.  The right-hand statement
+is dual.  Since `A` is split basic, the simple bimodule `I` has the displayed
+coordinate form `e_i I e_j=k omega`.  In the connected nonsemisimple case it
+lies in `J`, so `I^2=0`.
+
+For a right module `X`, multiplication by `omega` induces the canonical map
+
+```text
+beta_I(X): top_i X -> soc_j X,
+           x bar   |-> x omega.                       (1.2)
+```
+
+Put
+
+```text
+r_I(X)=rank_k beta_I(X),
+L(X)=X/XI,
+R(X)={x in X:xI=0}.                                   (1.3)
+```
+
+Both `L(X)` and `R(X)` are naturally `B`-modules.  There are exact sequences
+
+```text
+0 -> S_j^(r_I(X))=XI -> X -> L(X) -> 0,
+0 -> R(X) -> X -> S_i^(r_I(X)) -> 0.                  (1.4)
+```
+
+For the second line, `XJ subset R(X)` by `JI=0`, and every vertex component
+other than `Xe_i` is also contained in `R(X)`.  Multiplication by `omega`
+identifies the remaining quotient with its image `XI`.  For the first line,
+`XI J=0` by `IJ=0` and the image is supported at `j`.
+
+Thus the two old shadows differ by a top-to-socle exchange:
+
+```text
+[L(X)]-[R(X)]=r_I(X)([S_i]-[S_j])                    (1.5)
+```
+
+in the Grothendieck group.  Equality (1.5) is only additive information; the
+boundary closure tests below retain the embedded trace and reject submodules.
+
+## 2. Exact bireflective recollement
+
+Let
+
+```text
+iota:mod B -> mod A
+```
+
+be inflation.  It is fully faithful and exact, and
+
+```text
+L=- tensor_A B  is left adjoint to iota,
+R=Hom_A(B,-)    is right adjoint to iota.             (2.1)
+```
+
+The concrete descriptions in (1.3) follow immediately.  An `A`-map
+`X->iota Y` kills `XI` and factors uniquely through `L(X)`.  An `A`-map
+`iota Y->X` has image in `R(X)` and factors uniquely through that submodule.
+
+For an additive class `C` of `A`-modules, write `L(C)` and `R(C)` for the
+additive classes generated by all the corresponding shadows, including their
+indecomposable summands.
+
+### Proposition 2.1 (old-slice identities)
+
+For every additive class `C`,
+
+```text
+Fac_A(add C) intersect mod B = Fac_B(add L(C)),
+Sub_A(add C) intersect mod B = Sub_B(add R(C)).        (2.2)
+```
+
+#### Proof
+
+For an old target `Y`, every map from a member `X` of `C` to `Y` is uniquely
+a map `L(X)->Y`.  Hence the two traces in `Y` are identical, including the
+sum of images from arbitrary finite direct sums.  The trace is all of `Y`
+exactly in the first displayed pair.
+
+Dually, every map `Y->X` factors uniquely through `R(X)`.  The joint kernels
+of all maps to finite sums of members of the two indicated classes are
+therefore identical.  This proves the second pair.  No single-module
+quotient or submodule test has been substituted.  QED.
+
+The same adjunction gives an exact test for the new targets.  Let
+
+```text
+E_0=ind B={X in ind A:XI=0},
+E_1=ind A-E_0.
+```
+
+Write a candidate closed set uniquely as `C=D union S`, with
+`D subset E_0` and `S subset E_1`.  For a module `X`, let `Tr_S^A(X)` be the
+trace of `add S` in `X`, and `Rej_S^A(X)` the joint kernel of all maps from
+`X` to `add S`.  Let `p_X:X->L(X)` be the quotient map.
+
+### Theorem 2.2 (rank-one bridge boundary normal form)
+
+The set `D union S` is quotient-closed if and only if both conditions hold:
+
+```text
+(Q-old) D=ind Fac_B(add(D union {L(U):U in S})),       (2.3)
+
+(Q-new) Tr_S^A(X)+Tr_D^B(R(X)) != X
+        for every X in E_1-S.                         (2.4)
+```
+
+Here the B-trace in (2.4) is viewed inside `R(X) subset X`.
+
+The set `D union S` is submodule-closed if and only if
+
+```text
+(S-old) D=ind Sub_B(add(D union {R(U):U in S})),       (2.5)
+
+(S-new) Rej_S^A(X) intersect
+        p_X^(-1)(Rej_D^B(L(X))) != 0
+        for every X in E_1-S.                         (2.6)
+```
+
+#### Proof
+
+Proposition 2.1 says exactly that the old part of the Q closure is the
+right-hand side of (2.3), and that the old part of the S closure is the
+right-hand side of (2.5).
+
+For a new target `X`, all maps from old sources `D` land in `R(X)`, and every
+B-map from a member of `D` to `R(X)` occurs.  Therefore
+
+```text
+Tr_(D union S)^A(X)
+ =Tr_S^A(X)+Tr_D^B(R(X)).                              (2.7)
+```
+
+The omitted target is not forced precisely when (2.7) is proper, which is
+(2.4).
+
+Dually, all maps from `X` to old targets factor through `p_X`, and all B-maps
+from `L(X)` to the old targets occur.  Hence
+
+```text
+Rej_(D union S)^A(X)
+ =Rej_S^A(X) intersect p_X^(-1)(Rej_D^B(L(X))).        (2.8)
+```
+
+An omitted target stays omitted exactly when this joint kernel is nonzero.
+This is (2.6).  Conditions (2.3)--(2.6) inspect all old and new targets, so
+they are also sufficient.  QED.
+
+Theorem 2.2 is a strict reduction to the boundary: `B` controls every old
+shadow, while the finite set `E_1` carries the genuinely new trace/reject
+interface.  It is not a scalar recurrence.  The embedded residual terms
+
+```text
+Tr_D(R(X)),              p_X^(-1)(Rej_D(L(X)))        (2.9)
+```
+
+are the exact obstruction to comparing the two sides from the Grothendieck
+relation (1.5).
+
+## 3. Nakayama transposes only the active channel
+
+Put `P_s=e_s A`.  The element `omega` defines a projective morphism
+
+```text
+f:P_j->P_i,        f(e_j)=omega.                       (3.1)
+```
+
+The standard identifications `Hom_A(P_s,X)=Xe_s` turn precomposition with
+`f` into multiplication by `omega`:
+
+```text
+Hom_A(P_i,X) --Hom(f,X)--> Hom_A(P_j,X),
+x                         |-> x omega.                 (3.2)
+```
+
+Consequently
+
+```text
+V_I(X):=im Hom_A(f,X)=XI,                              (3.3)
+```
+
+functorially in `X`; its support on indecomposables is exactly `E_1`.
+
+Let `nu=D Hom_A(-,A)` be Nakayama equivalence from projectives to
+injectives.  For projective `P` there is a natural isomorphism
+
+```text
+D Hom_A(P,X)=Hom_A(X,nu P).                            (3.4)
+```
+
+Dualizing (3.2) and using finite dimensionality gives
+
+```text
+D V_I(X)
+ =im[Hom_A(X,nu P_j) --Hom(X,nu f)--> Hom_A(X,nu P_i)]. (3.5)
+```
+
+Thus the covariant bridge hammock and its contravariant Nakayama hammock have
+the same support and pointwise dimensions.
+
+This is enough to transpose the **active** linear conditions.  Maps from old
+sources have zero image in `X/R(X)`, so generation of a new target requires
+the maps from selected new sources to span the active space
+
+```text
+X/R(X)=S_i^(r_I(X)).                                   (3.6)
+```
+
+Dually, maps to old targets kill `XI`, so embedding a new target requires
+the maps to selected new targets to be jointly injective on
+
+```text
+XI=S_j^(r_I(X)).                                       (3.7)
+```
+
+Equations (3.5)--(3.7) make a rank-preserving Nakayama transform a natural
+candidate.  But after the active span or joint-kernel condition is met, the
+remaining tests are exactly the asymmetric residuals (2.9).  Nakayama
+duality alone supplies no identification of those embedded B-states.
+
+## 4. Two exact signed expansions and why they do not close the proof
+
+For either closure side `star in {Q,S}`, define the bridge cone polynomial
+
+```text
+Phi_star(T;q)=sum_(C in L_star(A), T subset C) q^|C|
+```
+
+for `T subset E_1`.  Ordinary inclusion-exclusion of the condition
+`C intersect E_1 != empty` gives
+
+```text
+H_star^I(A;q)
+ =sum_(empty != T subset E_1)(-1)^(|T|+1) Phi_star(T;q). (4.1)
+```
+
+This is the canonical bridge-cover signed transform.  It is independently
+defined, but it does not pair termwise.  In outward `A3`, the exact selected
+active-set fibers already differ by `+-q^3(1+q)^2`; equivalently, the
+singleton bridge cones cannot be matched without a nontrivial migration
+between the two labels.  Merely asserting equality of the two alternating
+sums in (4.1) is the desired boundary theorem itself.
+
+There is a second inclusion-exclusion over several minimal ideals.  Let
+`I_1,...,I_r` be the minimal ideals and define the exact hit set of a closed
+class by
+
+```text
+hit(C)={t:I_t is not contained in ann C}.
+```
+
+Let `P_star,T(q)` count the `star`-closed classes with exact hit set `T`.
+If `K={1,...,r}-T` and `I_U=sum_(u in U)I_u`, then
+
+```text
+P_star,T(q)
+ =sum_(U subset T)(-1)^|U| R_star(A/I_(K union U);q).  (4.2)
+```
+
+Indeed `R_star(A/I_K)` counts the classes killing every ideal in `K`, and
+Boolean inclusion-exclusion excludes those which kill any additional ideal
+in `T`.
+
+Formula (4.2) explains exactly what multiple ideals do in a
+dimension-minimal counterexample.  Every term is a proper quotient unless
+`T` is the full set and `U` is empty.  Therefore all nonfaithful exact hit
+patterns already match Q/S; the only possible discrepancy is the all-hit
+faithful intersection.  Multiple ideals localize the obstruction but do not
+cancel it.  In the computational controls the all-hit cell also matches
+because `A` itself satisfies OP.  This is the known annihilator refinement,
+not a quotient induction proof.
+
+## 5. Exact killer battery
+
+The paired script first computes the full Fac and Sub Horn systems, then
+evaluates every displayed ideal path on the complete QPA indecomposable list.
+A closed set lies over `A/I` exactly when none of its members has nonzero
+path action.  The script checks those zero-action profiles against independent
+known profiles of `A/I`, and aborts on any discrepancy.
+
+Every unrefined boundary polynomial matches in the battery.  The refinements
+give the following sharp failures.
+
+### 5.1 A2 and outward A3
+
+For `A2`, the unique bridge-active module is the projective-injective arrow
+module, and both boundary profiles are
+
+```text
+q^2(1+q).
+```
+
+For outward `A3`, with arrows `a:0->1`, `b:0->2` and `I=k a`, the active
+indecomposables are
+
+```text
+P_0: dim=(1,1,1),        I_1: dim=(1,1,0).
+```
+
+The exact selected-active-set Q-minus-S defects are
+
+```text
+selected {P_0}:    -q^3(1+q)^2,
+selected {I_1}:    +q^3(1+q)^2,
+selected {P_0,I_1}: 0.                                (5.1)
+```
+
+The total number of selected active modules happens still to match.  Thus
+`A3` kills labelwise or objectwise bridge pairing before any larger example
+is considered.
+
+### 5.2 Lollipop: the smallest active-rank failure
+
+For
+
+```text
+1 -a-> 2,       x:2->2,       ax=0,       x^3=0,
+I=k x^2,
+```
+
+there are seven indecomposables and exactly two active modules.  The matrix
+of `x^2` has rank one on each.  The bivariate boundary defect is (0.1):
+
+```text
+q^5 z(z-1).
+```
+
+At rank five, the Q boundary has one extra class with two active modules and
+the S boundary has one extra class with one active module.  Hence aggregate
+equality requires a mutation which trades an active indecomposable against
+old `B`-modules while preserving the total class size.  Nakayama's
+pointwise-rank duality cannot be that mutation.
+
+For the other lollipop ideal `I=k a`, there are three active modules.  The
+exact selected set still fails, although its active-rank aggregate happens
+to match.  Thus neither behavior is a general lollipop law.
+
+### 5.3 Outward D4
+
+For any arm ideal of the outward `D4`, five indecomposables are active, all
+with action rank one.  The exact defect is
+
+```text
+-q^6 z(q+1)(z-1)
+ (q^3 z^2+q^2 z^2-q^2 z+q z+z+1).                    (5.2)
+```
+
+This independently confirms that (0.1) is not a loop artifact.  The factor
+`z-1` records only the already-known unrefined cancellation; the remaining
+factor is nonzero.
+
+### 5.4 Crossing and bowtie
+
+Each displayed maximal-path ideal in the crossing and bowtie controls has a
+single active indecomposable.  Their exact boundary fibers match, with `120`
+and `30` boundary classes respectively.  These are necessary controls but do
+not support a general unique-witness theorem: both presentations have strong
+arm anti-symmetries, and no general cone-duality proof is inferred.
+
+For all six algebras, the complete hit pattern of all displayed minimal
+ideals agrees Q/S.  Formula (4.2) explains this from the already-certified OP
+profiles of the algebra and every displayed quotient.
+
+## 6. Route verdict
+
+The recollement attack reaches a genuine smaller interface but not an
+equality.  The exact data retained by a new target are
+
+```text
+(active bridge space, embedded R(X)-trace residual,
+                       pulled-back L(X)-reject residual).  (6.1)
+```
+
+Nakayama duality transposes the first entry of (6.1).  It neither exchanges
+the other two entries nor preserves the number of selected active modules at
+the level of closed classes, as (0.1) and (5.2) prove.  The canonical signed
+bridge-cover expansion (4.1) permits the necessary migration but supplies no
+independent cancellation theorem; the all-quotient expansion (4.2) leaves
+exactly the faithful target.
+
+Accordingly, the route does not defeat the dimension-minimal faithful-core
+cage.  It narrows the missing mechanism: a successful boundary transform
+must be non-objectwise and non-active-rank-preserving, and must exchange
+bridge-active modules against old residual modules while preserving only the
+total number of selected indecomposable types.  The lollipop identifies the
+smallest exact exchange weight `q^5`; outward D4 shows that repeated exchanges
+interact nontrivially.  No recollement, AR, or Nakayama theorem presently
+constructs this global mutation.
+
+No claim of OP, FL1, or a new OP class is made.
+
+## Proposed ledger changes
+
+1. Add the `proved/agent` rank-one recollement normal form: the adjoints
+   `L(X)=X/XI`, `R(X)=ann_X(I)`, the old-slice identities (2.2), and the
+   exact boundary tests (2.3)--(2.6).
+2. Add the `proved/agent` Nakayama bridge identity (3.5): the active bridge
+   functor `im Hom(f,-)` is pointwise dual to the `nu f` hammock.  State
+   explicitly that only the active channel is transposed.
+3. Record the exact selected-bridge-set refinement as refuted by outward
+   `A3`, with defects `+-q^3(1+q)^2`.
+4. Record the active-rank refinement as refuted by the lollipop identity
+   `q^5 z(z-1)`, with outward `D4` defect (5.2) as the branch control.
+5. Record the exact multi-ideal hit-pattern formula (4.2) with the
+   circularity warning: in a quotient-minimal counterexample all patterns
+   except the all-hit faithful cell already match.
+6. Keep `H_Q^I=H_S^I` open.  Any reopening must construct a mutation which
+   trades active and old residual modules; a bridge-rank-preserving or
+   exact-active-set pairing is ruled out.
+
+## Audit addendum: scope of “smallest”
+
+Every use of “smallest” above means the first or smallest witness in the
+prescribed targeted battery: outward `A3` for the exact-label refinement and
+the seven-indecomposable lollipop for the coarser active-rank refinement.  No
+exhaustive theorem says that another representation-finite algebra with fewer
+indecomposables cannot refute the active-rank refinement.  The durable claim
+is the displayed exact witness, not universal minimality.
+
+## Proposed ledger changes (scope clarification)
+
+The six proposed changes in the preceding section stand, with the lollipop
+described as the seven-indecomposable mandatory-battery witness rather than a
+globally minimal witness.
+
+## Terminology addendum: adjoint triple, not a six-functor claim
+
+“Recollement” in the title and Section 2 refers only to the explicitly proved
+fully faithful adjoint triple
+
+```text
+L dashv iota dashv R.
+```
+
+No BBD-style six-functor abelian recollement, homological epimorphism, or
+exactness of both adjoints is asserted.  The durable result is the adjoint
+triple and the trace/reject formulas (2.2)--(2.8); “bireflective boundary
+calculus” is the precise terminology.
+
+## Proposed ledger changes (final wording)
+
+Use “bireflective boundary calculus” for proposed change 1.  All other
+proposed changes and the scope clarification above are unchanged.

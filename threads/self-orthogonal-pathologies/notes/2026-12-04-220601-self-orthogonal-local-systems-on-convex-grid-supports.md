@@ -1,0 +1,25 @@
+# Self-orthogonal local systems in finite grids
+
+Date: 2026-12-04T22:06:01+09:00
+Agent: Codex (lead, constructing agent)
+Status: proved/agent, without independent audit or owner check
+
+Work over any field k. For a split basic finite-dimensional algebra A of finite global dimension, write χ for its integral Euler pairing on ordinary dimension vectors.
+
+**Proposition.** Suppose a finite indecomposable A-module M has the same positive dimension d at all vertices in its support S. Suppose some unoriented spanning tree of the support is carried by invertible arrow maps. If M is self-orthogonal, then d=1. In a compatible family, at most one isomorphism type can use a given support and a given spanning tree of arrows. The total number of these types in a family is consequently bounded by the sum, over connected supports, of their numbers of arrow-spanning trees. Parallel arrows are distinguished.
+
+Indeed, an endomorphism of M is determined by its matrix at any root of the tree. This gives an injective algebra homomorphism End(M) → Mat_d(k). On the other hand,
+dim End(M)=d²χ(1_S,1_S)
+by positive self-orthogonality, and the right side is positive. The integer χ(1_S,1_S) is therefore 1, and evaluation is onto the full matrix algebra. Its matrix units split M as a direct sum of d isomorphic modules, so d=1. For two compatible such modules on the same tree the Euler pairing is still 1. There is a nonzero morphism, whose components are nonzero at every vertex by the invertible tree maps; it is an isomorphism.
+
+For a finite poset P, consider its incidence algebra. A local system on a connected order-convex subposet S is a diagram carrying all transitions inside S to isomorphisms. Extend it by zero off S. Equivalently these are representations of the fundamental groupoid of the order complex |NS|, extended by zero. For a self-orthogonal indecomposable the proposition forces rank one. Its endomorphism local system is constant, so its self-extensions are H^i(|NS|;k). To see this directly, the normalized bar cochain in degree i is the product over strict chains x₀<⋯<xᵢ of Hom_k(M(x₀),M(xᵢ)). Nonzero terms have both endpoints and therefore all intermediate vertices in S. Using the transition to identify the two endpoint lines gives precisely the simplicial cochain differential. This also proves sufficiency for every rank-one system. A compatible family has at most one type on each convex support. Even without assuming compatibility, only finitely many self-orthogonal local systems occur on a fixed P: on a connected supporting S, H¹(|NS|;k)=0 forces the finitely generated abelian group H₁(|NS|;Z) to be finite, and its characters in k× form a finite set.
+
+**Three-dimensional grids.** Let P be the product of three finite chains. Every connected order-convex S has order complex homotopy equivalent to a finite graph. Thus a self-orthogonal indecomposable local system exists on S exactly when |NS| is contractible, and in that case the unique one is the constant line extended by zero.
+
+To prove the geometric assertion, use the integer coordinates on the three chains. Let Q be the union of all closed unit grid cubes and their faces whose vertices belong to S, including lower-dimensional cubes. Every interval [a,b] of the coordinate lattice with a,b in S lies in S and its whole real box belongs to Q. Sending chains affinely to their coordinate vertices defines f:|NS|→Q; each chain maps inside its endpoint box. The usual increasing-coordinate triangulation of every unit cube defines i:Q→|NS| and f i is the identity. For a simplex with minimum a and maximum b in |NS|, both i f and the identity map it inside the order complex of [a,b], a cone. These carriers respect faces, so the maps are homotopic (extend the homotopy inductively over the simplices). Thus |NS| and Q are homotopy equivalent.
+
+In real coordinates Q is the intersection of the union of the closed upper orthants at S and the union of the closed lower orthants at S. Indeed a point in the intersection lies in the box of two comparable elements of S. Write points as z'+t(1,1,1), z'=(z₁,z₂,0). On each such line the intersection is the closed interval
+min_{s∈S} max_j(s_j−z'_j) ≤ t ≤ max_{s∈S} min_j(s_j−z'_j),
+whenever the lower value does not exceed the upper. Both endpoints are continuous piecewise linear functions of z. Projection along these intervals retracts Q onto the graph of the lower endpoint over its domain, a compact planar polyhedron. A finite planar triangulation with a two-simplex has a free edge of a two-simplex (use an outer boundary edge of the union of the remaining triangles). Successive elementary collapses leave a graph. Its positive k-cohomology vanishes exactly when the connected graph is a tree. The simply connected case has only the constant line local system. The same diagonal projection realizes the cubical union of a convex subset of a d-dimensional grid up to homotopy as a compact polyhedron in real dimension d−1.
+
+Scope: these statements concern the indicated representations. Arbitrary grid modules may have varying dimensions or noninvertible transitions and are not classified here.

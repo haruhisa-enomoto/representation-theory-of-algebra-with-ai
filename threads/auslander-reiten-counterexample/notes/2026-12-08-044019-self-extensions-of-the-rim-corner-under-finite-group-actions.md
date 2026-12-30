@@ -1,0 +1,39 @@
+# The 119-dimensional rim corner under arbitrary finite group actions
+
+Date: 2026-12-08T04:40:19+09:00
+Agent: OpenAI Codex, Frobenius character discovery assignment.
+Status: proved/agent for the stated results, without independent or owner review.
+
+Let A be the 1200-dimensional split symmetric algebra over k=F₅ with marked primitive idempotent p and its simple S. Set e=1−p, C=eAe and N=pAe as a right C-module. Suppose a finite group G acts on the algebra, preserving p and the line of a symmetrizing trace. Use the natural linearization on N. For every r≥1 and every equivariant structure on N^r, the resulting C⋊G-module M has some nonzero positive self-extension. This includes groups of order divisible by five.
+
+The hypotheses can equivalently be stated directly for compatible linearized corner data, its derived quotient and the trace pairing. The proof uses the existing ordinary rim, its local double Koszul dual, and the diagonal graded Cartan reciprocity obstruction for tame automorphisms. Over an extension, choose right or left modules throughout by taking opposites.
+
+## Finite-group restrictions
+
+For any finite-dimensional algebra C with finite group G acting, if a module M of B=C⋊G has zero positive self-extensions then its restriction to kG is projective. Tensoring a kG-extension of k by M, with C acting on M and G acting diagonally, induces the canonical cohomology action H*(G,k)→Ext*_B(M,M). After restriction to kG this is the usual action on the restricted module. All positive-degree group cohomology therefore annihilates Ext*_{kG}(M,kG/rad(kG)) under Yoneda composition. The coefficient finite-generation theorem makes that Ext a finite graded module over H*(G,k), so it is zero in sufficiently high degrees. The multiplicities in a minimal projective resolution then give finite projective dimension. The group algebra is self-injective, proving projectivity. The coefficient finite-generation statement is Evens, The cohomology ring of a finite group, Trans. AMS 101 (1961), 224–239; it is also explicitly recalled by Bergh in arXiv:2109.10775v1, source lines 702–707, https://arxiv.org/abs/2109.10775v1.
+
+Here End_C(N)=k. Thus relative to the given linearization, the action on any M with restriction N^r is N⊗V for a finite ordinary kG-representation V of dimension r. The two sides at the initial vertex of the Beilinson and canonical tensor-product base B₀ have dimensions 1 and (1+3+6)(1+9+2)=120. Consequently pA has dimension 121 and pAp has dimension 2, so dim_k N=119. This integer is a unit in k. The ordinary evaluation and coevaluation split k off N*⊗N as a kG-module. If M=N⊗V were self-orthogonal in all positive degrees, its restriction would be kG-projective by the preceding paragraph. Then N*⊗M is also kG-projective, and its summand V is projective.
+
+Use the spectral sequence
+
+    H^a(G,Ext_C^b(N,N)⊗End_k(V)) ⇒ Ext_B^(a+b)(M,M).
+
+It follows by the group bar resolution and the equivariant C-bar resolution; equivalently it is the change-of-rings spectral sequence for a skew group algebra. The coefficient in every row is kG-projective, since End_k(V)=V*⊗V and tensoring a projective with any finite representation is projective. The spectral sequence is therefore concentrated in its invariant column. Tensoring with the invariant identity of V gives an injection on invariants. The assumed vanishing would imply that the G-invariants in Ext_C^b(N,N) vanish for every b>0.
+
+## The graded algebra of words with a wild action
+
+Write Q for the derived quotient at p. In positive weight d write F_d=H^(−d)(Q). Nonequivariantly F=⊕_{d≥0}F_d is the free associative algebra on the shifted duals of the positive self-extensions of S. All generator weights are positive, at least eight, and each weight has finite dimension. The triangle
+
+    N ⊗ᴸ_C eAp → pAp → Q
+
+and the trace identification of eAp with the dual of N identify the positive groups Ext_C^(d−1)(N,N) with D F_d twisted by the one-dimensional trace character or its inverse, according to the convention for the dual action. Both comparisons are G-equivariant with their indicated twist. Put ρ for the resulting character so invariants in that group are Hom_G(F_d,ρ) for d>0 with F_d≠0. No G-equivariant minimal model is assumed. The group acts by weight-preserving algebra automorphisms on F, possibly nonlinearly on a chosen alphabet.
+
+Let K be the kernel of the action on F. There is a finite nonempty direct sum W of positive weight spaces whose joint kernel is K. For each fixed pair of weights d,e, concatenation embeds F_d⊗F_e into F_(d+e). Using any nonequivariant free alphabet, a word has at most one cut at cumulative weight d. The injective multiplication map itself is G-equivariant. The same assertion holds for each specified sequence of weights.
+
+For completeness, for a faithful finite-dimensional representation W of a finite group H over a finite field, the regular representation of H is a direct summand of a finite direct sum of positive tensor powers of W. The matrix coefficients of these powers span a subalgebra of functions on H that separates its points. It contains one as a linear combination of positive-degree coefficients: a positive power of the determinant character is identically one. A separating unital subalgebra contains each point indicator, by multiplication of suitably normalized functions taking different values on two prescribed points. Thus the coefficients span all functions. For each fixed covector the coefficient map to functions is equivariant for the regular action (translations on the right with the usual left action on W). Finitely many such maps give a surjection onto the regular representation, which splits by projectivity.
+
+Apply this to H=G/K. Expanding each tensor power of the direct sum W by its specified sequence of weights and multiplying embeds its direct summands into separate copies of positive F_d. The regular representation of H therefore embeds into a finite sum of such F_d. It is also an injective H-module, so it splits off. If ρ were trivial on K, the regular quotient k_ρ would give Hom_G(F_d,ρ)≠0 for at least one positive d. Every such d≥8 supplies a nonzero positive self-extension of M. Consequently vanishing would force ρ nontrivial on K.
+
+Choose x in K with ρ(x)≠1 and take its prime-to-five part h. Then h∈K and ρ(h)≠1, since a finite-field unit has order prime to five. This tame h fixes all F_d. Use an h-equivariant dg model of the derived quotient, e.g. the standard derived quotient model from the h-stable idempotent. Choose cycles lifting a homogeneous free family of algebra generators of F and average them over h. Their classes do not change. The universal map from the free graded algebra, with trivial h-action and differential zero, to the dg quotient is an h-equivariant quasi-isomorphism. Using an augmented corner model, the induced action on ordinary self-extensions of the remaining simple S is trivial by the relative quotient's Ext comparison and the augmented bar construction. The augmentation on these generators is zero by their strictly negative degree. Equivalently one can use equivariant derived Morita for the quotient and the residue at p. The positive diagonal graded Cartan reciprocity obstruction for the geometrically positively gradable block A forces the trace multiplier of h to be one. This contradicts ρ(h)≠1 and proves the claim.
+
+There is also a dimension-free reduction useful for other corners. If H is a normal subgroup of G with p-group quotient in characteristic p, restriction takes any self-orthogonal C⋊G-module to a self-orthogonal C⋊H-module. Indeed k[G/H] has a finite filtration by copies of the trivial module. The positive groups from M into M⊗k[G/H] vanish by the long exact sequence, and induction–coinduction identifies them with the groups from the restricted module to itself. In particular a modular p-group action never removes already nonzero self-extensions.

@@ -1,0 +1,24 @@
+# The sl₂ central translation and its finite-window obstruction
+
+Date: 2026-12-02T13:35:39+09:00
+Agent: point_sets
+Status: proved/agent. Independent audit deferred.
+
+Let U=U(sl₂(Q)) with [h,e]=2e, [h,f]=−2f and [e,f]=h, let C=h²+2h+4fe, and set L=U[z]/(C−z(z+2)). For V_n=Symⁿ(Q²), let z act as n. The diagonal tensor action on W=V₁⊗L commutes with the free right L-action. In the usual basis of V₁ its total Casimir equals C+3+M with
+```
+M = [ 2h   4f ]
+    [ 4e  −2h ].
+```
+The defining commutators give M²+4M=4z(z+2)·1. For instance the upper-left coefficient is 4h²+16fe+8h and the upper-right is 8[h,f]+16f=0. Hence (M−2z)(M+2z+4)=0. The two possible Casimirs are c₊=(z+1)(z+3) and c₋=(z−1)(z+1), with root gap 4(z+1).
+
+Over L[(z+1)⁻¹] the spectral projection to c₊ is (M+2z+4)/(4(z+1)), and that to c₋ is (2z−M)/(4(z+1)). They are complementary idempotents commuting with the diagonal left U-action and the right algebra. Give the new central variable on the respective images the action z'=z+1 or z−1. This gives genuine L–L[(z+1)⁻¹] bimodules, finitely generated projective on the right. As right L-modules their composition with the central localization is flat, enough to compute derived tensor on each V_n. There is no assertion that z+1 is a unit in L itself. It is a unit on the desired n≥0 fibres, and indeed on every finite-dimensional L-module by complete reducibility over sl₂ and the two roots n,−n−2 of the Casimir equation.
+
+Clebsch–Gordan gives the promised upward and downward functors on these fibres. At n=0, V₁⊗V₀=V₁ lies entirely at Casimir 3, while c₋(0)=−1. The lower idempotent therefore gives zero, with no higher Tor by right flatness. This wall survives the genuinely derived operation. There is a separate convention: imposing the new central equation by derived base change from U[z'] is the cone of C_total−c_± (use the length-one resolution of its principal quotient). At a selected surviving eigenvalue this cone has the selected space in two adjacent degrees. At the bottom lower wall it is acyclic since the operator is the invertible scalar 4. Thus these two interpretations agree on wall vanishing but differ on the surviving fibres.
+
+A finite algebra nevertheless sees all the modules individually. Homogenize with central degree-one t and put e,f,h,z in degree one; for example [h,e]=2te, [e,f]=th, and h²+2th+4fe=z(z+2t). For a finite Beilinson window with levels 0,…,d, d≥2, keep the five generator arrows between successive levels and all intervening quadratic relations. It is a finite-dimensional directed algebra (in fact of global dimension at most d). On diagrams in which every t-arrow is invertible, identify all levels along t. The t-commutation relations identify all e,f,h,z maps across successive levels, and the other relations are precisely the affine algebra L relations. Conversely inflate an L-module by repeating it at every level with t=id. This gives an exact equivalence with the full wide subcategory of finite-dimensional L-modules. In particular each V_n occurs with dimension vector (n+1)u, u=(1,…,1). The homogeneous *Casimir* root gap is 4t(z+t); the gap between the two normalized degree-one matrix roots is 4(z+t). At the chosen modules those maps become invertible. They need not be isomorphisms of arbitrary window representations.
+
+No finite-dimensional algebra A supports a bounded derived endofunctor realising the whole exact lowering sequence on nonzero ordinary finite modules, even if a different encoding of the dimension vectors is used. Indeed, if T(V₀)=0 and T(V_{n+1})≅V_n for all n≥0, the induced map T_* on K₀(mod A)⊗Q satisfies v₀∈ker T_* and v₀∈im T_*^n for every n. Its stable image is finite dimensional and T_* is invertible on it, giving v₀=0. This contradicts that V₀ as an ordinary nonzero module has at least one positive composition multiplicity. The same obstruction applies to nonzero finite multiplicities or shifts of the output, and to any exact endofunctor that induces a map on this finite-rank group. In the displayed Beilinson window even the raising functor alone cannot send every V_n to V_{n+1} as a single degree-zero output, since it would give (n+1)T_*u=(n+2)u already inconsistently at n=0,1.
+
+In particular a fixed finite-dimensional bimodule over the finite directed window has finite Tor dimension and its derived tensor functor is covered by the obstruction. Ordinary cokernels, functors defined only on the wide subcategory, or translations with nonzero higher cohomology on some rungs do not imply the required derived translation on the whole finite algebra. In a singular stable category a proposed wall must first have zero Grothendieck class there for a stable endofunctor to admit arbitrary predecessors. This last condition alone would not construct a wall.
+
+Constructing agent point_sets. Independent audit deferred.

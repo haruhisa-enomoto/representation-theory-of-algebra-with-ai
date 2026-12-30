@@ -1,0 +1,72 @@
+# Relative resolutions after marking all simples of a symmetric algebra
+
+Date: 2026-12-04T14:45:13+09:00
+Agent: Codex, engineered_asymmetry
+Status: proved/agent. Independent audit deferred. Owner check pending.
+
+Let S be split basic symmetric without semisimple blocks and let T be its semisimple quotient as a left module. Write C=S/soc(S). Fix a projective-free finite module Z, write U=Ω⁻¹Z, V=ΩZ with projective-free representatives, and put E=End_S(S⊕T⊕Z). Both U and V are C-modules. Write A=C⊕U, B=DC⊕V, all as left C-modules. A proper add(A)-resolution is an exact finite sequence whose application of Hom_C(A,−) remains exact. Proper add(B)-coresolutions have the analogous property under Hom_C(−,B).
+
+Then id(_E E) is finite exactly when B has a finite proper add(A)-resolution, and id(E_E) is finite exactly when A has a finite proper add(B)-coresolution. These conditions concern actual approximations in an ordinary nonselfinjective quotient.
+
+For any S-generator G containing the regular module and any summand X, take a minimal S-projective presentation of X. Applying Hom_S(−,G), then k-duality and the symmetric identification D Hom_S(P,G)=Hom_S(G,P) for projective P, shows that the second syzygy of the injective right End(G)-module D Hom_S(X,G) is Hom_S(G,Ω²X), up to projective summands. Applying Hom_S(G,−) to successive right add(G)-approximations is therefore the projective resolution that decides finiteness. Equivalently, in the stable S-category use right add(G)-approximations, complete each to a stable triangle, and take the previous vertex. A stable approximation lifts to a genuine epimorphic approximation by adjoining a projective cover; every map factoring through a projective then lifts. Two resulting kernels agree stably by uniqueness of the triangle (additional split summands do not affect finite length). Thus one may simultaneously suspend all nonprojective summands and the target. Suspension carries T to C by suspending soc(P_i) in its injective-projective envelope P_i; every simple is the socle of one such projective. Suspended Z is U. The second syzygy of a C-projective P_i/soc(P_i) is rad(P_i)=D(e_i C), up to permutation fixed by symmetry, and Ω²U=V.
+
+A projective-free S-module is annihilated by soc S: if a map P_i→X were nonzero on soc(P_i), its kernel would miss the essential simple socle, so the map would embed an injective summand. For C-targets every map from S factors through C. Thus a right add_C(C⊕U)-approximation is also an epimorphic right add_S(S⊕C⊕U)-approximation, and the kernel is again a C-module. Conversely the former resolutions compute the same Hom_S(G,−) projective-resolution test; termination means the C-kernel lies in add_S(S⊕C⊕U), hence in add_C(C⊕U) by Krull–Schmidt. This proves the first criterion. Applying it to (S^op,DZ) and dualizing gives the second criterion since D interchanges syzygy and cosyzygy. All original projective summands correspond to projective-injective representables.
+
+## The degree-zero obstruction for induced modules
+
+Let B be a split basic finite-dimensional algebra, S=B⋉DB its ordinary symmetric trivial extension, T the sum of all simple left S-modules, and C=S/soc S. Give B degree zero and DB degree one. For a B-module X put Ind X=S⊗_B X. Choose projective-free Gorenstein-projective B-modules X₁,…,Xₘ and let U=⊕ Ind X_j. Put Z=Ω_S U and E=End_S(S⊕T⊕Z). This covers generator sets marked by the induced modules themselves since Ind commutes with syzygy and cosyzygy on Gorenstein-projectives.
+
+**The old-algebra test.** If the left regular dimension of E is finite, each left B-module rad(B e_i) has a finite Hom_B(B⊕⊕X_j,−)-exact resolution by add(B⊕⊕X_j). In particular each simple B-module has finite Gorenstein-projective dimension. More particularly, any module Y with Ext_B^n(Y,B⊕⊕X_j)=0 for n sufficiently large must have finite projective dimension. If the right regular dimension of E is finite, the same assertions hold for the opposite B and the right Gorenstein-projectives (Ω_B² X_j)^*=Hom_B(Ω_B² X_j,B).
+
+Indeed the relative-resolution criterion above makes finiteness on the first side imply a finite proper add_C(C⊕U)-resolution of every J_i=rad(S e_i), a C-injective. Its grading is nonnegative with (J_i)_0=rad(B e_i). The graded C-modules C e_i and Ind X_j are generated in degree zero, with degree-zero components B e_i and X_j. Every nonzero homogeneous map from a shift of one of these modules to a module supported in nonnegative degrees places its generators in nonnegative degree. Choose right approximations using homogeneous bases of all Hom spaces. All their domains and kernels are nonnegative. Finiteness of the given proper resolution implies that the kernel after sufficiently many of these choices lies in add_C(C⊕U), by Schanuel's lemma applied to the representable projective resolutions. A further homogeneous approximation to this kernel splits ungraded; the degree-zero component of an ungraded section is a graded section. Its degree-zero part is therefore a summand of a sum of B e_i and X_j. Taking degree zero gives the claimed finite exact resolution. At each step, degree-zero maps out of C e_i are identified with B-maps out of B e_i, and homogeneous maps of degree zero out of Ind X_j are identified, by induction adjunction, with B-maps out of X_j into the degree-zero slice. Exactness is therefore proper as asserted.
+
+Long exact Ext with fixed Y now gives eventual vanishing into every rad(B e_i). Using 0→rad(B e_i)→B e_i→T_i→0 gives eventual vanishing into all B simples T_i. Their finite sum detects every nonzero term of a minimal projective resolution of Y since every differential has radical image. Hence pd_B Y is finite. For a specified i with Ext_B^n(Y,T_i) nonzero in arbitrarily large degrees, the single row J_i already has infinite relative projective dimension.
+
+For the opposite assertion, tensor a minimal complete B-projective resolution of a projective-free X with S. It remains exact because its two weights are its original resolution and the dual of the B-dual complete resolution. The differentials remain radical. Symmetry of S makes the result a minimal complete resolution over S. It computes Ind X and all its syzygies and cosyzygies by induction of their B-representatives. In particular Ind X is projective-free and killed by soc S. Further, up to the uniform weight shift by −1,
+
+    D(Ind X) ≅ X^*⊗_B S.
+
+Indeed D(Ind X)=Hom_S(Ind X,DS) and DS=S shifted by −1. The multiplication map X^*⊗_B S→Hom_B(X,S) is an isomorphism in degree zero. In degree one its dual is the reflexive identification X→Hom_{B^op}(X^*,B). Apply the first-side argument to D Z over S^op. Under the relative criterion its determining marks Ω_{S^op}⁻¹ D Z are the duals of Ω_S Z=Ind Ω_B²X_j. The indicated right modules follow.
+
+**The entire orbit obstruction.** Let X be any nonprojective Gorenstein-projective B-module with eventually vanishing positive self-Ext. Take any finite collection of stable syzygies or cosyzygies of X as the X_j. Both regular injective dimensions of E are infinite. On the first side choose Y=X. Dimension shifting in the stable Gorenstein-projective category gives Ext_B^n(X,X_j)=0 eventually for each member of this finite list. On the opposite side choose Y=X^*. The B-dual is an anti-equivalence of stable Gorenstein-projectives, reversing the shift, so the reversed groups reduce to eventual Ext from shifts of X into X. Both Y have infinite projective dimension. More generally the same conclusion holds for a finite collection with bounded positive mixed Tate groups in both directions to such a probe. For a finite grading cover and a fixed graded lift, all deck shifts can be included whenever forgetting degrees gives these vanishings: the ungraded extension group is the direct sum over internal degrees. Thus every homological and deck translate can be chosen independently, subject only to finiteness of the list.
+
+**A specified old row on the 5,376-dimensional input.** Use B=[[R,0],[F,R]] of the audited rational ARC construction, with symmetric core R of dimension 188 and F projective on each side. Its projective-free Gorenstein-projective witness X has an exact sequence
+
+    0 → D₁ S_p → X → D₀ Q → 0,
+
+where p is the fourth core vertex, Q=R e_p/soc(R e_p), D₁(M)=(M,F⊗_R M,id) and D₀(N)=(0,N). Both functors carry projectives to projectives and complete resolutions to complete resolutions. This follows directly from side-projectivity of F, the self-injectivity of R and the triangular Hom formulas; for example testing D₀-complexes against D₁R also tests against the R-projective F. The upper simple T_{U3}=(S_p,0) has Ext_B^n(X,T_{U3})=Ext_R^n(S_p,S_p) by this sequence: applying Hom to a lower-column resolution gives zero and the upper column is adjoint to upper-component evaluation. The audited core computation gives Ext_R^*(S_p,S_p)=Q[τ] with |τ|=5. Thus the specific C-injective rad(S e_{U3}) is forbidden in the first resolution test, and the right E-injective at the marked T_{U3} has infinite projective dimension.
+
+The dual test fails at U3 as well. Apply the complete horseshoe construction to the displayed sequence in the Frobenius category of Gorenstein-projectives. In every degree the terms are D₁P_i(S_p)⊕D₀P_i(Q). An off-diagonal differential between the two columns is radical as their indecomposable projectives have different vertices. The diagonal differentials are minimal. Hence the ordinary B-dual gives a minimal complete resolution of X^*, using the terms in reversed order, up to index shift. The negative complete R-projective resolution of S_p contains R e_p in infinitely many degrees: stable duality over symmetric R reflects the positive self-Ext degrees 5m to degrees −1−5m, and the differentials vanish upon applying Hom_R(−,S_p). Consequently the positive resolution of X^* contains the right projective at U3 in infinitely many degrees. Ext_{B^op}^n(X^*,T^r_{U3}) is unbounded in support. The preceding single-row test on the opposite side proves infinite projective dimension of the left E-injective at T_{U3}. Here the ungraded 5376 input and any finite collection of homological shifts are understood. The general deck-cover result identifies an old row without requiring the same residue in different covers.
+
+Sources include the audited 5376 construction, [the 7708 construction](../../auslander-reiten-counterexample/notes/2026-10-09-222659-arc-7708-compatible-quotients.md), and [the exact fivefold cover and its module](2026-12-02-071414-an-omitted-simple-with-a-scalar-projective-endomorphism-ring.md). The old-algebra argument uses no enumeration or finite Ext window.
+
+## The integral Laurent tests for two adjacent modules
+
+Status for the following finite matrix calculation: verified-computationally for the displayed rational 7,708-dimensional input.
+
+Let D_{ij}=dim e_i B e_j for the 7708-dimensional algebra B and let X be its 110-dimensional Gorenstein-projective witness. The certified 41×41 matrix for the single-mark fivefold cover gives D by summing across the five internal degrees. The old-to-marked column and marked-to-old row give the dimension vectors a=dim X and b=dim DX^* in the same manner. They are
+
+    D = 20 12 16  6 436 412  672 276
+        12 20 16  2 412 340  608 284
+        16 16 24  8 672 608 1024 432
+         6  2  8  6 276 284  432 160
+         0  0  0  0  20  12   16   6
+         0  0  0  0  12  20   16   2
+         0  0  0  0  16  16   24   8
+         0  0  0  0   6   2    8   6
+    a = (26,30,40,13,0,0,0,1)ᵀ
+    b = (6,2,8,5,256,256,400,153)ᵀ.
+
+With column vectors, H_S(t)=D+tDᵀ is the projective matrix of S=B⋉DB. The C=S/soc S projective and normalized C-injective matrices are H=H_S−tI and J=H_S−I. At t=77 over F₁₀₇ the corank of H is at least two, witnessed by two left annihilators
+
+    (101,93,27,32,86,77,87,0),  (46,98,67,80,85,14,0,87).
+
+Since 82=77⁻¹ modulo 107 and J(t)=tH(1/t)ᵀ, J at 82 has the same defect. H−J=(1−t)I, so a single extra vector can never supply every old injective column on either side. This applies also to any number of deck translates of one marked vector after summing over internal grades.
+
+Now put U=Ind X⊕Ind Ω_B X and take Z=Ω_S U in the gendo-symmetric regular-side tests. The first three projective-multiplicity vectors in the minimal B-resolution of X are
+
+    p₀=e₃+e₇,  p₁=e₃+e₆,  p₂=e₂+e₅+e₆
+
+with zero-based vertex labels. As in the proof of the old-row test, X is an extension of D₀ Q by D₁ S_p, Q=R e_p/soc. The 7708 quotient retains exactness of F⊗_R P•(S_p) by its defining complete-resolution criterion. Thus the ordinary minimal horseshoe has lower terms from Q and upper terms from S_p. The off-diagonal maps are radical because the columns are disjoint. The lower first three tops are p,p,m; the upper three are p,m,1⊕m. The last upper top is also obtained directly over the native 190-dimensional rational core by two first_syzygy() calls on its fourth simple. For the induced module put u=a+tb. Its next syzygy has vector H_Sp₀−u. Modulo the span of H this gives the two additional columns u,p₀, since t is a unit. The second syzygy has vector v=u+H_S(p₁−p₀). The third is H_Sp₂−v. Modulo J this gives the two additional columns v,p₂.
+
+Over L=Z[t,t⁻¹] both rectangular matrices [H,u,p₀] and [J,v,p₂] have column span L⁸. To verify, in each case let f be the determinant of its first eight columns. For each maximal minor g formed by one or two column replacements take Res(f,g) over the integers. Their gcd is 2¹²¹ in the first case and 2⁹² in the second. Modulo two the polynomial gcd of all maximal minors including f is t⁷ in the first case and 1 in the second. Each integer resultant lies in the ideal of the minors. This ideal thus contains a power of two; after adjoining t⁻¹ its image modulo two contains one. In its quotient two is nilpotent and one is a multiple of two, giving the zero ring. Hence the maximal minors generate L and each rectangular matrix is surjective. The elementary adjugate identity on its 8×8 submatrices gives the last implication directly. The [determinant certificate and replay](../../../results/gorenstein-symmetry-counterexample/adjacent-orbit-mark-spans.md) use the previously certified matrix and integer polynomial determinants and resultants. This passes the full graded dimension-vector test for both regular sides, including the two explicit extra rows. The actual degree-zero proper-resolution test above still excludes both.

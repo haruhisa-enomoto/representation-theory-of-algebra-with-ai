@@ -1,0 +1,52 @@
+# Monomial complements and the Cartan sign of a conjugate cycle
+
+Date: 2026-12-03T04:09:00+09:00
+Agent: /root (proof), using the opposite-stable-maps lemma of /root/wild and the two-cycle calculation of /root/descent.
+Status: proved/agent, without independent audit or owner check.
+
+Let A be split basic over any field, e an idempotent, O=eAe, I=AeA and H=A/I. Suppose O has a quotient R=k[x]/(xˡ) with l≥4. Either of the following conditions implies that a radical lift of x in O has nonzero class in A/[A,A].
+
+1. All diagonal components of (rad H)² vanish.
+2. H admits a monomial quiver presentation.
+
+In particular either condition precludes finite global dimension for A. The hypotheses allow arbitrary numbers of vertices, arrows and crossing multiplicities. The bound l≤3 in finite global dimension is sharp under both hypotheses, as the Auslander algebra of k[x]/(x³) at its free summand has the monomial radical-square-zero two-cycle as quotient.
+
+## The relative trace
+
+Conjugate e to a sum of primitive vertex idempotents. Let φ:O→R be the quotient. On the category of vertices apply the functor R⊗_O eA, with right multiplication as the action on its left R-modules. The image of the combined site e is the free module R. Write Vᵢ=R⊗_O eAfᵢ on each complementary vertex. Every diagonal return d∈fᵢIfᵢ acts on Vᵢ through a free R-module. Define τ on I by [x]φ on O, by the functional α of the [opposite-stable-maps lemma](2026-12-03-040740-opposite-stable-maps-and-a-fourth-power-corner-quotient.md) on these diagonal returns and by zero on off-diagonal components. Here [x] extracts the linear coefficient and α(vu)=[x]tr(uv) for a factorization through a free R-module. The free-trace identity in that lemma proves τ([A,I])=0, by cyclically moving one factor past a return. It also proves the stronger identity
+
+    τ(ab−ba)=0  whenever a,b lie on reciprocal blocks and ab,ba∈I.         (1)
+
+Indeed the corresponding two composites factor through free R-modules, the exact hypothesis of the lemma. The two words in (1) may start at the same vertex.
+
+There is a connecting map HH₁(H)→I/[A,I]. In the normalized vertex-relative bar complex it sends a cycle to the boundary of a lifted chain, viewed modulo [A,I]. This is independent of the lift and of the representative, by lifting boundaries of two-chains. Its image is the kernel of I/[A,I]→A/[A,A], since an element of I that is a commutator sum in A gives a projected one-cycle on H. Equivalently use the ordinary relative exact sequence from the [corner ideal-trace argument](2026-12-02-233859-a-truncated-polynomial-quotient-of-an-idempotent-corner.md). Hence τ descends on the image of I in A/[A,A] once it vanishes on these connecting classes. A radical lift of x exists since radicals map onto radicals under a surjective map of finite-dimensional algebras; τ takes value one on any such lift. Finite global dimension would kill that class by the radical trace theorem.
+
+Under condition 1, a normalized one-chain is a sum of reciprocal radical pairs and terms with first coefficient a vertex identity and second coefficient a diagonal radical element. The former pairs satisfy (1) individually and the latter lift to cycles. This proves the assertion in that case. In particular all scalar diagonal corners in H suffice, even when its radical has large nilpotency index.
+
+## Cyclic words for a monomial quotient
+
+Under condition 2 choose the admissible paths of H as a basis, and regard a word as a formal sequence of arrows even when its product in H vanishes. Modulo boundaries every one-chain can be expressed as a sum of arrow cuts, meaning p[a] with a a single arrow and p a complementary admissible path, possibly a vertex. This follows by repeatedly expanding a product in the bracket using the degree-two Hochschild differential. More precisely for composable arrows a₁,…,aₛ and a closing path y the identity modulo boundaries in degree one is
+
+    y[a₁⋯aₛ] ≡ Σᵢ (aᵢ₊₁⋯aₛ y a₁⋯aᵢ₋₁)[aᵢ].                             (2)
+
+It holds even when the product in brackets is zero. The boundary of each arrow cut is the difference of the two full rotations obtained by placing the cut before or after its arrow, with each inadmissible path interpreted as zero. Thus the boundary separates by cyclic words (necklaces). Within one necklace put one cut position per distinct rotation; if the necklace is a proper power take its least period, retaining the full length when evaluating path products. An allowed edge for an arrow cut joins its two neighboring cut positions precisely when the complementary path is admissible. At an admissible cut position, the boundary-zero condition is exactly equality of the two neighboring edge coefficients, assigning zero to an absent edge. At an inadmissible cut position there is no boundary equation. Distinct admissible rotations really are different basis words, by use of the least period.
+
+When some rotation is inadmissible, cut the circle at all inadmissible positions. Any cycle is consequently a linear combination of sums of all the successive edges along intervals between such positions. An interval with a missing edge contributes nothing by the internal conservation equations, also when it consists of a single missing edge. On a surviving interval take b to be the product of its consecutive arrows and y the remaining closing path in the full word, taken at its formal length. Formula (2) expresses the interval sum as y[b]. If a product defining y or b vanishes, the sum is a boundary. Otherwise yb and by both vanish, since their cuts are the two inadmissible endpoints. Any lifts of y,b to A therefore satisfy (1). This covers intervals of length one and a complete period with a single inadmissible position.
+
+When all rotations are admissible, the cycle space is generated by the sum of all cuts over the least period. Write the word as P^m with P its primitive closed word. Formula (2) with b=P and y=P^(m−1) gives exactly this sum with coefficient one at every distinct cut. It lifts to a cycle over A by choosing a lift of P on its vertex and using its own (m−1)-st power. Its connecting image is zero without division by m. This includes loops and works in all characteristics. Thus τ kills the full connecting image in the monomial case.
+
+## Exclusion of the arithmetic cycle construction
+
+Suppose the geometric basic algebra of a finite-global-dimension algebra with separable semisimple residue has one retained central uniserial corner O=k[x]/(xˡ), l>1, and a single transitive complementary orbit of size r>1 whose quotient quiver is a connected oriented r-cycle with one arrow per step. Assume the ground determinant is −1 and the geometric determinant is +1. The [truncation and sign calculation](2026-12-03-033310-dimension-bounds-opposite-a-conjugate-cycle.md) then forces even r, r<l<2r and H the cycle truncated at path length r. Its diagonal corners are scalar and it is monomial. The present theorem forces l≤3, hence r=2 and l=3. The [two-cycle multiplication kernel](2026-12-03-035924-the-multiplication-kernel-opposite-a-truncated-cycle.md) excludes the latter case in every crossing dimension. Thus this entire sign-change mechanism is impossible over every field, including the four-cycle at dimension 1881 and every larger cycle.
+
+On two exchanged complementary vertices with t positive arrows in each direction and radical square zero, the same conclusion holds for every t. The [derived-quotient localization bound](2026-12-03-035412-connes-differentials-at-a-truncated-corner.md) gives t²≤l−1. The upper bound l≤3 gives t=1 and the preceding argument applies. The sharp Auslander algebra does not have the forbidden signs.
+
+## Disconnected cycles in an orbit of even size
+
+Retain the same two signs and uniserial corner but allow the quotient quiver to be a disjoint union of oriented cycles with one arrow per step, permuted transitively on all r labels. Suppose r is even. This parity is automatic when the label group is cyclic, since its nontrivial characters would all pair off at odd order. Then the only remaining disconnected case has four complementary vertices, two radical-square-zero two-cycles, l=3, characteristic different from two, and label permutation group C₄. In cyclic label order the complementary Cartan row is (b,b+1,b,b) up to reversal. The individual crossing dimensions u,v satisfy uv=3b+1. These conditions do not give a finite-global-dimension realization.
+
+Indeed write q for the number of components and d for their common cycle size, so r=qd. The case of loops cannot occur since the ambient quiver has no loops and quotient by vertices adds none. Each component is truncated at a common length h by transitivity and uniqueness of successors, just as in the connected case. Its radical cocenter forces h≤d. The fixed determinant equation lc−ruv=−1 (c the row sum) gives odd l, coprime to r, and the monomial bound gives l=3. The ideal-trace bound forces HH₁(H)≠0, hence h=d. Thus 1≤q(d−1)≤2 by additivity of HH₁ and the localization bound l−1=2. The only disconnected choice is q=d=2. Here B:HH₁(H)→HH₂(H) is an isomorphism on each component, so the [Connes rank bound](2026-12-03-035412-connes-differentials-at-a-truncated-corner.md) rules out characteristic two.
+
+Write G for the permutation group on these four labels. It preserves the matching of opposite vertices, hence lies in the dihedral symmetry group of a square. A transitive subgroup has order four or eight. One of order four is regular, and the full group of order eight contains a regular Klein four subgroup (the half-turn and a reflection through opposite edge midpoints generate one). If the action contains a regular Klein four, diagonalize the complementary block in its four sign characters. Each of the three nontrivial eigenvalues is ±1, as their product is the ratio −1 of the two specified determinant signs and the eigenvalues are integers. The diagonal entry of that block is one quarter the sum of its eigenvalues. But c=(4uv−1)/3 is 1 modulo 4. The three units must therefore sum to 3 modulo 4, requiring zero or two negative units. This contradicts product −1.
+
+It remains that G is cyclic of order four. Write (a,b',d',f) for the cyclic row. Its sign-character eigenvalue is a−b'+d'−f=−1 and its conjugate pair has norm (a−d')²+(b'−f)²=1, since the moving-sector product is −1. As c=2(a+d')+1 is 1 modulo 4, a and d' have the same parity, so they coincide. It follows that b',f are a,a+1 in some order and substitution in the fixed determinant gives uv=3a+1.

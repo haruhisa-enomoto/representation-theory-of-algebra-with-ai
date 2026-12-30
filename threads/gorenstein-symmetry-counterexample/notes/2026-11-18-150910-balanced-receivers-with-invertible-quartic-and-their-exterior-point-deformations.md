@@ -1,0 +1,40 @@
+# Balanced receivers with invertible quartic and their exterior point deformations
+
+Date: 2026-11-18T15:09:10+09:00
+Agent: Codex /root
+Status: proved/agent. Independent mathematical audit and owner check are deferred.
+
+Over ℚ the left Γ-modules of vector n(1,4,6,4,1) on which efhs is invertible are equivalent to the finite-dimensional representations of the homogenized enveloping algebra of sl₂. At central parameter zero this gives a commuting triple of operators. Scalar triples admit two-extension products, are derived orthogonal to every finite Lie point, and are detected by the original ideal on a quadric. They give balanced receivers with a nonsplit signed kernel.
+
+## A change of generators at the top
+
+Use the [five-vertex base Γ](../../openai-homological-counterexample-audit/notes/2026-10-19-111823-gamma336-elementary-proof-audit.md) and write τ=efhs. The graded subalgebra A on e,f,h,s has normal forms a+b s with a,b exterior on e,f,h. Its dimensions by degree are 1,4,6,4,1. Multiplication into its fourth degree is nondegenerate on each pair of complementary degrees. Indeed a nonzero s coefficient b can be multiplied on the left by a pure exterior complement to survive in the volume times s. For a pure exterior term use an exterior complement followed on the left by s. The derivation term on the top exterior form is zero. The same right-pairing argument moves s past an exterior complement using the normal form. Thus A is graded Frobenius with socle ℚτ. The full graded algebra has the direct normal form A⊕A z, since z anticommutes with every generator of A.
+
+Given a balanced module U with τ injective, put W=U₄. The graded map A⊗W→U is injective. Any nonzero kernel meets the socle τ⊗W, by the nondegenerate pairing just proved. Equality of dimension vectors makes it an isomorphism. The action of z is consequently fixed by its values on W. Write these as
+
+    z w = s T w − e X_e w − f X_f w − h X_h w.
+
+On a homogeneous a⊗w its value is (−1)^deg(a) a z w. The equation z²=0 in the degree-two normal form gives exactly
+
+    [T,X_e]=[T,X_f]=[T,X_h]=0,
+    [X_h,X_e]=2T X_e,       [X_h,X_f]=−2T X_f,       [X_e,X_f]=T X_h.
+
+For example the x s coefficients give centrality, and rewriting s e with d₀e=−2he gives the first sl₂ commutator. The other two use d₀f=2hf and d₀h=−ef. Conversely these equations give an action of the entire graded algebra on A⊗W. A map is exactly a linear map on W commuting with the four coefficient operators. Short exact sequences in either description give short exact sequences in the other. On the invertible summand of T the formula for s on W has sl₂ coefficients X_a T⁻¹ and central operator T⁻¹. It is the usual Lie-point construction. The other Fitting summand has nilpotent T. When T=0 the X_a commute, with no semisimplicity hypothesis.
+
+In particular the [mixed receiving module U₀](2026-11-18-150558-two-cubic-rows-pair-the-second-homology-and-return-eight-field-classes-in-degree-one.md) cannot lie inside a balanced τ-injective receiver or be a quotient of one. On restriction to A its two copies of F and its quotient point modules are graded free. The extension with F as submodule therefore splits upon restriction because graded free modules are injective here, and the extension onto the two quotient points splits because they are graded projective. Thus the restriction contains the nonzero summand L with L₀=L₄=0. A submodule of graded free A⊗W cannot have such a summand, since every nonzero submodule meets the bottom. A quotient is generated at four, whereas the L summand has a generator at three.
+
+## Scalar exterior points and their self-extensions
+
+For χ=(χ_e,χ_f,χ_h)∈ℚ³ let F_χ be the module given by T=0 and X_a=χ_a on ℚ. Write l=χ_e e+χ_f f+χ_h h and d=z+l. It has a top generator killed by d. The direct form A⊕A d and d²=0 give its projective resolution with one P_{4−j}=Γe_{4−j} per degree j from zero through four, with successive right multiplications by d. On the module itself the cochain differential is left multiplication by d. It vanishes on pure exterior words, and sends a word a s to ±a d₀l. Thus pure exterior two-forms represent classes in Ext²(F_χ,F_χ) modulo just the line ℚd₀l, interpreted as zero if l=0. Any exterior direction a∈span(e,f,h) gives a self-extension by replacing d with d+εa over ℚ[ε]/ε². The product with the direction b is represented by ±a b. Indeed right multiplication by a on successive terms of the d resolution is a degree-one lift of its defining cocycle, since d a+a d=0. Composition gives the exterior product at the second term.
+
+RHom(M,F_χ)=0 for every usual Lie point M=N(V) over the [four exterior generators](2026-11-18-111036-nonsplit-point-coefficients-and-the-reflected-resolution-chain.md). In its cochain on F_χ the differential on pure exterior forms in e,f,h of degree j has independent s coefficient, up to sign, equal to the input itself. The z term on these forms is exterior, since on the generator z acts by −l. The rank lower bounds binom(3,j) dim V sum on adjacent differentials to the entire intermediate dimensions and give exactness also at the two ends. Point duality gives RHom(F_χ,M)=0. Both vanishings extend to every module filtered by copies of F_χ.
+
+## The original and added coefficients on this family
+
+Let K be the two-dimensional coefficient of J with matrices D_e=2e₁₂, D_f=2e₂₁, D_h=diag(1,−1) and D_z=I. In the [right projective presentation of J](../../openai-homological-counterexample-audit/notes/2026-10-19-111823-gamma336-elementary-proof-audit.md), evaluate the relation w_i Φ(γ)−b_i δ(γ) on the generator of F_χ. In degree 5−i write γ=a+βd using A⊕A d. The w component on a is invertible onto the first summand since Φ(s)=s+Σx C_x changes s by exterior terms and Φ fixes the exterior arrows. This statement includes i=0, where both first spaces are zero. The w component on βd vanishes. Its b component is, up to sign, Φ(β)D_d since Φ(d) is scalar d and the derivation term δ(β)Φ(d) vanishes on the generator. Again β↦Φ(β) on the generator is invertible by the normal form. Consequently the ordinary tensor and first Tor are respectively copies of F_χ indexed by the cokernel and kernel of
+
+    D_d = I + χ_e D_e + χ_f D_f + χ_h D_h.
+
+For the module identifications the cokernel is generated by the classes of the b₄ generators, annihilated by d because Φ(d)=d. The kernel is generated at four by the relation representatives d u, u∈ker D_d. Left multiplication by d kills these, and left multiplication by the words of A gives all the βd representatives up to the vertex signs in the projective presentation. The dimension vectors just computed identify both modules. Higher Tor vanishes by the length-one presentation. The determinant is 1−χ_h²−4χ_eχ_f. On its zero locus D_d has rank one, since its trace is two. Hence H₀(J⊗^L F_χ)=H₁(J⊗^L F_χ)=F_χ on this quadric and J kills F_χ elsewhere. This argument does not require the two homology modules to split in the derived category.
+
+For the [44-dimensional B](2026-11-18-150524-a-noncyclic-right-coefficient-preserves-the-ordinary-comparison-on-two-lowering-points.md) and [two cubic rows N_σ](2026-11-18-150558-two-cubic-rows-pair-the-second-homology-and-return-eight-field-classes-in-degree-one.md), take any commuting triple with T=0. The full r=s−20z complex is exact: on pure e,f,h forms its s coefficient again supplies the full adjacent rank bounds. Here ω=efhz acts by zero, c₁s=τ by the identity from top to bottom, and c₂s=τ(X_h+X_e). For the last identity use z(s w)=−s z w and the exterior-complement normalization of c₂. The degree-four pure e,f,h terms vanish. Thus after contracting the r strand the two rows for B are (0,S) and (I,S), where S=X_h+X_e. Its degree-zero and degree-one tensors are coker S and ker S, with bottom generator b giving the quotient map onto coker S. The cubic row N_σ instead gives cokernel and kernel of S−σ/24. Its terminal element p_σ c₁ acts into this cokernel by a common sign times the identity. These formulas apply to arbitrary commuting nilpotents on top as well as to scalar points.

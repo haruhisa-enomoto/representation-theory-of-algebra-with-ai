@@ -1,0 +1,17 @@
+{
+  "source": "arXiv:2603.23354v1",
+  "author": "René Marczinzik, appendix to Markus Kleinau",
+  "locator": "main.tex1710–1713",
+  "selected_convention": "Signed Coxeter projective hits, as adopted in the existing September3 repository record; periodic Serre formality includes the stalk condition.",
+  "existing_records": [
+    "threads/paper-conjecture-resolutions/LEDGER.md",
+    "threads/paper-conjecture-resolutions/notes/2026-09-03-082930-kleinau-marczinzik-serre-formal-lattice-census.md",
+    ".research-scratch/homological-implications/2026-09-27-fifteenth-campaign/fresh/formal-occurrences.txt:162"
+  ],
+  "scope": "Every characteristic-two field; refutation by one finite lattice algebra.",
+  "excluded_assertions": [
+    "Literal unsigned premise: this witness does not satisfy it.",
+    "Failure of bare fractional Calabi–Yau periodicity: not claimed.",
+    "Serre formality in odd characteristic: not claimed."
+  ]
+}

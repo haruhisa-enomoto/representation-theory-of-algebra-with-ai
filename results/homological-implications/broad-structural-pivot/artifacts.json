@@ -1,0 +1,90 @@
+{
+  "created_at": "2026-09-27T22:21:35+09:00",
+  "audit": "Byte-transfer checks only. No independent mathematical audit or lead proof recheck.",
+  "artifacts": [
+    {
+      "source": ".research-scratch/homological-implications/2026-09-27-twenty-first-campaign/homological/broad-pivot/gnp-multiplicative-detection.md",
+      "preserved": "results/homological-implications/broad-structural-pivot/authored/homological/broad-pivot/gnp-multiplicative-detection.md",
+      "author": "/root/homological_candidates",
+      "sha256": "524b923e353be73bc4cde2923683aaf490f526ee65ce44686c9c0214d24ecf86"
+    },
+    {
+      "source": ".research-scratch/homological-implications/2026-09-27-twenty-first-campaign/homological/broad-pivot/wsms-perfect-base-change.md",
+      "preserved": "results/homological-implications/broad-structural-pivot/authored/homological/broad-pivot/wsms-perfect-base-change.md",
+      "author": "/root/homological_candidates",
+      "sha256": "74fa6333dbacb59aa787485e5bf0631d12f09d744fca6406ea760f11afe767d4"
+    },
+    {
+      "source": ".research-scratch/homological-implications/2026-09-27-twenty-first-campaign/homological/broad-pivot/handoff.md",
+      "preserved": "results/homological-implications/broad-structural-pivot/authored/homological/broad-pivot/handoff.md",
+      "author": "/root/homological_candidates",
+      "sha256": "135891ef24a0a89e5a8dedd4dd0a79264800125e43b552704a9b506970ff5883"
+    },
+    {
+      "source": ".research-scratch/homological-implications/2026-09-27-twenty-first-campaign/homological/broad-second-pass/low-repdim-corners.md",
+      "preserved": "results/homological-implications/broad-structural-pivot/authored/homological/broad-second-pass/low-repdim-corners.md",
+      "author": "/root/homological_candidates",
+      "sha256": "7140b1f6e9d8dd7fba5a140870c8da2ee7d5060c1b6a844559463d9dad4e388c"
+    },
+    {
+      "source": ".research-scratch/homological-implications/2026-09-27-twenty-first-campaign/homological/broad-second-pass/handoff.md",
+      "preserved": "results/homological-implications/broad-structural-pivot/authored/homological/broad-second-pass/handoff.md",
+      "author": "/root/homological_candidates",
+      "sha256": "ec0b6fcd872e263aaef037071462243fe9f17c2370fc211a0faba8cb993684cb"
+    },
+    {
+      "source": ".research-scratch/homological-implications/2026-09-27-twenty-first-campaign/fresh/gnp-convolution-obstruction.md",
+      "preserved": "results/homological-implications/broad-structural-pivot/authored/fresh/gnp-convolution-obstruction.md",
+      "author": "/root/fresh_candidates",
+      "sha256": "e774640d7ebb5b0f4769a11fc33233bb22f681ea70d870a5d770c677edfb320d"
+    },
+    {
+      "source": ".research-scratch/homological-implications/2026-09-27-twenty-first-campaign/fresh/broad-target-kinser-lara.md",
+      "preserved": "results/homological-implications/broad-structural-pivot/authored/fresh/broad-target-kinser-lara.md",
+      "author": "/root/fresh_candidates",
+      "sha256": "16aa649fdf6174a976b63f185962339e0865fda2744dbbc4d25ba5f54937d552"
+    },
+    {
+      "source": ".research-scratch/homological-implications/2026-09-27-twenty-first-campaign/fresh/pure-projective-target-exclusion.md",
+      "preserved": "results/homological-implications/broad-structural-pivot/authored/fresh/pure-projective-target-exclusion.md",
+      "author": "/root/fresh_candidates",
+      "sha256": "984511b4c38abe2f5a05bf2886652446fb2c158baf67fd59dec8f93f24654406"
+    },
+    {
+      "source": ".research-scratch/homological-implications/2026-09-27-twenty-first-campaign/fresh/broad-second-pass/lapid-corner-rigidity-proof.md",
+      "preserved": "results/homological-implications/broad-structural-pivot/authored/fresh/broad-second-pass/lapid-corner-rigidity-proof.md",
+      "author": "/root/fresh_candidates",
+      "sha256": "a5bc0fdf404806d2d74a6c004956bc8250ae2518c09f31961f5db6b17df61b31"
+    },
+    {
+      "source": ".research-scratch/homological-implications/2026-09-27-twenty-first-campaign/papers/gnp-mixed-satellite-reduction.md",
+      "preserved": "results/homological-implications/broad-structural-pivot/authored/papers/gnp-mixed-satellite-reduction.md",
+      "author": "/root/paper_candidates",
+      "sha256": "32a7d2787a881b59dd8b8da84bb5c4879005c322e54f8df93a853e9ed32fbbd3"
+    },
+    {
+      "source": ".research-scratch/homological-implications/2026-09-27-twenty-first-campaign/root/route-boundaries.md",
+      "preserved": "results/homological-implications/broad-structural-pivot/authored/root/route-boundaries.md",
+      "author": "/root",
+      "sha256": "f573c8d5c8e9cce0c6bfd309272e01025b78db0624d5b85a8fe40a8b13107cec"
+    },
+    {
+      "source": ".research-scratch/homological-implications/2026-09-27-twenty-first-campaign/root/lapid-citations.json",
+      "preserved": "data/homological-implications/broad-structural-pivot/lapid-citations.json",
+      "author": "/root",
+      "sha256": "39657209f0030788c46da1ab91e177f352cbca9d4ac3cad39444553d7a9471a7"
+    },
+    {
+      "source": ".research-scratch/homological-implications/2026-09-27-twenty-first-campaign/root/kinser-lara-citations.json",
+      "preserved": "data/homological-implications/broad-structural-pivot/kinser-lara-citations.json",
+      "author": "/root",
+      "sha256": "3240d0ab0c59a721d4c026611edaf42fa3d18625ea45a417a0b164cc72e6b6a2"
+    },
+    {
+      "source": ".research-scratch/homological-implications/2026-09-27-twenty-first-campaign/papers/lapid-source-status.md",
+      "preserved": "results/homological-implications/broad-structural-pivot/authored/papers/lapid-source-status.md",
+      "author": "/root/paper_candidates",
+      "sha256": "abd05855759a2531c2a796a33c23499f5ecf072218043c02a6ed360a0511983a"
+    }
+  ]
+}

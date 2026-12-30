@@ -1,0 +1,45 @@
+# Independently twisted rows on three-layer quivers
+
+Date: 2026-11-19T11:55:55+09:00
+Agent: OpenAI Codex (twisted-matrix construction)
+Status: proved/agent. Independent audit and owner check are pending.
+
+Let B be a split bound-quiver algebra over a field k. Its vertices are partitioned as sources I, middles E, sinks Z. All arrows go from I to E or E to Z; all relations are linear combinations of paths of length two with common endpoints. Write H_es for the k-span of the arrows s→e, where s∈I, e∈E. For a module X, a matrix ρ of paths is evaluated as a map X(ρ) from the displayed source spaces to the displayed target spaces. Its projective map runs in the opposite direction. Lρ and Uρ denote respectively the cokernel of this projective map and the kernel of its Nakayama image.
+
+Choose one incoming row α_e: ⊕_{s∈I} X_s^{m_es}→X_e at each e. Its entries from s belong to H_es. Other incoming marks are arbitrary matrices of corner paths, from sums of spaces at sources to sums of spaces at sinks. Denote the full incoming family by Σ. On the outgoing side take one image of each α_e under an independently chosen layer-preserving k-linear quiver automorphism of B, and arbitrary additional corner matrices. An automorphism here permutes vertices within each layer and acts invertibly on the arrow spaces between corresponding vertices. Its action need not agree with the others. Source-wise changes of column bases, and scalar changes on the row target, also preserve the result. Denote the outgoing marks by Τ.
+
+Assume (i) the only finite B-module on which every Σ-mark is invertible is zero and (ii) Hom_B(⊕_{σ∈Σ}Lσ,⊕_{τ∈Τ}Uτ)=0. If there is a nonzero B-module of any dimension on which all Σ-marks are injective and all Τ-marks are surjective, there is a nonzero finite such module over k.
+
+## Cross factorization and incomplete rows
+
+For an incoming evaluation σ:X_A→X_D and outgoing evaluation τ:X_F→X_C, with vertex lists and multiplicities allowed, condition (ii) says every A→C matrix w of native paths has the form
+
+    w = a σ + τ b,
+
+with a:D→C, b:A→F native matrices. This is the mixed projective factorization from the [mixed projective factorization](2026-11-11-111519-orthogonal-invertibility-controllers-have-bounded-witnesses.md#limit-of-the-method), written in evaluation orientation; it follows by projective-injective duality. The relation holds for each incoming and outgoing mark separately.
+
+If no outgoing row reaches a middle e, the simple at e is already a finite mixed witness. Otherwise, since there is one outgoing row per incoming middle, the outgoing targets cover E exactly once. Fix an outgoing row at e and let W_es⊂H_es be the span of the entries from s into this row. We show W_es=H_es for every s.
+
+Suppose H_es/W_es≠0. Every source s occurs among the source slots of at least one incoming test, since otherwise the simple at s would invert all incoming marks. If any such incoming mark ends entirely at sinks, or is a row at e'≠e, then in its factorization against this outgoing row the term aσ is zero (no paths from its targets to e). In a fixed s slot, τb belongs to W_es, since the only paths between sources are scalar multiples of identities. Arbitrarily choosing an arrow from H_es outside W_es for that slot contradicts the factorization. Consequently s occurs only in α_e.
+
+Modulo the spans W_er independently in all source slots r of α_e, the space of native matrices to e surjects onto ⊕_r(H_er/W_er)^{m_er}. Only the term aα_e remains, and a is a scalar endomorphism at e. The quotient therefore has dimension at most one and is spanned by the class of the row itself. In particular m_es=1 and the unique α_e entry from s has nonzero class. Put one copy of k at each of s,e and zero elsewhere. Choose a linear functional H_es→k that is 1 on that nonzero entry to specify the arrow maps. All length-two paths vanish. On this module α_e is an isomorphism and every other incoming mark has both its spaces zero. This contradicts (i).
+
+Every outgoing row thus spans all its H_es. Each α_e also spans, by applying the inverse of the individual equivalence carrying it to an outgoing row. After invertible column operations among the slots at each s, each incoming or outgoing row consists of a basis of every arrow space H_es and additional zeros. Write ρ_e for the row listing a basis of all arrows into e. The complete row ρ_e is a direct summand of the transformed projective map: every zero column gives an additional projective codomain summand, with zero differential to it. On each common mixed witness the complete rows are all injective by the incoming tests and surjective by the outgoing tests. This includes isolated or uncovered source vertices; zero-dimensional arrow spaces simply contribute no basis terms.
+
+## Localization and the finite witness
+
+Invert the projective maps for the complete rows and denote the localization algebra by B'. Inverting all rows identifies a representation at each e with
+
+    X_e = ⊕_{a:s→e} X_s.
+
+Maps along each first arrow are the summand inclusions. For an arrow b:e→z, its components are the maps corresponding to the corners ba. The linear relations among these components are exactly the original length-two relations. Thus choosing bases of each space of surviving s→z paths identifies this module category, including arbitrary modules, with representations of the finite bipartite quiver on I∪Z having those bases for its arrows. In particular B' is Morita equivalent to a finite-dimensional hereditary algebra: under this equivalence the localized vertex projectives at I∪Z are the vertex projectives of the bipartite quiver, and a localized middle projective is the displayed finite direct sum. Their sum is a finite-dimensional projective generator, so its endomorphism ring B' is finite-dimensional as well. The identification preserves and reflects nonzero objects and finite-dimensionality.
+
+For completeness the mixed factorization, hence the mixed cross-Hom vanishing, survives localization. In projective orientation fix an incoming t:P→Q and outgoing u:R→S, and recall Hom_B(R,Q)=t Hom_B(R,P)+Hom_B(S,Q)u. Each inverted projective matrix d is a summand of an incoming mark, so the same equality holds with t replaced by d, by projection to the corresponding direct summand. In a word R→Q containing inverse matrices and native maps, consider the first inverse d⁻¹ from the R end. Its native prefix v:R→cod(d) is d a+b u, so the term containing d a cancels an inverse and the other factors through u. Induction reduces to a native term, which factors through t or u. Words span the localized Hom spaces between localized finite projectives by the presentation adjoining supported inverse matrices; direct summands are obtained by taking the respective corners. The same mixed factorization therefore holds over B'. Since B' is finite-dimensional, the localized generators L_{t_B'},U_{u_B'} are cross-orthogonal. Their vanishing conditions on a B'-module are exactly the original injectivity and surjectivity conditions under restriction.
+
+Any assumed nonzero arbitrary mixed witness inverts all complete rows and so comes from B'. [Hereditary Asai](2026-11-12-030533-hereditary-asai-over-every-field-by-common-presentations.md) and the [arbitrary-module common orthogonal criterion](2026-11-11-145955-infinite-dimensional-common-orthogonals-detect-functorial-finiteness.md) give a nonzero finite mixed witness on B' over k. Indeed otherwise the two finite cross-orthogonal generators would yield a bicompact pair, hereditary Asai would make it functorially finite, and the arbitrary mixed witness would contradict Claim 2. Restriction returns the asserted finite B-module.
+
+## Several output slots at a middle
+
+More generally take one matrix α_e:⊕_s X_s^{m_es}→X_e^{h_e}, h_e>0, at each middle e. Its independently twisted outgoing image may also be changed by a scalar invertible basis change in the output multiplicity space. Suppose for every e and s with H_es≠0, some incoming mark using s has all its targets among the sinks or at a different middle e'≠e. This holds, for example, if every source incident to a first arrow occurs in an incoming corner matrix. Under this condition the same conclusion holds, even without assumption (i).
+
+As above, either a missed middle gives a simple witness or exactly one outgoing matrix ends at each e. If its target has h' slots at e, choose the incoming test in the stated hypothesis for each s. Project the mixed factorization to one such s slot. Every element of H_es^{h'} can be used as the s-column in a native matrix to e^{h'}, and no term through the incoming matrix is possible. Thus the outgoing matrix columns with that source span H_es^{h'}. Source-wise column operations convert them into a basis in coordinate form plus possible zeros. This produces h' direct summands equal to ρ_e and zero columns. Its preimage under the particular twist has the same spanning property at its incoming middle. The proof from the localization paragraph applies.

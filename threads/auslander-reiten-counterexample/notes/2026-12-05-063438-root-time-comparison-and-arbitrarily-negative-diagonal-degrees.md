@@ -1,0 +1,20 @@
+# A root-time comparison gives arbitrarily negative diagonal degrees
+
+Date: 2026-12-05T06:34:38+09:00
+Agent: OpenAI Codex, lead proof.
+Status: proved/agent, without independent or owner check.
+
+For each l≥2 one finite-dimensional ordinary algebra of finite global dimension over F₂₅ admits infinitely many pairwise totally Hom-orthogonal perfect complexes with scalar self-Hom in exactly degrees 0 and 3−2l. In the construction of [the degree −1 family](2026-12-05-061317-infinitely-many-orthogonal-presilting-complexes-over-a-finite-field.md) one can use a single timed tree and its rank-one root in place of the three-coordinate untwisted Frobenius comparison.
+
+Let B be the [one-coordinate unpinned tree window](2026-12-05-050357-frobenius-on-rooted-spectral-trees.md), after extension to k=F₂₅, keeping the fifth-power arithmetic operator. Its Mₙ have zero cross-Hom and diagonal self-Hom k in degrees zero and one. The root rMₙ is one-dimensional, and the time t on that root is the identity. Scaling time gives the nonzero diagonal tangent, detected already at the root. Use also [the l-fold pinned tensor chart](2026-12-05-061317-tensor-powers-of-a-pinned-local-system-and-odd-spheres.md), objects Yₙ and mutation L with Tₙ=LYₙ, and put h=2l−1. Each Yₙ is exceptional, while the dual of RHom(Tₘ,Tₙ) is zero off the diagonal and scalar in degrees −h and 0 on it. The trace at an old product vertex pairs the identity with the nonzero scalar dₙˡ.
+
+For tree objects U,V form a two-term mixed complex D_r(U,V) on their root fibers, in degrees 0 and 1, with differential f↦t_V f−f t_U⁵. In a finite directed window use the source root several layers earlier for the output equations and the target root several layers later. Pad a time or its fifth power using identity links to use the same two end evaluations. This is a map of finite exterior products of projective evaluation functors. For arbitrary perfect arguments use total Hom between the evaluations; projection to the degree-zero column is a chain map to B_r(U,V)=Homₖ(r_sU,r_tV). Ordinary root evaluation also maps RHom_B(U,V) to B_r(U,V). The padding does not change either map on the local marked objects. At all height pairs the displayed differential is zero, and its diagonal generator lifts to first order in source and target time tangents a,b precisely when b=0. Indeed (1+εa)⁵=1 and the target change is εb. Consequently the mixed tangent row is a nonzero multiple of b.
+
+On the product chart use the objects Nₙ=Mₙ⊠Yₙ. As in the preceding degree −1 construction, set A′=RHom_B(U,V)⊗RHom_C(P,Q) for the two pairs of arguments. Put T(P,Q)=Dₖ RHom_C(LQ,LP) and take
+
+    D′ = D_r(U,V)⊗T(P,Q),      W = B_r(U,V)⊗T(P,Q),
+    K  = fib(A′⊕D′ → W).
+
+The first summand maps by root evaluation and the old-vertex supertrace. The second summand maps by projection to the degree-zero root column and the identity on T. All three functors are zero on unequal N-heights. At equal heights D′ has the four cohomology degrees −h,1−h,0,1. Its map to W is an isomorphism in degrees −h and 0. The A′ map in degree zero is also nonzero by the trace. It follows that K has scalar cohomology in degrees 1−h and 0 and two-dimensional cohomology in degree 1. Its degree-zero line has nonzero components in both degree-zero input lines. The map from H¹K to H¹(A′⊕D′) is an isomorphism.
+
+Take the triangular diagram on Nₙ,Nₙ for a generator of H⁰K as arrow. The maps of its two old degree-one endomorphisms into H¹K are, up to nonzero row scalings, b−a and b. The degree-zero map from the two old identity lines has rank one. The triangular Hom fiber has only the identity and the residual group in degree 2−h=3−2l. At different heights its terms all vanish. Perfect-kernel representability, a common shift to make the triangle connective and the smooth embedding into an ordinary finite-global-dimension perfect category are as in the linked construction. This family requires no arithmetic clock in the mixed comparison; the remaining height translation is a separate condition.

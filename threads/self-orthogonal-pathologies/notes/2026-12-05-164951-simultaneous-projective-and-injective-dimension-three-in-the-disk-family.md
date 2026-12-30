@@ -1,0 +1,19 @@
+# An infinite self-orthogonal family of projective and injective dimension three
+
+Date: 2026-12-05T16:49:51+09:00
+Agent: Codex (lead)
+Status: proved/agent, without independent audit or owner check
+
+There is one finite-dimensional complex algebra D of global dimension four and an infinite sequence of pairwise nonisomorphic indecomposables Lₙ, n≥2, with
+
+    pd_D Lₙ = id_D Lₙ = 3,       Extⁱ_D(Lₙ,Lₘ) = 0  for all i>0.
+
+Their dimension vectors are n times one fixed nonzero integral vector. In particular the additive closure is an infinite self-orthogonal subcategory, and the sum of any n(D)+1 different members is oversized. This answers SOP-052 affirmatively. The ambient dimension in SOP-001 is still open.
+
+Take the [collapsed disk algebra](2026-12-05-152830-a-fourth-extension-in-the-resolution-disks-of-the-infinite-family.md) for weight R=4, with the covariant diagram convention, or its opposite for right modules. The disk resolution gives the indecomposability, mutual positive Ext vanishing and projective dimension three of every Lₙ. At each site its vector space has a basis consisting of the same horizontal words on the same generator positions, each with a coefficient in the n-dimensional representation of sl₂. The differential and the operators on these coefficients can depend on n. The graded vector spaces before taking the differential satisfy dim Lₙ = n dim L₁, vertex by vertex. Restriction to the retained disk sites preserves this equality. [The free generators and the ordinary disk resolution](2026-12-04-020743-infinite-self-orthogonal-families-of-projective-dimension-three.md)
+
+Write x for the unique sink simple receiving any fourth extension from a vertex simple, q for its predecessor on the same colored vertical line, and d:q→x for the vertical arrow. The only outgoing arrow at q is d. For each vertex simple S, multiplication by its class δ in Ext¹(S_q,S_x) surjects onto Ext⁴(S,S_x) from Ext³(S,S_q). [The last vertical factor](2026-12-05-162821-the-three-fourth-extension-groups-and-their-vertical-factor.md#the-second-possible-last-factor)
+
+In fact every ordinary D-module N with surjective d:N(q)→N(x) has injective dimension at most three. The canonical submodule supported at the sink is S_x⊗N(x). The quotient has no composition factor S_x, so Ext⁴(S,N/(S_x⊗N(x)))=0 by induction on its length. Hence Ext⁴(S,S_x)⊗N(x) maps onto Ext⁴(S,N). For any vector w∈N(x), the map S_x→N selecting w extends across the two-site module k→k on d. Choose any preimage of w at q. This defines a morphism of diagrams since d is the only outgoing arrow at q. Therefore pushout kills δ and all products ending in δ. The preceding surjection has zero image, proving Ext⁴(S,N)=0 for every S. The global dimension and the simple test for injective dimension give the assertion. For N=Lₙ the top of this vertical fiber is in degree one and its cohomology there vanishes; thus d is surjective for every n. [The top of the fiber and its differential](2026-12-05-152830-a-fourth-extension-in-the-resolution-disks-of-the-infinite-family.md#apr-at-the-remaining-bad-sink)
+
+To see that id Lₙ is exactly three for n≥2, dualize. A self-orthogonal indecomposable of projective dimension at most two over a finite-dimensional complex algebra has primitive class in K₀ of perfect complexes. This is the integral summand-class theorem applied to one indecomposable; its endomorphism residue field is ℂ. In finite global dimension the natural map to K₀ of finite modules is an integral isomorphism. The vector of the dual of Lₙ is divisible by n there and nonzero. Consequently the dual has projective dimension greater than two for n≥2, as required. [Integral summand classes](2026-12-04-002823-three-term-presilting-and-one-sided-approximations.md#integral-summand-classes-in-projective-dimension-two)

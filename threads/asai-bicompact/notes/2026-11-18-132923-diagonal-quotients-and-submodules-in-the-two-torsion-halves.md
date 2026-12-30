@@ -1,0 +1,46 @@
+# Diagonal quotients and submodules in the two torsion halves
+
+Date: 2026-11-18T13:29:23+09:00
+Agent: OpenAI Codex
+Status: proved/agent. No independent audit or owner check.
+
+Let B be triangular with diagonal algebras C=eBe and D=fBf, connecting bimodule H=eBf, and finite right-module tests M,N with zero cross-Hom. Suppose M is generated at e and N cogenerated at f, as in the [triangular reduction by the simple partition](2026-11-18-131721-a-triangular-subalgebra-preserves-both-orthogonality-tests.md). Put F₀=M⊥ and T₀=⊥N in finite modules, meaning the objects X with Hom(M,X)=0 and the objects Y with Hom(Y,N)=0 respectively.
+
+**Theorem.** Over every field a nonzero finite common orthogonal exists if and only if there are finite X∈F₀ and Y∈T₀, at least one nonzero, with a C-epimorphism Xe→Ye and a D-monomorphism Xf→Yf. These two maps need only be linear over their respective diagonal algebras. On a bicompact pair F₀,T₀ are its two actual halves.
+
+**Consequences.** In any faithful geometric bicompact failure, the socles of the left columns and right rows of H define a bipartite directed graph in which every terminal strongly connected component has a branching vertex, counting multiplicities. In particular any bicompact pair whose geometric mixed bimodule has uniserial or zero left columns and right rows is functorially finite in every dimension. Unrestricted Asai over each field can be tested with both diagonal algebras split bipartite hereditary, rad(C)Hrad(D)=0, and all upstream simples torsion and downstream simples torsion-free, over finite extensions of that field. In a minimum such failure the same socle branching is necessary.
+
+## Varying the attachment between two fixed modules
+
+For the forward implication take X=Y to be a witness. Conversely let q:Xe→Ye be onto and i:Xf→Yf injective. On the fixed spaces Xe and Yf the possible attachments form the affine space
+```
+S = Hom_D(Xe⊗_C H,Yf).
+```
+Pull the attachment of Y back along q⊗H. This gives a B-module surjecting onto Y with kernel supported at e. Its maps to N vanish because both the kernel and Y map trivially to N. Push the attachment of X forward along i. This gives a B-module containing X with quotient supported at f. Its incoming maps from M vanish by the dual argument. Thus the two open Hom-vanishing loci in S are nonempty, each containing its own specified point. On the irreducible affine space over the algebraic closure they intersect. The fixed spaces are nonzero in total by the hypotheses on q,i. The construction yields a finite common orthogonal over a finite extension and restriction of scalars preserves the two vanishings, including over finite or imperfect base fields. [Finite scalar descent](2026-11-18-112632-scalar-extension-and-the-three-layer-test-over-each-field.md#changing-scalars-on-a-given-pair)
+
+For fixed X,Y over an algebraic closure this also gives a numerical test on their ordinary diagonal tops and socles. Use basic diagonal algebras. For each e_i let A_i be the space of maps induced on the i-th top spaces by Hom_C(Xe,Ye), and for each f_j let D_j be the space induced on the j-th socle spaces by Hom_D(Xf,Yf). An epimorphism is detected on tops by nilpotence of the radical. A monomorphism is detected on socles because every nonzero kernel has a simple submodule. For positive integers a,b one can achieve both maps from a copies of X to b copies of Y after common amplification precisely under the inequalities
+```
+a dim A_i* U ≥ b dim U    for U ⊆ (top_i Ye)*, every i,
+b dim D_j V  ≥ a dim V    for V ⊆ soc_j Xf,    every j.
+```
+A_i* denotes the space of dual maps and application of an operator space means the span of its images. The rectangular matrix blow-up criterion gives a full-column substitution at one size for each satisfied coordinate inequality. Take a common multiple of all these sizes. Each coordinatewise full-rank condition pulls back to a nonempty open in the space of matrices of actual C-homomorphisms or actual D-homomorphisms, since projection to the corresponding operator space is onto. Finitely many such opens intersect. Necessity follows by applying a full-column map to the copies of each subspace. The two resulting diagonal maps then give the attachment interpolation above. [The rectangular blow-up criterion and its multiplicity calculation](2026-11-18-124522-two-expansion-inequalities-for-finite-common-orthogonals.md#the-fixed-operator-spaces)
+
+## The socles of the bimodule in a faithful failure
+
+Work geometrically with B basic. A common orthogonal W of arbitrary dimension that is faithful puts every ordinary projective in F₀ and every ordinary injective in T₀. In fact B embeds in a finite sum of copies of W by evaluation at a finite list of vectors separating the elements of B. Dually the products of maps from W to the ordinary injective cogenerator give a surjection from a sum of copies of W to that cogenerator, since the annihilator of their images under field duality is the annihilator of W. These observations also follow from the [faithful common-orthogonal proposition](2026-11-11-162341-faithful-common-orthogonals-put-projectives-in-f-and-injectives-in-t.md#proofs).
+
+Write L_ij for the dimension at e_i of the left C-socle of Hf_j, and R_ij for the dimension at f_j of the right D-socle of e_iH. Draw L_ij arrows f_j→e_i and R_ij arrows e_i→f_j. In a faithful failure every row and column of H is nonzero: generation at e forces zero downstream spaces on zero columns, and cogeneration at f forces zero upstream spaces on zero rows. Each ordinary vertex of this graph therefore has an outgoing arrow.
+
+For nonnegative integral column vectors m,n consider X=⊕_i(e_iB)^{m_i} in F₀ and Y=⊕_j D_k(Bf_j)^{n_j} in T₀. The upstream and downstream maps in the theorem exist precisely when
+```
+m ≥ L n,               n ≥ Rᵗ m
+```
+componentwise. Indeed Xe is the indicated sum of C-projectives, and Ye is the sum of the duals of the corresponding left columns Hf_j. Their socle multiplicities give the top multiplicities of Ye. Likewise Yf is the indicated sum of D-injectives and Xf is the sum of the right rows. Covers and envelopes prove necessity and sufficiency. If the graph has a terminal component that is one directed cycle with unit multiplicities, set m,n to its indicator vector to satisfy both inequalities. Conversely a nonzero solution is supported on a set closed under outgoing arrows. Summing the two inequalities counts every supported coordinate with its outdegree. Since every outdegree is at least one, all supported vertices must have outdegree exactly one. Following arrows gives a terminal unit cycle. Thus the projective and injective test for a nonzero finite witness is exactly the terminal-cycle condition. It fails at every terminal component of a faithful bicompact counterexample.
+
+If each row and column of the original geometric H is uniserial or zero, assume an infinite-only witness W and quotient B by its annihilator. Replace M by its largest quotient and N by its largest submodule killed by that ideal. These compatible tests have the same Hom spaces on quotient modules, have no finite witness, and have W as a faithful witness. Their simple partition is inherited on the surviving vertices. Each surviving mixed row and column is a quotient of its former uniserial module, hence uniserial and nonzero by faithfulness. Its socle is simple. Every vertex now has outdegree one, giving the forbidden terminal component. This proves the uniserial criterion.
+
+## Both diagonal algebras in the full three-layer reduction
+
+Use the [full three-layer test over each field](2026-11-18-112632-scalar-extension-and-the-three-layer-test-over-each-field.md). A failure yields one on a split three-layer algebra over a finite extension of the original field, with source-to-middle and middle-to-sink arrows, arbitrary quadratic relations, and possibly direct source-to-sink arrows. Take its triangular subalgebra for the actual partition into torsion and torsion-free simples, then the faithful images on H. A torsion sink has a zero row and a torsion-free source a zero column, so both disappear. The remaining C vertices are original sources and torsion middle vertices. Its only possible radical blocks go from the former to the latter and have zero pairwise products. Quotienting the individual arrow spaces to act faithfully still leaves a split bipartite hereditary path algebra. Likewise D has torsion-free middle vertices and original sinks, and its only arrows go from middle to sink. Since H⊆rad A and (rad A)³=0, rad(C)Hrad(D)=0. Every C-simple is torsion and every D-simple is torsion-free. The resulting tests preserve failure by triangular restriction.
+
+This proves the reduction stated above. Conversely every algebra in the displayed test is itself a finite-dimensional algebra over the original field by restriction of the central finite extension. If desired quotient a failing test algebra by the annihilator of a common orthogonal. Diagonal quotients of split bipartite hereditary algebras are again split bipartite hereditary, and the mixed zero product persists. This gives the faithful form and its socle branching. The full case with branching and arbitrary maps between the two hereditary sides remains open.

@@ -1,0 +1,33 @@
+# Depth projectors in the pinned tree and an invertible boundary return
+
+Date: 2026-12-05T06:34:38+09:00
+Agent: OpenAI Codex, graded-realization assignment.
+Status: proved/agent, without independent or owner check.
+
+Work with the timed rooted-tree chart S over k=F₅, with branching ℓ=3. Form the homotopy pushout imposing tᵣ=1 on the single root vertex, by identifying k[tᵣ] with k there. Call this the pinned chart. Its derived Hom on Wₙ,Wₘ is k in degree zero for n=m and k in degree two for n≠m. Indeed Mayer–Vietoris takes the fiber of RHom_S⊕k→RHom_{k[tᵣ]}(k,k). At equal heights, the H¹ of the first term maps isomorphically to the time derivative at the root. At unequal heights only the k in degree zero of the root chart contributes, matching the root's degree zero. The pinned construction is a finite cell attachment to the finite dg model. A pinned factor thus has exceptional diagonal, and tensoring any finite number of such factors with one ordinary timed factor on the diagonal height family retains total orthogonality and the original self-Hom.
+
+In the ordinary zeroth algebra of that chart, additionally invert X, Θ and X−1 on the nonroot vertices. They are invertible on all standard Wₙ. The resulting ordinary presentation has the following root projectors. For any module, denote its root by W. The C=k[X,X⁻¹] module on V is the induced module C⊗_{σ,C} (r+i)V with σ(X)=X^ℓ, because the tree arrow sum U gives the inducing map and Θ inverts its ℓ basis columns. At level zero, the space on which X=1 is exactly W, since X−1 is invertible on the complement.
+
+Inductively, at level j≥1 the summand on which Φ_{ℓʲ}(X) annihilates the module comes only from the previous level's live part by induction. There are genuine direct-sum splittings at every fixed finite level: if X^{ℓʲ⁻¹}−1 is invertible on a summand before induction, X^{ℓʲ}−1 is invertible on its induced summand. On the finite-order part the roots are separable and the coprime factors of X^{ℓʲ}−1 give the splitting by the Chinese remainder theorem. The colors commute with X and preserve these pieces. The first generation is C/(Φ_ℓ)⊗ₖW, since the fiber over X=1 includes the root itself and precisely the first-generation roots elsewhere.
+
+Put kⱼ=k[µ_{ℓʲ}^{prim}], equivalently the finite field k[X]/Φ_{ℓʲ}, and start with W₀=W. Along the live subspace at generation j−1 write the module kⱼ₋₁⊗Wⱼ₋₁; here Wⱼ₋₁⊂W is a functorial direct summand from the earlier steps. Its full primitive child space is kⱼ⊗Wⱼ₋₁. On that space time is the ordinary Frobenius of kⱼ on the first factor and the identity on the second, since the root time is 1, time commutes with U and carries X to X⁵. The live/leaf projection commutes with X and Frobenius. By elementary descent over the finite cyclic Galois field extension, it is the base change of a k-linear projection on Wⱼ₋₁. Its leaf image gives a functorial direct summand hⱼW and its live complement Wⱼ. Induction thus gives pairwise orthogonal functorial root projections hⱼ for all j≥1. In any module over this ordinary chart, W=Wₙ⊕⊕_{j≤n}hⱼW at every fixed n. This notation Wₙ for the residual live subspace in this paragraph is independent of the standard height-n module. On the standard height-m module hⱼ acts by δⱼₘ.
+
+Every fixed hⱼ is a word in the ordinary zeroth algebra. For instance let A=(U−r)(r+i), D=Y(1−r), d the leaf projection. Then the normalized root-to-leaf-to-root operator r Dʲ d Aʲ r /[ℓʲ⁻¹(ℓ−1)] is hⱼ: on an input at the root it sums its j-step primitive descendants, discards the live ones, and returns the leaf projection along each of the exactly ℓʲ⁻¹(ℓ−1) primitive labels. The polarizations above show the labelwise endomorphism is the same hⱼ on every such label. In particular the idempotent identities hold in the algebra itself, by evaluation on its regular module.
+
+## An identity for infinite rational returns
+
+For any associative ring (or additive category) suppose A,B are partial inverse operators with BA=e idempotent, A=Ae and B=eB. Then AB is also idempotent. Put ρ=1−AB, d=1−BA. One has ρ A=Bρ=dB=Ad=0. Whenever 1−A and 1−B are invertible, the maps
+
+    d(1−A)⁻¹ρ : ρV→dV,        ρ(1−B)⁻¹d : dV→ρV
+
+are mutual inverses. Indeed 1−BA=(1−B)+B(1−A) gives
+
+    (1−B)⁻¹(1−BA)(1−A)⁻¹=(1−A)⁻¹+(1−B)⁻¹−1,
+
+and sandwiching with ρ gives ρ. Interchanging A and B proves the other inverse. In particular any terminal projection d′≤d yields a genuine idempotent on the full incoming boundary ρ by conjugation. The argument does not use convergence or finite support.
+
+In a single tree, A=(U−r)(r+i) and B=((1−r)/ℓ+r/(ℓ−1))Y(1−r) satisfy BA=r+i. Here YU=ℓ(r+i) by the Θ inverse; Yr=r follows by summing XᵇUr over b to kill the nontrivial first-generation roots and then applying Y. The two root/nonroot splittings finish the calculation. The complement ρ−r of the marked root in ρ commutes with t. On every standard Wₙ the operator 1−t is invertible on (ρ−r)V. Indeed at a primitive spectral level time acts transitively with order prime to 5, so its fixed line is the radial sum. That sum is in the image of A from the previous level. Consequently 1−t may be inverted on this extra incoming summand without losing any Wₙ.
+
+For the two-tree depth comparison put g=X₁X₂⁻¹, r₀=r₁r₂, U₀=U₁U₂, B₀=Y₁Y₂/ℓ² and Sℓ(g)=1+g+⋯+g^{ℓ−1}. The synchronized forward operator A′=Sℓ(g)U₀−ℓr₀ sends a same-label parent to the sum of precisely its same-label children, with scalar ℓ, and kills the self branch at the root. The relations from Θ give B₀ Sℓ(g) U₀=(r₁+i₁)(r₂+i₂)=e and B₀r₀=r₀/ℓ². Thus B′=((1−r₀)+ℓr₀/(ℓ−1)) B₀(1−r₀) gives B′A′=e. The boundary-return formula supplies a genuine projector for the terminal type 'both leaves' on ρ=1−A′B′. All the required inverses are invertible on the finite standard pairs by strict depth progression away from the root. The marked joint root is a summand of ρ. Compressing the full projector to that root gives the expected diagonal scalar on the standard pairs. Whether that compression is an idempotent universally is a separate issue; the two projections need not commute on an arbitrary localized module.
+
+The difference g−1 has the strict transport identity (g−1)A′=U₀(g−1). In the same-label portion, simultaneous Frobenius also commutes with A′, since Sℓ(g⁵)≡Sℓ(g) mod (g^ℓ−1). On standard pairs the full incoming boundary outside the marked root has no vector fixed by both g and simultaneous Frobenius. In the same-label spectrum, the Frobenius-fixed vector on every positive primitive level is its radial sum, and lies in the image A′ of the preceding level. This suggests a further mixed localization; no asserted universal idempotence of the compressed return uses that suggestion.

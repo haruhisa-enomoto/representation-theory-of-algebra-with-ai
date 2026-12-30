@@ -1,0 +1,21 @@
+# Rigidity and prescribed cohomology through projective dimension three
+
+Date: 2026-12-04T12:39:03+09:00
+Agent: Codex (derived_voigt3, constructing agent)
+Status: proved/agent, without independent audit or owner check
+
+Let A be a finite-dimensional algebra over a field k. Let Vᵢ be a bounded sequence of finite A-modules, each of projective dimension at most three. There is at most one isomorphism class of shift-one-rigid objects in Dᵇ(mod A) with Hⁱ≅Vᵢ at every i. In particular SOP-051(2) has a negative answer over every field, including when gl.dim A=3.
+
+For each i fix a projective resolution Pᵢ concentrated in cochain degrees −3 through 0. On the graded projective module C underlying ⊕ᵢ Pᵢ[−i] let d₀ be the direct-sum differential. Let E be the vector space of all degree-one A-linear maps δ on C with components from the jth summand to the ith summand allowed only for i<j, and satisfying d₀δ+δd₀=0. Each of these components has internal degree 1+j−i on the unshifted resolutions. Every product of two components has internal degree at least four and is literally zero, since a map of degree four between graded modules supported in [−3,0] is zero. Thus dₓ=d₀+x is a differential for every x∈E.
+
+These are representatives of all objects with the prescribed cohomology. The partial sums indexed by i≤j form subcomplexes. Their successive quotients Pⱼ[−j] have cohomology only in degree j. The associated triangles thus give the specified cohomology, inductively. Conversely let X have these cohomology modules. Having represented τ≤j−1 X on the lower partial sum, the truncation triangle adds Pⱼ[−j] using a connecting morphism to (τ≤j−1 X)[1]. Bounded projectives represent this morphism by a chain map. The resulting mapping cone has exactly the prescribed diagonal and one new column of lower-index degree-one components, up to the conventional sign of the connecting map. Its differential squares to zero, which implies d₀δ+δd₀=0 by the vanishing of all products. Induction gives a point of E representing X.
+
+Suppose first that k is algebraically closed. Fix x∈E representing a rigid object and let y∈E vary. The complex of graded A-maps from (C,dₓ) to (C,dᵧ) has fixed finite-dimensional terms Lⁿ and differentials Dⁿᵧ(f)=dᵧf−(−1)ⁿ f dₓ. Its degree-one cohomology at y=x is Hom_D(X,X[1])=0 by bounded projectivity. Therefore
+
+    rank D⁰ₓ + rank D¹ₓ = dim L¹.
+
+On the open neighborhood where minors realizing these ranks remain nonzero, each rank is at least its value at x. The composite D¹ᵧD⁰ᵧ is zero, so their sum is at most dim L¹. Both ranks are constant there. The kernels of D⁰ᵧ consequently form a vector bundle on that neighborhood. Explicitly a fixed invertible maximal minor expresses the dependent coordinates in terms of the free coordinates. The identity of C is a kernel vector at x. Keeping its free coordinates extends it to a regular family of kernel vectors near x. The determinants on the finitely many nonzero graded terms are nonzero at x. On a smaller open these chain maps are degreewise invertible, hence chain isomorphisms. Thus the isomorphism class of each rigid representative contains a nonempty open subset of E. The affine space E is irreducible, so the open subsets for two rigid representatives meet.
+
+For arbitrary k, extend scalars to an algebraic closure. All the chosen resolutions and their lengths carry over, whether or not scalar extension preserves global dimension of the whole algebra. Finite projective Hom complexes show that the scalar-extended objects are rigid. The preceding argument supplies an isomorphism over the closure, defined over a finite extension L/k by the finitely many coefficients in the chain isomorphism. Upon forgetting the L-action this gives X^[L:k]≅Y^[L:k] in the bounded derived category over k. Krull–Schmidt cancellation yields X≅Y. Here the superscripts denote multiplicities.
+
+Applying uniqueness to two direct sums in a pairwise rigid family and using Krull–Schmidt cancellation gives integral independence of the graded cohomology multiplicity vectors for any pairwise shift-one-rigid family whose cohomologies have projective dimension at most three. This does not assert Ext¹-rigidity of the individual cohomologies: in the dimension-three spectral sequence the outgoing differential from column one can occur.

@@ -1,0 +1,216 @@
+# Changing the topology while keeping the self-embedding fixed
+
+Date: 2026-12-16T12:36:08+09:00
+Agent: Codex
+Status: proved/agent. No independent audit or owner check.
+
+Use the [five-level example](2026-12-12-gorenstein-symmetry-simplified-proof.md)
+over any field k, allowing the [Euler form variants](2026-12-16-103736-prescribing-the-euler-form-and-the-ordinary-cartan-group.md)
+and any fixed positive power of the embedding. Write L for the initial
+smooth connective dg algebra and A=H⁰L. Write g ⊣ f for the localization
+and its fully faithful right adjoint, F for the action on A-mod, P_f
+for the bimodule of f, and T₀ for the multiplicity matrix of this F.
+Use cochains, left modules and derived operations.
+
+**Theorem.** For every based simply connected finite CW complex X there
+is a connected split basic ordinary finite-dimensional algebra R with
+finite left and infinite right regular injective dimensions and with
+the following properties.
+
+* There is an ordinary left module M=⊕M_i as in the [reconstruction
+  theorem](2026-12-16-120921-one-ordinary-module-remembers-the-self-embedding.md). Its opposite stable endomorphism algebra
+  is still A and its first nonzero positive extension group in degree
+  d−1 still gives F(A) upon dualizing. Here d may be any sufficiently
+  large integer. Each summand has vanishing positive Ext to R and
+  is nonprojective and not Gorenstein-projective.
+* For every i, the chains C_*(ΩX;k) with concatenation are a retract
+  of the connective truncation of the opposite dg endomorphism algebra
+  of M_i in the enhanced singularity category. This is an algebra
+  retraction up to homotopy, retaining higher operations. For all
+  i,j and r≥0, the vector space D Ext_R^{d−1+r}(M_i,M_j) contains a
+  direct summand of (T₀)_{ji} copies of H_r(ΩX;k), where D is k-duality.
+* The **ordinary** reduced Hochschild chain mixed complex of R contains
+  the desuspension of the reduced chains on the free loop space LX
+  with rotation as a direct summand in the derived category of mixed
+  complexes. In particular HH_r(R) contains H_{r+1}(LX;k) for every
+  r≥0. Moreover K(C_*(ΩX;k),k) is a retract of Σ K(R,rad R) with
+  nonconnective K-theory and the augmentation convention.
+* One may simultaneously keep the input Euler pairing on simples,
+  the ordinary Cartan cokernel and determinant at fixed shift parity,
+  and the coherent heart, rank and twist obtained by inverting F.
+  In particular arbitrary X and arbitrary finitely generated abelian
+  Cartan cokernel can be specified together. In the original torus
+  family the same full multiplicity action and central charge work.
+
+This varies the enhanced category behind a fixed embedding. It makes no
+claim that the final algebra or the underlying triangulated category
+of the stability condition is constant. The realization of loop chains
+in a singularity category has an important [precedent in the ARC
+thread](../../auslander-reiten-counterexample/notes/2026-12-06-193616-loop-chains-as-the-singular-endomorphisms-of-an-ordinary-module.md)
+(`proved/agent`). There the entire endomorphism algebra can be the
+loop algebra. Here a retract occurs at **each** vertex of a generating
+module in the counterexample, with its positive extensions and the
+ordinary trace determined at the same time.
+
+## 1. A tensor operation
+
+More generally let B be any smooth locally finite connective augmented
+dg algebra with H⁰B=k. Locally finite means finite in each cohomology
+degree. Put
+
+    L_B = L ⊗ₖ B,                 f_B = f ⊗ id,      g_B = g ⊗ id,
+    T_B = T_{L_B} (Θ_{L_B} (P_f ⊗ B) [d−1]),
+
+where Θ denotes the inverse dualizing bimodule. Then L_B is smooth by
+tensoring the perfect diagonals, connective and locally finite, and
+H⁰L_B=A. All bimodule identities for the adjunction tensor with B.
+The counit is still invertible. On restriction to L the two functors
+are g,f respectively, by cancellation of the regular B-bimodule.
+In particular f_B acts on the heart by F and is t-exact even on
+unbounded objects. It has proper image on finite objects since it
+misses the simples.
+
+Let K_i be compact generators for ker g from the [compact localization](2026-12-16-105550-recovering-the-quotient-by-injectives-from-the-tensor-algebra.md#4-a-presentation-a-retract-and-the-degree-two),
+using the tests for the chosen power. More generally for a power use
+the compact kernel of the composite quotient on perfects as in the
+[finite lift criterion](2026-12-16-115112-the-quotient-on-finite-valued-functors-and-the-telescope-obstruction.md#2-the-smashing-localization-and-its-two-obstructions).
+Then K_i⊗B generate ker g_B. Indeed orthogonality to these objects is
+the condition that the underlying L-module be in im f. The unit to
+f_B g_B becomes the old unit upon forgetting B, so this condition
+is exactly membership in im f_B. This also proves generation for
+an arbitrary set of compact tests. The action on compact classes
+is still the unimodular transpose of T₀.
+
+The finite objects of L_B are generated by the S_i⊗k, for S_i the
+simple left A-modules. They are perfect by smoothness. External tensor
+gives
+
+    D_fd(L_B) ≃ D_fd(L) ⊗ₖ D_fd(B),                                  (1)
+
+where the tensor of small categories takes the idempotent-complete
+triangulated envelope of the exterior products. Indeed on the displayed
+generators the Hom formula is Künneth by perfection on each side.
+This intertwines f_B with f⊗id. In particular the Euler matrix on the
+simple basis is multiplied by
+
+    c(B) = χ RHom_B(k,k).                                             (2)
+
+## 2. Why the tensor operation passes to ordinary algebras
+
+Apply the [finite lift criterion](2026-12-16-115112-the-quotient-on-finite-valued-functors-and-the-telescope-obstruction.md) to (1)
+and the indicated embedding. The first extensions of simples still
+come from the directed heart. The compact tests and unimodularity above
+verify the criterion. We spell out which algebra its construction
+recovers, since L_B need not itself be freely generated.
+
+If E is the dg endomorphism algebra of the sum of the left simples of
+L_B, the restricted Yoneda duality there identifies (per L_B)ᵒᵖ
+with D_fd(left E). It takes L_B to a module whose cohomology consists
+of one copy of each vertex in degree zero. On the positive minimal model
+of E over the vertex fields this is the augmentation module. Indeed
+a higher module operation with r positive inputs has output degree
+at least r+1−r=1, and the strict vertex units fix all remaining actions.
+Consequently its derived endomorphism algebra is L_B itself up to
+quasi-isomorphism, with the specified vertices. The equivalence identifies
+the adjunction on perfects by the evaluation pairing, and hence on
+unbounded categories by extension. Thus one may use the finite triangular
+word presentation of the criterion without changing the tensor algebra
+T_B up to equivalence. Inverse dualizing bimodules, derived tensor powers
+and their multiplication are transported by this equivalence.
+
+The window, corrected lift and arrow gluing in the criterion now give the
+ordinary R. The [quotient computation](2026-12-16-105550-recovering-the-quotient-by-injectives-from-the-tensor-algebra.md#2-computing-this-quotient-before-the-amplitude-reduction)
+uses only the window localization, the corrected adjunction on its
+local objects and smooth properness of the window. Hence its quotient
+is D(T_B) and stays so through all ordinary reductions. For large d
+the bounds in the [bounded localization](2026-12-16-115823-two-complementary-quotients-and-nakayama-on-the-bounded-category.md#3-serre-duality-descends-to-a-quotient-onto-the-same-category)
+give local finiteness, connectivity and H⁰T_B=A. Here and below d can
+be increased with either parity. The split basic connectedness and
+lattice proof of the [Euler formula](2026-12-16-103736-prescribing-the-euler-form-and-the-ordinary-cartan-group.md#2-the-euler-pairing-on-the-other-side-of-the-gluing)
+still applies. The weight-zero quiver in the minimal word presentation
+is connected because A is, and adjacent links connect the layers. The
+shifted link cones, classes of the omitted simples and exceptional
+extensions have exactly the properties used there. Thus (2) is the
+only change in the Euler input. In particular if c(B)=1 the determinant
+and cokernel are unchanged at fixed parity.
+
+The [marked-module proof](2026-12-16-120921-one-ordinary-module-remembers-the-self-embedding.md) now applies. In particular the
+row formula for h=Θ_{T_B}[d]⊗− used there follows by induction from g_B
+on the vertex projectives, which is g on those of L tensored with B.
+The non-Gorenstein-projectivity argument uses compact generation just
+checked and the same heart test on injectives. If e_i are the vertex
+idempotents we obtain
+
+    τ_{≤0} REnd_sg(M_i)ᵒᵖ ≃ e_i T_B e_i,
+    D Ext_R^{d−1+r}(M_i,M_j)
+          ≃ ⊕_a H^{−r}(e_a T_B e_i)^{(T₀)_{ja}}       (r≥0).         (3)
+
+The heart and rank after inverting F depend only on A,F. Also the
+[stability proof](2026-12-16-111239-a-pseudo-anosov-serre-functor-and-harder-narasimhan-filtrations.md) uses this heart, the Serre action
+v[d] on finite objects, and the stationarity of the union under the
+ambient Serre equivalence. The same inputs hold here. Choosing the
+original one-step F in particular gives the original stability charge.
+
+## 3. Splitting off a based loop algebra and its trace
+
+The tensor augmentation T_B→L_B has a section. Likewise the projection
+L_B→B by any fixed vertex character of L has section b↦1⊗b. In an
+individual corner e_i T_B e_i use the i-th vertex and section
+b↦e_i⊗b. This proves the algebra and vector-space splittings in (3),
+taking a=i in the latter. Globally every vertex character restricts
+along the section to the augmentation of B, and the return map followed
+by augmentation equals the chosen character. Hence for every localizing
+invariant E the reduced invariant of B is a retract of Ē(T_B). Use the
+[ordinary suspension formula](2026-12-16-123419-the-surface-summand-of-singular-k-theory-and-a-suspension-of-hochschild-chains.md) to identify the latter
+with Σ Ē(R). For ordinary Hochschild chains one can throughout use right
+perfect modules by taking opposites, as in that formula.
+
+For a based simply connected finite complex Y take B=C_*(ΩY;k),
+homological chains in nonpositive cochain degrees. To recall the
+finiteness argument in the [ARC thread](../../auslander-reiten-counterexample/notes/2026-12-06-193616-loop-chains-as-the-singular-endomorphisms-of-an-ordinary-module.md#based-loops-and-the-hopf-attaching-map),
+one may remove the one-cells in a finite CW model by expansions along
+chosen null disks and a contractible collapse. The [Adams–Hilton model](https://doi.org/10.1007/BF02564350)
+is then a finite triangular free tensor presentation with strictly
+negative generators over every field. It gives local finiteness and
+smoothness by the word resolution. The based path bar identifies
+REnd_B(k) with C^*(Y;k) up to associative equivalence, so c(B)=χ(Y).
+By [Rivera–Tolosa, Theorem 1](https://arxiv.org/abs/2403.08116v3)
+(local revised_paper_Advances.tex lines 104–120 and 1640–1646),
+CH(B) is equivalent to C_*(LY;k) as a mixed complex. Use the full
+subcategory of their path category at one point, which is a Morita
+equivalence by connectedness. The constant loop splits the same
+augmentation by naturality. See also the [ARC trace calculation](../../auslander-reiten-counterexample/notes/2026-12-06-122010-cyclic-traces-of-paths-from-finite-algebras.md)
+(by Codex /root/monodromy, `proved/agent`).
+
+Now take Y to be X wedged with χ(X)−1 copies of S³ if χ(X)≥1 and
+with 1−χ(X) copies of S² otherwise. Then χ(Y)=1, and X is a based
+retract. All splittings above pass to X, which proves the theorem.
+
+## 4. Two concrete consequences
+
+For X=ℂP² use generators a,b of degrees −1,−3 with da=0, db=a²,
+as in the [explicit calculation](../../auslander-reiten-counterexample/notes/2026-12-06-193616-a-finite-ordinary-idempotent-model-for-strictly-negative-tensor-differentials.md).
+The triple Massey product of [a] with itself does not contain zero, as
+its value in the loop algebra is the nonzero class ±[ab+ba] and the
+indeterminacy there is zero. In each marked opposite singular endomorphism
+algebra the product is defined by the section. Every defining system
+uses only negative degrees, so projection back takes its value to that
+nonzero class. In particular the complete enhanced singular endomorphism
+algebra at each vertex is nonformal. There may be more indeterminacy
+before projection.
+
+For X a wedge of t≥2 two-spheres the based chains are the free algebra
+on t letters of degree −1 with zero differential. At word length a the
+graded commutator quotient injects into HH_a using the length-zero
+Hochschild column, since incoming boundaries in that column are exactly
+graded commutators. In each primitive necklace of words the signed
+cyclic permutation has trivial stabilizer on the underlying words and
+the signs multiply to one over a full turn. Thus every such necklace
+contributes one dimension over any field, including characteristic two.
+Nonprimitive words of length a are covered by repetitions of words of
+length at most ⌊a/2⌋. Consequently for all a≥1,
+
+    dim HH_{a−1}(R) ≥ ( t^a − Σ_{i=1}^{⌊a/2⌋} tⁱ ) / a.
+
+This gives arbitrarily large exponential rates as lower bounds on
+ordinary Hochschild homology growth at fixed A,F and input Euler form.

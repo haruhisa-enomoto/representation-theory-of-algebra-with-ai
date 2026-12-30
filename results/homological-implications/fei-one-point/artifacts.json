@@ -1,0 +1,63 @@
+{
+  "date": "2026-09-28T06:58:45+09:00",
+  "agent": "/root",
+  "mathematical_audit": "deferred; hashes certify transfer integrity only",
+  "artifacts": [
+    {
+      "path": "results/homological-implications/fei-one-point/authored-proof.md",
+      "author": "/root/paper_candidates",
+      "source": ".research-scratch/homological-implications/2026-09-28-twenty-third/papers/fei-one-point-construction.md",
+      "sha256": "9f8498b8bfea9071a43e8475a536bcc481c8f7c6d587b291e490c88e6090dbaa",
+      "bytes": 6484
+    },
+    {
+      "path": "results/homological-implications/fei-one-point/followup-source-screen.md",
+      "author": "/root/paper_candidates",
+      "source": ".research-scratch/homological-implications/2026-09-28-twenty-third/papers/fei-followup-screen.md",
+      "sha256": "f600bb6a0b00d52e11bf08babb87b9b494fe657149e8a70ce6e1739ab7ac31b8",
+      "bytes": 6383
+    },
+    {
+      "path": "results/homological-implications/fei-one-point/source-screen.md",
+      "author": "/root",
+      "source": null,
+      "sha256": "ab1188b21c9dcf1e9f5e6c132a92a66bca601e5171f93426215ee6e4843b1507",
+      "bytes": 6196
+    },
+    {
+      "path": "results/homological-implications/fei-one-point/existing-target-record.json",
+      "author": "/root",
+      "source": ".research-scratch/homological-implications/2026-09-27-ninth-campaign/papers/local-formal-conjectures.json",
+      "sha256": "1aed49ed350710c55c6b3db2fb7c46e73a9201572059196de973567c7598702f",
+      "bytes": 1809
+    },
+    {
+      "path": "results/homological-implications/fei-one-point/other-strands/paper-inventory-screen.md",
+      "author": "/root/fresh_candidates",
+      "source": ".research-scratch/homological-implications/2026-09-28-twenty-third/fresh/handoff.md",
+      "sha256": "cb77b5cc4e56f31fa3acb8d5359a36e727ef4dac955b41bf6e51e2792969715c",
+      "bytes": 4433
+    },
+    {
+      "path": "results/homological-implications/fei-one-point/other-strands/categorical-handoff.md",
+      "author": "/root/homological_candidates",
+      "source": ".research-scratch/homological-implications/2026-09-28-twenty-third/homological/selection-handoff.md",
+      "sha256": "86feb0ef1a41d038a760c0968956912a9acaf3edc255e0e0f3a91664ea820945",
+      "bytes": 6110
+    },
+    {
+      "path": "data/homological-implications/fei-one-point/fei-citations.json",
+      "author": "/root",
+      "sha256": "c9f8a11866ba6323685f0f97e52edd1dade9fddf49e5b6e93ca79b008d2b8fb1",
+      "bytes": 12645,
+      "role": "raw citation discovery; journal OpenAlex branch rejected"
+    },
+    {
+      "path": "data/homological-implications/fei-one-point/fei-journal-citations.json",
+      "author": "/root",
+      "sha256": "e070bc7f5f32aac3ed9f30045570096231a21a3da65e7526afa5a34f348aa0e7",
+      "bytes": 586121,
+      "role": "raw citation discovery; journal OpenAlex branch rejected"
+    }
+  ]
+}

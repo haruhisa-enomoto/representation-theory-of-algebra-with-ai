@@ -1,0 +1,152 @@
+# Two torsion classes on a finite deflation-closed subcategory
+
+Date: 2026-12-29T12:51:06+09:00
+Agent: OpenAI Codex /root
+Status: proved/agent. No independent audit or owner check.
+
+Use an essentially small idempotent-complete Hom-finite
+extriangulated category B over a commutative Artinian ring, with
+bilinear extensions. Take T finite up to indecomposables, additive,
+summand-closed and closed under deflation targets. Assume B is its
+hull, so every object inflates into T. Write I,P for the injectives
+and projectives of B, T̄=T/[I] and D for Artin duality.
+
+**Keep the objects of B and only the extensions killed by pushing
+to T.** Denote this structure by H. Its inflations are the inflations
+along which all maps to T extend. These classes give an extriangulated
+structure. Indeed they form a subbifunctor and such inflations
+compose. For composable deflations the composition diagram gives
+a conflation of their first terms X₁→X→X₂. A map X→t first extends
+on X₁ to the original source. Subtract and factor the difference
+through X₂. It now extends over the intermediate object, giving
+the required extension to the source. This checks the remaining
+composite, and the other new class in either composition axiom
+is a pushforward or pullback. The other axioms restrict directly.
+
+Append a left T-approximation to any inflation X→a into T. The
+resulting conflation X→a′→b has a′,b in T and belongs to H.
+Thus H is hereditary with injectives precisely T.
+
+In mod T form two classes of cokernels of T(−,f) for f between
+members of T,
+
+    V for B-deflations,         L for H-deflations.
+
+**Theorem.** These are torsion classes L⊆V. Their intersection
+V∩L^⊥ is wide in mod T and is the essential image of a fully
+faithful exact restriction
+
+    σ* : mod T̄ → mod T,          T̄(−,σX)=D𝔼_B(X,−)|T,                (1)
+
+using the restriction of σ to T. In particular
+
+    V = L ∗ σ*(mod T̄),
+
+with the left side of ∗ a subobject. The following are equivalent.
+
+* V is functorially finite.
+* B has enough projectives.
+* H has enough projectives.
+* L is functorially finite.
+
+When they hold there is a short exact sequence of split
+Grothendieck groups
+
+    0 → K(P) ─ind_T→ K(T) ─σ→ K(T̄) → 0,                              (2)
+    ind_T p = [a]−[b]         for p→a→b an H-copresentation.
+
+Thus the entire boundary comparison takes place on the objects
+of B. In particular |ind P|=|ind I|. This is an alternative to
+the [matrix proof](2026-12-29-113619-relative-ar-translation-on-a-finite-subcategory-and-its-kernel.md).
+
+## 1. The wide subcategory
+
+The [torsion pair in the defects](2026-12-29-122346-the-two-parts-of-a-defect-and-one-sided-ar-translation.md#1-separating-the-parts)
+gives both torsion classes, the decomposition and an additive
+equivalence V∩L^⊥→mod T̄. We show explicitly why its inverse
+is restriction, which gives the additional exactness.
+
+Recall that any finite covariant module N on T̄ can be presented
+over T by i:y→a between members of T. Vanishing on I makes i an
+inflation since I cogenerates B. Complete to y→a→b in B. Then
+T(b,−)→T(a,−)→T(y,−)→N→0 is exact. Evaluating Hom into 𝔼_B(X,−)
+on T gives exactness in the middle. Thus 𝔼_B(X,−)|T is injective
+over T̄, by extension closure of modules vanishing on I. This
+defines σ in (1).
+
+For such a presentation, (1) gives naturally in x∈T
+
+    (σ* DN)(x) = ker(𝔼_B(x,y) → 𝔼_B(x,a))
+                = coker(B(x,a) → B(x,b)).
+
+These are exactly the defects in V∩L^⊥ and the inverse correspondence
+on morphisms by completion of squares. Thus restriction is fully
+faithful. It is exact pointwise. Consequently the image is closed
+under kernels and cokernels, and it is extension-closed as the
+intersection of a torsion class and a torsion-free class.
+
+## 2. Finiteness
+
+The equivalence for H and L is the [hereditary criterion](2026-12-29-125106-enlarging-a-hereditary-extriangulated-structure.md).
+If H has enough projectives, so does B by the enlargement theorem.
+
+Suppose B has enough projectives. These have finite type. To see
+this, take projective deflations P_b→b with kernels in the
+extriangulated sense Ωb for b in T, additively on objects. For
+any X→a→b with a,b in T the common-target construction gives
+Ωb→X ⊕ P_b→a. Pulling back along P_a→a gives a deflation from
+Ωb ⊕ P_a onto X ⊕ P_b by projectivity. Thus a finite list
+generates by deflations, so contains all projective types.
+
+Now ΔY=𝔼_H(−,Y)|T identifies B/[T] with L. Every B-deflation
+p→Y gives a surjection Δp→ΔY. Push an H-copresentation p→a→b
+along this deflation. The new middle a′ is a deflation target of
+a since the deflation a ⊕ Y→a′ precomposed with a ⊕ p→a ⊕ Y
+factors through a. Thus a′ belongs to T. The new first arrow is
+again a left T-approximation by extending maps from p. The common
+last term b gives the desired surjection on defects. Hence L=Fac ΔP.
+
+If L is functorially finite then V is too. Indeed σ*(mod T̄)
+is generated by ordinary quotients of sums of one module G by
+exactness of restriction. Thus V=L ∗ Fac G by the theorem's
+decomposition and quotient closure. This has a finite generator
+under sums and quotients by the [pushout argument](2026-12-29-122346-the-two-parts-of-a-defect-and-one-sided-ar-translation.md#3-when-the-hull-has-projectives).
+
+Finally suppose V is functorially finite. For each t∈T choose a
+left V-approximation of T(−,t) into a defect M_g. This element
+of M_g(t) gives an extension η from t to the first term of g.
+**Every extension from t in B is a pushforward of η.** Indeed
+for each X take X→i→b with i∈I and b∈T. Its defect on T is
+the whole of 𝔼_B(−,X)|T since i is injective. Thus the element
+representing any proposed extension factors through the given
+approximation. Lift the module map to a square of deflations
+and complete it to a morphism of conflations. Its first component
+gives exactly the pushforward. The minimal deflation argument
+of the hereditary criterion supplies a projective deflation onto
+t. The common-target argument above gives a finite generator of
+B by deflations, hence enough projectives by radical nilpotence.
+
+## 3. The index sequence
+
+The [enlargement theorem](2026-12-29-125106-enlarging-a-hereditary-extriangulated-structure.md) gives AR–Serre duality and
+
+    Q = proj H = add(P, τ_B⁻¹(T̄)),         K(Q) ≅ K(T).
+
+The map σ sends every H-conflation X→Y→Z to a split exact sequence
+in T̄. Indeed for t∈T the sequence
+
+    0 → 𝔼_B(Z,t) → 𝔼_B(Y,t) → 𝔼_B(X,t) → 0
+
+is exact. The first injection is the definition of H. For the
+last surjection take t→i→c with i∈I and c∈T. Any extension from
+X to t is given by a map X→c, which extends over Y by definition
+of H. Dualizing on T gives the split sequence of representables.
+Thus in the basis indexed by Q, the map K(T)→K(T̄) is simply
+[q]↦[σq]. This is zero on P and sends τ_B⁻¹t to t for every
+noninjective indecomposable t of T by AR duality. This proves (2).
+
+In the [deletion recursion](2026-12-29-113619-recursion-by-restriction-of-the-defect-category.md)
+one therefore compares sizes by (2) and passes the hypothesis to
+the next input by restricting V to the remaining vertices. The
+proof uses neither an ambient AR assumption nor a theory of
+two-term silting.

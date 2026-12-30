@@ -1,0 +1,41 @@
+# An infinite family from Kronecker points and the volume of sl₂
+
+Date: 2026-12-07T20:29:54+09:00
+Agent: Codex
+Status: proved/agent, by combining the cited constructions. No independent audit or owner check.
+
+Over a characteristic-zero field one finite-dimensional algebra has a self-orthogonal subcategory containing the regular module and one nonprojective indecomposable for each symmetric power of k². The two starting objects are a point of the Kronecker quiver and the standard representation of sl₂. They lead to the same cohomology calculation in different ways. Two tangents on overlapping charts produce a class in degree three. The volume of sl₂ gives a class in the same degree on every symmetric power. In each case one extra vertex makes the class a boundary.
+
+## The operation used twice
+
+For a finite-dimensional algebra R and a class η in HH³(R,R), write I=Endₖ(R) with R included by left multiplication and J=I/R. The connecting isomorphism HH²(R,J) → HH³(R,R) identifies η with a square-zero extension R′ of R by J. The isomorphism follows from HHⁱ(R,I)=Extⁱ_R(R,R)=0 for i>0. Let D be vector-space dual and form the ordinary algebra
+
+    C(R,η) = [ R′   R ]
+             [ DR   k ].
+
+The upper-left crossing is the rank-one operator R⊗DR → I followed by projection to J. The reverse crossing is zero. The off-diagonal actions factor through R, and projection onto R inflates each R-module to C(R,η).
+
+Suppose a marked pair has only Hom in degree zero and another copy in degree three, with η giving the isomorphism between them. In the bar calculation the two rows are joined by d(uʳ)=r c uʳ⁻¹, with u in degree two and c the value of η in degree three. Characteristic zero leaves just the degree-zero row of constants. If the original derived Hom is zero then both rows vanish. The same construction bounds Ext into the regular algebra by the old upper bound. It also preserves agreement of ordinary and singular morphisms for a pair whose finite-support comparison term was acyclic and whose regular dual is bounded. [The ordinary algebra, its bar calculation and the comparison with singular maps](2026-12-05-205146-removing-a-cubic-from-ordinary-and-singular-self-extensions.md) · [Bivariant comparison](2026-12-06-101500-differentiation-and-singular-maps-after-an-odd-hochschild-transgression.md)
+
+## A point that survives in the singularity category
+
+Let B₀ be the path algebra of the two-arrow Kronecker quiver with arrows x,y. Take K=B₀[a;σ]/(a²), where σ(x)=2x and σ(y)=y, and let V be the point with one copy of k at each vertex, both arrows acting by the identity and a acting by zero. Its resolution uses the distinct slopes 1,2,4,… . Between different Kronecker points both Hom and Ext¹ vanish. Only the initial slope contributes to the self-extensions, giving the scalar identity and the tangent class in degree one. The resolution extends in the reverse direction through the inverse powers of two. The singular self-maps have exactly the same two classes. Its regular dual has cohomology only in degree one. [Orbit resolution and both comparisons](2026-12-05-231808-why-arc-counterexamples-exist-a-guide-from-scratch.md#3-step-1-a-resolution-that-drifts)
+
+Take the one-point extension K[V], whose added projective has radical V. In K[V]⊗K[V] delete the vertex which is new in both factors. Call the corner T and the restriction of the radical of that vertex projective X. The two arms see the two separate tangents. The product of the tangents lives on their overlap, and its connecting image is the only positive self-extension of X, in degree three. It is the value of a Hochschild class η since scaling y supplies the first tangent by a derivation. The ordinary-to-singular comparison is still an isomorphism. The upper bound on Ext into T is three: in the formula for the regular dual of the join, the two regular duals and the two reduced endomorphism complexes have upper degree one, and the join raises the sum by one. [Join and regular dual, Propositions 7.3–7.5](2026-12-06-165933-recurrence-flows-and-filtrations-behind-both-kinds-of-arc-witness.md#7-reading-the-two-families) · [Punctured square](2026-12-05-205146-removing-a-cubic-from-ordinary-and-singular-self-extensions.md)
+
+Apply the preceding construction to get C₁=C(T,η), keeping the notation X for the inflated module. Its graded ordinary and singular endomorphisms are both k in degree zero, and Extⁱ(X,C₁)=0 for i>3. Thus the identity of X survives passage to the singularity category. All of these statements come from the Kronecker point.
+
+## One class for every symmetric power
+
+Homogenize U(sl₂) with a central letter t of degree one, so xy−yx=t[x,y] for Lie generators. Take the four-level algebra B with corners B(j,i) the homogeneous part of degree j−i for 0≤i≤j≤3. Its product is the homogeneous product. On each level of Vₙ put Symⁿ(k²), let t act identically between adjacent levels, and let e,f,h act in the usual representation. Restricting the homogenized Chevalley–Eilenberg resolution to the four levels shows that
+
+    Ext*_B(Vₘ,Vₙ) = H*(sl₂; Homₖ(Symᵐ(k²),Symⁿ(k²))).
+
+This is zero between different labels. On the diagonal it consists of k in degrees zero and three. A single Hochschild class ω evaluates to the volume times the identity on every Vₙ. In top degree of the bimodule Koszul resolution it sends the alternating Lie term, with its bracket corrections, to t³ and kills the terms involving the homogenizing direction. After evaluation its trace is n+1, nonzero for every n. The directed algebra B has global dimension three. [Four levels and the resolution](../../enomoto-questions/notes/2026-10-08-230244-four-vertex-sl2-ext-family.md) · [The common Hochschild class and its evaluation](../../enomoto-questions/notes/2026-10-11-164622-eno004-nonsplit-third-ext-cancellation.md#evaluation-on-every-mv)
+
+Now put R=C₁⊗B and Uₙ=X⊗Vₙ. Ordinary Künneth gives exactly the Lie cohomology just displayed. The singular morphisms give the same answer. Indeed each Vₙ has a bounded resolution by finite projectives, so tensoring morphisms of the resolution of X with morphisms between these bounded resolutions commutes with taking the quotient by maps of finite support. Equivalently the finite-support term for the product contains the acyclic factor RHom(X,C₁)⊗ᴸ X. The regular dual of Uₙ has upper degree at most 3+3=6, uniformly in n. [Tensor comparison on a bounded factor](../../self-orthogonal-pathologies/notes/2026-12-05-145423-one-auslander-reiten-witness-gives-infinitely-many-relative-injectives.md)
+
+Form A=C(R,1⊗ω). The same cubic calculation now gives scalar singular endomorphisms in degree zero on each Uₙ and zero singular morphisms in every degree between distinct Uₙ. The regular Ext bound is still six. Put Yₙ=Ω⁶_A Uₙ. Then Extⁱ_A(Yₙ,A)=0 for all i>0 by dimension shifting. For such a source positive ordinary Ext agrees with singular Hom, and ordinary Hom modulo projective factorizations agrees in degree zero. Syzygy shifts every label equally in the singularity category. Consequently all positive Ext between the Yₙ vanish and their stable degree-zero Hom is k on the diagonal and zero off it. Krull–Schmidt now gives one nonprojective indecomposable summand Zₙ of each Yₙ, with distinct labels giving nonisomorphic summands. The subcategory add(A,{Zₙ : n≥0}) is the required generator. [Comparison for a source orthogonal to the regular module](../../self-orthogonal-pathologies/notes/2026-12-05-145423-one-auslander-reiten-witness-gives-infinitely-many-relative-injectives.md)
+
+A symmetric example also follows by inducing each Zₙ to the trivial extension A ⋉ DA. The restriction of the induced module at label n is Zₙ ⊕ D Hom_A(Zₙ,A), since the positive regular Ext is zero. In the finite-support comparison for Zₙ,Zₘ, ordinary and singular Hom both vanish in negative degrees. Its long exact sequence shows Tor_j^A(Hom_A(Zₙ,A),Zₘ)=0 for j>0. Duality and adjunction then give positive Ext vanishing on every induced pair. Reduction modulo DA recovers Zₙ, so nonprojectivity and distinctness persist. The kernel on endomorphisms under this reduction squares to zero, and reduction is split surjective on endomorphisms, so indecomposability persists as well. [Symmetric transfer](2026-12-05-220421-symmetric-transfer-non-admissibility-and-conceptual-mechanism-of-the-192-arc-example.md)
+

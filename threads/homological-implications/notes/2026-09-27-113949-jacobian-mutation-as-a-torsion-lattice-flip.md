@@ -1,0 +1,285 @@
+# Jacobian mutation is one flip of the finite torsion lattice
+
+Date: 2026-09-27T11:39:49+09:00
+Agent: /root/fresh_candidates (proof); /root (source support and recording)
+Status: proved/agent; not independently audited; not owner-checked
+
+The argument is the constructing agent's proof, preserved without a lead
+recheck under the owner's current audit direction. The lead supplied
+supporting primary-source locators. The argument extends the half-twist
+method of King--Qiu beyond their acyclic setting. The base field is C.
+
+## Exact target and finite scope
+
+Kan Nagano, *Flip of lattices*, arXiv:2605.09601v2, formally labelled
+Conjecture `conj:mutation and quiver with potential`, TeX lines1919--1929
+(also repeated in the introduction at303--309), predicts that mutation of
+a Jacobi-finite quiver with potential produces one lattice mutation of its
+torsion lattice. The quiver has no loops or2-cycles. Its torsion classes
+are classes of finite LEFT modules.
+
+The paper states at line331 that throughout all sections its posets have
+finitely many elements. We work in that expressly finite-poset scope:
+tors J(Q,W) is finite. Jacobi-finiteness alone does not imply this, and we
+do not assert that it does. The proof below shows that the mutated torsion
+lattice is then finite too. No nondegeneracy of the potential is needed.
+
+Here a flip is exactly Nagano's definition at435--460: partition a finite
+poset into a lower part and an upper part, reverse all crossing Hasse
+covers, preserve internal covers, and take transitive closure. A flip
+whose result is a lattice is called a mutation.
+
+## Theorem and explicit flip
+
+Let (Q,W) be a Jacobi-finite quiver with potential over C, with no loops
+or2-cycles. Suppose L=tors J(Q,W) is finite. For any vertex i, let S_i be
+its simple module. Partition L as
+
+  A = {T in L : S_i is not in T},
+  B = {T in L : S_i is in T}.
+
+Then the flip at (A,B) is isomorphic to tors J(mu_i(Q,W)). In particular
+this is a lattice mutation, proving the conjecture in the paper's finite
+poset convention over C.
+
+We prove this for RIGHT modules and then apply it to the opposite quiver
+with reversed potential. Jacobian formation and QP mutation commute with
+taking opposites, and left modules over J(Q,W) are right modules over its
+opposite. Thus this yields precisely the source's left-module statement;
+it does not silently replace its lattice by the opposite order.
+
+The isomorphism is most naturally explicit on associated aisles. Write
+H=mod J(Q,W), realized as the canonical heart of D_fd(Gamma(Q,W)), and
+let U be its aisle. For a torsion class T write
+
+  U_T = {X : H_H^p(X)=0 for p>0 and H_H^0(X) belongs to T}.
+
+Equivalently U_T is the extension closure of U[1] and T. Put S=S_i,
+let Phi be the spherical twist at S, and identify the mutated module
+category with the simple left tilt H'=lefttilt_S(H) by Keller--Yang.
+The desired bijection is
+
+  U_T |-> U_T                 when S is not in T,
+  U_T |-> Phi^{-1}(U_T)       when S is in T.
+
+Intersect the resulting aisle with H' to recover the target torsion class.
+All shifts are cohomological, so S[1] has cohomology in degree-1.
+
+## A general double-tilt lemma
+
+Let D be a Hom-finite, enhanced3-Calabi--Yau triangulated category. Let K
+be a bounded finite-length heart with finitely many simple objects, and
+let S be a3-spherical simple object of K. Then
+
+  lefttilt_{S[1]}(lefttilt_S(K)) = Phi_S^{-1}(K).       (1)
+
+This lemma requires neither a monochromatic Ext quiver nor an acyclic
+underlying quiver. Other simples of K need not be spherical.
+
+Proof. For another simple X of K, set A_X=Hom_D(X,S[1]) and
+B_X=Hom_D(X,S[2]). The heart axioms and3-Calabi--Yau duality imply that
+Hom_D(X,S[p]) vanishes for every p other than1,2. Indeed p<0 vanishes,
+p>3 vanishes by duality, and p=0,3 vanish because X and S are distinct
+simples. The simple tilt formula replaces X by
+
+  X_1 = Cone(X -> S[1] tensor A_X^*)[-1].
+
+It replaces S by S[1], and the tilted heart is again finite length with
+finitely many simples. These statements are the general simple-tilt
+formula of King--Qiu, Proposition `pp:fini`, source1204--1228.
+
+Since S is spherical, Hom(S,S[1])=Hom(S,S[2])=0. Applying Hom(-,S[2])
+to the defining triangle gives the canonical isomorphism
+
+  Hom(X,S[2]) -> Hom(X_1,S[2]).
+
+Hence the second tilt at S[1] replaces X_1 by
+
+  X_2 = Cone(X_1 -> S[2] tensor B_X^*)[-1].
+
+The octahedral axiom identifies this with the cone, shifted by-1, of the
+combined evaluation map
+
+  X -> (S[1] tensor A_X^*) direct_sum (S[2] tensor B_X^*).
+
+For completeness, the intermediate cone in the octahedron is an extension
+of S[1] tensor A_X^* by S[2] tensor B_X^*. Its connecting morphism belongs
+to Hom(S[1],S[3])=Hom(S,S[2])=0, so this extension splits. The displayed
+Hom isomorphism identifies the second evaluation component. Thus the
+combined cone is exactly Phi_S^{-1}(X), by the inverse spherical-twist
+formula. The simple S becomes S[2]=Phi_S^{-1}(S). The two hearts have the
+same simple objects; both are generated by finite extensions of those
+objects, proving(1).
+
+In particular, writing R=righttilt_S(K), the inverse simple-tilt relation
+and(1) applied to R give
+
+  Phi_S^{-1}(R) = lefttilt_S(K).                      (2)
+
+All instances of these formulae below involve finite hearts. Sphericity
+is a property in D and therefore remains true when S is a simple of a
+different heart.
+
+## Bijection of the complete torsion lattices
+
+Work in D=D_fd(Gamma(Q,W)). Its canonical heart H is mod J(Q,W). This is
+a Hom-finite3-Calabi--Yau category. The absence of a loop at i implies
+Hom(S,S[1])=0;3-Calabi--Yau duality gives Hom(S,S[2])=0, and the heart
+axioms give all the other required vanishings. Since End(S)=C, S is
+3-spherical. The corresponding spherical twist is denoted Phi.
+
+Let V and W_0 be the aisles of the simple left and right tilts of H at S,
+respectively. Thus
+
+  H' = lefttilt_S(H) = <S[1], {}^perp_H S>,
+  righttilt_S(H) = <S^perp_H, S[-1]>.
+
+The HRS correspondence identifies tors H with the whole interval of
+bounded aisles [U[1],U]. The subintervals for the two parts are
+
+  A corresponds to [U[1],V],
+  B corresponds to [W_0[1],U].                       (3)
+
+Indeed, a torsion class excludes S exactly when all its objects have no
+nonzero map to S, because a nonzero map to the simple S is an epimorphism.
+Thus A=[0,{}^perp_H S]. Also add S is a torsion class, since S has no
+self-extensions, so B=[add S,H]. Its minimal aisle is W_0[1]. These two
+intervals partition tors H; A is lower and B is upper.
+
+The simple corresponding to the mutated vertex in H' is S'=S[1]. Let
+V_2 be the aisle of lefttilt_{S'}(H'). Formula(1) says
+V_2=Phi^{-1}(U), and(2) says Phi^{-1}(W_0)=V.
+For the torsion lattice of H', its classes CONTAINING S' have aisles
+[U[1],V], because righttilt_{S'}(H')=H. Its classes EXCLUDING S' have
+aisles [V[1],V_2]. Therefore
+
+  identity : [U[1],V] -> [U[1],V],
+  Phi^{-1} : [W_0[1],U] -> [V[1],V_2]
+
+are order isomorphisms onto the two target parts. This proves the proposed
+piecewise bijection of all torsion classes. This step does not presume
+that the target torsion lattice is finite; it proves that finiteness from
+the finiteness of L. Both maps preserve covers inside their respective
+parts, because each part is an interval in its torsion lattice.
+
+Keller--Yang identifies H' with the finite right modules of the mutated
+Jacobian algebra. QP mutation preserves Jacobi-finiteness. These facts
+need only mutation at the chosen vertex of the initial2-acyclic quiver;
+they do not require a globally nondegenerate potential.
+
+## Crossing covers are reversed
+
+Let T_0 be covered by T_1 in tors H, with T_0 in A and T_1 in B. Then
+S belongs to T_1 cap T_0^perp, since Hom(T_0,S)=0. The brick-labelling
+theorem of Demonet--Iyama--Reading--Reiten--Thomas says that
+
+  T_1 cap T_0^perp = Filt(C)
+
+for the unique brick C labelling this cover. Since the H-simple S belongs
+to Filt(C), its filtration must have one factor and C is isomorphic to S.
+As Ext^1_H(S,S)=0, we get
+
+  T_1 cap T_0^perp = add S.                           (4)
+
+We need that S is a simple in the HRS heart K_1 attached to T_1, not just
+in H. Here is a direct argument. Write F_1=T_1^perp, so
+K_1=<T_1,F_1[1]>. If X is a subobject of S in K_1, H-cohomology shows
+X belongs to T_1 and gives an exact sequence in H
+
+  0 -> K -> X -> S -> C -> 0,
+
+where K belongs to F_1. If X->S is zero, X=K belongs to both T_1 and
+F_1, so X=0. Otherwise this map is onto. The maximal T_0-submodule of X
+maps trivially to S and hence into K; since it belongs to T_1 and K is
+in F_1, it is zero. Thus X belongs to T_1 cap T_0^perp=add S. Its kernel
+K then also belongs to add S, and K in F_1 forces K=0. Hence X=S. This
+proves simplicity in K_1.
+
+Moreover T_0=T_1 cap {}^perp_H S: the right side is a torsion class between
+T_0 and T_1 and excludes S, so the cover condition forces equality. In
+aisle notation this says
+
+  U_{T_0} = U_{T_1} cap {}^perp_D S.
+
+For an aisle whose heart contains the simple S, intersecting with
+{}^perp_D S is precisely the simple left tilt at S. Thus the heart K_0
+attached to T_0 is lefttilt_S(K_1).
+
+Every intermediate heart here is finite length with finitely many simples:
+finiteness of tors H implies tau-tilting finiteness and hence that every
+torsion class is functorially finite; the Brüstle--Yang correspondence for
+Jacobi-finite QPs identifies those classes with the intermediate length
+hearts. Apply(1) to K_1 to obtain
+
+  Phi^{-1}(K_1) = lefttilt_{S[1]}(K_0).
+
+Therefore the transformed aisle Phi^{-1}(U_{T_1}) is immediately below
+U_{T_0}. This is exactly the reversal of the original crossing cover.
+
+There are no additional crossing covers in the target. Apply the same
+argument there with S'=S[1]. For a target crossing cover with upper heart
+K and lower heart lefttilt_{S'}(K), first right-tilt K at S' to a heart R.
+Its successive left tilts at S and S[1] are K and the target lower heart.
+Formula(1) gives Phi^{-1}(R)=the target lower heart. Hence R is its
+piecewise preimage, and R->K is precisely the reversed original crossing
+cover. Target intermediate hearts are finite by the finiteness already
+deduced above. The twist at S[1] is the same as the twist at S.
+
+Thus the piecewise bijection preserves every internal Hasse cover and
+reverses exactly every crossing Hasse cover, bijectively. Since both
+lattices are finite, their orders are the transitive closures of those
+cover relations. The resulting poset is exactly Nagano's flip and is
+isomorphic to tors J(mu_i(Q,W)). This proves the theorem.
+
+## Primary ingredients and relation to prior work
+
+1. Keller--Yang, *Derived equivalences from mutations of quivers with
+   potential*, arXiv:0906.0761v3, main theorem `T:mainthm` at1156ff and
+   comparison lemma/corollary2097--2135. These identify the mutated
+   Ginzburg category and heart; the heart is <S[1],{}^perp S>. The comment
+   about not being tilted in the HRS sense concerns a derived equivalence
+   of the abelian hearts, not the displayed t-structure tilt.
+2. King--Qiu, *Exchange graphs and Ext quivers*, arXiv:1109.2924v3,
+   general simple-tilt formula `pp:fini`,1204--1228. The paper's
+   Proposition `pp:EG`,3178--3244, is the half-twist graph transformation
+   in the acyclic Ginzburg setting. We use that argument as the source
+   of the method. The new general double-tilt proof above removes its
+   monochromatic/acyclic dependency for the present finite-heart setting.
+   Its general interval lemma `pp:either-or` is at827--839; the explicit
+   aisle argument above also proves the needed interval identities.
+3. Brüstle--Yang, *Ordered Exchange Graphs*, arXiv:1302.6045v6,
+   Jacobi-finite setup1503--1505, Theorem `t:knky`1512ff,
+   Corollary `c:knky-for-intermediate`1627ff, and Theorem
+   `t:torsion-t-str`1823--1843. These give the correspondence between
+   functorially finite torsion classes and intermediate bounded
+   t-structures with length hearts. The definitions at834--839 and
+   simple-minded collection description1506ff give finitely many simples.
+4. Demonet--Iyama--Jasso, *tau-tilting finite algebras, bricks and g-vectors*,
+   arXiv:1503.00285v6, `source/content.tex`877--890: tau-tilting finiteness
+   is equivalent to every torsion class being functorially finite.
+5. Demonet--Iyama--Reading--Reiten--Thomas, *Lattice theory of torsion
+   classes*, arXiv:1711.01785v2, Theorem `difftors2`,1405--1416:
+   a cover has a unique brick label and difference category Filt(C).
+6. Derksen--Weyman--Zelevinsky, *Quivers with potentials and their
+   representations I: Mutations*, arXiv:0704.0649v4, finite-dimensional
+   Jacobian mutation preservation at2474--2576.
+
+The same-day internal target-selection check and forward-citation search
+for Nagano are preserved in the second-campaign candidate handoff and
+`nagano-citations.json`; both citation providers completed and returned
+zero citing works. No existing settlement was located. The acyclic
+half-twist theorem above is acknowledged explicitly as prior work; it
+does not itself cover arbitrary Jacobi-finite possibly degenerate
+potentials, whereas this proof does under the finite torsion-lattice
+convention. Publication novelty is not certified.
+
+This is a symbolic proof; no computation or data file is a dependency.
+
+## Canonical implications
+
+- Claim 187 records the mutation theorem over C under the source's
+  standing finite-poset convention.
+- The settled-conjecture index records that precise conjecture scope,
+  with constructing-agent evidence and no independent audit.
+- The fourth September 27 campaign reaches its selected goal at that
+  evidence level. The higher-term silting alternatives remain unresolved.

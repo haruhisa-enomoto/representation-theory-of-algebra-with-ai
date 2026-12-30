@@ -1,0 +1,8 @@
+[package]
+name = "subcat-research"
+version = "0.1.0"
+edition = "2021"
+
+[[bin]]
+name = "op_profile"
+path = "src/bin/op_profile.rs"

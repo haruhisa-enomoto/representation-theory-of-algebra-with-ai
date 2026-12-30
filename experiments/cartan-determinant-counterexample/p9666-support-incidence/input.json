@@ -1,0 +1,5579 @@
+{
+  "arrows": [
+    2,
+    4
+  ],
+  "field": "GF(2)",
+  "layers": [
+    [
+      2,
+      4
+    ],
+    [
+      3,
+      4
+    ],
+    [
+      3,
+      2
+    ],
+    [
+      2,
+      2
+    ],
+    [
+      2,
+      2
+    ],
+    [
+      2,
+      2
+    ],
+    [
+      2,
+      1
+    ],
+    [
+      0,
+      1
+    ]
+  ],
+  "module_side": "right",
+  "path_multiplication": "left-to-right",
+  "profile": "D36-S042-(2,4)-P9666",
+  "provenance": {
+    "description": "Lossless layer-bank encoding of all 75 exact homogeneous P9666 census signatures and their audited homogeneous coordinate-rank metadata. The durable verifier reconstructs all load-bearing selected-orbit values from these signatures.",
+    "promotion_date": "2026-07-30",
+    "source_schema": "p9666-homogeneous-thin-module-scope-probe-v1",
+    "source_status": "exact-bounded-probe"
+  },
+  "record_count": 75,
+  "records": [
+    {
+      "composition_pairing_rank": 2,
+      "coordinate_rank_formula": {
+        "pairing_rank": 2,
+        "rank_A": 7,
+        "rank_B": 8,
+        "rank_block": 17
+      },
+      "minimal_relation_counts": [
+        [
+          0,
+          0
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "orbit_index": 1,
+      "signature_layer_ids": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "tail_slot_count": 52
+    },
+    {
+      "composition_pairing_rank": 2,
+      "coordinate_rank_formula": {
+        "pairing_rank": 2,
+        "rank_A": 8,
+        "rank_B": 8,
+        "rank_block": 18
+      },
+      "minimal_relation_counts": [
+        [
+          0,
+          0
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "orbit_index": 2,
+      "signature_layer_ids": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        9,
+        10,
+        8
+      ],
+      "tail_slot_count": 52
+    },
+    {
+      "composition_pairing_rank": 1,
+      "coordinate_rank_formula": {
+        "pairing_rank": 1,
+        "rank_A": 8,
+        "rank_B": 9,
+        "rank_block": 18
+      },
+      "minimal_relation_counts": [
+        [
+          0,
+          0
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "orbit_index": 3,
+      "signature_layer_ids": [
+        0,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        8
+      ],
+      "tail_slot_count": 49
+    },
+    {
+      "composition_pairing_rank": 1,
+      "coordinate_rank_formula": {
+        "pairing_rank": 1,
+        "rank_A": 9,
+        "rank_B": 9,
+        "rank_block": 19
+      },
+      "minimal_relation_counts": [
+        [
+          0,
+          0
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "orbit_index": 4,
+      "signature_layer_ids": [
+        0,
+        11,
+        12,
+        13,
+        14,
+        15,
+        18,
+        19,
+        8
+      ],
+      "tail_slot_count": 49
+    },
+    {
+      "composition_pairing_rank": 2,
+      "coordinate_rank_formula": {
+        "pairing_rank": 2,
+        "rank_A": 7,
+        "rank_B": 8,
+        "rank_block": 17
+      },
+      "minimal_relation_counts": [
+        [
+          0,
+          0
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "orbit_index": 5,
+      "signature_layer_ids": [
+        0,
+        20,
+        21,
+        13,
+        14,
+        15,
+        16,
+        17,
+        8
+      ],
+      "tail_slot_count": 49
+    },
+    {
+      "composition_pairing_rank": 2,
+      "coordinate_rank_formula": {
+        "pairing_rank": 2,
+        "rank_A": 8,
+        "rank_B": 8,
+        "rank_block": 18
+      },
+      "minimal_relation_counts": [
+        [
+          0,
+          0
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "orbit_index": 6,
+      "signature_layer_ids": [
+        0,
+        20,
+        21,
+        13,
+        14,
+        15,
+        18,
+        19,
+        8
+      ],
+      "tail_slot_count": 49
+    },
+    {
+      "composition_pairing_rank": 2,
+      "coordinate_rank_formula": {
+        "pairing_rank": 2,
+        "rank_A": 7,
+        "rank_B": 8,
+        "rank_block": 17
+      },
+      "minimal_relation_counts": [
+        [
+          0,
+          0
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "orbit_index": 7,
+      "signature_layer_ids": [
+        0,
+        22,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "tail_slot_count": 46
+    },
+    {
+      "composition_pairing_rank": 2,
+      "coordinate_rank_formula": {
+        "pairing_rank": 2,
+        "rank_A": 8,
+        "rank_B": 8,
+        "rank_block": 18
+      },
+      "minimal_relation_counts": [
+        [
+          0,
+          0
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "orbit_index": 8,
+      "signature_layer_ids": [
+        0,
+        22,
+        2,
+        3,
+        4,
+        5,
+        9,
+        10,
+        8
+      ],
+      "tail_slot_count": 46
+    },
+    {
+      "composition_pairing_rank": 1,
+      "coordinate_rank_formula": {
+        "pairing_rank": 1,
+        "rank_A": 8,
+        "rank_B": 9,
+        "rank_block": 18
+      },
+      "minimal_relation_counts": [
+        [
+          0,
+          0
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "orbit_index": 9,
+      "signature_layer_ids": [
+        0,
+        23,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        8
+      ],
+      "tail_slot_count": 43
+    },
+    {
+      "composition_pairing_rank": 1,
+      "coordinate_rank_formula": {
+        "pairing_rank": 1,
+        "rank_A": 9,
+        "rank_B": 9,
+        "rank_block": 19
+      },
+      "minimal_relation_counts": [
+        [
+          0,
+          0
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "orbit_index": 10,
+      "signature_layer_ids": [
+        0,
+        23,
+        12,
+        13,
+        14,
+        15,
+        18,
+        19,
+        8
+      ],
+      "tail_slot_count": 43
+    },
+    {
+      "composition_pairing_rank": 2,
+      "coordinate_rank_formula": {
+        "pairing_rank": 2,
+        "rank_A": 7,
+        "rank_B": 8,
+        "rank_block": 17
+      },
+      "minimal_relation_counts": [
+        [
+          0,
+          0
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "orbit_index": 11,
+      "signature_layer_ids": [
+        0,
+        24,
+        21,
+        13,
+        14,
+        15,
+        16,
+        17,
+        8
+      ],
+      "tail_slot_count": 43
+    },
+    {
+      "composition_pairing_rank": 2,
+      "coordinate_rank_formula": {
+        "pairing_rank": 2,
+        "rank_A": 8,
+        "rank_B": 8,
+        "rank_block": 18
+      },
+      "minimal_relation_counts": [
+        [
+          0,
+          0
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "orbit_index": 12,
+      "signature_layer_ids": [
+        0,
+        24,
+        21,
+        13,
+        14,
+        15,
+        18,
+        19,
+        8
+      ],
+      "tail_slot_count": 43
+    },
+    {
+      "composition_pairing_rank": 3,
+      "coordinate_rank_formula": {
+        "pairing_rank": 3,
+        "rank_A": 6,
+        "rank_B": 7,
+        "rank_block": 16
+      },
+      "minimal_relation_counts": [
+        [
+          0,
+          0
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "orbit_index": 13,
+      "signature_layer_ids": [
+        0,
+        25,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "tail_slot_count": 49
+    },
+    {
+      "composition_pairing_rank": 3,
+      "coordinate_rank_formula": {
+        "pairing_rank": 3,
+        "rank_A": 7,
+        "rank_B": 7,
+        "rank_block": 17
+      },
+      "minimal_relation_counts": [
+        [
+          0,
+          0
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "orbit_index": 14,
+      "signature_layer_ids": [
+        0,
+        25,
+        2,
+        3,
+        4,
+        5,
+        9,
+        10,
+        8
+      ],
+      "tail_slot_count": 49
+    },
+    {
+      "composition_pairing_rank": 2,
+      "coordinate_rank_formula": {
+        "pairing_rank": 2,
+        "rank_A": 7,
+        "rank_B": 8,
+        "rank_block": 17
+      },
+      "minimal_relation_counts": [
+        [
+          0,
+          0
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "orbit_index": 15,
+      "signature_layer_ids": [
+        0,
+        26,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        8
+      ],
+      "tail_slot_count": 46
+    },
+    {
+      "composition_pairing_rank": 2,
+      "coordinate_rank_formula": {
+        "pairing_rank": 2,
+        "rank_A": 8,
+        "rank_B": 8,
+        "rank_block": 18
+      },
+      "minimal_relation_counts": [
+        [
+          0,
+          0
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "orbit_index": 16,
+      "signature_layer_ids": [
+        0,
+        26,
+        12,
+        13,
+        14,
+        15,
+        18,
+        19,
+        8
+      ],
+      "tail_slot_count": 46
+    },
+    {
+      "composition_pairing_rank": 3,
+      "coordinate_rank_formula": {
+        "pairing_rank": 3,
+        "rank_A": 6,
+        "rank_B": 7,
+        "rank_block": 16
+      },
+      "minimal_relation_counts": [
+        [
+          0,
+          0
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "orbit_index": 17,
+      "signature_layer_ids": [
+        0,
+        27,
+        21,
+        13,
+        14,
+        15,
+        16,
+        17,
+        8
+      ],
+      "tail_slot_count": 46
+    },
+    {
+      "composition_pairing_rank": 3,
+      "coordinate_rank_formula": {
+        "pairing_rank": 3,
+        "rank_A": 7,
+        "rank_B": 7,
+        "rank_block": 17
+      },
+      "minimal_relation_counts": [
+        [
+          0,
+          0
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "orbit_index": 18,
+      "signature_layer_ids": [
+        0,
+        27,
+        21,
+        13,
+        14,
+        15,
+        18,
+        19,
+        8
+      ],
+      "tail_slot_count": 46
+    },
+    {
+      "composition_pairing_rank": 3,
+      "coordinate_rank_formula": {
+        "pairing_rank": 3,
+        "rank_A": 6,
+        "rank_B": 7,
+        "rank_block": 16
+      },
+      "minimal_relation_counts": [
+        [
+          0,
+          0
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "orbit_index": 19,
+      "signature_layer_ids": [
+        0,
+        28,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "tail_slot_count": 46
+    },
+    {
+      "composition_pairing_rank": 3,
+      "coordinate_rank_formula": {
+        "pairing_rank": 3,
+        "rank_A": 7,
+        "rank_B": 7,
+        "rank_block": 17
+      },
+      "minimal_relation_counts": [
+        [
+          0,
+          0
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "orbit_index": 20,
+      "signature_layer_ids": [
+        0,
+        28,
+        2,
+        3,
+        4,
+        5,
+        9,
+        10,
+        8
+      ],
+      "tail_slot_count": 46
+    },
+    {
+      "composition_pairing_rank": 3,
+      "coordinate_rank_formula": {
+        "pairing_rank": 3,
+        "rank_A": 6,
+        "rank_B": 7,
+        "rank_block": 16
+      },
+      "minimal_relation_counts": [
+        [
+          0,
+          0
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "orbit_index": 21,
+      "signature_layer_ids": [
+        0,
+        28,
+        29,
+        13,
+        14,
+        15,
+        16,
+        17,
+        8
+      ],
+      "tail_slot_count": 46
+    },
+    {
+      "composition_pairing_rank": 3,
+      "coordinate_rank_formula": {
+        "pairing_rank": 3,
+        "rank_A": 7,
+        "rank_B": 7,
+        "rank_block": 17
+      },
+      "minimal_relation_counts": [
+        [
+          0,
+          0
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "orbit_index": 22,
+      "signature_layer_ids": [
+        0,
+        28,
+        29,
+        13,
+        14,
+        15,
+        18,
+        19,
+        8
+      ],
+      "tail_slot_count": 46
+    },
+    {
+      "composition_pairing_rank": 3,
+      "coordinate_rank_formula": {
+        "pairing_rank": 3,
+        "rank_A": 6,
+        "rank_B": 7,
+        "rank_block": 16
+      },
+      "minimal_relation_counts": [
+        [
+          0,
+          0
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "orbit_index": 23,
+      "signature_layer_ids": [
+        0,
+        30,
+        21,
+        13,
+        14,
+        15,
+        16,
+        17,
+        8
+      ],
+      "tail_slot_count": 43
+    },
+    {
+      "composition_pairing_rank": 3,
+      "coordinate_rank_formula": {
+        "pairing_rank": 3,
+        "rank_A": 7,
+        "rank_B": 7,
+        "rank_block": 17
+      },
+      "minimal_relation_counts": [
+        [
+          0,
+          0
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "orbit_index": 24,
+      "signature_layer_ids": [
+        0,
+        30,
+        21,
+        13,
+        14,
+        15,
+        18,
+        19,
+        8
+      ],
+      "tail_slot_count": 43
+    },
+    {
+      "composition_pairing_rank": 2,
+      "coordinate_rank_formula": {
+        "pairing_rank": 2,
+        "rank_A": 7,
+        "rank_B": 8,
+        "rank_block": 17
+      },
+      "minimal_relation_counts": [
+        [
+          0,
+          0
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "orbit_index": 25,
+      "signature_layer_ids": [
+        0,
+        31,
+        32,
+        13,
+        14,
+        15,
+        16,
+        17,
+        8
+      ],
+      "tail_slot_count": 43
+    },
+    {
+      "composition_pairing_rank": 2,
+      "coordinate_rank_formula": {
+        "pairing_rank": 2,
+        "rank_A": 8,
+        "rank_B": 8,
+        "rank_block": 18
+      },
+      "minimal_relation_counts": [
+        [
+          0,
+          0
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "orbit_index": 26,
+      "signature_layer_ids": [
+        0,
+        31,
+        32,
+        13,
+        14,
+        15,
+        18,
+        19,
+        8
+      ],
+      "tail_slot_count": 43
+    },
+    {
+      "composition_pairing_rank": 2,
+      "coordinate_rank_formula": {
+        "pairing_rank": 2,
+        "rank_A": 7,
+        "rank_B": 8,
+        "rank_block": 17
+      },
+      "minimal_relation_counts": [
+        [
+          0,
+          0
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "orbit_index": 27,
+      "signature_layer_ids": [
+        0,
+        33,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "tail_slot_count": 46
+    },
+    {
+      "composition_pairing_rank": 2,
+      "coordinate_rank_formula": {
+        "pairing_rank": 2,
+        "rank_A": 8,
+        "rank_B": 8,
+        "rank_block": 18
+      },
+      "minimal_relation_counts": [
+        [
+          0,
+          0
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "orbit_index": 28,
+      "signature_layer_ids": [
+        0,
+        33,
+        2,
+        3,
+        4,
+        5,
+        9,
+        10,
+        8
+      ],
+      "tail_slot_count": 46
+    },
+    {
+      "composition_pairing_rank": 1,
+      "coordinate_rank_formula": {
+        "pairing_rank": 1,
+        "rank_A": 8,
+        "rank_B": 9,
+        "rank_block": 18
+      },
+      "minimal_relation_counts": [
+        [
+          0,
+          0
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "orbit_index": 29,
+      "signature_layer_ids": [
+        0,
+        34,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        8
+      ],
+      "tail_slot_count": 43
+    },
+    {
+      "composition_pairing_rank": 1,
+      "coordinate_rank_formula": {
+        "pairing_rank": 1,
+        "rank_A": 9,
+        "rank_B": 9,
+        "rank_block": 19
+      },
+      "minimal_relation_counts": [
+        [
+          0,
+          0
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "orbit_index": 30,
+      "signature_layer_ids": [
+        0,
+        34,
+        12,
+        13,
+        14,
+        15,
+        18,
+        19,
+        8
+      ],
+      "tail_slot_count": 43
+    },
+    {
+      "composition_pairing_rank": 2,
+      "coordinate_rank_formula": {
+        "pairing_rank": 2,
+        "rank_A": 7,
+        "rank_B": 8,
+        "rank_block": 17
+      },
+      "minimal_relation_counts": [
+        [
+          0,
+          0
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "orbit_index": 31,
+      "signature_layer_ids": [
+        0,
+        35,
+        21,
+        13,
+        14,
+        15,
+        16,
+        17,
+        8
+      ],
+      "tail_slot_count": 43
+    },
+    {
+      "composition_pairing_rank": 2,
+      "coordinate_rank_formula": {
+        "pairing_rank": 2,
+        "rank_A": 8,
+        "rank_B": 8,
+        "rank_block": 18
+      },
+      "minimal_relation_counts": [
+        [
+          0,
+          0
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "orbit_index": 32,
+      "signature_layer_ids": [
+        0,
+        35,
+        21,
+        13,
+        14,
+        15,
+        18,
+        19,
+        8
+      ],
+      "tail_slot_count": 43
+    },
+    {
+      "composition_pairing_rank": 1,
+      "coordinate_rank_formula": {
+        "pairing_rank": 1,
+        "rank_A": 8,
+        "rank_B": 9,
+        "rank_block": 18
+      },
+      "minimal_relation_counts": [
+        [
+          0,
+          0
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "orbit_index": 33,
+      "signature_layer_ids": [
+        0,
+        36,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        8
+      ],
+      "tail_slot_count": 43
+    },
+    {
+      "composition_pairing_rank": 1,
+      "coordinate_rank_formula": {
+        "pairing_rank": 1,
+        "rank_A": 9,
+        "rank_B": 9,
+        "rank_block": 19
+      },
+      "minimal_relation_counts": [
+        [
+          0,
+          0
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "orbit_index": 34,
+      "signature_layer_ids": [
+        0,
+        36,
+        12,
+        13,
+        14,
+        15,
+        18,
+        19,
+        8
+      ],
+      "tail_slot_count": 43
+    },
+    {
+      "composition_pairing_rank": 2,
+      "coordinate_rank_formula": {
+        "pairing_rank": 2,
+        "rank_A": 7,
+        "rank_B": 8,
+        "rank_block": 17
+      },
+      "minimal_relation_counts": [
+        [
+          0,
+          0
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "orbit_index": 35,
+      "signature_layer_ids": [
+        0,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        8
+      ],
+      "tail_slot_count": 46
+    },
+    {
+      "composition_pairing_rank": 2,
+      "coordinate_rank_formula": {
+        "pairing_rank": 2,
+        "rank_A": 8,
+        "rank_B": 8,
+        "rank_block": 18
+      },
+      "minimal_relation_counts": [
+        [
+          0,
+          0
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "orbit_index": 36,
+      "signature_layer_ids": [
+        0,
+        37,
+        38,
+        39,
+        40,
+        41,
+        44,
+        45,
+        8
+      ],
+      "tail_slot_count": 46
+    },
+    {
+      "composition_pairing_rank": 2,
+      "coordinate_rank_formula": {
+        "pairing_rank": 2,
+        "rank_A": 6,
+        "rank_B": 8,
+        "rank_block": 16
+      },
+      "minimal_relation_counts": [
+        [
+          0,
+          0
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "orbit_index": 37,
+      "signature_layer_ids": [
+        0,
+        46,
+        47,
+        39,
+        40,
+        41,
+        42,
+        43,
+        8
+      ],
+      "tail_slot_count": 46
+    },
+    {
+      "composition_pairing_rank": 2,
+      "coordinate_rank_formula": {
+        "pairing_rank": 2,
+        "rank_A": 7,
+        "rank_B": 8,
+        "rank_block": 17
+      },
+      "minimal_relation_counts": [
+        [
+          0,
+          0
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "orbit_index": 38,
+      "signature_layer_ids": [
+        0,
+        46,
+        47,
+        39,
+        40,
+        41,
+        44,
+        45,
+        8
+      ],
+      "tail_slot_count": 46
+    },
+    {
+      "composition_pairing_rank": 1,
+      "coordinate_rank_formula": {
+        "pairing_rank": 1,
+        "rank_A": 9,
+        "rank_B": 9,
+        "rank_block": 19
+      },
+      "minimal_relation_counts": [
+        [
+          0,
+          0
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "orbit_index": 39,
+      "signature_layer_ids": [
+        0,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        8
+      ],
+      "tail_slot_count": 46
+    },
+    {
+      "composition_pairing_rank": 1,
+      "coordinate_rank_formula": {
+        "pairing_rank": 1,
+        "rank_A": 9,
+        "rank_B": 9,
+        "rank_block": 19
+      },
+      "minimal_relation_counts": [
+        [
+          0,
+          0
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "orbit_index": 40,
+      "signature_layer_ids": [
+        0,
+        48,
+        49,
+        50,
+        51,
+        52,
+        55,
+        56,
+        8
+      ],
+      "tail_slot_count": 46
+    },
+    {
+      "composition_pairing_rank": 2,
+      "coordinate_rank_formula": {
+        "pairing_rank": 2,
+        "rank_A": 6,
+        "rank_B": 8,
+        "rank_block": 16
+      },
+      "minimal_relation_counts": [
+        [
+          0,
+          0
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "orbit_index": 41,
+      "signature_layer_ids": [
+        0,
+        57,
+        47,
+        39,
+        40,
+        41,
+        42,
+        43,
+        8
+      ],
+      "tail_slot_count": 43
+    },
+    {
+      "composition_pairing_rank": 2,
+      "coordinate_rank_formula": {
+        "pairing_rank": 2,
+        "rank_A": 7,
+        "rank_B": 8,
+        "rank_block": 17
+      },
+      "minimal_relation_counts": [
+        [
+          0,
+          0
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "orbit_index": 42,
+      "signature_layer_ids": [
+        0,
+        57,
+        47,
+        39,
+        40,
+        41,
+        44,
+        45,
+        8
+      ],
+      "tail_slot_count": 43
+    },
+    {
+      "composition_pairing_rank": 2,
+      "coordinate_rank_formula": {
+        "pairing_rank": 2,
+        "rank_A": 7,
+        "rank_B": 8,
+        "rank_block": 17
+      },
+      "minimal_relation_counts": [
+        [
+          0,
+          0
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "orbit_index": 43,
+      "signature_layer_ids": [
+        0,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        8
+      ],
+      "tail_slot_count": 43
+    },
+    {
+      "composition_pairing_rank": 2,
+      "coordinate_rank_formula": {
+        "pairing_rank": 2,
+        "rank_A": 6,
+        "rank_B": 8,
+        "rank_block": 16
+      },
+      "minimal_relation_counts": [
+        [
+          0,
+          0
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "orbit_index": 44,
+      "signature_layer_ids": [
+        0,
+        58,
+        59,
+        60,
+        61,
+        62,
+        65,
+        66,
+        8
+      ],
+      "tail_slot_count": 43
+    },
+    {
+      "composition_pairing_rank": 2,
+      "coordinate_rank_formula": {
+        "pairing_rank": 2,
+        "rank_A": 8,
+        "rank_B": 8,
+        "rank_block": 18
+      },
+      "minimal_relation_counts": [
+        [
+          0,
+          0
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "orbit_index": 45,
+      "signature_layer_ids": [
+        0,
+        67,
+        68,
+        60,
+        61,
+        62,
+        63,
+        64,
+        8
+      ],
+      "tail_slot_count": 43
+    },
+    {
+      "composition_pairing_rank": 2,
+      "coordinate_rank_formula": {
+        "pairing_rank": 2,
+        "rank_A": 7,
+        "rank_B": 8,
+        "rank_block": 17
+      },
+      "minimal_relation_counts": [
+        [
+          0,
+          0
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "orbit_index": 46,
+      "signature_layer_ids": [
+        0,
+        67,
+        68,
+        60,
+        61,
+        62,
+        65,
+        66,
+        8
+      ],
+      "tail_slot_count": 43
+    },
+    {
+      "composition_pairing_rank": 2,
+      "coordinate_rank_formula": {
+        "pairing_rank": 2,
+        "rank_A": 6,
+        "rank_B": 8,
+        "rank_block": 16
+      },
+      "minimal_relation_counts": [
+        [
+          0,
+          0
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "orbit_index": 47,
+      "signature_layer_ids": [
+        0,
+        69,
+        47,
+        39,
+        40,
+        41,
+        42,
+        43,
+        8
+      ],
+      "tail_slot_count": 43
+    },
+    {
+      "composition_pairing_rank": 2,
+      "coordinate_rank_formula": {
+        "pairing_rank": 2,
+        "rank_A": 7,
+        "rank_B": 8,
+        "rank_block": 17
+      },
+      "minimal_relation_counts": [
+        [
+          0,
+          0
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "orbit_index": 48,
+      "signature_layer_ids": [
+        0,
+        69,
+        47,
+        39,
+        40,
+        41,
+        44,
+        45,
+        8
+      ],
+      "tail_slot_count": 43
+    },
+    {
+      "composition_pairing_rank": 1,
+      "coordinate_rank_formula": {
+        "pairing_rank": 1,
+        "rank_A": 8,
+        "rank_B": 8,
+        "rank_block": 17
+      },
+      "minimal_relation_counts": [
+        [
+          0,
+          0
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "orbit_index": 49,
+      "signature_layer_ids": [
+        0,
+        70,
+        71,
+        39,
+        40,
+        41,
+        42,
+        43,
+        8
+      ],
+      "tail_slot_count": 46
+    },
+    {
+      "composition_pairing_rank": 1,
+      "coordinate_rank_formula": {
+        "pairing_rank": 1,
+        "rank_A": 9,
+        "rank_B": 8,
+        "rank_block": 18
+      },
+      "minimal_relation_counts": [
+        [
+          0,
+          0
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "orbit_index": 50,
+      "signature_layer_ids": [
+        0,
+        70,
+        71,
+        39,
+        40,
+        41,
+        44,
+        45,
+        8
+      ],
+      "tail_slot_count": 46
+    },
+    {
+      "composition_pairing_rank": 1,
+      "coordinate_rank_formula": {
+        "pairing_rank": 1,
+        "rank_A": 8,
+        "rank_B": 9,
+        "rank_block": 18
+      },
+      "minimal_relation_counts": [
+        [
+          0,
+          0
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "orbit_index": 51,
+      "signature_layer_ids": [
+        0,
+        72,
+        73,
+        39,
+        40,
+        41,
+        42,
+        43,
+        8
+      ],
+      "tail_slot_count": 43
+    },
+    {
+      "composition_pairing_rank": 1,
+      "coordinate_rank_formula": {
+        "pairing_rank": 1,
+        "rank_A": 9,
+        "rank_B": 9,
+        "rank_block": 19
+      },
+      "minimal_relation_counts": [
+        [
+          0,
+          0
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "orbit_index": 52,
+      "signature_layer_ids": [
+        0,
+        72,
+        73,
+        39,
+        40,
+        41,
+        44,
+        45,
+        8
+      ],
+      "tail_slot_count": 43
+    },
+    {
+      "composition_pairing_rank": 1,
+      "coordinate_rank_formula": {
+        "pairing_rank": 1,
+        "rank_A": 8,
+        "rank_B": 8,
+        "rank_block": 17
+      },
+      "minimal_relation_counts": [
+        [
+          0,
+          0
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "orbit_index": 53,
+      "signature_layer_ids": [
+        0,
+        74,
+        71,
+        39,
+        40,
+        41,
+        42,
+        43,
+        8
+      ],
+      "tail_slot_count": 43
+    },
+    {
+      "composition_pairing_rank": 1,
+      "coordinate_rank_formula": {
+        "pairing_rank": 1,
+        "rank_A": 9,
+        "rank_B": 8,
+        "rank_block": 18
+      },
+      "minimal_relation_counts": [
+        [
+          0,
+          0
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "orbit_index": 54,
+      "signature_layer_ids": [
+        0,
+        74,
+        71,
+        39,
+        40,
+        41,
+        44,
+        45,
+        8
+      ],
+      "tail_slot_count": 43
+    },
+    {
+      "composition_pairing_rank": 1,
+      "coordinate_rank_formula": {
+        "pairing_rank": 1,
+        "rank_A": 8,
+        "rank_B": 9,
+        "rank_block": 18
+      },
+      "minimal_relation_counts": [
+        [
+          0,
+          0
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "orbit_index": 55,
+      "signature_layer_ids": [
+        0,
+        75,
+        73,
+        39,
+        40,
+        41,
+        42,
+        43,
+        8
+      ],
+      "tail_slot_count": 40
+    },
+    {
+      "composition_pairing_rank": 1,
+      "coordinate_rank_formula": {
+        "pairing_rank": 1,
+        "rank_A": 9,
+        "rank_B": 9,
+        "rank_block": 19
+      },
+      "minimal_relation_counts": [
+        [
+          0,
+          0
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "orbit_index": 56,
+      "signature_layer_ids": [
+        0,
+        75,
+        73,
+        39,
+        40,
+        41,
+        44,
+        45,
+        8
+      ],
+      "tail_slot_count": 40
+    },
+    {
+      "composition_pairing_rank": 1,
+      "coordinate_rank_formula": {
+        "pairing_rank": 1,
+        "rank_A": 8,
+        "rank_B": 8,
+        "rank_block": 17
+      },
+      "minimal_relation_counts": [
+        [
+          0,
+          0
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "orbit_index": 57,
+      "signature_layer_ids": [
+        0,
+        76,
+        71,
+        39,
+        40,
+        41,
+        42,
+        43,
+        8
+      ],
+      "tail_slot_count": 43
+    },
+    {
+      "composition_pairing_rank": 1,
+      "coordinate_rank_formula": {
+        "pairing_rank": 1,
+        "rank_A": 9,
+        "rank_B": 8,
+        "rank_block": 18
+      },
+      "minimal_relation_counts": [
+        [
+          0,
+          0
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "orbit_index": 58,
+      "signature_layer_ids": [
+        0,
+        76,
+        71,
+        39,
+        40,
+        41,
+        44,
+        45,
+        8
+      ],
+      "tail_slot_count": 43
+    },
+    {
+      "composition_pairing_rank": 2,
+      "coordinate_rank_formula": {
+        "pairing_rank": 2,
+        "rank_A": 7,
+        "rank_B": 7,
+        "rank_block": 16
+      },
+      "minimal_relation_counts": [
+        [
+          0,
+          0
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "orbit_index": 59,
+      "signature_layer_ids": [
+        0,
+        77,
+        71,
+        39,
+        40,
+        41,
+        42,
+        43,
+        8
+      ],
+      "tail_slot_count": 46
+    },
+    {
+      "composition_pairing_rank": 2,
+      "coordinate_rank_formula": {
+        "pairing_rank": 2,
+        "rank_A": 8,
+        "rank_B": 7,
+        "rank_block": 17
+      },
+      "minimal_relation_counts": [
+        [
+          0,
+          0
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "orbit_index": 60,
+      "signature_layer_ids": [
+        0,
+        77,
+        71,
+        39,
+        40,
+        41,
+        44,
+        45,
+        8
+      ],
+      "tail_slot_count": 46
+    },
+    {
+      "composition_pairing_rank": 2,
+      "coordinate_rank_formula": {
+        "pairing_rank": 2,
+        "rank_A": 7,
+        "rank_B": 8,
+        "rank_block": 17
+      },
+      "minimal_relation_counts": [
+        [
+          0,
+          0
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "orbit_index": 61,
+      "signature_layer_ids": [
+        0,
+        78,
+        73,
+        39,
+        40,
+        41,
+        42,
+        43,
+        8
+      ],
+      "tail_slot_count": 43
+    },
+    {
+      "composition_pairing_rank": 2,
+      "coordinate_rank_formula": {
+        "pairing_rank": 2,
+        "rank_A": 8,
+        "rank_B": 8,
+        "rank_block": 18
+      },
+      "minimal_relation_counts": [
+        [
+          0,
+          0
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "orbit_index": 62,
+      "signature_layer_ids": [
+        0,
+        78,
+        73,
+        39,
+        40,
+        41,
+        44,
+        45,
+        8
+      ],
+      "tail_slot_count": 43
+    },
+    {
+      "composition_pairing_rank": 2,
+      "coordinate_rank_formula": {
+        "pairing_rank": 2,
+        "rank_A": 7,
+        "rank_B": 7,
+        "rank_block": 16
+      },
+      "minimal_relation_counts": [
+        [
+          0,
+          0
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "orbit_index": 63,
+      "signature_layer_ids": [
+        0,
+        79,
+        71,
+        39,
+        40,
+        41,
+        42,
+        43,
+        8
+      ],
+      "tail_slot_count": 46
+    },
+    {
+      "composition_pairing_rank": 2,
+      "coordinate_rank_formula": {
+        "pairing_rank": 2,
+        "rank_A": 8,
+        "rank_B": 7,
+        "rank_block": 17
+      },
+      "minimal_relation_counts": [
+        [
+          0,
+          0
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "orbit_index": 64,
+      "signature_layer_ids": [
+        0,
+        79,
+        71,
+        39,
+        40,
+        41,
+        44,
+        45,
+        8
+      ],
+      "tail_slot_count": 46
+    },
+    {
+      "composition_pairing_rank": 2,
+      "coordinate_rank_formula": {
+        "pairing_rank": 2,
+        "rank_A": 7,
+        "rank_B": 8,
+        "rank_block": 17
+      },
+      "minimal_relation_counts": [
+        [
+          0,
+          0
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "orbit_index": 65,
+      "signature_layer_ids": [
+        0,
+        80,
+        73,
+        39,
+        40,
+        41,
+        42,
+        43,
+        8
+      ],
+      "tail_slot_count": 43
+    },
+    {
+      "composition_pairing_rank": 2,
+      "coordinate_rank_formula": {
+        "pairing_rank": 2,
+        "rank_A": 8,
+        "rank_B": 8,
+        "rank_block": 18
+      },
+      "minimal_relation_counts": [
+        [
+          0,
+          0
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "orbit_index": 66,
+      "signature_layer_ids": [
+        0,
+        80,
+        73,
+        39,
+        40,
+        41,
+        44,
+        45,
+        8
+      ],
+      "tail_slot_count": 43
+    },
+    {
+      "composition_pairing_rank": 1,
+      "coordinate_rank_formula": {
+        "pairing_rank": 1,
+        "rank_A": 8,
+        "rank_B": 8,
+        "rank_block": 17
+      },
+      "minimal_relation_counts": [
+        [
+          0,
+          0
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "orbit_index": 67,
+      "signature_layer_ids": [
+        0,
+        81,
+        71,
+        39,
+        40,
+        41,
+        42,
+        43,
+        8
+      ],
+      "tail_slot_count": 43
+    },
+    {
+      "composition_pairing_rank": 1,
+      "coordinate_rank_formula": {
+        "pairing_rank": 1,
+        "rank_A": 9,
+        "rank_B": 8,
+        "rank_block": 18
+      },
+      "minimal_relation_counts": [
+        [
+          0,
+          0
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "orbit_index": 68,
+      "signature_layer_ids": [
+        0,
+        81,
+        71,
+        39,
+        40,
+        41,
+        44,
+        45,
+        8
+      ],
+      "tail_slot_count": 43
+    },
+    {
+      "composition_pairing_rank": 1,
+      "coordinate_rank_formula": {
+        "pairing_rank": 1,
+        "rank_A": 8,
+        "rank_B": 9,
+        "rank_block": 18
+      },
+      "minimal_relation_counts": [
+        [
+          0,
+          0
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "orbit_index": 69,
+      "signature_layer_ids": [
+        0,
+        82,
+        73,
+        39,
+        40,
+        41,
+        42,
+        43,
+        8
+      ],
+      "tail_slot_count": 40
+    },
+    {
+      "composition_pairing_rank": 1,
+      "coordinate_rank_formula": {
+        "pairing_rank": 1,
+        "rank_A": 9,
+        "rank_B": 9,
+        "rank_block": 19
+      },
+      "minimal_relation_counts": [
+        [
+          0,
+          0
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "orbit_index": 70,
+      "signature_layer_ids": [
+        0,
+        82,
+        73,
+        39,
+        40,
+        41,
+        44,
+        45,
+        8
+      ],
+      "tail_slot_count": 40
+    },
+    {
+      "composition_pairing_rank": 2,
+      "coordinate_rank_formula": {
+        "pairing_rank": 2,
+        "rank_A": 6,
+        "rank_B": 8,
+        "rank_block": 16
+      },
+      "minimal_relation_counts": [
+        [
+          0,
+          0
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "orbit_index": 71,
+      "signature_layer_ids": [
+        0,
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89,
+        8
+      ],
+      "tail_slot_count": 46
+    },
+    {
+      "composition_pairing_rank": 2,
+      "coordinate_rank_formula": {
+        "pairing_rank": 2,
+        "rank_A": 7,
+        "rank_B": 8,
+        "rank_block": 17
+      },
+      "minimal_relation_counts": [
+        [
+          0,
+          0
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "orbit_index": 72,
+      "signature_layer_ids": [
+        0,
+        83,
+        84,
+        85,
+        86,
+        87,
+        90,
+        91,
+        8
+      ],
+      "tail_slot_count": 46
+    },
+    {
+      "composition_pairing_rank": 1,
+      "coordinate_rank_formula": {
+        "pairing_rank": 1,
+        "rank_A": 8,
+        "rank_B": 9,
+        "rank_block": 18
+      },
+      "minimal_relation_counts": [
+        [
+          0,
+          0
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "orbit_index": 73,
+      "signature_layer_ids": [
+        0,
+        92,
+        93,
+        85,
+        86,
+        87,
+        88,
+        89,
+        8
+      ],
+      "tail_slot_count": 40
+    },
+    {
+      "composition_pairing_rank": 2,
+      "coordinate_rank_formula": {
+        "pairing_rank": 2,
+        "rank_A": 6,
+        "rank_B": 8,
+        "rank_block": 16
+      },
+      "minimal_relation_counts": [
+        [
+          0,
+          0
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "orbit_index": 74,
+      "signature_layer_ids": [
+        0,
+        94,
+        95,
+        85,
+        86,
+        87,
+        88,
+        89,
+        8
+      ],
+      "tail_slot_count": 43
+    },
+    {
+      "composition_pairing_rank": 2,
+      "coordinate_rank_formula": {
+        "pairing_rank": 2,
+        "rank_A": 7,
+        "rank_B": 8,
+        "rank_block": 17
+      },
+      "minimal_relation_counts": [
+        [
+          0,
+          0
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "orbit_index": 75,
+      "signature_layer_ids": [
+        0,
+        94,
+        95,
+        85,
+        86,
+        87,
+        90,
+        91,
+        8
+      ],
+      "tail_slot_count": 43
+    }
+  ],
+  "schema": "p9666-homogeneous-75-input-manifest-v1",
+  "signature_layer_bank": [
+    [
+      [
+        1,
+        2
+      ],
+      [
+        1,
+        2,
+        4,
+        8
+      ]
+    ],
+    [
+      [
+        16,
+        4,
+        2
+      ],
+      [
+        64,
+        32,
+        8,
+        1
+      ]
+    ],
+    [
+      [
+        256,
+        32,
+        8
+      ],
+      [
+        4096,
+        2
+      ]
+    ],
+    [
+      [
+        8589934592,
+        4096
+      ],
+      [
+        16777216,
+        8
+      ]
+    ],
+    [
+      [
+        147573952589676412928,
+        16777216
+      ],
+      [
+        158456325028528675187087900672,
+        4096
+      ]
+    ],
+    [
+      [
+        474284397516047136454946754595585670566993857190463750305618264096412179005177856,
+        158456325028528675187087900672
+      ],
+      [
+        50216813883093446110686315385661331328818843555712276103168,
+        16777216
+      ]
+    ],
+    [
+      [
+        224945689727159819140526925384299092943484855915095831655037778630591879033574393515952034305194542857496045531676044756160413302774714984450425759043258192756736,
+        50216813883093446110686315385661331328818843555712276103168
+      ],
+      [
+        158456325028528675187087900672
+      ]
+    ],
+    [
+      [],
+      [
+        50216813883093446110686315385661331328818843555712276103168
+      ]
+    ],
+    [
+      [],
+      []
+    ],
+    [
+      [
+        224945689727159819140526925384299092943484855915095831655037778630591879033574393515952034305194542857496045531676044756160413302774714984450425759043258192756736,
+        50216813883093446110686315385661331328818843555712276103168
+      ],
+      [
+        6359114106063703798370219984742410466332205126109989319225557147754704702203399726411277962562135973685197744935448875852478791860694279747355800678568677946181447581781401213133886609947027230004277244697462656003657100713230572978176
+      ]
+    ],
+    [
+      [],
+      [
+        40438332213938378681647749604523927988174577432926379805774761820206261354332266127116583971814151861950407256827974728135001947935310435529013390534248910734788828520886832827027961410153772739282367875853273132875443112484770766652841335407081818622488792542978308405536042447804436425829207636426960588951680194442738239892480550172102896072827101150565541766169390256620931487004613432708142468081823881575148191879576196166884779035637556486825129977240950172286976
+      ]
+    ],
+    [
+      [
+        16,
+        4,
+        2
+      ],
+      [
+        64,
+        32,
+        12,
+        1
+      ]
+    ],
+    [
+      [
+        256,
+        32,
+        12
+      ],
+      [
+        1048576,
+        4
+      ]
+    ],
+    [
+      [
+        17179869184,
+        1048576
+      ],
+      [
+        1099511627776,
+        32
+      ]
+    ],
+    [
+      [
+        590295810358705651712,
+        1099511627776
+      ],
+      [
+        5846006549323611672814739330865132078623730171904,
+        1048576
+      ]
+    ],
+    [
+      [
+        121416805764108066932466369176469931665150427440758720078238275608681517825325531136,
+        5846006549323611672814739330865132078623730171904
+      ],
+      [
+        68351585149469122636640694597425667667286544715412888638305331450311031224980497600734786781970432,
+        1099511627776
+      ]
+    ],
+    [
+      [
+        14742040721959145907193572581985425355144223517251720423344555860334469384344331453461432520225229560708860839963921269139728846210643721220943102544658968920505450496,
+        68351585149469122636640694597425667667286544715412888638305331450311031224980497600734786781970432
+      ],
+      [
+        5846006549323611672814739330865132078623730171904
+      ]
+    ],
+    [
+      [],
+      [
+        68351585149469122636640694597425667667286544715412888638305331450311031224980497600734786781970432
+      ]
+    ],
+    [
+      [
+        14742040721959145907193572581985425355144223517251720423344555860334469384344331453461432520225229560708860839963921269139728846210643721220943102544658968920505450496,
+        68351585149469122636640694597425667667286544715412888638305331450311031224980497600734786781970432
+      ],
+      [
+        21827015817904833863457681603012246715478074452379864515884587103873627449560106895696963969707827128890654172547448324051715628724804051079035421417909404592607864048874622226578923008109489266041467794720428782962225818417335587552808143703377466447327078929528071553890997418125176297836982738649704147131182816329760549952182677382067300396177662137568983831207677967583314011706544357376
+      ]
+    ],
+    [
+      [],
+      [
+        476418619515067823588714793638656202201857139291083867959899955667653856265612022291529050965698956954980403301461703015038614868574193962397485499515664041394986281501470694218497988307090612350614568889981811581986638138356992766991125087684991039263797693265785104917948470363624188015370806861100688624248678603221354110605494242806696770917600281683633644108236805349374738136918815731368582599191891954042154031640578510234055103862187476613117399488481460317825611407737894256555037882572203580919569719825554820635703945122525655142867259335210893272327056051927519150227161849803955583483422130016277366149645187225958439976324236745223185422914992006460893085523949518747052097319358193378697931652326752042142239336421790958496682974373076635520836784028919211864805605376
+      ]
+    ],
+    [
+      [
+        16,
+        4,
+        2
+      ],
+      [
+        64,
+        32,
+        24,
+        1
+      ]
+    ],
+    [
+      [
+        256,
+        32,
+        24
+      ],
+      [
+        1048576,
+        4
+      ]
+    ],
+    [
+      [
+        16,
+        4,
+        2
+      ],
+      [
+        66,
+        32,
+        8,
+        1
+      ]
+    ],
+    [
+      [
+        16,
+        4,
+        2
+      ],
+      [
+        66,
+        32,
+        12,
+        1
+      ]
+    ],
+    [
+      [
+        16,
+        4,
+        2
+      ],
+      [
+        66,
+        32,
+        24,
+        1
+      ]
+    ],
+    [
+      [
+        16,
+        4,
+        2
+      ],
+      [
+        128,
+        32,
+        8,
+        1
+      ]
+    ],
+    [
+      [
+        16,
+        4,
+        2
+      ],
+      [
+        128,
+        32,
+        12,
+        1
+      ]
+    ],
+    [
+      [
+        16,
+        4,
+        2
+      ],
+      [
+        128,
+        32,
+        24,
+        1
+      ]
+    ],
+    [
+      [
+        16,
+        4,
+        2
+      ],
+      [
+        132,
+        32,
+        8,
+        1
+      ]
+    ],
+    [
+      [
+        256,
+        32,
+        8
+      ],
+      [
+        1048576,
+        4
+      ]
+    ],
+    [
+      [
+        16,
+        4,
+        2
+      ],
+      [
+        132,
+        32,
+        24,
+        1
+      ]
+    ],
+    [
+      [
+        16,
+        4,
+        2
+      ],
+      [
+        132,
+        32,
+        28,
+        1
+      ]
+    ],
+    [
+      [
+        256,
+        32,
+        28
+      ],
+      [
+        1048576,
+        4
+      ]
+    ],
+    [
+      [
+        16,
+        4,
+        2
+      ],
+      [
+        192,
+        32,
+        8,
+        1
+      ]
+    ],
+    [
+      [
+        16,
+        4,
+        2
+      ],
+      [
+        192,
+        32,
+        12,
+        1
+      ]
+    ],
+    [
+      [
+        16,
+        4,
+        2
+      ],
+      [
+        192,
+        32,
+        24,
+        1
+      ]
+    ],
+    [
+      [
+        16,
+        4,
+        2
+      ],
+      [
+        196,
+        32,
+        12,
+        1
+      ]
+    ],
+    [
+      [
+        32,
+        17,
+        4
+      ],
+      [
+        128,
+        32,
+        4,
+        1
+      ]
+    ],
+    [
+      [
+        1024,
+        257,
+        32
+      ],
+      [
+        2097152,
+        1024
+      ]
+    ],
+    [
+      [
+        4398046511104,
+        2097152
+      ],
+      [
+        4398046511104,
+        2097152
+      ]
+    ],
+    [
+      [
+        38685626227668133590597632,
+        4398046511104
+      ],
+      [
+        1496577676626844588240573268701473812127674924007424,
+        38685626227668133590597632
+      ]
+    ],
+    [
+      [
+        4479489484355608421114884561136888556243290994469299069799978201927583742360321890761754986543214231552,
+        1496577676626844588240573268701473812127674924007424
+      ],
+      [
+        4479489484355608421114884561136888556243290994469299069799978201927583742360321890761754986543214231552,
+        1496577676626844588240573268701473812127674924007424
+      ]
+    ],
+    [
+      [
+        20065826040452474621738395244141115820123061381619162977212070095324448220432589806036630768881181530864650607514107580997541169167266097500334986765487216377087492641938951866881041556870737904629872328704,
+        4479489484355608421114884561136888556243290994469299069799978201927583742360321890761754986543214231552
+      ],
+      [
+        20065826040452474621738395244141115820123061381619162977212070095324448220432589806036630768881181530864650607514107580997541169167266097500334986765487216377087492641938951866881041556870737904629872328704
+      ]
+    ],
+    [
+      [],
+      [
+        805274749371401271389679231997430444748379394781298292886382938847080077890458601104123463298553871725144491419370731276805906829336268338525453296648707384415933450254100902936892204497651290050702470856267655481765758019882640173113358455857630105943357731822723692717729699998571773900173981173609732812137339612258581139315718049045082143067906686616124927019554305539042926025303771622758286597999644639232
+      ]
+    ],
+    [
+      [
+        20065826040452474621738395244141115820123061381619162977212070095324448220432589806036630768881181530864650607514107580997541169167266097500334986765487216377087492641938951866881041556870737904629872328704,
+        4479489484355608421114884561136888556243290994469299069799978201927583742360321890761754986543214231552
+      ],
+      [
+        805274749371401271389679231997430444748379394781298292886382938847080077890458601104123463298553871725144491419370731276805906829336268338525453296648707384415933450254100902936892204497651290050702470856267655481765758019882640173113358455857630105943357731822723692717729699998571773900173981173609732812137339612258581139315718049045082143067906686616124927019554305539042926025303771622758286597999644639232
+      ]
+    ],
+    [
+      [],
+      [
+        648467421975173132331148553864357305323568146255957769586331353432388666874872574968955593721016729391557863280867351944655236795065093743708427773012365181213386432883980278813557148683699914128959059737060266457895875631195001744269399038847479567271485002026232071521915617502801779887884013750345651336040572829629035579423935367200872849888259665653499066288439675597444677668163624013170695694718649404961114803579895215732637247763511193556370129716130851440855536048640308738439156475309955701596848427979168240172936230431763293036358790096472138868768707345477232646778425086476548345029727193085044146424012175837608306951995628185596543085891413370124548243852814306762306854469709636851889389220499476753141751045832076503611373245794233127675353253980409863650906787851004205272093621992341351753275433549824
+      ]
+    ],
+    [
+      [
+        32,
+        17,
+        4
+      ],
+      [
+        128,
+        32,
+        4,
+        2
+      ]
+    ],
+    [
+      [
+        1024,
+        514,
+        32
+      ],
+      [
+        2097152,
+        1024
+      ]
+    ],
+    [
+      [
+        32,
+        17,
+        4
+      ],
+      [
+        128,
+        48,
+        4,
+        1
+      ]
+    ],
+    [
+      [
+        1024,
+        257,
+        48
+      ],
+      [
+        1114112,
+        4
+      ]
+    ],
+    [
+      [
+        17179869188,
+        1114112
+      ],
+      [
+        1103806595072,
+        48
+      ]
+    ],
+    [
+      [
+        885443715538058477616,
+        1103806595072
+      ],
+      [
+        5846006550684741140498493184718630508350803017728,
+        1114112
+      ]
+    ],
+    [
+      [
+        129005356124364821115745517249999302394222329155806140083128167834224112689409490944,
+        5846006550684741140498493184718630508350803017728
+      ],
+      [
+        102527377724203683960519062179529678881261224353536352534414956439417293911364710433482010395672576,
+        1103806595072
+      ]
+    ],
+    [
+      [
+        14799626818529298820893547474883805922937755640365984956248245531663900905376926498201516241007359363680379827620030336597305912016154048256962411538974044121657769984,
+        102527377724203683960519062179529678881261224353536352534414956439417293911364710433482010395672576
+      ],
+      [
+        5846006550684741140498493184718630508350803017728
+      ]
+    ],
+    [
+      [],
+      [
+        102527377724203683960519062179529678881261224353536352534414956439417293911364710433482010395672576
+      ]
+    ],
+    [
+      [
+        14799626818529298820893547474883805922937755640365984956248245531663900905376926498201516241007359363680379827620030336597305912016154048256962411538974044121657769984,
+        102527377724203683960519062179529678881261224353536352534414956439417293911364710433482010395672576
+      ],
+      [
+        23191204306523885979923786703200512135195454105653606048127373797865729165157813859827410990264625535612792092524065903461744192626140520006053939123435760668683563659015908220511667868431263622965547481477368949229483683305063667570517416428117921835817172981107959514420796869911913146398925969548316582332686406633781446439044629482606332480843470127234056834349970569068381441040165371904
+      ]
+    ],
+    [
+      [],
+      [
+        478279629747548557274608210801307202991708143741439664319118314869480629141649569253605336321033718505585795501858037792441109457904561907563100677248147139728409881158540405874410625291041058910725353890741743535660806286778687934781155820058458428010298366554786324115041228000372607380890300293672892562137656807834570873600053543457748470455050422971653275805609358559172031542440825852717537819471993424546082509772861637717732615550266207424480570140587937926738095824752601132454947107308387641872224692835562737903910243170167622156562014403387438541431460016740147794568611696366845068468865848971126439339114749326514166179546406385610610974968535942499251283176954880490322252911000146053195471098924945712742163880203196517132404617753016486970726730885249609061057429504
+      ]
+    ],
+    [
+      [
+        32,
+        17,
+        4
+      ],
+      [
+        129,
+        32,
+        4,
+        2
+      ]
+    ],
+    [
+      [
+        32,
+        17,
+        4
+      ],
+      [
+        129,
+        32,
+        12,
+        2
+      ]
+    ],
+    [
+      [
+        3072,
+        514,
+        32
+      ],
+      [
+        4352,
+        32
+      ]
+    ],
+    [
+      [
+        18691697672192,
+        137438953504
+      ],
+      [
+        33685504,
+        3072
+      ]
+    ],
+    [
+      [
+        621387871281919395798974464,
+        56668397794435742567424
+      ],
+      [
+        2535301201046754613352112062464,
+        18691697672192
+      ]
+    ],
+    [
+      [
+        293567822915080738635654197235307823019385986280826528553824260079831459589637086657942872398830874660962304,
+        2164350724855391466660223543934964296117185168270057266300899227439030130998563942017531904
+      ],
+      [
+        19283256531107883307548892539275074190025922719423905969209344,
+        621387871281919395798974464
+      ]
+    ],
+    [
+      [
+        258546199832905654641924952300659467880795981161075936492131500921901898954749395983517510904781084486054831041585836697150320308971116346738894052511146593067631329457491950876626784667164964125973195427898692993024,
+        8331449228143868674513193913817409498517177200674267838272530732269513847914979637693161809214106836969272319211752365780277764268600205110366615877869443336815400371561489139499008
+      ],
+      [
+        293567822915080738635654197235307823019385986280826528553824260079831459589637086657942872398830874660962304
+      ]
+    ],
+    [
+      [],
+      [
+        258546199832905654641924952300659467880795981161075936492131500921901898954749395983517510904781084486054831041585836697150320308971116346738894052511146593067631329457491950876626784667164964125973195427898692993024
+      ]
+    ],
+    [
+      [
+        258546199832905654641924952300659467880795981161075936492131500921901898954749395983517510904781084486054831041585836697150320308971116346738894052511146593067631329457491950876626784667164964125973195427898692993024,
+        8331449228143868674513193913817409498517177200674267838272530732269513847914979637693161809214106836969272319211752365780277764268600205110366615877869443336815400371561489139499008
+      ],
+      [
+        29019198811893125800795514993218913933173988218718832314044513996797090058982585389953546243673426564047124723133658914220301344045924334279367011519277625995314970138888820260963367334567601297195831140608959435085074168202356762010793786998784
+      ]
+    ],
+    [
+      [],
+      [
+        1497738908088817348423754870271241437729986087435557234945619831697532066061441056822930849408838551508600757280210903580343338730652694306398004745642245233440236966937700581435207561990526095185126973469326652681941767683232776259099855160951562873435719764397648625681536381965821813766822674299117621254396769486615665346863779747275353887335040366157388435246562129643733486784294700745982415504135129238464520473104902119583210482936553414722530062032743480771268602817554535287881728
+      ]
+    ],
+    [
+      [
+        32,
+        17,
+        4
+      ],
+      [
+        129,
+        48,
+        12,
+        2
+      ]
+    ],
+    [
+      [
+        3072,
+        514,
+        48
+      ],
+      [
+        4352,
+        32
+      ]
+    ],
+    [
+      [
+        32,
+        17,
+        4
+      ],
+      [
+        145,
+        32,
+        4,
+        2
+      ]
+    ],
+    [
+      [
+        32,
+        18,
+        4
+      ],
+      [
+        64,
+        32,
+        4,
+        1
+      ]
+    ],
+    [
+      [
+        1024,
+        260,
+        32
+      ],
+      [
+        2097152,
+        1024
+      ]
+    ],
+    [
+      [
+        32,
+        18,
+        4
+      ],
+      [
+        64,
+        32,
+        9,
+        4
+      ]
+    ],
+    [
+      [
+        2308,
+        1024,
+        32
+      ],
+      [
+        2097152,
+        1024
+      ]
+    ],
+    [
+      [
+        32,
+        18,
+        4
+      ],
+      [
+        66,
+        32,
+        4,
+        1
+      ]
+    ],
+    [
+      [
+        32,
+        18,
+        4
+      ],
+      [
+        66,
+        32,
+        9,
+        4
+      ]
+    ],
+    [
+      [
+        32,
+        18,
+        4
+      ],
+      [
+        72,
+        32,
+        4,
+        1
+      ]
+    ],
+    [
+      [
+        32,
+        18,
+        4
+      ],
+      [
+        128,
+        32,
+        4,
+        1
+      ]
+    ],
+    [
+      [
+        32,
+        18,
+        4
+      ],
+      [
+        128,
+        32,
+        9,
+        4
+      ]
+    ],
+    [
+      [
+        32,
+        18,
+        4
+      ],
+      [
+        144,
+        32,
+        4,
+        1
+      ]
+    ],
+    [
+      [
+        32,
+        18,
+        4
+      ],
+      [
+        144,
+        32,
+        9,
+        4
+      ]
+    ],
+    [
+      [
+        32,
+        18,
+        4
+      ],
+      [
+        192,
+        32,
+        4,
+        1
+      ]
+    ],
+    [
+      [
+        32,
+        18,
+        4
+      ],
+      [
+        192,
+        32,
+        9,
+        4
+      ]
+    ],
+    [
+      [
+        32,
+        20,
+        8
+      ],
+      [
+        128,
+        32,
+        4,
+        2
+      ]
+    ],
+    [
+      [
+        1024,
+        544,
+        128
+      ],
+      [
+        536870912,
+        2048
+      ]
+    ],
+    [
+      [
+        8796093022208,
+        536870912
+      ],
+      [
+        288230376151711744,
+        8388608
+      ]
+    ],
+    [
+      [
+        154742504910672534362390528,
+        288230376151711744
+      ],
+      [
+        55213970774324510299478046898216203619608871777363092441300193790394368,
+        9903520314283042199192993792
+      ]
+    ],
+    [
+      [
+        1146749307995035755805410447651043470398282494584140561868794419693461438044242404035009276555062843277312,
+        55213970774324510299478046898216203619608871777363092441300193790394368
+      ],
+      [
+        6097165137335922326917182089439777940915230747392521779021790936768304177382354726797472857545882756171536974846497310342671827498609932238848,
+        98079714615416886934934209737619787751599303819750539264
+      ]
+    ],
+    [
+      [
+        1315033975387093376810247470720032166387584950705793464874570225767183038574270205528416634069397112806745742214044554428254858062545950965781953692662970212488805917782111149547915939471080679317823312933945344,
+        6097165137335922326917182089439777940915230747392521779021790936768304177382354726797472857545882756171536974846497310342671827498609932238848
+      ],
+      [
+        740298315191606967520227188330889966610377319868419938630605715764070011466206019559325413145373572325939050053182159998975553533608824916574615132828322000124194610605645134711392062011527273571616649243219599128195212771328
+      ]
+    ],
+    [
+      [],
+      [
+        1096083190951063710863362123758776812297625496260338400752368688274717620330103818864283777705780289426660950212357422418727954654420936242317844966187646901496561140166534289515212584736983217079271318260629332170354858070779573203918238105916092520145782892242232572984664036667535323618628428433924396072311069069301807732269586272906398539853662254177334486355399478032562288345395729177140936000005470417360283090013568204324584860115116037767168
+      ]
+    ],
+    [
+      [
+        1315033975387093376810247470720032166387584950705793464874570225767183038574270205528416634069397112806745742214044554428254858062545950965781953692662970212488805917782111149547915939471080679317823312933945344,
+        6097165137335922326917182089439777940915230747392521779021790936768304177382354726797472857545882756171536974846497310342671827498609932238848
+      ],
+      [
+        2764024107623529312127207629844923794464338298266669640515493122237535609360086786185443267701225850503337244980153042688647947988591003210579308171346764140674712328136438672033457984671629829822824375380857142796666041487540332649755168994727367272342945317295702671023768402480524006060767061990659799832859149243847685755144767318567381923137288707850016102547159260023521819776084744318372184826093341819376818566828319917299291666753212134925918857720238049311512939774787213283266755677332984341989331286192712621352370938349166672691756051807632260857050693632
+      ]
+    ],
+    [
+      [],
+      [
+        7639829267524047549670247482053232794807582198025182084159508239083129011733517163163438823579893481079800878351013938326327446485141540395873343825378524327794500823451099726350512673851750512656548329742416852827943798447735824585893670650816607479076497173362518796214497600166185992177282680688001563764406704854159357138662063576711621136330116350723048908464131006299268331463171457192930423764492478023352314917078791997080105588097811241884322812746641293762782978572799655328350891212281516657778029537073214962214080636249753514740694137526383241623311307481787180418431961650100305772305856633798623648128710926357382762844988241633010493681250435649148699855106164388679013219151498512950887876916885807744097230943570035135196224150725117880808196082936055408566674774118070791690585788730847924859414514665115200805079456761278821855549633238173746385227517849245763316703959580851202165184639287803678810869724394801703486792277580606181325074476351152054153818170462117669096812562218180703982198144873290943831120601221241866838834201779724815180379412008884507488249260385059007174460852437512463695428095092325351424
+      ]
+    ],
+    [
+      [
+        32,
+        20,
+        8
+      ],
+      [
+        128,
+        48,
+        4,
+        3
+      ]
+    ],
+    [
+      [
+        1024,
+        816,
+        128
+      ],
+      [
+        536870912,
+        2048
+      ]
+    ],
+    [
+      [
+        32,
+        20,
+        8
+      ],
+      [
+        128,
+        96,
+        4,
+        2
+      ]
+    ],
+    [
+      [
+        1024,
+        608,
+        128
+      ],
+      [
+        536870912,
+        2048
+      ]
+    ]
+  ],
+  "status": "exact-literal-input"
+}

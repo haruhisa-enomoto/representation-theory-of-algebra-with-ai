@@ -1,0 +1,140 @@
+# Counting by a graded Hom pairing and finite cyclic covers
+
+Date: 2026-11-18T09:54:38+09:00
+Agent: /root
+Status: proved/agent. No independent audit or owner check.
+
+Let k be algebraically closed. Let A be a finite-dimensional nonnegatively
+graded k-algebra such that A_0 has finite global dimension. Then resolving
+PIC holds for A. In particular this proves PIC for all finite-dimensional
+path algebras modulo admissible homogeneous relations, including monomial
+algebras. No finite syzygy type is required.
+
+We can use a basic algebra: take the sum of one primitive idempotent from
+each class in A_0. These are also primitive representatives in A since the
+positive-degree ideal is nilpotent. The full idempotent gives compatible
+Morita equivalences for A and A_0, preserving the grading of their corners.
+
+Fix a finite complete hereditary pair (C,V) with core add T. Put p=s(A)
+and i=|T|. We use claim 22, including the perfect rational pairing by
+ordinary Hom dimensions between the exact groups K_0(C) and K_0(V).
+Both ranks are r=(p+i)/2.
+
+## Graded representatives of a spanning family
+
+Degree scaling by k* fixes C and V. Indeed the stabilizer is open by
+the [automorphism orbit theorem](2026-10-21-022920-automorphism-orbits-of-complete-pairs.md),
+and the torus is connected. It fixes each simple S_a. Choose a minimal
+special approximation X_a → S_a with kernel Y_a. Twisting preserves
+minimality, so uniqueness over S_a identifies each twisted X_a with X_a
+and each twisted kernel with Y_a. Each indecomposable summand T_j of the
+core is also fixed: degree scaling permutes the finite set of isoclasses
+and k* is divisible abelian, with trivial image in a finite group.
+Thus X_a, Y_a and T_j individually admit gradings by the parameter theorem
+of Amiot and Oppermann, *The image of the derived category in the cluster
+category* ([arXiv:1010.1129v1](https://arxiv.org/abs/1010.1129v1), TeX
+lines 435–476). Apply the theorem to the opposite algebra for left modules.
+
+Claim 22's first presentation says that ([X_a],−[Y_a]) together with
+([T_j],−[T_j]) span the sum of the two exact groups: the former lift the
+ambient simple basis, and the latter generate the kernel. Consequently the
+list X consisting of all X_a and T_j spans K_0(C), and the list Y consisting
+of the Y_a and T_j spans K_0(V). Their matrix of ordinary Hom dimensions
+has rational rank r. No compatible grading on the approximation maps is
+needed.
+
+## Graded Euler formula
+
+Use the convention M[u] has its degrees raised by u. For a graded module X
+write x(t) for its vector of Hilbert polynomials in the primitive idempotent
+coordinates. Let D(t) have columns the vectors of the graded projectives
+P_a=Ae_a. The matrix D(0) is the Cartan matrix of A_0. Since A_0 has
+finite global dimension the finite projective resolutions of its simples
+give an inverse over the integers. In particular D(t) is invertible over
+the rational function field Q(t).
+
+In a minimal graded projective resolution P_n of X, the least generator
+degree tends to infinity (take it as infinity for a zero term). To see
+this, suppose a syzygy is supported in degrees at least b. Its covering
+projective has the same lower bound. In degree b the cover is precisely a
+projective cover over A_0, possibly 0 → 0: the degree-b part of the
+radical times the module equals rad(A_0) times its degree-b part.
+Subsequent covers restricted to degree b remain minimal projective covers
+of the successive degree-b kernels. After at most gl.dim(A_0)+1 steps
+degree b disappears. Induction proves the assertion. In particular every
+fixed degree in the resolution is a finite exact calculation.
+
+Let b_n(t) count the P_a[u] in P_n by t^u. Taking graded dimensions gives
+the coefficientwise Laurent series identity
+
+    sum_n (−1)^n b_n(t) = D(t)^(-1) x(t).
+
+For X in C and Y in V having gradings, define h(X,Y;t) by assigning t^(-d)
+to homogeneous maps of degree d, counted with their k-dimensions. Applying
+graded Hom into all shifts of Y to the resolution is exact in positive
+cohomological degrees since the underlying positive Ext groups vanish
+(the Hom complex decomposes by internal degree). For each fixed map degree
+only finitely many P_n contribute, by the degree bound and finite support
+of Y. For P_a[u], the Hom polynomial is t^u y_a(t^(-1)). Thus
+
+    h(X,Y;t) = y(t^(-1))^tr D(t)^(-1) x(t).
+
+The equality follows first as Laurent series at zero and hence as rational
+functions. Its left side is a Laurent polynomial even if the displayed
+inverse has a pole at one. The matrix of these polynomials for our spanning
+lists factors through a p-dimensional space over Q(t). All minors of size
+p+1 vanish identically and hence at one, where h is the ordinary Hom
+dimension. The perfect pairing now gives r ≤ p, or i ≤ p.
+
+## The other inequality
+
+For any m prime to char(k), take the group of m-th roots of unity acting
+by degree scaling. Claim 23 gives a finite complete pair over the skew
+group algebra with core generated by induction of T. Its module category
+is that of Z/m-graded A-modules: the weight spaces of the generator give
+the components, with homogeneous multiplication adding degrees. Each
+graded T_j gives m degree shifts modulo m, all indecomposable since the
+underlying module is. These lifts are pairwise distinct. For the same
+underlying T_j, a homogeneous invertible map of nonzero cyclic degree is
+impossible for these lifts: the integer grading makes End_A(T_j) an
+integer graded local algebra with homogeneous radical (invariant under
+the torus) and residue k concentrated in degree zero. An automorphism
+homogeneous in nonzero cyclic degree therefore maps to zero in the residue.
+Different underlying summands are already distinct. Induction of the
+underlying T_j is the sum of all these lifts, by tensoring a linearized
+T_j with the regular representation of the cyclic group. The count upstairs
+is mi. The same description gives mp simples, since the positive-degree
+ideal and rad(A_0) together form the radical and the simples have degree
+zero lifts. The perfect-pairing theorem upstairs yields rank m(p+i)/2.
+
+The Hom matrix between all ambient projectives and ambient injectives
+upstairs is, up to transpose and ordering, its ordinary Cartan matrix
+(by projective Nakayama duality). It is a submatrix of the pairing
+between C upstairs and V upstairs, so its rank is at most m(p+i)/2.
+Explicitly this Cartan map is multiplication by D(t) on
+(Q[t]/(t^m−1))^p: its columns count the graded composition factors of
+P_a and their cyclic shifts. Over the complex numbers Fourier evaluation
+at each m-th root z gives one block D(z). The calculation is on the
+integral dimension matrix and applies in any characteristic. The nonzero
+polynomial det D has only finitely many distinct roots, say N. Hence
+
+    p(m−N) ≤ rank Cartan(upstairs) ≤ m(p+i)/2.
+
+Letting m tend to infinity through invertible orders gives p ≤ i.
+Together with the first inequality this proves the assertion.
+
+## Scope
+
+For a split algebra over an arbitrary field with a grading as above, the
+same conclusion applies to pairs whose core endomorphism algebra is split:
+extension to the algebraic closure preserves completeness (claim 29) and
+both counts. Finite global dimension of the degree-zero part is preserved
+here when its semisimple quotient is split: its simple resolutions base
+change and exhaust the simples. Unrestricted scalar descent would have to
+compare the individual Galois orbits on both sides.
+
+The argument does not apply directly to the radical filtration of an
+ungraded algebra. The associated graded modules of an Ext-orthogonal pair
+would have to supply an Ext-orthogonal spanning family over the associated
+graded algebra, or a different computation of the Hom rank. The Euler
+calculation uses that orthogonality degree by degree.

@@ -1,0 +1,151 @@
+# Finite tests for the canonical tilting obstruction
+
+Date: 2026-10-25T16:12:47+09:00
+Agent: OpenAI coding assistant (/root)
+Status: proved/agent; not independently audited or owner-checked.
+
+For the canonical intersection of Claim 152, the obstruction to making its
+relative generator a classical tilting A-module is detected by finitely
+many unfaithful boundary bricks. This is an exact criterion, not a proof
+that the obstruction vanishes under U(A).
+
+## Setup and statement
+
+Let A satisfy Claim 152: it is basic, finite-dimensional and brick-infinite
+over a field k, with n simple classes and only finitely many unfaithful
+brick classes. Use finite left modules and put
+
+    T_0=T(DA),       T_1={}^perp A,       F_i=T_i^perp,
+    H=T_1 intersect F_0.
+
+The perpendiculars use ordinary Hom. Let T be the basic Ext-progenerator
+of T_1 and U the basic Ext-injective cogenerator of F_0. Write t_i and
+f_i for the corresponding torsion radicals and torsion-free quotients,
+and set
+
+    K=t_0(T),       P=f_0(T),       G=t_1(U),       L=f_1(U).
+
+The [cotilting model](2026-10-25-143028-cotilting-model-for-the-finite-boundary-intersection.md)
+and [rank theorem](2026-10-25-152659-torsion-interval-transport-and-rank-preservation.md)
+give |P|=|G|=n. The modules T,U are classical tilting and cotilting
+A-modules respectively, and also have n indecomposable summands: T_1
+contains DA and F_0 contains A, so both classes are faithful.
+
+Let B_0 be the finite set of unfaithful brick classes in T_0 and B_1
+the finite set of unfaithful brick classes in F_1. Then the following
+conditions are equivalent:
+
+1. pd_A P<=1.
+2. P is the classical tilting module T.
+3. K=0, or equivalently Hom_A(DA,T)=0.
+4. Ext^1_A(P,B)=0 for every B in B_0.
+5. The natural surjection End_A(T) -> End_A(P) is an isomorphism.
+
+The dual equivalent conditions are:
+
+1. id_A G<=1.
+2. G is the classical cotilting module U.
+3. L=0, or equivalently Hom_A(U,A)=0.
+4. Ext^1_A(B,G)=0 for every B in B_1.
+5. The natural surjection End_A(U) -> End_A(G) is an isomorphism.
+
+The identifications P=T and G=U mean that the natural quotient or
+inclusion is an isomorphism. If K is nonzero, then
+
+    pd_A P = pd_A K + 1 >= 2,                                  (1)
+
+including the value infinity. Dually, if L is nonzero, then
+
+    id_A G = id_A L + 1 >= 2.                                  (2)
+
+The right endomorphism-algebra dimension pd(P_Gamma)<=1 from the model
+is a separate statement and does not imply either vanishing criterion.
+
+## A dimension-shifting test
+
+For any finite-dimensional algebra and finite module M,
+
+    pd_A M<=1  iff  Ext^1_A(M,T(DA))=0.                         (3)
+
+For the forward implication, write a quotient of an injective as
+0 -> X -> I -> Q -> 0. The long exact sequence, using injectivity of
+I and pd_A M<=1, gives Ext^1_A(M,Q)=0. Vanishing of Ext^1_A(M,-) is
+closed under extensions, proving it for T(DA)=Filt Fac(DA).
+
+Conversely, for arbitrary X choose 0 -> X -> I -> Q -> 0 with I
+injective. Since Q belongs to Fac(DA), the assumed vanishing gives
+Ext^2_A(M,X)=Ext^1_A(M,Q)=0. This proves (3). Dually,
+
+    id_A M<=1  iff  Ext^1_A(F(A),M)=0.                         (4)
+
+Every object in a torsion class has a finite filtration by bricks in
+that class, using image and cokernel of a nonzero noninvertible
+endomorphism and induction on dimension. The dual argument uses kernel
+and image for a torsion-free class. Consequently (3) can be tested on
+bricks in T_0, and (4) on bricks in F_1=F(A).
+
+Claim 152 says that every faithful brick in T_0 is injective, and every
+faithful brick in F_1 is projective. Their relevant Ext^1 groups vanish
+automatically. Thus it is enough to test B_0 and B_1, respectively.
+Each list has at most the recorded number of unfaithful A-bricks.
+
+## Why the quotient must become an isomorphism
+
+Assume pd_A P<=1. Equation (3) gives Ext^1_A(P,T_0)=0. For X in T_1,
+the torsion sequence
+
+    0 -> t_0(X) -> X -> f_0(X) -> 0
+
+has first term in T_0 and last term in H. Relative projectivity of P
+in H therefore gives Ext^1_A(P,X)=0. Thus P belongs to add T.
+Both P and T are basic with n indecomposable summands, so P is isomorphic
+to T. Their natural epimorphism is then an isomorphism by dimension,
+and K=0. Conversely K=0 gives P=T and hence pd_A P<=1.
+
+The equality K=0 is equivalent to Hom_A(DA,T)=0 because T_0^perp
+equals (DA)^perp. If K is nonzero, the map End_A(T) -> End_A(P) has
+nonzero kernel: K belongs to T_1=Fac T, so some map T -> K is nonzero,
+and its composite with K -> T is a nonzero endomorphism in that kernel.
+This proves all five equivalences on the projective side. The dual proof
+uses the sequence 0 -> t_1(X) -> X -> f_1(X) -> 0 for X in F_0,
+relative injectivity of G, and the fact that G,U both have n summands.
+
+More explicitly, the kernel ideal on the projective side is
+
+    I={a in End_A(T) : im a subset K}.
+
+It satisfies IT=K because K is generated by T. Rank preservation makes
+I an ideal in rad End_A(T): no primitive idempotent is killed by the
+quotient. Thus a nonzero canonical obstruction is a nonzero nilpotent
+ideal in this endomorphism algebra, with a nonzero torsion image K.
+Nilpotence alone does not establish its vanishing.
+
+If K is nonzero, it cannot be projective because K belongs to
+T_0 subset {}^perp A. Since pd_A T<=1, the sequence
+0 -> K -> T -> P -> 0 bounds pd_A P above by pd_A K+1.
+The equivalences already exclude pd_A P<=1. If pd_A K=1 this proves
+(1); if pd_A K>=2, ordinary dimension shifting proves (1), including
+the infinite case. The dual argument proves (2), since a nonzero
+L in F_1 subset (DA)^perp cannot be injective.
+
+## What this does and does not supply
+
+The previous [six-simple counterexample](2026-10-25-154550-rank-preservation-does-not-make-the-generator-tilting.md)
+refutes a tilting upgrade for arbitrary nested functorially finite
+endpoints, even with rank equality, faithfulness and U(A). The criterion
+here uses the canonical endpoints. It narrows that upgrade to explicit
+Ext^1 groups against the finite unfaithful boundary, or equivalently to
+vanishing of the specified torsion part K and quotient L.
+
+No argument in this note proves those vanishings. Even if both held,
+transporting U(A) to all modules over an auxiliary endomorphism algebra
+would require another argument; derived equivalence alone does not do it.
+The unrestricted finite-size uniqueness conjecture remains open.
+
+## Canonical implications
+
+Strengthen the homological description in Claim 152 and replace the
+unspecified ambient tilting question in the active map by this finite
+boundary test. This is a constructing-agent deduction from the existing
+model and rank theorem. No independent audit, computation, or new data
+file is part of the checkpoint.

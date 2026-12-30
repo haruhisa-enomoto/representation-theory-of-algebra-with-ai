@@ -1,0 +1,979 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>General Mechanisms, Reductions, and Classification of Auslander–Reiten Counterexamples</title>
+<style>
+:root {
+  color-scheme: light;
+  --ink: #1a2421;
+  --muted: #4f635c;
+  --accent: #155e4e;
+  --accent-soft: #e9f3ef;
+  --warn-ink: #6e3b0c;
+  --warn-bg: #fdf5ec;
+  --warn-border: #d9822b;
+  --rule: #c9d6d0;
+  --paper: #fcfbf7;
+  --card: #ffffff;
+  --code-bg: #f1f4f2;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 17.5px/1.66 Georgia, "STIX Two Text", "Times New Roman", serif;
+}
+main {
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 3.2rem 28px 5.5rem;
+}
+header {
+  border-top: 4px solid var(--accent);
+  padding-top: 1.4rem;
+  margin-bottom: 1.8rem;
+}
+h1, h2, h3, h4 {
+  line-height: 1.18;
+  text-wrap: balance;
+  color: #10201c;
+}
+h1 {
+  font-size: clamp(2rem, 4.2vw, 3rem);
+  letter-spacing: -0.035em;
+  margin: 0.2rem 0 1rem;
+}
+h2 {
+  font-size: 1.7rem;
+  letter-spacing: -0.02em;
+  margin: 2.8rem 0 0.9rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--rule);
+}
+h3 {
+  font-size: 1.24rem;
+  margin: 1.6rem 0 0.5rem;
+}
+h4 {
+  font-size: 1.06rem;
+  margin: 1.1rem 0 0.35rem;
+}
+p { margin: 0.72rem 0; }
+a {
+  color: var(--accent);
+  text-underline-offset: 0.16em;
+}
+code {
+  font: 0.88em/1.4 "JetBrains Mono", "Fira Code", ui-monospace, SFMono-Regular, Menlo, monospace;
+  background: var(--code-bg);
+  padding: 0.12em 0.36em;
+  border-radius: 4px;
+}
+.meta, .evidence, nav, figcaption, footer {
+  font: 0.86rem/1.55 system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: var(--muted);
+}
+.eyebrow {
+  font: 700 0.78rem/1.4 system-ui, -apple-system, sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+}
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem 1.2rem;
+  padding: 0.85rem 0;
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+  margin: 1.3rem 0 2rem;
+}
+.box {
+  background: var(--accent-soft);
+  border-left: 3.5px solid var(--accent);
+  padding: 0.85rem 1.15rem;
+  margin: 1.25rem 0;
+  border-radius: 0 6px 6px 0;
+}
+.box-title {
+  font: 700 0.92rem/1.4 system-ui, -apple-system, sans-serif;
+  color: var(--accent);
+  margin-bottom: 0.3rem;
+}
+.honest-gap {
+  background: var(--warn-bg);
+  border-left: 4px solid var(--warn-border);
+  padding: 0.9rem 1.15rem;
+  margin: 1.35rem 0;
+  border-radius: 0 6px 6px 0;
+}
+.honest-gap .gap-title {
+  font: 700 0.92rem/1.4 system-ui, -apple-system, sans-serif;
+  color: var(--warn-ink);
+  margin-bottom: 0.35rem;
+}
+.proof {
+  border-left: 2px solid var(--rule);
+  padding-left: 1rem;
+  margin: 0.8rem 0 1.3rem;
+}
+.proof-head {
+  font-style: italic;
+  font-weight: 600;
+}
+details {
+  border: 1px solid var(--rule);
+  background: var(--card);
+  border-radius: 6px;
+  padding: 0.55rem 1rem;
+  margin: 0.95rem 0;
+}
+summary {
+  cursor: pointer;
+  font: 600 0.92rem/1.5 system-ui, -apple-system, sans-serif;
+  color: var(--accent);
+}
+details[open] > summary {
+  margin-bottom: 0.55rem;
+  padding-bottom: 0.4rem;
+  border-bottom: 1px solid var(--rule);
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.2rem 0;
+  font-size: 0.94rem;
+  background: var(--card);
+}
+th, td {
+  text-align: left;
+  vertical-align: top;
+  padding: 0.62rem 0.72rem;
+  border: 1px solid var(--rule);
+}
+th {
+  font: 700 0.82rem/1.4 system-ui, -apple-system, sans-serif;
+  background: var(--accent-soft);
+  color: #103c32;
+}
+ul, ol {
+  padding-left: 1.35rem;
+}
+li {
+  margin: 0.42rem 0;
+}
+.math-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.2rem 0;
+}
+mjx-container[display="true"] {
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+footer {
+  margin-top: 3rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--rule);
+}
+@media (max-width: 640px) {
+  body { font-size: 16.5px; }
+  main { padding: 1.6rem 16px 3.5rem; }
+  th, td { padding: 0.45rem; }
+}
+@media print {
+  body { font-size: 11pt; background: #fff; }
+  main { max-width: 100%; padding: 0; }
+  nav { display: none; }
+  .box, .honest-gap, table { break-inside: avoid; }
+}
+</style>
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['$', '$']],
+    displayMath: [['$$', '$$']]
+  },
+  options: {
+    skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+  }
+};
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+</head>
+<body>
+<main>
+<header>
+  <div class="eyebrow">Self-Contained Theory &amp; Classification Report</div>
+  <h1>General Mechanisms, Reductions, and Classification of Auslander–Reiten Counterexamples</h1>
+  <p>
+    The <strong>Auslander–Reiten Conjecture (ARC)</strong> for a finite-dimensional algebra $A$ over a field $k$ predicts that if a finite-dimensional left $A$-module $M$ satisfies
+  </p>
+  <div class="math-display">
+    $$\operatorname{Ext}^i_A(M, M) = 0 \quad \text{and} \quad \operatorname{Ext}^i_A(M, A) = 0 \qquad \text{for all } i \ge 1,$$
+  </div>
+  <p>
+    then $M$ must be projective. A nonprojective module $M$ satisfying both vanishings is called an <strong>ARC witness</strong>.
+  </p>
+  <p>
+    This document explains <em>from first principles</em> why ARC fails, formulates the general reduction theorems and functorial construction operators that produce ARC witnesses, classifies all currently known counterexample constructions into a structural $2 \times 2$ table, and explicitly flags every place in the existing repository proofs where a direct self-contained hand verification stops. No sibling conjectures (such as Tachikawa, Nakayama, or finitistic dimension) are pursued here: the sole subject is ARC.
+  </p>
+  <p class="meta">
+    <strong>Declared starting knowledge:</strong> Graduate representation theory of finite-dimensional algebras at the level of Auslander–Reiten–Smalø or Assem–Simson–Skowroński (bound quivers, minimal projective/injective resolutions, syzygies $\Omega$, transpose $\operatorname{Tr}$, $\tau = D\operatorname{Tr}$, one-point extensions, triangular matrix algebras, square-zero extensions) together with standard triangulated and derived categories ($D^b(\operatorname{mod} A)$, $K^b(\operatorname{proj} A)$, exact triangles, mapping cones, Verdier quotients, $\operatorname{RHom}$, and $-\otimes^{\mathbf L}-$). Every specialized notion beyond these is defined before use, and every general theorem stated in Sections 1–4 is proved directly in this document unless explicitly marked otherwise.
+  </p>
+  <p class="meta">
+    <strong>Conventions &amp; evidence status:</strong> Unless explicitly stated otherwise, $k$ is an arbitrary field, algebras are associative unital finite-dimensional $k$-algebras, modules are finite-dimensional <em>left</em> modules ($\operatorname{mod} A$), $D = \operatorname{Hom}_k(-, k)$, and $\Omega M$ is the kernel of a projective cover $P \to M$. None of the repository results surveyed here are <code>proved/owner-checked</code>; external audited preprints carry <code>proved/literature</code> status, repository theorems carry <code>proved/agent</code> status, and unresolved problems are marked <code>open</code>.
+  </p>
+</header>
+
+<nav aria-label="Contents">
+  <a href="#sec-frame">1. Singularity Frame &amp; Evaluation Triangle</a>
+  <a href="#sec-laws">2. Four Conservation &amp; No-Go Laws</a>
+  <a href="#sec-reductions">3. General Target Reductions</a>
+  <a href="#sec-operators">4. Four General Construction Operators</a>
+  <a href="#sec-classification">5. Classification Table</a>
+  <a href="#sec-honest-audit">6. Honest Audit: What I Cannot Fully Get</a>
+</nav>
+
+<!-- ===================================================================== -->
+<section id="sec-frame">
+  <h2>1. The Singularity Frame and the Unconditional Evaluation Triangle</h2>
+
+  <p>
+    Attempting to construct an ARC witness $M$ directly inside $\operatorname{mod} A$ runs into an immediate practical barrier: as Theorem 2.1 below proves, any ARC witness has $\dim_k \Omega^n M \to \infty$, and the witnesses produced by natural algebraic operations usually occur only after taking several syzygies, making $M$ itself large and opaque. Passing to the <strong>singularity category</strong> separates the two hypotheses $\operatorname{Ext}^{\gt 0}_A(M, A) = 0$ and $\operatorname{Ext}^{\gt 0}_A(M, M) = 0$ and lets us work with small seed modules $X$ before taking syzygies.
+  </p>
+
+  <p>
+    For a finite-dimensional $k$-algebra $A$, write $\operatorname{perf}(A) := K^b(\operatorname{proj} A) \subset D^b(\operatorname{mod} A)$ for the thick triangulated subcategory of bounded complexes of finitely generated projective left $A$-modules. The <strong>singularity category</strong> of $A$ (Buchweitz) is the Verdier quotient
+  </p>
+  <div class="math-display">
+    $$D_{\mathrm{sg}}(A) := D^b(\operatorname{mod} A) / \operatorname{perf}(A).$$
+  </div>
+  <p>
+    Write $\operatorname{Hom}_{\mathrm{sg}}(X, Y) := \operatorname{Hom}_{D_{\mathrm{sg}}(A)}(X, Y)$. A module $X \in \operatorname{mod} A$ becomes $0$ in $D_{\mathrm{sg}}(A)$ if and only if $\operatorname{pd}_A X \lt \infty$. Moreover, for any projective cover $0 \to \Omega X \to P \to X \to 0$, the exact triangle $\Omega X \to P \to X \to (\Omega X)[1]$ has $P \in \operatorname{perf}(A)$, so <strong>$\Omega X \cong X[-1]$ in $D_{\mathrm{sg}}(A)$</strong>. For two modules $U, W \in \operatorname{mod} A$, write $\underline{\operatorname{Hom}}_A(U, W)$ for $A$-module homomorphisms modulo those factoring through a projective module.
+  </p>
+
+  <div class="box">
+    <div class="box-title">Proposition 1.1 (Pure Exact-Sequence Stabilization under $\operatorname{Ext}^{\gt 0}_A(M, A) = 0$)</div>
+    <p>
+      Let $M \in \operatorname{mod} A$ satisfy $\operatorname{Ext}^i_A(M, A) = 0$ for all $i \ge 1$. Then for every module $N \in \operatorname{mod} A$:
+    </p>
+    <ol>
+      <li>$\operatorname{Hom}_{\mathrm{sg}}(M, N) \cong \underline{\operatorname{Hom}}_A(M, N)$; in particular, $M \cong 0$ in $D_{\mathrm{sg}}(A)$ if and only if $M$ is projective.</li>
+      <li>$\operatorname{Hom}_{\mathrm{sg}}(M, N[n]) \cong \underline{\operatorname{Hom}}_A(\Omega^n M, N) \cong \operatorname{Ext}^n_A(M, N)$ for every integer $n \ge 1$.</li>
+    </ol>
+  </div>
+
+  <div class="proof">
+    <span class="proof-head">Proof (using only projective covers).</span>
+    First let $U, W \in \operatorname{mod} A$ be any modules with $\operatorname{Ext}^1_A(U, A) = 0$, and take projective covers $0 \to \Omega U \xrightarrow{\iota} P \xrightarrow{\pi} U \to 0$ and $0 \to \Omega W \xrightarrow{j} Q \xrightarrow{\rho} W \to 0$. Lifting maps along projective covers defines the syzygy transition map $\Phi : \underline{\operatorname{Hom}}_A(U, W) \to \underline{\operatorname{Hom}}_A(\Omega U, \Omega W)$. We check $\Phi$ is bijective:
+    <ul>
+      <li><em>Surjective:</em> Given $g : \Omega U \to \Omega W$, consider $j g : \Omega U \to Q$. Since $Q \in \operatorname{add}(A)$, $\operatorname{Ext}^1_A(U, Q) = 0$, so applying $\operatorname{Hom}_A(-, Q)$ to $0 \to \Omega U \to P \to U \to 0$ extends $j g$ to $F : P \to Q$ ($F \iota = j g$). Then $\rho F \iota = \rho j g = 0$, so $F$ descends to $f : U \to W$ with $\Phi([f]) = [g]$.</li>
+      <li><em>Injective:</em> Suppose $f : U \to W$ lifts to $F : P \to Q$ whose restriction $g : \Omega U \to \Omega W$ factors through a projective $R$ as $g = b a$ ($a : \Omega U \to R$, $b : R \to \Omega W$). Because $\operatorname{Ext}^1_A(U, R) = 0$, $a$ extends to $\tilde{a} : P \to R$ ($\tilde{a}\iota = a$). Then $(F - j b \tilde{a})\iota = j g - j b a = 0$, so $F - j b \tilde{a} = h \pi$ for some $h : U \to Q$. Composing with $\rho$ gives $f \pi = \rho F = \rho h \pi$, hence $f = \rho h$ factors through $Q$.</li>
+    </ul>
+    Now assume $\operatorname{Ext}^i_A(M, A) = 0$ for all $i \ge 1$. By dimension shifting, $\operatorname{Ext}^1_A(\Omega^k M, A) \cong \operatorname{Ext}^{k+1}_A(M, A) = 0$ for every $k \ge 0$. Hence every transition map in $\operatorname{Hom}_{\mathrm{sg}}(M, N) = \varinjlim_k \underline{\operatorname{Hom}}_A(\Omega^k M, \Omega^k N)$ is bijective, proving (1) (and $\underline{\operatorname{End}}_A(M) = 0 \iff \operatorname{id}_M$ factors through a projective $\iff M$ is projective). For (2), $M[-n] \cong \Omega^n M$ in $D_{\mathrm{sg}}(A)$ and $\Omega^n M$ also satisfies $\operatorname{Ext}^{\gt 0}_A(\Omega^n M, A) = 0$, so applying (1) to $\Omega^n M$ gives $\operatorname{Hom}_{\mathrm{sg}}(M, N[n]) \cong \operatorname{Hom}_{\mathrm{sg}}(\Omega^n M, N) \cong \underline{\operatorname{Hom}}_A(\Omega^n M, N)$. Finally, in $0 \to \Omega^n M \to P_{n-1} \to \Omega^{n-1} M \to 0$, we have $\operatorname{coker}(\operatorname{Hom}_A(P_{n-1}, N) \to \operatorname{Hom}_A(\Omega^n M, N)) \cong \operatorname{Ext}^1_A(\Omega^{n-1} M, N) \cong \operatorname{Ext}^n_A(M, N)$; since $\operatorname{Ext}^1_A(\Omega^{n-1} M, R) = \operatorname{Ext}^n_A(M, R) = 0$ for any projective $R$, the maps $\Omega^n M \to N$ extending to $P_{n-1}$ are precisely those factoring through a projective. $\square$
+  </div>
+
+  <p>
+    Define a nonzero object $Z$ of a triangulated category $\mathcal{T}$ to be <strong>presilting</strong> if $\operatorname{Hom}_{\mathcal{T}}(Z, Z[n]) = 0$ for all $n \ge 1$. Define the <strong>bounded-regular-dual subcategory</strong>
+  </p>
+  <div class="math-display">
+    $$\mathcal{D}_{\mathrm{bd}}(A) := \bigl\{\, X \in D^b(\operatorname{mod} A) \;\big|\; \operatorname{Hom}_{D^b(A)}(X, A[j]) = 0 \text{ for all } j \gg 0 \,\bigr\}.$$
+  </div>
+  <p>
+    Clearly $\mathcal{D}_{\mathrm{bd}}(A)$ is a thick triangulated subcategory containing $\operatorname{perf}(A)$ and every module $X$ with $\operatorname{Ext}^{\gt d}_A(X, A) = 0$ for some $d \ge 0$.
+  </p>
+
+  <div class="box">
+    <div class="box-title">Theorem 1.2 (Singularity Frame &amp; The Syzygy Trick)</div>
+    <p>
+      For any finite-dimensional $k$-algebra $A$, ARC fails for $A$ if and only if the full triangulated subcategory $\mathcal{D}_{\mathrm{bd}}(A)/\operatorname{perf}(A) \subset D_{\mathrm{sg}}(A)$ contains a presilting object $Z$.
+    </p>
+    <p>
+      Specifically, if $X \in \mathcal{D}_{\mathrm{bd}}(A)$ has nonzero cohomology in degrees $[a, b]$, $g(X) := \sup\{j \in \mathbb{Z} : \operatorname{Hom}_{D^b}(X, A[j]) \ne 0\}$, $P^\bullet \to X$ is a projective resolution with $P^j = 0$ for $j \gt b$, and $Z$ (the image of $X$ in $D_{\mathrm{sg}}(A)$) is presilting, then for every integer $m \le \min(a, -g(X))$ the truncated syzygy module
+    </p>
+    <div class="math-display">
+      $$M_m := \operatorname{coker}(P^{m-1} \to P^m)$$
+    </div>
+    <p>
+      is an ARC witness over $A$, with $M_m \cong X[m]$ in $D_{\mathrm{sg}}(A)$. In particular, if $X$ is a module with $\operatorname{Ext}^i_A(X, A) = 0$ for $i \gt d$ ($d \ge 0$) whose image in $D_{\mathrm{sg}}(A)$ is presilting, then $M = \Omega^d X$ is an ARC witness.
+    </p>
+  </div>
+
+  <div class="proof">
+    <span class="proof-head">Proof.</span>
+    ($\Rightarrow$) If $M$ is an ARC witness, $M \in \mathcal{D}_{\mathrm{bd}}(A)$ (with $g(M) \le 0$), and by Proposition 1.1 $M \not\cong 0$ in $D_{\mathrm{sg}}(A)$ with $\operatorname{Hom}_{\mathrm{sg}}(M, M[n]) \cong \operatorname{Ext}^n_A(M, M) = 0$ for all $n \ge 1$.
+    <br>
+    ($\Leftarrow$) For $m \le a$, the subcomplex $Q := P^{\ge m+1} \in \operatorname{perf}(A)$ sits in an exact triangle $Q \to X \to M_m[-m] \to Q[1]$, so $M_m[-m] \cong X$ in $D_{\mathrm{sg}}(A)$ (hence $M_m \cong X[m] \not\cong 0$ in $D_{\mathrm{sg}}(A)$). Because $Q$ is built from projectives in cohomological degrees $\ge m + 1$, $\operatorname{Hom}_{D^b}(Q, A[j]) = 0$ for all $j \ge -m$. From the long exact sequence of $\operatorname{Hom}_{D^b}(-, A[i - m])$ for $i \ge 1$ (so $i - m \ge -m + 1$), we obtain $\operatorname{Ext}^i_A(M_m, A) = \operatorname{Hom}_{D^b}(M_m[-m], A[i - m]) \cong \operatorname{Hom}_{D^b}(X, A[i - m]) = 0$ since $i - m \gt g(X)$. Proposition 1.1 now applies to $M_m$, giving $M_m$ nonprojective and $\operatorname{Ext}^n_A(M_m, M_m) \cong \operatorname{Hom}_{\mathrm{sg}}(M_m, M_m[n]) \cong \operatorname{Hom}_{\mathrm{sg}}(X, X[n]) = 0$ for all $n \ge 1$. $\square$
+    <div class="evidence">Source comparison: <a href="../../threads/auslander-reiten-counterexample/CLAIMS.md">Claim 6</a> and <a href="../../threads/auslander-reiten-counterexample/notes/2026-12-08-193024-koszul-duality-in-the-singularity-category-organizes-the-auslander-reiten-witnesses.md">note 2026-12-08-193024</a>, proved/agent.</div>
+  </div>
+
+  <h3>Computing Singular Morphisms Before Taking Syzygies</h3>
+  <p>
+    When $X$ still has nonzero low-degree $\operatorname{Ext}^i_A(X, A)$, Proposition 1.1 does not apply directly to $X$. The following triangle computes $\operatorname{RHom}_{\mathrm{sg}}(X, Y)$ from ordinary derived functors. Earlier expository notes stated this triangle under a bounded-dual hypothesis on $X$; a direct colimit argument shows it holds <em>unconditionally</em> for all $X, Y \in D^b(\operatorname{mod} A)$.
+  </p>
+
+  <div class="box">
+    <div class="box-title">Theorem 1.3 (Unconditional Finite-Support Evaluation Triangle)</div>
+    <p>
+      For any finite-dimensional $k$-algebra $A$ and any $X, Y \in D^b(\operatorname{mod} A)$, evaluation induces a canonical exact triangle in $D(k)$:
+    </p>
+    <div class="math-display">
+      $$\operatorname{RHom}_A(X, A) \otimes_A^{\mathbf L} Y \longrightarrow \operatorname{RHom}_A(X, Y) \longrightarrow \operatorname{RHom}_{\mathrm{sg}}(X, Y) \longrightarrow$$
+    </div>
+    <p>
+      Consequently:
+    </p>
+    <ol>
+      <li><strong>Zero finite-support criterion:</strong> If $\operatorname{RHom}_A(X, A) \otimes_A^{\mathbf L} X = 0$, then the localization map $\operatorname{Ext}^n_A(X, X) \to \operatorname{Hom}_{\mathrm{sg}}(X, X[n])$ is an isomorphism for every $n \in \mathbb{Z}$ (in particular, $\operatorname{Hom}_{\mathrm{sg}}(X, X[n]) = 0$ for all $n \lt 0$).</li>
+      <li><strong>Negative singular self-maps of a brick witness:</strong> If $M$ is an ARC witness with $\operatorname{End}_A(M) = k$, put $M^* := \operatorname{Hom}_A(M, A)$. Then $\operatorname{Hom}_{\mathrm{sg}}(M, M[0]) = k$, $\operatorname{Hom}_{\mathrm{sg}}(M, M[n]) = 0$ for $n \gt 0$, and $\operatorname{Hom}_{\mathrm{sg}}(M, M[-(j+1)]) \cong \operatorname{Tor}^A_j(M^*, M)$ for every $j \ge 0$.</li>
+    </ol>
+  </div>
+
+  <div class="proof">
+    <span class="proof-head">Proof.</span>
+    Choose bounded-above resolutions $P^\bullet \to X$ and $Q^\bullet \to Y$ by finitely generated projective left $A$-modules (say $P^i = Q^i = 0$ for $i \gt b$). For each $N \ge -b$, the subcomplex $Q^{\gt -N} \in \operatorname{perf}(A)$ has quotient $Q^{\le -N}$ whose cohomology vanishes above degree $-N$. For any fixed $C \in \operatorname{perf}(A)$ supported in degrees $[a, c]$, filtering $C$ termwise gives $\operatorname{Hom}_{D^b}(C, Q^{\le -N}[n]) = 0$ whenever $-N + n \lt a$. Thus the canonical maps $Y \to Q^{\le -N}$ (which have perfect cones $Q^{\gt -N}[1]$) are cofinal among morphisms out of $Y$ with perfect cone, giving
+    $$\operatorname{Hom}_{\mathrm{sg}}(X, Y[n]) \cong \varinjlim_{N \to \infty} H^n \operatorname{Hom}^\bullet_A(P^\bullet, Q^{\le -N}) \cong H^n \Bigl( \varinjlim_{N \to \infty} \operatorname{Hom}^\bullet_A(P^\bullet, Q^{\le -N}) \Bigr).$$
+    In degree $n$, $\operatorname{Hom}^\bullet_A(P^\bullet, Q^\bullet)^n = \prod_{i \le b} \operatorname{Hom}_A(P^i, Q^{i+n})$, whereas $\operatorname{Hom}^\bullet_A(P^\bullet, Q^{\le -N})^n = \prod_{i \le -N-n} \operatorname{Hom}_A(P^i, Q^{i+n})$ is the quotient of $\prod_{i \le b}$ by the finite partial product $\bigoplus_{i \gt -N-n} \operatorname{Hom}_A(P^i, Q^{i+n})$. Taking the directed colimit as $N \to \infty$ kills precisely the direct sum $\bigoplus_{i \le b} \operatorname{Hom}_A(P^i, Q^{i+n})$ (chain maps of <em>finite support</em>). Because each $P^i$ is finitely generated projective, $\operatorname{Hom}_A(P^i, Q^j) \cong \operatorname{Hom}_A(P^i, A) \otimes_A Q^j$, identifying that direct-sum subcomplex with $\operatorname{Tot}^{\oplus}(\operatorname{Hom}_A(P^\bullet, A) \otimes_A Q^\bullet)$. Finally, since $Q^\bullet$ is bounded above with projective (hence flat) terms, filtering $\operatorname{Tot}^{\oplus}(U^\bullet \otimes_A Q^\bullet)$ by $q \ge -M$ shows that $-\otimes_A Q^\bullet$ preserves quasi-isomorphisms on arbitrary right-module complexes $U^\bullet$; hence $\operatorname{Tot}^{\oplus}(\operatorname{Hom}_A(P^\bullet, A) \otimes_A Q^\bullet)$ computes $\operatorname{RHom}_A(X, A) \otimes_A^{\mathbf L} Y$, giving the exact sequence of complexes and the triangle. Assertions (1) and (2) follow immediately from the long exact sequence in cohomology (for (2), $\operatorname{RHom}_A(M, A) \simeq M^*$ in degree $0$ and $\operatorname{RHom}_A(M, M) \simeq k$ in degree $0$, while evaluation $M^* \otimes_A M \to \operatorname{End}_A(M) = k$ is zero because $M$ is nonprojective). $\square$
+  </div>
+</section>
+
+<!-- ===================================================================== -->
+<section id="sec-laws">
+  <h2>2. Four Conservation and No-Go Laws</h2>
+
+  <p>
+    Before building any counterexample, four general theorems explain why simple guesses fail—and why every counterexample ever found falls into one of two rigid structural types.
+  </p>
+
+  <h3>2.1 Law 1: Universal Syzygy Divergence and the Continuous-Drift Trap</h3>
+  <p>
+    Classical attempts to build nonprojective modules with vanishing self-extensions used twisted periodic resolutions of constant dimension: for instance, over the $4$-dimensional quantum exterior plane $H_q = k\langle x, y \rangle / (x^2, y^2, yx - q xy)$, the $2$-dimensional cyclic modules $V_\lambda = H_q / H_q(x - \lambda y)$ ($\lambda \in k^\times$) satisfy $\Omega V_\lambda \cong V_{q\lambda}$ and $\operatorname{Ext}^{\gt 0}_{H_q}(V_\lambda, H_q) = 0$. When $q \in k^\times$ is not a root of unity, the syzygy orbit $\{V_{q^n \lambda}\}_{n \ge 0}$ never repeats, killing $\operatorname{Ext}^n_{H_q}(V_\lambda, V_\lambda)$ for all $n \ge 2$. Yet $\operatorname{Ext}^1_{H_q}(V_\lambda, V_\lambda) = k$ stubbornly survives! The next theorem proves that this is not an accident of $H_q$: <em>no</em> bounded-syzygy module or automorphism-drifting module over any finite-dimensional algebra over any field can ever violate ARC.
+  </p>
+
+  <div class="box">
+    <div class="box-title">Theorem 2.1 (Universal Syzygy Growth &amp; Twisted-Periodicity Dichotomy)</div>
+    <p>
+      Let $A$ be a finite-dimensional algebra over an arbitrary field $k$.
+    </p>
+    <ol>
+      <li><strong>Unbounded syzygies:</strong> For every ARC witness $M \in \operatorname{mod} A$, the minimal syzygies $\{\Omega^n M\}_{n \ge 0}$ are pairwise non-isomorphic rigid modules ($\operatorname{Ext}^1_A(\Omega^n M, \Omega^n M) = 0$) with no projective summands, and $\lim_{n \to \infty} \dim_k \Omega^n M = \infty$.</li>
+      <li><strong>No automorphism drift:</strong> Suppose $M \in \operatorname{mod} A$ is nonprojective with $\operatorname{Ext}^{\gt 0}_A(M, A) = 0$ and $\Omega M \cong M^\sigma$ for an algebra automorphism $\sigma \in \operatorname{Aut}_k(A)$ (where $M^\sigma$ twists the action by $\sigma$). Then:
+        <ul>
+          <li>either $M^{\sigma^m} \cong M$ for some $m \ge 1$, in which case $\operatorname{Ext}^m_A(M, M) \ne 0$ (and this case always occurs when $k$ is algebraic over a finite field);</li>
+          <li>or the modules $\{M^{\sigma^n}\}_{n \ge 0}$ are pairwise non-isomorphic, in which case $\operatorname{Ext}^1_A(M, M) \ne 0$. Moreover, if $\operatorname{char} k = 0$ in this second case, the canonical map $\operatorname{HH}^1(A, A) \to \operatorname{Ext}^1_A(M, M)$ from Hochschild cohomology (derivations modulo inner derivations) is nonzero.</li>
+        </ul>
+      </li>
+    </ol>
+  </div>
+
+  <div class="proof">
+    <span class="proof-head">Proof.</span>
+    (1) If $\Omega^n M = Q \oplus N$ with $Q$ projective, the projection $\Omega^n M \to Q$ extends to $P_{n-1}$ because $\operatorname{Ext}^1_A(\Omega^{n-1} M, Q) = \operatorname{Ext}^n_A(M, Q) = 0$, splitting $Q$ off $P_{n-1}$ inside $\operatorname{rad} P_{n-1}$, so $Q = 0$. By Proposition 1.1, $\operatorname{Ext}^1_A(\Omega^n M, \Omega^n M) \cong \operatorname{Hom}_{\mathrm{sg}}(M[-n], M[-n+1]) \cong \operatorname{Ext}^1_A(M, M) = 0$. If $\Omega^a M \cong \Omega^b M$ for $a \lt b$, then $M[-a] \cong M[-b]$ in $D_{\mathrm{sg}}(A)$, giving a nonzero identity class in $\operatorname{Hom}_{\mathrm{sg}}(M, M[b-a]) \cong \operatorname{Ext}^{b-a}_A(M, M) = 0$, contradiction. Finally, extend scalars to an algebraic closure $\bar{k}$: minimal projective resolutions and both $\operatorname{Ext}$ vanishings commute with $k \hookrightarrow \bar{k}$, so $\{(\Omega^n M)_{\bar{k}}\}_{n \ge 0}$ are pairwise non-isomorphic rigid $A_{\bar{k}}$-modules. By Voigt's lemma, a $d$-dimensional rigid module over $A_{\bar{k}}$ has an open $\operatorname{GL}_d(\bar{k})$-orbit in the affine variety $\operatorname{mod}_d(A_{\bar{k}})$. Since $\operatorname{mod}_d(A_{\bar{k}})$ has only finitely many irreducible components $c_d$, at most $c_d$ indices $n$ can satisfy $\dim_k \Omega^n M = d$; hence $\dim_k \Omega^n M \to \infty$.
+    <br>
+    (2) Since $\dim_k M^{\sigma^n} = \dim_k M$ is constant, (1) already implies $\operatorname{Ext}^m_A(M, M) \ne 0$ for some $m \ge 1$. More sharply, $\Omega^n M \cong M^{\sigma^n}$ gives $\operatorname{Ext}^m_A(M, M) \cong \underline{\operatorname{Hom}}_A(M^{\sigma^m}, M)$. If $M^{\sigma^m} \cong M$, this contains $\underline{\operatorname{End}}_A(M) \ne 0$ (and if $k$ is algebraic over a finite field, $A$ and $M$ descend to a finite subfield $\mathbb{F}_q$, over which there are only finitely many modules of dimension $\dim_k M$, forcing $M^{\sigma^a} \cong M^{\sigma^b}$ for some $a \lt b$). If $\{M^{\sigma^n}\}$ are all non-isomorphic, $\operatorname{Ext}^1_A(M^{\sigma^n}, M^{\sigma^n}) \cong \operatorname{Ext}^1_A(M, M)$ cannot vanish by Voigt's lemma. When $\operatorname{char} k = 0$, let $G \subset \operatorname{Aut}_{\bar{k}}(A_{\bar{k}})$ be the Zariski closure of $\langle \sigma \rangle$. Some power $\sigma^r$ lies in the identity component $G^\circ$ and does not stabilize $[M_{\bar{k}}]$, so the stabilizer subgroup $N = \{g \in G : M_{\bar{k}}^g \cong M_{\bar{k}}\}$ has $\dim N \lt \dim G$. In characteristic $0$, $\operatorname{Lie}(N) \subsetneq \operatorname{Lie}(G) \subset \operatorname{Der}_{\bar{k}}(A_{\bar{k}})$ consists precisely of derivations $\delta$ whose induced first extension $\delta_{M_{\bar{k}}} \in \operatorname{Ext}^1_{A_{\bar{k}}}(M_{\bar{k}}, M_{\bar{k}})$ vanishes; choosing $\delta \in \operatorname{Lie}(G) \setminus \operatorname{Lie}(N)$ gives nonzero $\operatorname{HH}^1 \to \operatorname{Ext}^1$, which descends from $\bar{k}$ to $k$ by flat base change. $\square$
+    <div class="evidence">Source comparison: <a href="../../threads/auslander-reiten-counterexample/notes/2026-12-08-192740-the-classical-q-orbit-examples-and-the-torus-weight-orbit-are-two-points-of-one-equivariant-family.md">note 2026-12-08-192740</a>, Theorems 2–3, proved/agent.</div>
+  </div>
+
+  <h3>2.2 Law 2 &amp; Law 3: Square-Zero Orbit Dynamics and the Forced Odd Negative Self-Map</h3>
+  <p>
+    Next consider any split square-zero extension $\Lambda = B_0 \ltimes K$ ($K^2 = 0$) where $\operatorname{gl.dim} B_0 \lt \infty$ and $K$ is a finite-dimensional $B_0$-bimodule. (Up to graded Morita equivalence via block-triangular matrices, this also covers every nonnegatively graded algebra $\Lambda = \bigoplus_{d=0}^m \Lambda_d$ with $\operatorname{gl.dim} \Lambda_0 \lt \infty$; we call such algebras <strong>graded-smooth</strong>.)
+  </p>
+  <p>
+    Put $F := (K \otimes_{B_0}^{\mathbf L} -)[1]$ on $D^b(\operatorname{mod} B_0) = \operatorname{perf}(B_0)$. Because $\operatorname{gl.dim} B_0 \lt \infty$, $K$ is perfect on both sides over $B_0$; in particular, perfection of $K$ as a left $B_0$-module gives $F$ the left adjoint $F^L = (\operatorname{RHom}_{B_0}(K, B_0) \otimes_{B_0}^{\mathbf L} -)[-1]$. Inflating any $X \in D^b(\operatorname{mod} B_0)$ along $\Lambda \to B_0$ and tensoring a $B_0$-projective resolution of $X$ with $0 \to K \to \Lambda \to B_0 \to 0$ yields the fundamental triangle in $D^b(\operatorname{mod} \Lambda)$:
+  </p>
+  <div class="math-display">
+    $$(K \otimes_{B_0}^{\mathbf L} X) \longrightarrow (\Lambda \otimes_{B_0}^{\mathbf L} X) \longrightarrow X \xrightarrow{\;\theta_X\;} F(X).$$
+  </div>
+  <p>
+    Since $\Lambda \otimes_{B_0}^{\mathbf L} X \in \operatorname{perf}(\Lambda)$, $\theta_X : X \xrightarrow{\sim} F(X)$ in $D_{\mathrm{sg}}(\Lambda)$, turning $D_{\mathrm{sg}}(\Lambda)$ into the orbit category of $F$.
+  </p>
+
+  <div class="box">
+    <div class="box-title">Theorem 2.2 (Exact Orbit Criterion &amp; Stationary Finite-Rank Euler Law)</div>
+    <p>
+      Let $B_0$ be a finite-dimensional $k$-algebra with $\operatorname{gl.dim} B_0 \lt \infty$, $K$ a finite $B_0$-bimodule, $\Lambda = B_0 \ltimes K$, and $F = (K \otimes_{B_0}^{\mathbf L} -)[1]$ with left adjoint $F^L$.
+    </p>
+    <ol>
+      <li><strong>Orbit criterion for ARC:</strong> For inflated $X, Y \in D^b(\operatorname{mod} B_0)$, $\operatorname{Hom}_{D^b(\Lambda)}(X, Y[n]) \cong \bigoplus_{i \ge 0} \operatorname{Hom}_{B_0}(F^i X, Y[n])$. An inflated $X \ne 0$ gives an ARC witness over $\Lambda$ (via a high syzygy) if and only if, after replacing $X$ by some $F^N X$, three conditions hold:
+        <ul>
+          <li><em>($D_1$: Left-adjoint return)</em> The adjunction counits $F^L(F^{i+1} X) \to F^i X$ are isomorphisms in $D^b(\operatorname{mod} B_0)$ for all $i \ge 0$;</li>
+          <li><em>($W_1$: Forward vanishing)</em> $\operatorname{Hom}_{B_0}(F^i X, X[n]) = 0$ for all $i \ge 0$ and $n \ge 1$;</li>
+          <li><em>($W_2$: Backward vanishing)</em> $\operatorname{Hom}_{B_0}(X, F^j X[n]) = 0$ for all $j \ge 1$ and $n \ge 1$.</li>
+        </ul>
+        Conversely, because every module $M$ with $\operatorname{Ext}^1_\Lambda(M, M) = 0$ over a graded algebra is gradable (and every bounded graded $\Lambda$-complex differs by $\operatorname{perf}(\Lambda)$ from a shifted inflated complex), ARC fails for $\Lambda$ <em>if and only if</em> such an $X \in D^b(\operatorname{mod} B_0)$ exists.
+      </li>
+      <li><strong>Forced negative odd self-map:</strong> For <em>any</em> $0 \ne X \in D^b(\operatorname{mod} B_0)$ satisfying ($D_1$) and ($W_1$) of cohomological amplitude $w = b - a$, the weight-$e$ singular spaces $H^\bullet_e := \operatorname{RHom}_{B_0}(F^e X, X)$ ($e \ge 0$) and $H^\bullet_e := \operatorname{RHom}_{B_0}(X, F^{-e} X)$ ($e \lt 0$) satisfy $H^\bullet_e = 0$ for all $e \gt w$ and have <strong>Euler characteristic $\chi(H^\bullet_e) = 0$ for every $e \in \mathbb{Z}$</strong>. In particular, at $e = 0$, $\chi_{B_0}(X, X) = 0$, so <strong>$X$ cannot have $\operatorname{RHom}_{\mathrm{sg}}(X, X) = k$</strong>: $\operatorname{RHom}_{B_0}(X, X)$ must contain a nonzero class in some odd negative degree $n \in [-w, -1]$. The minimal possible dimension of $\operatorname{RHom}_{\mathrm{sg}}(X, X)$ is $2$, realized precisely when $\operatorname{RHom}_{\mathrm{sg}}(X, X) \cong \Lambda(u) = k[u]/(u^2)$ with $\deg(u) \in [-w, -1]$ odd and $\operatorname{RHom}_{B_0}(F^a X, F^b X) = 0$ for all $a \ne b$.</li>
+    </ol>
+  </div>
+
+  <div class="proof">
+    <span class="proof-head">Proof.</span>
+    (1) Applying $\operatorname{Hom}_{D(\Lambda)}(-, Y[n])$ to $(K \otimes^{\mathbf L}_{B_0} X) \to (\Lambda \otimes^{\mathbf L}_{B_0} X) \to X \to F X$ splits off $\operatorname{Hom}_{\Lambda}(\Lambda \otimes^{\mathbf L}_{B_0} X, Y[n]) \cong \operatorname{Hom}_{B_0}(X, Y[n])$ via restriction/inflation, leaving $\operatorname{Hom}_{D(\Lambda)}(F X, Y[n])$. Iterating gives $\bigoplus_{i \ge 0} \operatorname{Hom}_{B_0}(F^i X, Y[n])$, a finite sum for each $n$ because $K \otimes^{\mathbf L}_{B_0} -$ is right $t$-exact so $F^i X = (K \otimes^{\mathbf L}_{B_0} -)^i X[i]$ has cohomology bounded above by $b - i$. Using $0 \to K \to \Lambda \to B_0 \to 0$ with connecting map $\theta_{B_0} : B_0 \to F B_0$, $\operatorname{RHom}_\Lambda(X, \Lambda)$ is bounded if and only if $F : \operatorname{Hom}_{B_0}(F^i X, B_0[n]) \to \operatorname{Hom}_{B_0}(F^{i+1} X, F B_0[n])$ is bijective for all $i \ge N$ and all $n \in \mathbb{Z}$; since $B_0$ generates $D^b(\operatorname{mod} B_0)$, adjunction $\operatorname{Hom}(F^{i+1} X, F Z) \cong \operatorname{Hom}(F^L F^{i+1} X, Z)$ identifies this with invertibility of $F^L F^{i+1} X \to F^i X$ for $i \ge N$. Once ($D_1$) holds for $X$, the colimit $\operatorname{Hom}_{\mathrm{sg}}(X, Y[n]) = \varinjlim_r \bigoplus_{i \ge 0} \operatorname{Hom}_{B_0}(F^{i} X, F^r Y[n])$ stabilizes at the first term in each weight $e = i - r$, yielding $H^n_e$, so ($W_1$) + ($W_2$) is precisely $\operatorname{Hom}_{\mathrm{sg}}(X, X[n]) = 0$ for $n \gt 0$. (Notice that self-orthogonality over $\Lambda$ alone requires only ($W_1$), without ($D_1$) or ($W_2$)—which is why self-orthogonal modules are easy to build while ARC witnesses are heavily constrained!)
+    <br>
+    (2) By right $t$-exactness, $F^e X$ lives in degrees $\le b - e$ while $X[n]$ lives in degrees $\ge a - n$, so for $e \ge 0$, $H^n_e = \operatorname{Hom}_{B_0}(F^e X, X[n]) = 0$ whenever $n \lt e - (b - a) = e - w$; combined with ($W_1$) ($n \le 0$), $H^\bullet_e = 0$ for all $e \gt w$. Next, iterating ($D_1$) gives $\operatorname{RHom}_{B_0}(F^a X, F^b X) \simeq H^\bullet_{a - b}$ for all $a, b \ge 0$. Set $x_a := [F^a X]$ in the finite-dimensional rational vector space $V := K_0(B_0) \otimes_{\mathbb{Z}} \mathbb{Q}$ ($\dim_{\mathbb{Q}} V = r \lt \infty$) equipped with the Euler bilinear form $\langle [U], [W] \rangle = \chi_{B_0}(U, W)$. Then $\langle x_a, x_b \rangle = c_{a - b} := \chi(H^\bullet_{a - b})$ depends only on $a - b$, and $c_e = 0$ for all $e \gt w$. Consider the subspaces $P_m := \{q = (q_0, \dots, q_r) \in \mathbb{Q}^{r+1} : \sum_{s=0}^r q_s c_{e+s} = 0 \text{ for all } e \le m\}$. For each $m \ge 0$, the $r + 1$ vectors $x_{m+w+1}, \dots, x_{m+w+1+r} \in V$ are linearly dependent, so some $0 \ne q \in \mathbb{Q}^{r+1}$ satisfies $\sum_{s=0}^r q_s x_{m+w+1+s} = 0$; pairing with $x_b$ ($b \ge 0$) gives $q \in P_{m+w+1} \subset P_m$, so $P_0 \supset P_1 \supset \cdots$ is a descending chain of nonzero subspaces of $\mathbb{Q}^{r+1}$ and therefore has a nonzero element in $\bigcap_m P_m$. Trimming leading and trailing zeros gives a two-sided recurrence $\sum_{s=0}^d q_s c_{e+s} = 0$ ($q_0 \ne 0 \ne q_d$) valid for all $e \in \mathbb{Z}$. Since $c_e = 0$ for $e \gt w$, downward induction from $q_0 c_e = -\sum_{s \ge 1} q_s c_{e+s}$ forces <strong>$c_e = 0$ for every $e \in \mathbb{Z}$</strong>. At $e = 0$, $H^n_0 = \operatorname{Hom}_{B_0}(X, X[n])$ vanishes outside $[-w, 0]$, has $H^0_0 = \operatorname{End}_{B_0}(X) \ne 0$, and satisfies $\sum_{n=-w}^0 (-1)^n \dim_k H^n_0 = c_0 = 0$, forcing $H^n_0 \ne 0$ for at least one odd $n \in [-w, -1]$. $\square$
+    <div class="evidence">Source comparison: <a href="../../threads/auslander-reiten-counterexample/CLAIMS.md">Claim 7</a>, <a href="../../threads/auslander-reiten-counterexample/notes/2026-12-06-165933-recurrence-flows-and-filtrations-behind-both-kinds-of-arc-witness.md">note 2026-12-06-165933</a>, and <a href="../../threads/auslander-reiten-counterexample/notes/2026-12-08-193750-the-forced-odd-class-is-kept-by-homogeneous-witnesses-and-cancelled-by-non-homogeneous-ones.md">note 2026-12-08-193750</a>, proved/agent.</div>
+  </div>
+
+  <h3>2.3 Law 4: Non-Homogeneous Filtrations and the Characteristic-$p$ Derivation Barrier</h3>
+  <p>
+    Theorem 2.2(2) reveals a sharp dichotomy across all finite-dimensional algebras:
+  </p>
+  <ul>
+    <li><strong>Type I (Homogeneous-compatible) witnesses</strong> keep the forced negative odd singular class (minimally $\operatorname{REnd}_{\mathrm{sg}}(M) \cong \Lambda(u_{-1})$).</li>
+    <li><strong>Type II witnesses</strong> have trivial singular endomorphisms $\operatorname{RHom}_{\mathrm{sg}}(M, M) = k$ (concentrated in degree $0$). By Theorem 2.2(2), <em>no graded-smooth algebra can carry a Type II witness</em>.</li>
+  </ul>
+  <p>
+    How can a Type II witness ever exist? Every algebra $A$ carries its radical filtration $A = F_0 A \supset \operatorname{rad} A \supset \operatorname{rad}^2 A \supset \cdots$, whose associated graded algebra $G = \operatorname{gr} A$ has $G_0 = A / \operatorname{rad} A$ semisimple ($\operatorname{gl.dim} G_0 = 0$, so $G$ is graded-smooth!).
+  </p>
+
+  <div class="box">
+    <div class="box-title">Theorem 2.3 (Filtered Conservation &amp; Characteristic-$p$ Derivation Obstruction)</div>
+    <ol>
+      <li><strong>Infinite graded shadow required for $\operatorname{RHom}_{\mathrm{sg}} = k$:</strong> Let $A$ carry a finite decreasing multiplicative filtration $A = F_0 A \supset F_1 A \supset \cdots \supset F_{P+1} A = 0$ such that $G = \operatorname{gr} A$ has $\operatorname{gl.dim} G_0 \lt \infty$, and let $M$ be a filtered $A$-module such that $\operatorname{RHom}_G(\operatorname{gr} M, G)$ is bounded. If $\bigoplus_{n \in \mathbb{Z}} \operatorname{Hom}_{\mathrm{sg}, G}(\operatorname{gr} M, \operatorname{gr} M[n])$ were finite-dimensional, then $\bigoplus_{n \in \mathbb{Z}} \operatorname{Hom}_{\mathrm{sg}, A}(M, M[n])$ would also be finite-dimensional with $\sum_{n \in \mathbb{Z}} (-1)^n \dim_k \operatorname{Hom}_{\mathrm{sg}, A}(M, M[n]) = 0$. Consequently, any Type II witness ($\operatorname{RHom}_{\mathrm{sg}, A}(M, M) = k$, Euler characteristic $1$) must have an <strong>infinite-dimensional graded shadow</strong> over $\operatorname{gr} A$ (or unbounded graded regular dual).</li>
+      <li><strong>Characteristic-$p$ barrier to polynomial transgression:</strong> Let $(E, d)$ be a graded-commutative dg algebra over a field $k$ of characteristic $p \gt 0$, where $d$ is a derivation of cohomological degree $+1$ with $d^2 = 0$. Then $d(x^p) = 0$ for every element $x$ of even degree. In particular, if $E = k[u] \otimes \Lambda(c)$ with $\deg(u) = 2m \ge 2$, $\deg(c) = 2m + 1$, and $d(u) = \lambda c \ne 0$, then
+      $$H^*(E, d) = \begin{cases} k & \text{if } \operatorname{char} k = 0, \\ k[u^p] \otimes \Lambda(u^{p-1} c) \ne k & \text{if } \operatorname{char} k = p \gt 0. \end{cases}$$</li>
+    </ol>
+  </div>
+
+  <div class="proof">
+    <span class="proof-head">Proof.</span>
+    (1) Lifting generators produces a strict filtered projective resolution $P_\bullet \to M$ over $A$ with $\operatorname{gr} P_\bullet \to \operatorname{gr} M$ a graded projective resolution over $G$ and syzygies $Z_r$ satisfying $\operatorname{gr} Z_r = \Omega^r_G(\operatorname{gr} M)$. If $\operatorname{Ext}^{\gt d}_G(\operatorname{gr} M, G) = 0$, the finite-filtration spectral sequence $\operatorname{Ext}^n_G(\operatorname{gr} M, G) \Rightarrow \operatorname{Ext}^n_A(M, A)$ gives $\operatorname{Ext}^{\gt d}_A(M, A) = 0$. For $n + r \gt d$, dimension shifting along $0 \to Z_{r+1} \to P_r \to Z_r \to 0$ identifies $\operatorname{Hom}_{\mathrm{sg}, A}(M, M[n]) \cong \operatorname{Ext}^{n+r}_A(M, Z_r)$ and $\operatorname{Hom}_{\mathrm{sg}, G}(\operatorname{gr} M, \operatorname{gr} M[n]) \cong \operatorname{Ext}^{n+r}_G(\operatorname{gr} M, \operatorname{gr} Z_r)$. If the graded singular self-Hom lives in a finite window $[n_1, n_2]$, take $r \gt d - n_1 + 2$: in the spectral sequence $\operatorname{Ext}^m_G(\operatorname{gr} M, \operatorname{gr} Z_r) \Rightarrow \operatorname{Ext}^m_A(M, Z_r)$, columns $m = d + 1, d + 2$ vanish, isolating the columns $m \ge d + 2$ (namely $[r + n_1, r + n_2]$) as a finite-dimensional sub-spectral-sequence whose total Euler characteristic equals that of its $E_1$-page—which is $0$ by Theorem 2.2(2) applied to $G$.
+    <br>
+    (2) By the graded Leibniz rule for $\deg(x)$ even, $d(x^r) = r x^{r-1} d(x)$. In characteristic $0$, $r \lambda \ne 0$ for every $r \ge 1$, so $d(u^r) = r \lambda c u^{r-1}$ pairs $k \cdot u^r$ bijectively with $k \cdot c u^{r-1}$ for all $r \ge 1$, leaving only $k \cdot 1$. In characteristic $p \gt 0$, $d(u^r) = 0 \iff p \mid r$, so cocycles are spanned by $\{u^{pj}\}_{j \ge 0}$ and $\{c u^s\}_{s \ge 0}$, while coboundaries are $\{c u^{r-1} : p \nmid r\}$, leaving $k[u^p] \otimes \Lambda(u^{p-1} c)$. $\square$
+  </div>
+</section>
+
+<!-- ===================================================================== -->
+<section id="sec-reductions">
+  <h2>3. General Target Reductions</h2>
+
+  <p>
+    Before constructing concrete algebras, three general reduction theorems show that refuting ARC over $k$ is equivalent to cleaner auxiliary targets: either a <strong>simple module $S$ of infinite grade</strong> ($\operatorname{Ext}^i_B(S, B) = 0$ for <em>all</em> $i \ge 0$, including $i = 0$) whose Yoneda algebra $\operatorname{Ext}^*_B(S, S)$ is $k$ (Type II) or $k[t]$ with $\deg(t) = 2$ (Type I), or a presilting object with bounded regular dual over a proper connective dg algebra.
+  </p>
+
+  <div class="box">
+    <div class="box-title">Theorem 3.1 (Infinite-Grade Simple $\leftrightarrow$ Corner ARC Witness &amp; Koszul Duality)</div>
+    <p>
+      Let $B$ be a basic finite-dimensional $k$-algebra, $e_S \in B$ a primitive idempotent with simple left module $S = B e_S / \operatorname{rad}(B) e_S$, $e = 1 - e_S$, and $A' := e B e$.
+    </p>
+    <ol>
+      <li><strong>Corner–cover equivalence:</strong> The simple left $B$-module $S$ satisfies $\operatorname{Ext}^i_B(S, B) = 0$ for all $i \ge 0$ if and only if right multiplication induces a quasi-isomorphism $B \xrightarrow{\sim} \operatorname{RHom}_{A'}(e B, e B)^{\mathrm{op}}$—in which case $M := e B e_S$ is an indecomposable nonprojective left ARC witness over $A'$, with $B \cong \operatorname{End}_{A'}(A' \oplus M)^{\mathrm{op}}$.</li>
+      <li><strong>Koszul duality:</strong> Conversely, given any finite-dimensional algebra $A'$ and nonprojective ARC witness $M \in \operatorname{mod} A'$ with $\operatorname{End}_{A'}(M) = k$, set $B := \operatorname{End}_{A'}(A' \oplus M)^{\mathrm{op}} = \begin{bmatrix} A' & M \\ \operatorname{Hom}_{A'}(M, A') & k \end{bmatrix}$. Then the $1$-dimensional simple left $B$-module $S$ at the $M$-summand satisfies $\operatorname{RHom}_B(S, B) = 0$, $\operatorname{thick}(S) \hookrightarrow D_{\mathrm{sg}}(B)$ is fully faithful, and $\operatorname{RHom}_B(S, S)$ is Koszul dual to $H := \operatorname{REnd}_{\mathrm{sg}, A'}(M)$:
+      $$\operatorname{RHom}_B(S, S) \;\simeq\; \operatorname{RHom}_H(k, k)^{\mathrm{op}}.$$</li>
+    </ol>
+  </div>
+
+  <div class="proof">
+    <span class="proof-head">Proof.</span>
+    <strong>(1)</strong> Regard $e B = A' \oplus M$ ($M := e B e_S$) as an $(A', B)$-bimodule. Precomposition with right $B$-multiplication on the first variable makes $\operatorname{RHom}_{A'}(e B, e B)$ a left $B$-module complex, and right multiplication defines a morphism $\psi : B \to \operatorname{RHom}_{A'}(e B, e B)$ of left $B$-modules (and of dg algebras $B \to \operatorname{RHom}_{A'}(e B, e B)^{\mathrm{op}}$). Because $e B$ is a projective right $B$-module, $e B \otimes_B^{\mathbf L} - = e(-)$ is exact and $e S = 0$, so $(A', B)$-adjunction gives
+    $$\operatorname{RHom}_B\bigl(S, \operatorname{RHom}_{A'}(e B, e B)\bigr) \;\simeq\; \operatorname{RHom}_{A'}(e B \otimes_B^{\mathbf L} S, e B) \;=\; \operatorname{RHom}_{A'}(e S, e B) \;=\; 0.$$
+    Hence if $\psi$ is a quasi-isomorphism, $\operatorname{RHom}_B(S, B) = 0$. Conversely, assume $\operatorname{RHom}_B(S, B) = 0$ and put $C := \operatorname{cone}(\psi)$ in $D(\operatorname{mod} B)$ (note $H^n(C) = 0$ for $n \lt 0$ and $\dim_k H^n(C) \lt \infty$). Applying $e(-)$ gives $e C = \operatorname{cone}(e B \xrightarrow{\mathrm{id}} \operatorname{RHom}_{A'}(A', e B)) \simeq 0$, so $e H^n(C) = 0$ and every $H^n(C)$ is filtered by the unique simple $S$ of $B / B e B$. If $C \not\simeq 0$, taking the minimal $n_0 \ge 0$ with $H^{n_0}(C) \ne 0$ gives $\operatorname{Hom}_B(S, H^{n_0}(C)) \ne 0$ and hence $\operatorname{Hom}_{D(B)}(S, C[n_0]) \ne 0$, contradicting $\operatorname{RHom}_B(S, B) = 0 = \operatorname{RHom}_B(S, \operatorname{RHom}_{A'}(e B, e B))$. Thus $\psi$ is a quasi-isomorphism: $H^0(\psi)$ gives $B \cong \operatorname{End}_{A'}(A' \oplus M)^{\mathrm{op}}$, $H^i(\psi) = 0$ ($i \ge 1$) gives $\operatorname{Ext}^{\gt 0}_{A'}(M, A' \oplus M) = 0$, and $M$ is indecomposable and nonprojective over $A'$ because $e_S$ is primitive and $B$ has one more simple module than $A'$.
+    <br><br>
+    <strong>(2)</strong> Starting from an ARC witness $M$ with $\operatorname{End}_{A'}(M) = k$, $\psi$ is a quasi-isomorphism because $\operatorname{Ext}^{\gt 0}_{A'}(M, A' \oplus M) = 0$, and $B / B e B \cong \underline{\operatorname{End}}_{A'}(M) = k$ makes $S$ $1$-dimensional. By (1), $\operatorname{RHom}_B(S, B) = 0$, so Theorem 1.3 gives $\operatorname{RHom}_B(S, S) \xrightarrow{\sim} \operatorname{RHom}_{\mathrm{sg}, B}(S, S)$ (making $\operatorname{thick}(S) \hookrightarrow D_{\mathrm{sg}}(B)$ fully faithful). Finally, choose a bounded-above resolution $P^\bullet \to M$ by finitely generated projective left $A'$-modules and replace $B$ by the quasi-isomorphic dg algebra $\tilde{B} := \operatorname{End}^\bullet_{A'}(A' \oplus P^\bullet)^{\mathrm{op}}$. Maps factoring through the $A'$-summand form a two-sided dg ideal $\mathcal{I} = \tilde{B} e \otimes_{A'} e \tilde{B} \subset \tilde{B}$, and by the proof of Theorem 1.3 the strict quotient dg algebra is $\tilde{B}/\mathcal{I} = \operatorname{End}^\bullet_{A'}(P^\bullet)^{\mathrm{op}} / (\operatorname{Hom}_{A'}(P^\bullet, A') \otimes_{A'} P^\bullet) \simeq \operatorname{REnd}_{\mathrm{sg}, A'}(M)^{\mathrm{op}} = H^{\mathrm{op}}$. Because $e \tilde{B}$ is right-projective over $\tilde{B}$ and $e S = 0$, $\mathcal{I} \otimes_{\tilde{B}}^{\mathbf L} S = 0$, so $(\tilde{B}/\mathcal{I}) \otimes_{\tilde{B}}^{\mathbf L} S \simeq S = k$, and $(\tilde{B}/\mathcal{I}, \tilde{B})$-adjunction gives $\operatorname{RHom}_B(S, S) \simeq \operatorname{RHom}_{\tilde{B}/\mathcal{I}}(k, k) \simeq \operatorname{RHom}_H(k, k)^{\mathrm{op}}$. $\square$
+    <div class="evidence">Source comparison: <a href="../../threads/auslander-reiten-counterexample/CLAIMS.md">Claims 15 &amp; 71</a>, proved/agent (proved directly here via $(A', B)$-adjunction and the strict finite-support ideal $\mathcal{I} \subset \tilde{B}$).</div>
+  </div>
+
+  <p>
+    When $H = \Lambda(u_{-1})$, Koszul duality gives $\operatorname{Ext}^*_B(S, S) \cong \operatorname{Ext}^*_{\Lambda(u_{-1})}(k, k) \cong k[t]$ with $\deg(t) = 2$ (the bar/free resolution of $k$ over $\Lambda(u_{-1})$ has one copy of $\Lambda(u_{-1})$ in each degree $-2n$ with differential $b_n \mapsto u b_{n-1}$, whose coefficient is $1$ over every field!). The next theorem shows two completely elementary ways to turn <em>any</em> such pair $(B, S)$ back into explicit ARC counterexamples—including a $1$-dimensional simple ARC witness—without ever touching dg categories again.
+  </p>
+
+  <div class="box">
+    <div class="box-title">Theorem 3.2 (The Opposite-Extension &amp; Universal Central Socle Reductions)</div>
+    <p>
+      Let $B$ be a finite-dimensional $k$-algebra (over an arbitrary field $k$) with a $1$-dimensional simple left module $S$ such that $\operatorname{Ext}^i_B(S, B) = 0$ for all $i \ge 0$ and $\operatorname{Ext}^*_B(S, S) \cong k[t]$ with $\deg(t) = 2$.
+    </p>
+    <ol>
+      <li><strong>Opposite extension on $B$ itself:</strong> Let $0 \to K \to P_S \to S \to 0$ be the projective cover of $S$ ($K = \Omega S$). Then $\operatorname{Ext}^1_B(K, S) \cong \operatorname{Ext}^2_B(S, S) = k \cdot t$, and the unique nonsplit extension
+      $$0 \longrightarrow S \longrightarrow Y \longrightarrow K \longrightarrow 0$$
+      is an indecomposable nonprojective ARC witness over $B$ with the exact same dimension vector as $P_S$.</li>
+      <li><strong>One-dimensional simple witness via central socle extension:</strong> Assume $B$ is augmented via $\varepsilon : B \to k$ representing $S = k$, and put $I := \ker \varepsilon$. Then $I^2 = I$, and the unital associative algebra
+      $$A := k \oplus (I \otimes_B I), \qquad (a \otimes b)(c \otimes d) := (a b c) \otimes d$$
+      has finite dimension $\dim_k B + 1$, sits in a central socle extension $0 \to k h \to A \xrightarrow{\mu} B \to 0$ ($I_A h = h I_A = 0$), and its <strong>$1$-dimensional augmentation simple $M = k$ is an ARC witness over $A$</strong> ($\operatorname{pd}_A k = \infty$, $\operatorname{Ext}^{\gt 0}_A(k, k) = 0$, $\operatorname{Hom}_A(k, A) = k h$, $\operatorname{Ext}^{\gt 0}_A(k, A) = 0$).</li>
+    </ol>
+  </div>
+
+  <div class="proof">
+    <span class="proof-head">Proof.</span>
+    <strong>(1)</strong> Apply $\operatorname{Hom}_B(S, -)$ to $0 \to K \to P_S \to S \to 0$. Since $P_S \in \operatorname{add}(B)$, $\operatorname{Ext}^j_B(S, P_S) = 0$ for <em>all</em> $j \ge 0$ (including $j = 0$). Hence $\operatorname{Hom}_B(S, K) = 0$ and $\operatorname{Ext}^j_B(S, S) \xrightarrow{\sim} \operatorname{Ext}^{j+1}_B(S, K)$ for all $j \ge 0$. Now apply $\operatorname{Hom}_B(S, -)$ to $0 \to S \to Y \to K \to 0$: because the splice $0 \to S \to Y \to P_S \to S \to 0$ represents $t \in \operatorname{Ext}^2_B(S, S)$, under $\operatorname{Ext}^{m}_B(S, K) \cong \operatorname{Ext}^{m-1}_B(S, S)$ the connecting map $\operatorname{Ext}^{m-1}_B(S, S) \to \operatorname{Ext}^{m+1}_B(S, S)$ is multiplication by $t$, which is bijective in every degree $m - 1 \ge 0$! Therefore $\operatorname{Hom}_B(S, Y) \cong \operatorname{Hom}_B(S, S) = k$ and $\operatorname{Ext}^i_B(S, Y) = 0$ for all $i \ge 1$.
+    <br>
+    Next apply $\operatorname{Hom}_B(-, Y)$ to $0 \to K \to P_S \to S \to 0$: for $i \ge 1$, $\operatorname{Ext}^i_B(K, Y) \cong \operatorname{Ext}^{i+1}_B(S, Y) = 0$. Applying $\operatorname{Hom}_B(-, Y)$ to $0 \to S \to Y \to K \to 0$ then sandwiches $\operatorname{Ext}^i_B(Y, Y)$ between $\operatorname{Ext}^i_B(K, Y) = 0$ and $\operatorname{Ext}^i_B(S, Y) = 0$, proving $\operatorname{Ext}^{\gt 0}_B(Y, Y) = 0$. Similarly, applying $\operatorname{Hom}_B(-, B)$ to $0 \to K \to P_S \to S \to 0$ with $\operatorname{Ext}^{\ge 0}_B(S, B) = 0$ gives $\operatorname{Ext}^{\gt 0}_B(K, B) = 0$, and then $0 \to S \to Y \to K \to 0$ gives $\operatorname{Ext}^{\gt 0}_B(Y, B) = 0$. Since $0 \ne S \hookrightarrow Y$ while $\operatorname{Hom}_B(S, B) = 0$, $Y$ is not projective (and has no projective summand: any projective summand $Q$ of $Y$ would have $\operatorname{Hom}_B(S, Q) = 0$, hence embed as a summand of $K = \operatorname{rad} P_S$, which would split off $P_S$ since $\operatorname{Ext}^1_B(S, Q) = 0$; finally $\underline{\operatorname{End}}_B(Y) \cong \operatorname{End}_{D^b}(\operatorname{cone}(t)) = k$, so $Y$ is indecomposable).
+    <br><br>
+    <strong>(2)</strong> From $0 \to I \to B \to k \to 0$, $\operatorname{Ext}^1_B(k, k) = 0$ implies $\operatorname{Hom}_B(I, k) = D(I/I^2) = 0$, so $I^2 = I$. The product $(a \otimes b)(c \otimes d) = (abc) \otimes d$ on $I_A := I \otimes_B I$ is well-defined across both $\otimes_B$ symbols and associative, and $\mu : I \otimes_B I \to I$ ($a \otimes b \mapsto ab$) is surjective. Tensoring $0 \to I \to B \to k \to 0$ on the right with $I$ gives $\ker \mu \cong \operatorname{Tor}^B_1(k, I) \cong \operatorname{Tor}^B_2(k, k) \cong D\operatorname{Ext}^2_B(k, k)$, which is $1$-dimensional, say $k \cdot h$ (so $\dim_k(I \otimes_B I) = \dim_k I + 1 = \dim_k B$ and $\dim_k A = \dim_k B + 1$). If $h = \sum_i x_i \otimes y_i$ with $\sum_i x_i y_i = 0$ in $I$, then for every $a \otimes b \in I_A$:
+    $$h \cdot (a \otimes b) = \Bigl(\Bigl(\sum_i x_i y_i\Bigr) a\Bigr) \otimes b = 0, \qquad (a \otimes b) \cdot h = \sum_i (a \cdot b x_i) \otimes_B y_i = a \otimes_B \Bigl(b \sum_i x_i y_i\Bigr) = 0,$$
+    so $I_A h = h I_A = 0$ and $h$ is central. Moreover, since $I^2 = I$, every element of $I \otimes_B I$ is a sum of $(abc) \otimes d = (a \otimes b)(c \otimes d) \in I_A^2$, so $I_A^2 = I_A$ and $\operatorname{Ext}^1_A(k, k) = D(I_A / I_A^2) = 0$ ($\operatorname{Tor}^A_1(k, k) = 0$).
+    <br>
+    Set $X := B \otimes_A^{\mathbf L} k \in D^-(\operatorname{mod} B)$. Tensoring $0 \to k h \to A \to B \to 0$ on the right with $k$ (noting $k h \otimes_A k \to A \otimes_A k$ is $0$ because $h \cdot 1_k = 0$, and $k h \cong k$ as right $A$-modules) gives $H^0(X) = k = S$, $H^{-1}(X) = \operatorname{Tor}^A_1(B, k) \cong k = S$, and $H^{-i}(X) = \operatorname{Tor}^A_i(B, k) \cong \operatorname{Tor}^A_{i-1}(k, k)$ for all $i \ge 2$. The two-layer truncation $\tau^{\ge -1} X$ fits into an exact triangle $S[1] \to \tau^{\ge -1} X \to S \xrightarrow{t_0} S[2]$ in $D(\operatorname{mod} B)$. If $t_0 = 0$, then $\tau^{\ge -1} X \cong S \oplus S[1]$, forcing $\operatorname{Ext}^1_A(k, k) = \operatorname{Hom}_{D(B)}(X, S[1]) = \operatorname{Hom}_{D(B)}(\tau^{\ge -1} X, S[1]) \ne 0$, impossible! Thus $t_0 = \lambda t$ ($\lambda \in k^\times$). We prove $\operatorname{Ext}^m_A(k, k) = 0 = \operatorname{Tor}^A_m(k, k)$ for all $m \ge 1$ by induction on $m$ ($m = 1$ holds): assuming $\operatorname{Tor}^A_j(k, k) = 0$ for $1 \le j \lt m$, we have $H^{-i}(X) = 0$ for $2 \le i \le m$, so $\operatorname{Ext}^m_A(k, k) = \operatorname{Hom}_{D(B)}(X, S[m]) \cong \operatorname{Hom}_{D(B)}(\tau^{\ge -1} X, S[m])$, which sits between $\operatorname{coker}(\cdot \lambda t : \operatorname{Ext}^{m-2}_B(S, S) \to \operatorname{Ext}^m_B(S, S)) = 0$ and $\ker(\cdot \lambda t : \operatorname{Ext}^{m-1}_B(S, S) \to \operatorname{Ext}^{m+1}_B(S, S)) = 0$. Hence $X = \tau^{\ge -1} X$ has cohomology only $S$ in degrees $0, -1$, so $\operatorname{RHom}_A(k, B) \simeq \operatorname{RHom}_B(X, B) = 0$; applying $\operatorname{RHom}_A(k, -)$ to $0 \to k h \to A \to B \to 0$ gives $\operatorname{RHom}_A(k, A) \simeq \operatorname{RHom}_A(k, k h) = k$ in degree $0$. Finally, $\operatorname{pd}_A k = \infty$: $k$ is not projective (if $0 \to I_A \to A \to k \to 0$ split as left $A$-modules, then $I_A = A e'$ for an idempotent $e' \in I_A$, forcing $h = h e' \in h I_A = 0$, contradiction), and $0 \lt \operatorname{pd}_A k = d \lt \infty$ is excluded by $\operatorname{Ext}^d_A(k, A) = 0$. $\square$
+    <div class="evidence">Source comparison: <a href="../../threads/auslander-reiten-counterexample/CLAIMS.md">Claims 13 &amp; 22</a> and <a href="../../threads/auslander-reiten-counterexample/notes/2026-12-08-192955-a-witness-is-the-cone-of-a-periodicity-operator-that-is-invertible-on-one-side-only.md">note 2026-12-08-192955</a>, Proposition 1.4, proved/agent.</div>
+  </div>
+
+  <p>
+    Several intermediate constructions naturally produce a dg algebra $Q$ with finite-dimensional nonpositive cohomology ($H^i(Q) = 0$ for $i \gt 0$, called a <strong>proper connective dg algebra</strong>; replacing $Q$ by its multiplicative good truncation $\tau^{\le 0} Q$, we may assume $Q^i = 0$ for $i \gt 0$, so every finite left $H^0(Q)$-module is a dg $Q$-module in degree $0$). Write $D_{\mathrm{sg}}(Q) := D^b_{\mathrm{fd}}(Q)/\operatorname{perf}(Q)$, where $D^b_{\mathrm{fd}}(Q)$ consists of dg $Q$-modules with finite-dimensional total cohomology. The third general reduction turns any dg ARC witness over $Q$ into an ordinary ARC witness over a finite-dimensional $k$-algebra by adding at most $d$ scalar vertices.
+  </p>
+
+  <div class="box">
+    <div class="box-title">Theorem 3.3 (Scalar-Vertex DG Shortening to an Ordinary Algebra)</div>
+    <p>
+      Let $Q$ be a proper connective dg $k$-algebra whose nonzero cohomology lies in $[-d, 0]$ ($d \ge 0$), and let $X \in D^b_{\mathrm{fd}}(Q) \setminus \operatorname{perf}(Q)$ be presilting in $D_{\mathrm{sg}}(Q)$ ($\operatorname{Hom}_{D_{\mathrm{sg}}(Q)}(X, X[n]) = 0$ for all $n \ge 1$) with bounded regular dual ($\operatorname{Hom}_{D(Q)}(X, Q[j]) = 0$ for $j \gt g$).
+    </p>
+    <ol>
+      <li><strong>General bounded complex:</strong> At most $d$ upper-triangular scalar-vertex extensions and generator tilts produce an ordinary finite-dimensional $k$-algebra $A_{\mathrm{ord}}$ and an image $Z \in D^b(\operatorname{mod} A_{\mathrm{ord}}) \setminus \operatorname{perf}(A_{\mathrm{ord}})$ that remains presilting in $D_{\mathrm{sg}}(A_{\mathrm{ord}})$ with bounded regular dual, so a truncated syzygy of $Z$ (Theorem 1.2) is an ordinary ARC witness over $A_{\mathrm{ord}}$.</li>
+      <li><strong>Degree-$0$ dimension preservation:</strong> If $X$ is an ordinary finite-dimensional left $H^0(Q)$-module in degree $0$ satisfying $\operatorname{Hom}_{D(Q)}(X, X[n]) = 0 = \operatorname{Hom}_{D(Q)}(X, Q[n])$ for all $n \ge 1$, then $Z$ is already an ordinary left $A_{\mathrm{ord}}$-module in degree $0$ of the <strong>exact same vector-space dimension $\dim_k Z = \dim_k X$</strong> and is itself an ARC witness over $A_{\mathrm{ord}}$.</li>
+    </ol>
+  </div>
+
+  <div class="proof">
+    <span class="proof-head">Proof.</span>
+    If $d = 0$, $\tau^{\le 0} Q \xrightarrow{\sim} H^0(Q)$ is already quasi-isomorphic to an ordinary finite-dimensional $k$-algebra. Assume $d \ge 1$ with $L := H^{-d}(Q) \ne 0$ ($\dim_k L = m$), and form the upper-triangular dg algebra $T := \begin{bmatrix} Q & DQ \\ 0 & k \end{bmatrix}$ with projective left modules $u := T e_1 = \begin{bmatrix} Q \\ 0 \end{bmatrix}$ and $v := T e_2 = \begin{bmatrix} DQ \\ k \end{bmatrix}$. Induction $X \mapsto E := T e_1 \otimes_Q^{\mathbf L} X = \begin{bmatrix} X \\ 0 \end{bmatrix}$ satisfies $\operatorname{RHom}_T(E, Y) \simeq \operatorname{RHom}_Q(X, e_1 Y)$ for every $Y \in D(T)$: thus $\operatorname{RHom}_T(E, E) \simeq \operatorname{RHom}_Q(X, X)$, $\operatorname{RHom}_T(E, u) \simeq \operatorname{RHom}_Q(X, Q)$, $\operatorname{RHom}_T(E, v) \simeq \operatorname{RHom}_Q(X, DQ) \simeq DX$, and $\operatorname{RHom}_T(v, E) = e_2 E = 0 = \operatorname{RHom}_T(v, u)$ while $\operatorname{RHom}_T(u, E) = X$. Moreover, sending a left $T$-module $(Y_1, Y_2; \mu : DQ \otimes_k Y_2 \to Y_1)$ to $\pi(Y) := \operatorname{cone}(\mu) \in D(Q)$ sends $u \mapsto Q$, $v \mapsto 0$, and $E \mapsto X$, preserving both $\operatorname{perf}$ and $D^b_{\mathrm{fd}}$; hence $X \mapsto E$ embeds $D_{\mathrm{sg}}(Q) \hookrightarrow D_{\mathrm{sg}}(T)$ fully faithfully!
+    <br>
+    Set $w := v[d - 1]$. Then $\operatorname{Hom}_{D(T)}(u, w[i]) = H^{i+d-1}(DQ) = D(H^{1-d-i}(Q))$ is supported in $i \in [1 - d, 1]$ and equals $DL$ at $i = 1$. Choose a $k$-basis $\varepsilon_1, \dots, \varepsilon_m$ of $DL$ to form an exact triangle $w^m \to W \to u \xrightarrow{\varepsilon} w^m[1]$, and put $G := W \oplus w$ ($\operatorname{thick}(G) = \operatorname{perf}(T)$) and $Q' := \operatorname{RHom}_T(G, G)^{\mathrm{op}}$. Checking the four Hom blocks of $G$: $\operatorname{RHom}_T(w, w) = k$ and $\operatorname{RHom}_T(w, W) \simeq k^m$ in degree $0$; in $\operatorname{Hom}_T(-, w)$, the boundary $k^m \xrightarrow{\circ \varepsilon} DL$ at $i = 1$ is our chosen isomorphism, killing $\operatorname{Hom}_T(W, w[1])$ and leaving $\operatorname{Hom}_T(W, w[i]) \cong \operatorname{Hom}_T(u, w[i])$ supported in $[1 - d, 0]$; and in $\operatorname{Hom}_T(W, -)$ (using $\operatorname{RHom}_T(W, u) \simeq Q$), the map $H^{-d}(Q) \to \operatorname{Hom}_T(W, w[1-d])^m = D(H^0(Q))^m$ sends $x \in L$ to $(y \mapsto \pm \varepsilon_j(yx))_{j=1}^m$, which is injective (evaluate at $y = 1$), killing $\operatorname{Hom}_T(W, W[-d])$. Thus $Q'$ is proper connective with cohomology strictly inside $[1 - d, 0]$!
+    <br>
+    Transporting $E$ via $\Phi := \operatorname{RHom}_T(G, -) : D(T) \xrightarrow{\sim} D(Q')$ preserves $D_{\mathrm{sg}}$ (giving (1)) and yields underlying $k$-complex $\Phi(E) = \operatorname{RHom}_T(W, E) \oplus \operatorname{RHom}_T(w, E) \simeq \operatorname{RHom}_T(u, E) \oplus 0 = X$, while $\operatorname{RHom}_{Q'}(\Phi(E), Q') \simeq \operatorname{RHom}_T(E, W) \oplus \operatorname{RHom}_T(E, w)$ is bounded above by $\operatorname{RHom}_Q(X, Q)$ and $DX[d - 1]$ (which sits in degree $1 - d \le 0$ when $X$ is in degree $0$), preserving all hypotheses of (2). Repeating at most $d$ times reaches depth $0$. $\square$
+    <div class="evidence">Source comparison: <a href="../../threads/auslander-reiten-counterexample/CLAIMS.md">Claims 4 &amp; 8</a>, <a href="../../threads/auslander-reiten-counterexample/notes/2026-12-05-030726-ordinary-arc-witnesses-from-connective-dg-algebras.md">note 2026-12-05-030726</a>, and <a href="../../threads/gorenstein-symmetry-counterexample/notes/2026-12-04-233749-preserving-both-dual-perfection-tests-from-a-proper-connective-dg-algebra.md">note 2026-12-04-233749</a> (building on Tang, <code>hexagon:2610.00397v3</code>, §6), proved/agent.</div>
+  </div>
+</section>
+
+<!-- ===================================================================== -->
+<section id="sec-operators">
+  <h2>4. Four General Construction Operators</h2>
+
+  <p>
+    Every primary ARC counterexample is assembled from general functorial operations that reshape $\operatorname{Ext}^*(X, X)$ and $\operatorname{RHom}_{\mathrm{sg}}(X, X)$ while keeping $\operatorname{RHom}(X, \text{algebra})$ bounded. Here are the four load-bearing operators, each proved in full generality.
+  </p>
+
+  <h3>4.1 Operator A: The Unconditional Master Join Theorem</h3>
+  <p>
+    Let $V_1 \in \operatorname{mod} R_1$ and $V_2 \in \operatorname{mod} R_2$ be nonzero modules over finite-dimensional $k$-algebras. Form the one-point extensions $A_i := R_i[V_i] = \begin{bmatrix} R_i & V_i \\ 0 & k \end{bmatrix}$ (adding a source vertex $\omega_i$ whose projective $P_{\omega_i} = A_i e_{\omega_i}$ has radical $V_i$ and simple top $S_{\omega_i}$). In the tensor product $A := A_1 \otimes_k A_2$, let $e_* := e_{\omega_1} \otimes e_{\omega_2}$ be the double-source idempotent and define the <strong>join pair $(T, X)$</strong> by removing the double source:
+  </p>
+  <div class="math-display">
+    $$T := (1 - e_*)\, A\, (1 - e_*), \qquad X := \operatorname{rad}(A e_*) = (1 - e_*)\, A\, e_* \in \operatorname{mod} T.$$
+  </div>
+  <p>
+    Concretely, $T$ is a $3$-block triangular algebra with diagonal blocks $R_1$, $R_2$, $R_1 \otimes R_2$; a left $T$-module consists of $(W_1, W_2, W_{12})$ with $(R_1 \otimes R_2)$-linear maps $W_1 \otimes_k V_2 \to W_{12} \leftarrow V_1 \otimes_k W_2$; and $X = (V_1, V_2, V_1 \otimes_k V_2)$ with both maps the identity. For any module $V$ over $R$, write $V^\vee := \operatorname{RHom}_R(V, R)$, $\bar{E}(V) := \operatorname{cone}(k \to \operatorname{RHom}_R(V, V))$ (cohomology $\operatorname{Ext}^*_R(V, V)/(k \cdot \operatorname{id}_V)$), and $\bar{S}(V) := \operatorname{cone}(k \to \operatorname{RHom}_{\mathrm{sg}, R}(V, V))$.
+  </p>
+  <p>
+    Using our unconditional evaluation triangle (Theorem 1.3), we obtain all three formulas for $(T, X)$ simultaneously—dropping the bounded-dual and bounded-self-$\operatorname{Ext}$ assumptions required in <a href="../../threads/auslander-reiten-counterexample/CLAIMS.md">Claim 30</a>.
+  </p>
+
+  <div class="box">
+    <div class="box-title">Theorem 4.1 (Unconditional Master Join Theorem)</div>
+    <p>
+      For <em>any</em> nonzero finite modules $V_1 \in \operatorname{mod} R_1$ and $V_2 \in \operatorname{mod} R_2$ over finite-dimensional $k$-algebras (with no boundedness assumption on $V_i^\vee$ or $\operatorname{Ext}^*_{R_i}(V_i, V_i)$), the join $(T, X)$ satisfies:
+    </p>
+    <ol>
+      <li><strong>Ordinary self-extensions:</strong> $\operatorname{End}_T(X) = k$ and $\operatorname{Ext}^*_T(X, X) \cong k \oplus \bigl(\bar{E}(V_1) \otimes_k \bar{E}(V_2)\bigr)[-1]$ (classes of degrees $p$ and $q$ combine into degree $p + q + 1$).</li>
+      <li><strong>Regular dual:</strong> $\operatorname{RHom}_T(X, T) \simeq \bigl(V_1^\vee \otimes V_2^\vee \,\oplus\, V_1^\vee \otimes \bar{E}(V_2) \,\oplus\, \bar{E}(V_1) \otimes V_2^\vee\bigr)[-1]$ as $k$-complexes; in particular, if $V_1, V_2$ have bounded regular duals and bounded self-$\operatorname{Ext}$, then $X \in \mathcal{D}_{\mathrm{bd}}(T)$.</li>
+      <li><strong>Singular self-maps (multiplicative join rule):</strong>
+      $$\bar{S}(X) \;\simeq\; \bigl(\bar{S}(V_1) \otimes_k \bar{S}(V_2)\bigr)[-1].$$
+      Moreover, if $V_i^\vee \otimes_{R_i}^{\mathbf L} V_i = 0$ for both $i = 1, 2$, then $\operatorname{RHom}_T(X, T) \otimes_T^{\mathbf L} X = 0$, so $\operatorname{RHom}_T(X, X) \xrightarrow{\sim} \operatorname{RHom}_{\mathrm{sg}, T}(X, X)$.</li>
+      <li><strong>Hochschild characteristic transport:</strong> If $a \in \operatorname{Ext}^p_{R_1}(V_1, V_1)$ is the evaluation $\Delta \otimes_{R_1} \operatorname{id}_{V_1}$ of a Hochschild class $\Delta \in \operatorname{HH}^p(R_1, R_1)$ and $b \in \operatorname{Ext}^q_{R_2}(V_2, V_2)$, then their join class $a * b \in \operatorname{Ext}^{p+q+1}_T(X, X)$ is, up to sign, the evaluation on $X$ of a Hochschild class $\eta \in \operatorname{HH}^{p+q+1}(T, T)$.</li>
+    </ol>
+  </div>
+
+  <div class="proof">
+    <span class="proof-head">Proof.</span>
+    First inspect a single one-point extension $A_i = R_i[V_i]$ with $0 \to V_i \to P_{\omega_i} \to S_{\omega_i} \to 0$. Because $\omega_i$ is a source ($e_{\omega_i} A_i (1 - e_{\omega_i}) = 0$), $R_i$-modules retain their $R_i$-projective resolutions over $A_i$ and receive zero maps from $P_{\omega_i}$. Thus $\operatorname{RHom}_{A_i}(S_{\omega_i}, S_{\omega_i}) = k$, $S_{\omega_i} \cong V_i[1]$ in $D_{\mathrm{sg}}(A_i)$ with $\operatorname{RHom}_{\mathrm{sg}, A_i}(S_{\omega_i}, S_{\omega_i}) \simeq \operatorname{RHom}_{\mathrm{sg}, R_i}(V_i, V_i)$, and applying $\operatorname{RHom}_{A_i}(-, A_i)$ to $V_i \to P_{\omega_i} \to S_{\omega_i}$ (using $\operatorname{Hom}_{A_i}(P_{\omega_i}, A_i) = e_{\omega_i} A_i = k$ and $\operatorname{RHom}_{A_i}(V_i, A_i) = V_i^\vee \oplus \operatorname{RHom}_{R_i}(V_i, V_i)$) gives $\operatorname{RHom}_{A_i}(S_{\omega_i}, A_i) \simeq (V_i^\vee \oplus \bar{E}(V_i))[-1]$. By Theorem 1.3 applied to $S_{\omega_i}$, the finite-support term $F_i := \operatorname{RHom}_{A_i}(S_{\omega_i}, A_i) \otimes_{A_i}^{\mathbf L} S_{\omega_i}$ satisfies $\operatorname{cone}(F_i \to k) \simeq \operatorname{RHom}_{\mathrm{sg}, R_i}(V_i, V_i)$, so $F_i \simeq \bar{S}(V_i)[-1]$.
+    <br>
+    Now pass to $A = A_1 \otimes_k A_2$, $S_* = S_{\omega_1} \boxtimes S_{\omega_2}$, $P_* = P_{\omega_1} \boxtimes P_{\omega_2}$, and $0 \to X \to P_* \to S_* \to 0$. Because $(\omega_1, \omega_2)$ is a source of $A$, $T$-modules have identical $\operatorname{RHom}$ and $\operatorname{RHom}_{\mathrm{sg}}$ over $T$ and over $A$, and $\operatorname{Hom}_A(P_*, Z) = 0$ for every $T$-module $Z$, giving $\operatorname{RHom}_T(X, Z) \simeq \operatorname{RHom}_A(S_*, Z)[1]$.
+    <ul>
+      <li>Taking $Z = T = A(1 - e_*)$ removes the $e_*$-summand $\bar{E}(V_1)[-1] \otimes \bar{E}(V_2)[-1]$ from $\operatorname{RHom}_A(S_*, A)[1] \simeq \bigl((V_1^\vee \oplus \bar{E}_1)[-1] \otimes (V_2^\vee \oplus \bar{E}_2)[-1]\bigr)[1]$, yielding (2).</li>
+      <li>Taking $Z = X = \operatorname{fib}(P_* \to S_*)$ gives $\operatorname{RHom}_T(X, X) \simeq \operatorname{fib}\bigl(\operatorname{RHom}_A(S_*, P_*) \to \operatorname{RHom}_A(S_*, S_*)\bigr)[1] \simeq \operatorname{fib}\bigl((\bar{E}_1 \otimes \bar{E}_2)[-2] \to k\bigr)[1]$; since $(\bar{E}_1 \otimes \bar{E}_2)[-2]$ sits in cohomological degrees $\ge 2$, the map to $k$ is zero on cohomology, yielding (1).</li>
+      <li>For (3), $X \cong S_*[-1]$ in $D_{\mathrm{sg}}(A)$. Resolving $S_{\omega_i}$ by bounded-above finitely generated $A_i$-projectives $Q_i^\bullet$, $Q_1^\bullet \boxtimes Q_2^\bullet$ resolves $S_*$, and $\operatorname{Tot}^{\oplus}\bigl(((Q_1^\bullet)^* \boxtimes (Q_2^\bullet)^*) \otimes_A (Q_1^\bullet \boxtimes Q_2^\bullet)\bigr) \cong \operatorname{Tot}^{\oplus}((Q_1^\bullet)^* \otimes_{A_1} Q_1^\bullet) \otimes_k \operatorname{Tot}^{\oplus}((Q_2^\bullet)^* \otimes_{A_2} Q_2^\bullet)$ holds over a field $k$ without boundedness hypotheses! Thus $\operatorname{RHom}_A(S_*, A) \otimes_A^{\mathbf L} S_* \simeq F_1 \otimes_k F_2 \simeq (\bar{S}(V_1) \otimes_k \bar{S}(V_2))[-2]$, and Theorem 1.3 for $S_*$ gives $\bar{S}(X) \simeq \bar{S}(S_*) \simeq (\bar{S}(V_1) \otimes_k \bar{S}(V_2))[-1]$. When $\bar{S}(V_i) \simeq \bar{E}(V_i)$ (i.e. $V_i^\vee \otimes^{\mathbf L} V_i = 0$), $\bar{S}(X)$ and $\bar{E}(X)$ have matching total dimensions in every degree, forcing $\operatorname{RHom}_T(X, T) \otimes_T^{\mathbf L} X = 0$.</li>
+      <li>For (4), writing $T = \begin{bmatrix} D & N \\ 0 & C \end{bmatrix}$ with $D = R_1 \otimes R_2$, $C = R_1 \times R_2$, and $N = (R_1 \otimes V_2) \oplus (V_1 \otimes R_2)$, the standard $2$-step projective $T$-bimodule resolution of $T$ induces a natural map of Mayer–Vietoris sequences from $\operatorname{HH}^*(T)$ to $\operatorname{Ext}^*_T(X, X)$ sending $\Delta \otimes b \in \operatorname{HH}^p(R_1) \otimes \operatorname{Ext}^q_{R_2}(V_2, V_2) \subset \operatorname{Ext}^{p+q}_{D\text{--}C}(N, N)$ via the connecting map $\delta$ to $\pm (a * b)$. $\square$</li>
+    </ul>
+    <div class="evidence">Source comparison: <a href="../../threads/auslander-reiten-counterexample/CLAIMS.md">Claims 28, 30, 31, 37</a> and <a href="../../threads/auslander-reiten-counterexample/notes/2026-12-06-165933-recurrence-flows-and-filtrations-behind-both-kinds-of-arc-witness.md">note 2026-12-06-165933</a>, Theorem 8.6, proved/agent (generalized here to arbitrary unbounded inputs via Theorem 1.3).</div>
+  </div>
+
+  <h3>4.2 Operator B: The Mapping-Torus Circle Operator</h3>
+  <p>
+    Where do the "circle" inputs ($\operatorname{Ext}^*_R(V, V) = k \oplus k[-1]$ with bounded dual, zero finite-support tensor product, and $\operatorname{HH}^1$-induced $\operatorname{Ext}^1$) come from? Theorem 2.1(2) already hints at the answer: twist an algebra by an infinite-order scaling automorphism!
+  </p>
+
+  <div class="box">
+    <div class="box-title">Theorem 4.2 (General Mapping-Torus Circle Generator)</div>
+    <p>
+      Let $\Lambda_0$ be any finite-dimensional $k$-algebra with an automorphism $h \in \operatorname{Aut}_k(\Lambda_0)$, and form the $2$-block lower-triangular mapping-torus algebra
+    </p>
+    <div class="math-display">
+      $$M_h := \begin{bmatrix} \Lambda_0 & 0 \\ \Lambda_0 \oplus \Lambda_0^h & \Lambda_0 \end{bmatrix},$$
+    </div>
+    <p>
+      where $\Lambda_0^h$ has right $\Lambda_0$-action twisted by $h$. For any $X_0 \in \operatorname{mod} \Lambda_0$ with an isomorphism $\varphi : \Lambda_0^h \otimes_{\Lambda_0} X_0 \xrightarrow{\sim} X_0$, let $Z_\varphi := (X_0, X_0, \operatorname{id}_{X_0}, \varphi) \in \operatorname{mod} M_h$ and let $h_*$ be the induced automorphism of $E^* := \operatorname{Ext}^*_{\Lambda_0}(X_0, X_0)$.
+    </p>
+    <ol>
+      <li>For every $n \ge 0$ there is a short exact sequence
+      $$0 \longrightarrow \operatorname{coker}(h_* - 1 \text{ on } E^{n-1}) \longrightarrow \operatorname{Ext}^n_{M_h}(Z_\varphi, Z_\varphi) \longrightarrow \ker(h_* - 1 \text{ on } E^n) \longrightarrow 0.$$</li>
+      <li>Suppose $k$ contains an element $q \in k^\times$ of infinite multiplicative order (for example $q = 2$ when $\operatorname{char} k = 0$), $\Lambda_0 = k \oplus (\Lambda_0)_1 \oplus \cdots \ne k$ is a positively graded self-injective algebra, $h(a) = q^{\deg a} a$, and $X_0 = k$. Then $Z = (k, k, 1, 1)$ satisfies $\operatorname{End}_{M_h}(Z) = k$, $\operatorname{Ext}^*_{M_h}(Z, Z) = k \oplus k[-1]$, $\operatorname{RHom}_{M_h}(Z, M_h)$ is bounded, $\operatorname{RHom}_{M_h}(Z, M_h) \otimes_{M_h}^{\mathbf L} Z = 0$, and the degree-$1$ generator of $\operatorname{Ext}^1_{M_h}(Z, Z)$ is the evaluation of the derivation $\delta \in \operatorname{HH}^1(M_h)$ scaling the $\Lambda_0^h$-summand.</li>
+    </ol>
+  </div>
+
+  <div class="proof">
+    <span class="proof-head">Proof.</span>
+    (1) Write $W = \Lambda_0 \oplus \Lambda_0^h$, which is free of rank $2$ on each side over $\Lambda_0$. Every $M_h$-module $Z = (U, V, \alpha, \beta)$ sits in an exact sequence $0 \to j(W \otimes_{\Lambda_0} U) \to i(U) \oplus j(V) \to Z \to 0$, where $i(U) = (U, W \otimes_{\Lambda_0} U, \operatorname{id})$ and $j(V) = (0, V, 0)$ are exact left adjoints to the two vertex restrictions and preserve projectives. Applying $\operatorname{Hom}_{M_h}(-, Z_\varphi)$ gives a long exact sequence whose comparison map $E^n \oplus E^n \to E^n \oplus E^n$ (after identifying via $\varphi$) is $(f, g) \mapsto (f - g, h_* f - g)$, with kernel $\ker(h_* - 1)$ (along $f = g$) and cokernel $\operatorname{coker}(h_* - 1)$.
+    <br>
+    (2) Because $\Lambda_0$ is generated in strictly positive degrees with $(\Lambda_0)_0 = k$, the minimal graded projective resolution of $k$ has $n$-th term generated in internal degrees $\ge n$, so $h_*$ acts on $\operatorname{Ext}^n_{\Lambda_0}(k, k)$ ($n \ge 1$) with eigenvalues $q^{-d}$ ($d \ge n \ge 1$); since $q$ is not a root of unity, $h_* - 1$ is invertible on $E^n$ for all $n \ge 1$, while $h_* = 1$ on $E^0 = k$, so (1) gives $\operatorname{Ext}^*_{M_h}(Z, Z) = k \oplus k[-1]$. Because $i$ and $j$ preserve projectives, the exact same long exact sequence computes $\operatorname{Hom}_{\mathrm{sg}, M_h}(Z, Z[n])$ from complete/Tate cohomology $\widehat{\operatorname{Ext}}^n_{\Lambda_0}(k, k)$; since $\operatorname{soc}(\Lambda_0)$ lies in positive internal degree, negative Tate degrees have strictly negative internal weights, so $h_* - 1$ is invertible on $\widehat{\operatorname{Ext}}^n_{\Lambda_0}(k, k)$ for all $n \ne 0$ too! Hence $\operatorname{RHom}_{M_h}(Z, Z) \xrightarrow{\sim} \operatorname{RHom}_{\mathrm{sg}, M_h}(Z, Z)$, forcing $\operatorname{RHom}(Z, M_h) \otimes^{\mathbf L} Z = 0$ by Theorem 1.3. Boundedness of $\operatorname{RHom}_{M_h}(Z, M_h)$ follows from $\operatorname{Ext}^{\gt 0}_{\Lambda_0}(k, \Lambda_0) = 0$ (self-injectivity of $\Lambda_0$), and rescaling $\Lambda_0^h$ by $s \in k^\times$ moves $Z_1$ to $Z_s \not\cong Z_1$, whose derivative is the $\operatorname{HH}^1$-class generating $\operatorname{coker}(h_* - 1 \text{ on } E^0) = \operatorname{Ext}^1_{M_h}(Z, Z)$. $\square$
+    <div class="evidence">Note: taking the smallest instance $\Lambda_0 = k[a]/(a^2)$ produces an $8$-dimensional algebra $M_h \cong B_{\mathrm{Kr}} \ltimes_\sigma B_{\mathrm{Kr}}$ over the Kronecker algebra $B_{\mathrm{Kr}}$, with $\dim_k Z = 2$. Source comparison: <a href="../../threads/auslander-reiten-counterexample/CLAIMS.md">Claim 40</a> and <a href="../../threads/auslander-reiten-counterexample/notes/2026-12-06-165933-recurrence-flows-and-filtrations-behind-both-kinds-of-arc-witness.md">note 2026-12-06-165933</a>, Propositions 7.1 &amp; 7.6, proved/agent.</div>
+  </div>
+
+  <h3>4.3 Operator C: Killing a Hochschild Cubic via a $3$-Step Filtered One-Vertex Extension ($\operatorname{char} k = 0$)</h3>
+  <p>
+    Combining Operators B and A produces a module $X$ over $T$ ($X = Z_1 * Z_2$) with $\operatorname{Ext}^*_T(X, X) \cong \operatorname{RHom}_{\mathrm{sg}, T}(X, X) \cong k \oplus k c$ ($\deg c = 3$), bounded regular dual, and $c = \eta_X$ for an explicit class $\eta \in \operatorname{HH}^3(T, T)$. The next general theorem kills $c$ by adjoining <em>one scalar vertex</em> twisted by $\eta$, using an explicit $3$-step filtration that requires no grading on $T$ and no external $A_\infty$-model theorems.
+  </p>
+
+  <div class="box">
+    <div class="box-title">Theorem 4.3 (One-Vertex Hochschild Cubic Removal in Characteristic Zero)</div>
+    <p>
+      Let $T$ be any finite-dimensional algebra over a field $k$ of characteristic $0$, and let $X \in \operatorname{mod} T$ satisfy:
+    </p>
+    <ol>
+      <li>$\operatorname{End}_T(X) = k$, $\operatorname{Ext}^3_T(X, X) = k \cdot c$, and $\operatorname{Ext}^n_T(X, X) = 0$ for all $n \notin \{0, 3\}$;</li>
+      <li>$\operatorname{Ext}^i_T(X, T) = 0$ for $i \gt d$ and $\operatorname{RHom}_T(X, T) \otimes_T^{\mathbf L} X = 0$;</li>
+      <li>$c = \eta \otimes_T \operatorname{id}_X$ for some Hochschild $3$-class $\eta \in \operatorname{HH}^3(T, T)$.</li>
+    </ol>
+    <p>
+      Embed $T \hookrightarrow \operatorname{End}_k(T)$ via left multiplication $\rho(a)(z) = a z$, put $J := \operatorname{End}_k(T)/\rho(T)$, let $0 \to J \to T' \to T \to 0$ be the square-zero algebra extension corresponding to $\eta$ under $\operatorname{HH}^3(T, T) \cong \operatorname{HH}^2(T, J)$, and form the $(\dim_k T + 1)^2$-dimensional matrix algebra
+    </p>
+    <div class="math-display">
+      $$L := \begin{bmatrix} T' & T \\ DT & k \end{bmatrix}, \qquad \begin{aligned} &T \cdot DT = \operatorname{End}_k(T) \xrightarrow{\;\pi\;} J \subset T', \qquad DT \cdot T = 0, \\ &\text{actions of } T' \text{ on } T \text{ and } DT \text{ factoring through } T' \twoheadrightarrow T. \end{aligned}$$
+    </div>
+    <p>
+      Inflate $X$ to $L$ along $L \twoheadrightarrow T$. Then $\operatorname{End}_L(X) = k$, $\operatorname{Ext}^n_L(X, X) = 0$ for all $n \ge 1$, $\operatorname{Ext}^i_L(X, L) = 0$ for all $i \gt d + 1$, and $\operatorname{RHom}_L(X, L) \otimes_L^{\mathbf L} X = 0$ (so $\operatorname{RHom}_{\mathrm{sg}, L}(X, X) = k$ and $\operatorname{pd}_L X = \infty$). Consequently, <strong>$M := \Omega^{d+1}_L X$ is an ARC witness over $L$</strong>.
+    </p>
+  </div>
+
+  <div class="proof">
+    <span class="proof-head">Proof.</span>
+    <strong>Step 1 (Associativity &amp; the $3$-step filtration).</strong>
+    Represent $\eta$ by a normalized Hochschild $3$-cocycle $\eta : T^{\otimes 3} \to T$, and define $\beta : T \times T \to \operatorname{End}_k(T)$ by $\beta(a, b)(z) := -\eta(a, b, z)$. The $3$-cocycle equation $(\delta \eta)(a, b, x, z) = 0$ reads $(\delta \beta)(a, b, x)(z) = \eta(a, b, x) z = \rho(\eta(a, b, x))(z)$, so $\bar{\beta} := \pi \circ \beta : T \times T \to J$ is a $2$-cocycle defining the associative product $(a, j_1)(b, j_2) = (ab, a j_2 + j_1 b + \bar{\beta}(a, b))$ on $T' = T \oplus J$ representing $\eta \in \operatorname{HH}^3(T, T) \cong \operatorname{HH}^2(T, J)$ (since $\operatorname{End}_k(T) \cong T \otimes_k DT$ has $\operatorname{HH}^{\gt 0}(T, \operatorname{End}_k(T)) = \operatorname{Ext}^{\gt 0}_T(T, T) = 0$). All block products in $L$ are immediately associative because $J$ annihilates $J$, $T$, and $DT$ on both sides and $DT \cdot T = 0$.
+    <br>
+    Equip $L$ with the decreasing $3$-step filtration
+    $$F_0 L = L \;\supset\; F_1 L = \begin{bmatrix} J & T \\ DT & 0 \end{bmatrix} \;\supset\; F_2 L = \begin{bmatrix} J & 0 \\ 0 & 0 \end{bmatrix} \;\supset\; F_3 L = 0.$$
+    Because $\bar{\beta}(a, b) \in J = F_2 L$ while $F_1 L \cdot F_1 L \subset F_2 L$ (via $T \cdot DT \subset J$) and $F_1 L \cdot F_2 L = F_2 L \cdot F_1 L = 0$, this is a multiplicative algebra filtration whose associated graded algebra $\operatorname{gr}_F L$ is the <em>untwisted</em> graded algebra $L_0$ ($\eta = 0$, with $T \times k$ in weight $0$, $T \oplus DT$ in weight $1$, and $J$ in weight $2$). Give $X$ the trivial filtration $F_0 X = X, F_1 X = 0$ ($\operatorname{gr}_F X = X$).
+    <br><br>
+    <strong>Step 2 (Untwisted cohomology &amp; the transgression differential $d_2(u^r) = r c u^{r-1}$).</strong>
+    Write $e = \begin{bmatrix} 1 & 0 \\ 0 & 0 \end{bmatrix}$ and $q = \begin{bmatrix} 0 & 0 \\ 0 & 1 \end{bmatrix}$. Over $L_0$, we have an exact sequence of graded $(L_0, T)$-bimodules whose middle terms are projective left $L_0$-modules:
+    $$0 \longrightarrow T(-2) \longrightarrow (L_0 q)(-1) \otimes_k DT \xrightarrow{\;\mu\;} L_0 e \longrightarrow T \longrightarrow 0,$$
+    where $\mu$ sends $(t, \lambda) \otimes \varphi \mapsto ((0, \pi(t \otimes \varphi)), \lambda \varphi)$, with $\ker \mu = \rho(T) \cong T(-2)$ and $\operatorname{coker} \mu = T$. Splicing this sequence resolves $T$ as an $(L_0, T)$-bimodule; applying $\operatorname{Hom}_{L_0}(-, X)$ (noting $q X = 0$ kills every odd term!) gives $\operatorname{RHom}_{L_0}(T, X) \simeq \bigoplus_{r \ge 0} X(2r)[-2r]$, and $(L_0, T)$-adjunction ($T \otimes_T^{\mathbf L} X = X$) gives
+    $$E_1 = \operatorname{Ext}^*_{L_0}(X, X) \cong \operatorname{Ext}^*_T(X, X) \otimes_k k[u] = (k \oplus k c) \otimes_k k[u],$$
+    where $1$ has $(\text{degree}, \text{filtration shift}) = (0, 0)$, $c$ has $(3, 0)$, and $u$ has $(2, -2)$.
+    <br>
+    Choosing a strict $F$-filtered projective resolution $P_\bullet \to X$ over $L$, $\operatorname{End}^\bullet_L(P_\bullet)$ is a filtered dg algebra (finite in each cohomological degree, since $E_1^n$ is at most $1$-dimensional!), yielding a strongly convergent <em>multiplicative</em> spectral sequence $(E_r, d_r) \Rightarrow \operatorname{Ext}^*_L(X, X)$ where $d_r$ has bidegree $(+1, +r)$. Since all weights are even, $d_1 = 0$ and $E_2 = E_1$. What is $d_2(u) \in E_2^{3, 0} = k \cdot c$? Since $q X = 0$, restriction along the dg quotient $L \to \Gamma := \operatorname{cone}(L q \otimes_k q L \to L) \simeq \bigl[\operatorname{End}_k(T) \xrightarrow{\pi} T'\bigr]$ (in degrees $-1, 0$) computes $\operatorname{RHom}_L(X, X) \simeq \operatorname{RHom}_\Gamma(X, X)$. Inside $\Gamma$, $I_\varepsilon := [\ker \pi \to 0] = T[1]$ is a square-zero dg ideal ($I_\varepsilon^2 = 0$) whose quotient $\Gamma / I_\varepsilon = [J \hookrightarrow T']$ has $H^{-1} = 0$ and $H^0 = T'/J = T$, so $0 \to T[1] \to \Gamma \to (\Gamma/I_\varepsilon \simeq T) \to 0$ is the square-zero dg algebra extension of $T$ classified in $\operatorname{HH}^2(T, T[1]) = \operatorname{HH}^3(T, T)$ by $\eta$. Its connecting map on $X$ sends the periodicity generator $u$ (up to sign) to $\eta \otimes_T \operatorname{id}_X = c \ne 0$. Because $d_2$ is a derivation and $c^2 \in \operatorname{Ext}^6_T(X, X) = 0$,
+    $$d_2(u^r) = \pm r \cdot c \cdot u^{r-1} \quad (r \ge 1), \qquad d_2(c u^{r-1}) = 0.$$
+    Since $\operatorname{char} k = 0$, every $r \ge 1$ is invertible, leaving $E_3 = E_\infty = k$ concentrated in degree $0$: $\operatorname{Ext}^*_L(X, X) = k$.
+    <br><br>
+    <strong>Step 3 (Regular dual bound &amp; non-vanishing in $D_{\mathrm{sg}}(L)$).</strong>
+    Over $L_0$, testing our $(L_0, T)$-bimodule resolution against $L_0 q$ yields $\operatorname{RHom}_{L_0}(T, L_0 q) \simeq [T \xrightarrow{0} T \xrightarrow{\mathrm{id}} T \xrightarrow{0} \cdots] \simeq T$ in degree $0$, while on $\Gamma_0 \simeq T \oplus T\varepsilon$ ($\deg \varepsilon = -1, \varepsilon^2 = 0$), resolving $T$ by $\cdots \to \Gamma_0[2] \xrightarrow{\varepsilon} \Gamma_0[1] \xrightarrow{\varepsilon} \Gamma_0 \to T$ gives $\operatorname{RHom}_{\Gamma_0}(T, \Gamma_0) \simeq T[1]$ in degree $-1$. From $L_0 q \otimes_k q L_0 \to L_0 \to \Gamma_0$ and adjunction $\operatorname{RHom}_{L_0}(X, L_0) \simeq \operatorname{RHom}_T(X, \operatorname{RHom}_{L_0}(T, L_0))$, we get $\operatorname{Ext}^i_{L_0}(X, L_0) = 0$ for $i \gt d + 1$; the finite-filtration spectral sequence $\operatorname{Ext}^i_{L_0}(X, L_0) \Rightarrow \operatorname{Ext}^i_L(X, L)$ therefore forces $\operatorname{Ext}^i_L(X, L) = 0$ for all $i \gt d + 1$.
+    <br>
+    Finally, apply $\operatorname{RHom}_L(X, -) \otimes_L^{\mathbf L} X$ to the bimodule triangle $L q \otimes_k q L \to L \to \Gamma$: because $q L$ is a projective (hence flat) right $L$-module and $q X = 0$,
+    $$\operatorname{RHom}_L(X, L q \otimes_k q L) \otimes_L^{\mathbf L} X \;\simeq\; \operatorname{RHom}_L(X, L q) \otimes_k (q L \otimes_L X) \;=\; \operatorname{RHom}_L(X, L q) \otimes_k (q X) \;=\; 0!$$
+    Thus $\operatorname{RHom}_L(X, L) \otimes_L^{\mathbf L} X \simeq \operatorname{RHom}_\Gamma(X, \Gamma) \otimes_\Gamma^{\mathbf L} X$, whose $F$-filtration spectral sequence has $E_1$-terms shifted copies of $\operatorname{RHom}_T(X, T) \otimes_T^{\mathbf L} X = 0$. Hence $\operatorname{RHom}_L(X, L) \otimes_L^{\mathbf L} X = 0$, Theorem 1.3(1) gives $\operatorname{RHom}_{\mathrm{sg}, L}(X, X) \simeq \operatorname{RHom}_L(X, X) = k \ne 0$, and Theorem 1.2 makes $M = \Omega^{d+1}_L X$ an ARC witness. $\square$
+    <div class="evidence">Source comparison: <a href="../../threads/auslander-reiten-counterexample/CLAIMS.md">Claims 38 &amp; 42</a> and <a href="../../threads/auslander-reiten-counterexample/notes/2026-12-05-205146-removing-a-cubic-from-ordinary-and-singular-self-extensions.md">note 2026-12-05-205146</a>, proved/agent.</div>
+  </div>
+
+  <div class="box">
+    <div class="box-title">Corollary 4.4 (Complete Self-Contained Synthesis of ARC Counterexamples in Characteristic Zero)</div>
+    <p>
+      Over any field $k$ of characteristic $0$:
+    </p>
+    <ol>
+      <li>Apply <strong>Theorem 4.2(2)</strong> to $\Lambda_0 = k[a]/(a^2)$ with $q = 2$ to get an $8$-dimensional algebra $R = M_h$ and a $2$-dimensional circle module $Z$ ($\operatorname{Ext}^*_R(Z, Z) = k \oplus k[-1]$ generated by $\operatorname{HH}^1(R)$, $\operatorname{Ext}^{\gt 1}_R(Z, R) = 0$, $Z^\vee \otimes_R^{\mathbf L} Z = 0$).</li>
+      <li>Apply <strong>Theorem 4.1</strong> to $(R, Z) * (R, Z)$ to get a $112$-dimensional join algebra $T$ and an $8$-dimensional join module $X$ ($\operatorname{Ext}^*_T(X, X) = k \oplus k[-3]$ generated by $\eta \in \operatorname{HH}^3(T)$, $\operatorname{Ext}^{\gt 2}_T(X, T) = 0$, $X^\vee \otimes_T^{\mathbf L} X = 0$).</li>
+      <li>Apply <strong>Theorem 4.3</strong> to $(T, X, \eta)$ to get a $113^2 = 12{,}769$-dimensional algebra $L$ on which $\Omega^3_L X$ is an ARC witness!</li>
+    </ol>
+    
+  </div>
+
+  <h3>4.4 Operator D: Single-Path Sphere Quotients and Two-Functor Degree Reflection ($+q \mapsto 2 - q$, Arbitrary Fields)</h3>
+  <p>
+    In positive characteristic—and especially over finite fields $\mathbb{F}_q$—Theorem 2.3(2) blocks Operator C ($d(u^p) = 0$). To survive over arbitrary fields, Type I constructions replace cubic <em>cancellation</em> with <strong>degree reflection</strong>: turning a positive self-extension of degree $q = 3$ into the forced negative self-map $u_{-1}$ of degree $2 - q = -1$. Two general, field-independent theorems accomplish the sphere step and the reflection step.
+  </p>
+
+  <div class="box">
+    <div class="box-title">Theorem 4.5 (Single-Path Tensor Quotient Produces Orthogonal Odd-Sphere Families)</div>
+    <p>
+      Let $D_0$ be a finite-dimensional $k$-algebra of finite global dimension with a source vertex $p$, a sink vertex $q$ ($p \ne q$), and a nonzero element $u \in e_q D_0 e_p$ (so $D_0 u D_0 = k u \cong D_0 e_q \otimes_k e_p D_0$ is projective on both sides; let $\Pi := D_0 e_q$ be the projective simple left module at the sink $q$). Suppose $\{X_i\}_{i \ge 1} \subset \operatorname{mod} D_0$ is a family of modules such that for every $i$:
+    </p>
+    <ul>
+      <li>$\dim_k(e_p X_i) = 1$, and left multiplication by $u : e_p X_i \to e_q X_i$ is injective (embedding $\Pi \hookrightarrow X_i$);</li>
+      <li>$\operatorname{RHom}_{D_0}(X_i, X_i) = k$ (in degree $0$) and $\operatorname{RHom}_{D_0}(X_i, \Pi) \simeq k[-a]$ for a fixed integer $a \ge 2$;</li>
+      <li>for all $i \ne j$, the inclusion $\Pi \hookrightarrow X_j$ induces a quasi-isomorphism $f_{ij} : \operatorname{RHom}_{D_0}(X_i, \Pi) \xrightarrow{\sim} \operatorname{RHom}_{D_0}(X_i, X_j)$.</li>
+    </ul>
+    <p>
+      For any $d \ge 2$, form the single-relation quotient $C := D_0^{\otimes d} / (k \cdot u^{\otimes d})$ and put $N_i := X_i^{\boxtimes d} / u^{\otimes d}(X_i^{\boxtimes d}) \in \operatorname{mod} C$. Then:
+    </p>
+    <div class="math-display">
+      $$\operatorname{RHom}_C(N_i, N_j) = 0 \quad (i \ne j), \qquad \operatorname{Ext}^*_C(N_i, N_i) \cong k \oplus k[-(ad - 1)] \quad (\text{for } a = d = 2:\; k \oplus k[-3]).$$
+    </div>
+  </div>
+
+  <div class="proof">
+    <span class="proof-head">Proof.</span>
+    Over $U := D_0^{\otimes d}$, the ideal $k \cdot u^{\otimes d} \cong U e_q^{\otimes d} \otimes_k e_p^{\otimes d} U$ is projective on both sides, giving the $2$-term flat resolution $0 \to k u^{\otimes d} \to U \to C \to 0$. Because $u^{\otimes d} : (e_p X_i)^{\otimes d} \to (e_q X_i)^{\otimes d}$ is injective with image $\Pi^{\boxtimes d} \subset X_i^{\boxtimes d}$, $\operatorname{Tor}^U_1(C, X_i^{\boxtimes d}) = 0$, so $C \otimes_U^{\mathbf L} X_i^{\boxtimes d} \simeq N_i$. By derived adjunction along $U \to C$ and Künneth over $U = D_0^{\otimes d}$ applied to $0 \to \Pi^{\boxtimes d} \to X_j^{\boxtimes d} \to N_j \to 0$:
+    $$\operatorname{RHom}_C(N_i, N_j) \;\simeq\; \operatorname{RHom}_U(X_i^{\boxtimes d}, N_j) \;\simeq\; \operatorname{cone}\!\Bigl( \operatorname{RHom}_{D_0}(X_i, \Pi)^{\otimes d} \xrightarrow{\;f_{ij}^{\otimes d}\;} \operatorname{RHom}_{D_0}(X_i, X_j)^{\otimes d} \Bigr).$$
+    When $i \ne j$, $f_{ij}$ is a quasi-isomorphism, so $f_{ij}^{\otimes d}$ is a quasi-isomorphism and its cone vanishes. When $i = j$, the source is $(k[-a])^{\otimes d} = k[-ad]$ ($ad \ge 4$) and the target is $k$ in degree $0$, so $f_{ii}^{\otimes d} = 0$ for degree reasons and the cone has cohomology $k$ in degree $0$ and $k$ in degree $ad - 1$. $\square$
+    <div class="evidence">Source comparison: <a href="../../threads/auslander-reiten-counterexample/notes/2026-12-08-121706-a-single-ordinary-path-relation-realizes-the-sphere-and-all-its-marks.md">note 2026-12-08-121706</a>, proved/agent (adapted here to left modules).</div>
+  </div>
+
+  <div class="box">
+    <div class="box-title">Theorem 4.6 (Two-Functor Degree Reflection: Turning $+q$ into $2 - q$ Over Any Field)</div>
+    <p>
+      Let $\mathcal{T}$ and $\mathcal{C}$ be $k$-linear pretriangulated dg categories equipped with two dg functors $r, s : \mathcal{T} \rightrightarrows \mathcal{C}$ and a root-evaluation functor $e : \mathcal{C} \to \operatorname{perf}(k)$ satisfying $e \circ r \simeq e \circ s$. Suppose $\{Y_i\} \subset \mathcal{T}$ and $\{N_i\} \subset \mathcal{C}$ are pairwise orthogonal families ($i \ne j \implies \operatorname{RHom}(N_i, N_j) = 0 = \operatorname{RHom}(Y_i, Y_j)$) with finite-dimensional nonnegative self-cohomology and degree-$0$ endomorphisms $k$, such that:
+    </p>
+    <ul>
+      <li>there are isomorphisms $r(Y_i) \simeq N_i \simeq s(Y_i)$ inducing the same identification $e(N_i) \simeq k$; and</li>
+      <li>for every $n \ge 1$, the difference map $r_* - s_* : \operatorname{Ext}^n_{\mathcal{T}}(Y_i, Y_i) \to \operatorname{Ext}^n_{\mathcal{C}}(N_i, N_i)$ is an isomorphism.</li>
+    </ul>
+    <p>
+      Build the triangular dg category $\mathcal{G}$ on $\mathcal{C}$ and $\mathcal{T}$ with $\operatorname{Hom}_{\mathcal{G}}(\mathcal{T}, \mathcal{C}) = 0$ and mixed mapping complex for $X \in \mathcal{C}, Y \in \mathcal{T}$ given by
+    </p>
+    <div class="math-display">
+      $$\operatorname{Mix}(X, Y) := \operatorname{fib}\!\Bigl( \operatorname{RHom}_{\mathcal{C}}(X, s Y) \oplus \operatorname{RHom}_{\mathcal{C}}(X, r Y) \longrightarrow D\operatorname{RHom}_{\mathcal{C}}(r Y, X) \Bigr)$$
+    </div>
+    <p>
+      (defined via the difference of root evaluations at $e$ paired against the trace on $e$), and let $E_i := \operatorname{cone}(N_i \to Y_i)$ along the common-root lift. Then $\{E_i\}$ are pairwise orthogonal ($\operatorname{RHom}_{\mathcal{G}}(E_i, E_j) = 0$ for $i \ne j$), and each $E_i$ has formal dg endomorphism algebra
+    </p>
+    <div class="math-display">
+      $$\operatorname{REnd}_{\mathcal{G}}(E_i) \;\simeq\; k \oplus D\bigl(\operatorname{Ext}^{\gt 0}_{\mathcal{C}}(N_i, N_i)\bigr)[-2] \qquad (\text{square-zero reduced part}).$$
+    </div>
+    <p>
+      In particular, if $\operatorname{Ext}^*_{\mathcal{C}}(N_i, N_i) = k \oplus k[-3]$, then <strong>$\operatorname{REnd}_{\mathcal{G}}(E_i) \simeq \Lambda(u_{-1})$ ($\deg u = 2 - 3 = -1$)</strong>—a presilting family over <em>every</em> field!
+    </p>
+    <p>
+      <strong>Canonical realization without field parameters:</strong> In the setting of Theorem 4.5 ($d = a = 2$, $C = (D_0 \otimes D_0)/(k \cdot u \otimes u)$), put $T := C \otimes D_0$ and $Y_i := N_i \boxtimes X_i$ ($\operatorname{Ext}^*_T(Y_i, Y_i) \cong \operatorname{Ext}^*_C(N_i, N_i) \otimes k = k \oplus k[-3]$), and let $\varepsilon : D_0 \to k$ be the source character at $p$ ($\varepsilon(u) = 0$). Define two ordinary unital algebra homomorphisms $\rho, \sigma : T \rightrightarrows C$:
+    </p>
+    <div class="math-display">
+      $$\rho\bigl([a_1 \otimes a_2] \otimes b\bigr) := \varepsilon(b)\,[a_1 \otimes a_2], \qquad \sigma\bigl([a_1 \otimes a_2] \otimes b\bigr) := \varepsilon(a_2)\,[a_1 \otimes b].$$
+    </div>
+    <p>
+      Let $r = C \otimes_{\rho, T}^{\mathbf L} -$ and $s = C \otimes_{\sigma, T}^{\mathbf L} -$. Then $r(Y_i) \cong N_i$ induces $r_* = \operatorname{id}$ on $\operatorname{Ext}^3$, whereas $\sigma$ factors through the unpunctured product $T \to D_0 \otimes D_0 \to C$ (sending $Y_i$ through $X_i \boxtimes X_i$, where $\operatorname{Ext}^3 = 0$!), so $s(Y_i) \cong N_i$ induces $s_* = 0$ on $\operatorname{Ext}^3$. Hence <strong>$r_* - s_* = 1 - 0 = 1$ is invertible over $\mathbb{Z}$ and over every field, including $\mathbb{F}_2$!</strong>
+    </p>
+  </div>
+
+  <div class="proof">
+    <span class="proof-head">Proof.</span>
+    Recall our shift convention $(W[m])^n = W^{n+m}$: for any $k$-complex $V$ with cohomology in positive degree $+q$, its linear dual $DV$ has $H^{-q}(DV) = D H^q(V)$ in degree $-q$, and $(DV)[-2]$ places that dual class in cohomological degree $n = 2 - q$ (since $(n) - 2 = -q$). In $\operatorname{Mix}(X, Y) = \operatorname{fib}\bigl(\operatorname{RHom}_{\mathcal{C}}(X, s Y) \oplus \operatorname{RHom}_{\mathcal{C}}(X, r Y) \xrightarrow{\delta_0} D\operatorname{RHom}_{\mathcal{C}}(r Y, X)\bigr)$, the root comparison $\delta_0$ has degree $0$, so the fiber shifts $D\operatorname{RHom}_{\mathcal{C}}(r Y, X)$ by $[-1]$. Next, for $E_i = \operatorname{cone}(\alpha_i : N_i \to Y_i) = N_i[1] \oplus Y_i$ (where $\operatorname{Hom}_{\mathcal{G}}(Y_i, N_j[1]) = 0$), $\operatorname{RHom}_{\mathcal{G}}(E_i, E_j)$ is the fiber of
+    $$\Phi_{ij} : \operatorname{RHom}_{\mathcal{C}}(N_i, N_j) \oplus \operatorname{RHom}_{\mathcal{T}}(Y_i, Y_j) \longrightarrow \operatorname{Mix}(N_i, Y_j), \qquad (a, b) \longmapsto b \circ \alpha_j - \alpha_i \circ a,$$
+    so the off-diagonal component $\operatorname{Mix}(N_i, Y_j)[-1]$ shifts $D\operatorname{RHom}_{\mathcal{C}}(r Y_j, N_i)$ by one further $[-1]$ to $(D\operatorname{RHom}_{\mathcal{C}}(r Y_j, N_i))[-2]$.
+    <br>
+    When $i \ne j$, both the source and target of $\Phi_{ij}$ are acyclic by pairwise orthogonality, proving $\operatorname{RHom}_{\mathcal{G}}(E_i, E_j) = 0$. When $i = j$, the long exact cohomology sequence of $\operatorname{Mix}(N_i, Y_i) \to U \xrightarrow{\delta_0} W$ (with $U = \operatorname{RHom}_{\mathcal{C}}(N_i, N_i)^{\oplus 2}$ and $W = D\operatorname{RHom}_{\mathcal{C}}(N_i, N_i)$) gives:
+    <ul>
+      <li>For $m \ge 1$: $H^m(W) = 0$, $H^{m-1}(W) = 0$ for $m \ge 2$, and at $m = 1$ the map $H^0(\delta_0) : k^2 \to D\operatorname{End}_{\mathcal{C}}(N_i) = k$, $(x, y) \mapsto x - y$, is surjective (cancelling $D\operatorname{End}_{\mathcal{C}}(N_i)$ completely inside $\operatorname{Mix}$!). Hence $H^m(\operatorname{Mix}(N_i, Y_i)) \cong \operatorname{Ext}^m_{\mathcal{C}}(N_i, N_i)^{\oplus 2}$ for all $m \ge 1$.</li>
+      <li>At $m = 0$: $0 \to D\operatorname{Ext}^1_{\mathcal{C}}(N_i, N_i) \to H^0(\operatorname{Mix}(N_i, Y_i)) \to \ker H^0(\delta_0) \to 0$ is exact, with $\ker H^0(\delta_0) = k \cdot \alpha_i$.</li>
+      <li>For $m \le -1$: $H^m(U) = H^{m-1}(U) = 0$, leaving $H^m(\operatorname{Mix}(N_i, Y_i)) \cong H^{m-1}(W) = D\operatorname{Ext}^{1-m}_{\mathcal{C}}(N_i, N_i)$.</li>
+    </ul>
+    Plugging these into the long exact cohomology sequence of $\operatorname{fib}(\Phi_{ii})$:
+    <ul>
+      <li>For $n \ge 2$: both $H^{n-1}(\Phi_{ii})$ and $H^n(\Phi_{ii})$ take $(a, b) \mapsto (s_* b - a, r_* b - a)$, which is an isomorphism because subtracting components gives $(r_* - s_*)b$; hence $H^n(\operatorname{REnd}_{\mathcal{G}}(E_i)) = 0$.</li>
+      <li>At $n = 1$: $H^1(\Phi_{ii})$ is an isomorphism while $H^0(\Phi_{ii}) : k \oplus k \to H^0(\operatorname{Mix})$ sends $(a, b) \mapsto (b - a)\alpha_i$, with kernel $k \cdot \operatorname{id}_{E_i}$ and cokernel $H^1(\operatorname{REnd}_{\mathcal{G}}(E_i)) \cong D\operatorname{Ext}^1_{\mathcal{C}}(N_i, N_i)$ (degree $2 - 1 = +1$—explaining why a circle $q = 1$ reflects to $+1$ and fails presilting, whereas a $3$-sphere $q = 3$ has $\operatorname{Ext}^1 = 0$!).</li>
+      <li>At $n = 0$: $0 \to H^{-1}(\operatorname{Mix}) \to H^0(\operatorname{REnd}_{\mathcal{G}}(E_i)) \to \ker H^0(\Phi_{ii}) \to 0$ splits as $k \cdot \operatorname{id}_{E_i} \oplus D\operatorname{Ext}^2_{\mathcal{C}}(N_i, N_i)$ (degree $2 - 2 = 0$).</li>
+      <li>For $n \le -1$: the source of $\Phi_{ii}$ vanishes, giving $H^n(\operatorname{REnd}_{\mathcal{G}}(E_i)) \cong H^{n-1}(\operatorname{Mix}) \cong D\operatorname{Ext}^{2-n}_{\mathcal{C}}(N_i, N_i)$ (degree $n = 2 - q$ for $q \ge 3$), represented strictly in the off-diagonal block $\operatorname{Hom}_{\mathcal{G}}(N_i[1], Y_i)$ where all products vanish.</li>
+    </ul>
+    Finally, for $\rho, \sigma : C \otimes D_0 \rightrightarrows C$: because $p$ is a source of $D_0$, $e_p$ receives no incoming paths from other vertices, so evaluating a tensor factor at $p$ is exact corner projection (making $r$ and $s$ exact!), $\varepsilon(u) = 0$ makes $\sigma$ vanish on $(u \otimes u) \otimes 1$ and factor through the unpunctured product $C \otimes D_0 \to D_0 \otimes D_0 \to C$ (killing $\operatorname{Ext}^3$), and $r_* = 1, s_* = 0$ follow immediately. $\square$
+    <div class="evidence">Source comparison: <a href="../../threads/auslander-reiten-counterexample/CLAIMS.md">Claim 53</a> and <a href="../../threads/auslander-reiten-counterexample/notes/2026-12-08-212103-two-restrictions-of-the-punctured-cube-give-the-signed-orbit.md">note 2026-12-08-212103</a>, proved/agent.</div>
+  </div>
+
+  <details>
+    <summary>Comparison: How Family I-A reflects $+3 \mapsto -1$ when $q \in k^\times$ has infinite multiplicative order</summary>
+    <p>
+      When $k$ already possesses a unit $q \in k^\times$ of infinite multiplicative order (even in positive characteristic, such as $\mathbb{F}_2(q)$), one does not need an infinite sequence of growing modules $X_1, X_2, \dots$ first. Instead (<a href="../../threads/auslander-reiten-counterexample/notes/2026-11-28-155726-graded-dual-numbers-from-regular-kronecker-modules.md">note 2026-11-28-155726</a>):
+    </p>
+    <ol>
+      <li>From the $4$-dimensional quantum exterior plane $H_q$ and $M_0 = H_q / H_q(x - \lambda y)$, pass to the $10$-dimensional algebra $C_1 = \operatorname{End}_{H_q}(H_q \oplus M_0)^{\mathrm{op}}$: its new simple $S_0$ has $\operatorname{Ext}^*_{C_1}(S_0, S_0) = k$ and $\operatorname{Ext}^*_{C_1}(S_0, C_1) = D S_0[-2]$ ($\operatorname{id}_{C_1} C_1 = 2$).</li>
+      <li>Tensor two copies: $B = C_1 \otimes C_1$ ($\operatorname{id}_B B = 4$) and $X = S_0 \boxtimes S_0$. Then $\operatorname{RHom}_B(X, X) = k$ and $\operatorname{RHom}_B(X, B) \simeq DX[-4]$, so Theorem 1.3 gives $\operatorname{RHom}_{\mathrm{sg}, B}(X, X) = k \oplus k[-3]$ (a $3$-sphere in $D_{\mathrm{sg}}(B)$!).</li>
+      <li>Inflate $X$ to the symmetric trivial extension $E = B \ltimes DB$: the triangle $X[4] \to E \otimes_B^{\mathbf L} X \to X \to X[5]$ gives a polynomial algebra $\operatorname{Ext}^*_E(X, X) = k[\varpi]$ ($\deg \varpi = 5$), on which scaling $DB$ by $h \in \{1, q\}$ acts as $\varpi^m \mapsto h^{-m} \varpi^m$.</li>
+      <li>Form a lower-triangular algebra $\Lambda = \begin{bmatrix} E & 0 \\ F & E \end{bmatrix}$ comparing the $h = 1$ and $h = q$ twists inside a truncated side-projective resolution $Y$ of $(E \otimes_B^{\mathbf L} E)[-1]$: in every positive degree $5m$ ($m \ge 1$), compatibility forces $a = b$ and $q^{-m} a = b$, killing all positive self-extensions because $1 - q^{-m} \ne 0$, while shifting the dual degree $-3$ class up by $+2$ to $-1$ ($\operatorname{REnd}_{\mathrm{sg}, \Lambda}(Z) \cong \Lambda(u_{-1})$)!</li>
+    </ol>
+  </details>
+</section>
+
+<!-- ===================================================================== -->
+<section id="sec-classification">
+  <h2>5. Classification of Known ARC Counterexample Constructions</h2>
+
+  <p>
+    Every primary ARC counterexample construction is classified by two orthogonal structural choices dictated by the conservation laws of Section 2:
+  </p>
+  <ol>
+    <li><strong>Orbit-generation axis (how Theorem 2.1's non-returning syzygy growth is fueled):</strong>
+      <ul>
+        <li><em>Row A — $k$-Point Drift:</em> Uses an element $q \in k^\times$ of infinite multiplicative order to drift along a $1$-parameter family $V(q^n \lambda)$ on $\mathbb{P}^1$ before freezing the point into the algebra. Works over any field that is <em>not</em> algebraic over a finite field ($\mathbb{Q}, \mathbb{C}, \mathbb{F}_p(q)$).</li>
+        <li><em>Row B — Discrete Weight / Dimension Growth:</em> Replaces $k$-points by a sequence of discrete $\mathbb{Z}$-modules $X_n$ of growing rank (rooted odd cycles of length $2n + 1$ with shift $T$ and doubling $D$ satisfying $DT = T^2 D$). Works over $\mathbb{Z}$ and <strong>every field $k$, including $\mathbb{F}_2$</strong>.</li>
+      </ul>
+    </li>
+    <li><strong>Sphere-disposal axis (what is done with Theorem 2.2's forced $S^3$ class $c_3$):</strong>
+      <ul>
+        <li><em>Column I — Type I (Homogeneous / Degree-Reflected, $\operatorname{REnd}_{\mathrm{sg}} = \Lambda(u_{-1})$):</em> Keeps the odd class and reflects it from degree $+3$ to negative singular degree $2 - 3 = -1$. Compatible with graded-smooth algebras.</li>
+        <li><em>Column II — Type II (Non-Homogeneous / Transgressive, $\operatorname{REnd}_{\mathrm{sg}} = k$):</em> Cancels $c_3$ against an infinite polynomial tail $k[u_2]$ via a non-homogeneous filtered deformation $d(u^r) = r c u^{r-1}$. Forbidden on graded-smooth algebras (Theorem 2.2) and blocked for polynomial tails in $\operatorname{char} k = p \gt 0$ (Theorem 2.3).</li>
+      </ul>
+    </li>
+  </ol>
+
+  <h3>5.1 The $2 \times 2$ Periodic Table of Primary ARC Mechanisms</h3>
+
+  <table>
+    <thead>
+      <tr>
+        <th style="width:20%">Orbit Source \ Sphere Fate</th>
+        <th style="width:40%">Type I: Homogeneous / Degree-Reflected<br><code>REnd_sg(M) = Λ(u_-1)</code> &nbsp;($\chi = 1 - 1 = 0$)</th>
+        <th style="width:40%">Type II: Non-Homogeneous / Transgressive<br><code>REnd_sg(M) = k</code> &nbsp;(filtered Eilenberg swindle)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Row A: $k$-Point Drift</strong><br>$V(\lambda) \mapsto V(q\lambda)$<br><em>Requires $q \in k^\times$ of infinite order</em></td>
+        <td>
+          <strong>Family I-A: Two-Twist Difference ($1 - q^{-m} \ne 0$)</strong>
+          <ul>
+            <li><em>Mechanism:</em> Frobenius $q$-seed $\to$ $2$-Gorenstein endomorphism algebra $\to$ tensor square ($S^3$) $\to$ trivial extension polynomial tail $\to$ lower-triangular $(1, q)$-twist cone.</li>
+            <li><em>Realizations:</em>
+              <ul>
+                <li>OpenAI $\mathbb{F}_2(q, H_1, H_2)$ Gorenstein-projective witness ($\dim \approx 1.7 \times 10^{35}$; <a href="../../threads/openai-homological-counterexample-audit/CLAIMS.md">proved/literature</a>, Lean-verified).</li>
+                <li>Compressed $\mathbb{Q}$-algebras with Gorenstein-projective witnesses: $\dim 5{,}376$ ($\operatorname{id} \le 1$, $8$ simples, $112$-dim witness) and $\dim 1{,}832$ / corner $\dim 1{,}624$ (<a href="../../threads/auslander-reiten-counterexample/CLAIMS.md">Claim 27</a>, <code>proved/agent</code>).</li>
+                <li>Uniform extension to every field with an infinite-order unit (<a href="../../threads/auslander-reiten-counterexample/notes/2026-10-09-081633-symmetric-tachikawa-over-infinite-order-fields.md">note 2026-10-09-081633</a>, <code>proved/agent</code>; cf. Chen's Frobenius-seed machine, <code>proved/literature</code>).</li>
+              </ul>
+            </li>
+          </ul>
+        </td>
+        <td>
+          <strong>Family II-A: Hochschild Transgression ($r \in k^\times$, $\operatorname{char} k = 0$)</strong>
+          <ul>
+            <li><em>Mechanism:</em> Mapping-torus circles (Thm 4.2) $\to$ join $S^1 * S^1 = S^3$ carrying $\eta \in \operatorname{HH}^3(T)$ (Thm 4.1) $\to$ $1$-vertex or square-zero deformation $d(u^r) = r c u^{r-1}$ (Thm 4.3).</li>
+            <li><em>Realizations (all <code>proved/agent</code>):</em>
+              <ul>
+                <li>Modular prototype $\dim 12{,}769$ (Cor 4.4) $\to$ compressed filtered family $\dim 192$ ($6$ vertices; open locus $\operatorname{Ext}^2 = 0$, <a href="../../threads/auslander-reiten-counterexample/CLAIMS.md">Claim 44</a>) and higher odd-sphere $S^{2s-1}$ joins (<a href="../../threads/auslander-reiten-counterexample/CLAIMS.md">Claim 68</a>).</li>
+                
+              </ul>
+            </li>
+          </ul>
+        </td>
+      </tr>
+      <tr>
+        <td><strong>Row B: Discrete Weight Growth</strong><br>Rooted $(2n+1)$-cycles<br><em>Works over $\mathbb{Z}$ and <strong>every field</strong> (incl. $\mathbb{F}_2$)</em></td>
+        <td>
+          <strong>Family I-B: Integral Odd-Cycle &amp; Punctured-Cube Reflection ($1 - 0 = 1$)</strong>
+          <ul>
+            <li><em>Mechanism:</em> Rooted $(2n+1)$-cycle algebra $D_0$ $\to$ single-path quotient $C = D_0^{\otimes 2}/(u^{\otimes 2})$ ($S^3$, Thm 4.5) $\to$ two projections $C \otimes D_0 \rightrightarrows C$ reflecting $+3 \mapsto -1$ (Thm 4.6) $\to$ lifted insertion successor + shortening to $(B, S)$ with $\operatorname{Ext}^*_B(S, S) = k[t_2]$ $\to$ Thm 3.2 reductions.</li>
+            <li><em>Realizations (all <code>proved/agent</code>):</em>
+              <ul>
+                <li>Opposite-extension witness $(B, Y)$ ($[Y] = [P_S]$, <a href="../../threads/auslander-reiten-counterexample/CLAIMS.md">Claim 13</a>).</li>
+                <li>Universal central socle extension $A = \mathbb{Z} \oplus (I \otimes_B I)$ giving a <strong>$1$-dimensional simple ARC witness over every field $k$</strong> (<a href="../../threads/auslander-reiten-counterexample/CLAIMS.md">Claim 1</a>; active Lean formalization in <a href="../../threads/finite-field-arc-formalization/LEDGER.md"><code>finite-field-arc-formalization</code></a>).</li>
+              </ul>
+            </li>
+          </ul>
+        </td>
+        <td>
+          <strong>Quadrant II-B: OPEN Frontier over Finite Fields $\mathbb{F}_q$</strong>
+          <ul>
+            <li><em>Question:</em> Does there exist a finite-dimensional algebra over $\mathbb{F}_q$ carrying an ARC witness $M$ with $\operatorname{RHom}_{\mathrm{sg}}(M, M) = \mathbb{F}_q$ (equivalently by Thm 3.1, a simple $S$ with $\operatorname{Ext}^{\ge 0}_B(S, B) = 0$ and $\operatorname{Ext}^{\gt 0}_B(S, S) = 0$)?</li>
+            <li><em>Known obstructions (<code>proved/agent</code>):</em> Cannot live on any graded-smooth algebra (Thm 2.2), cannot be built inside $\operatorname{thick}(S)$ from the $k[t_2]$ all-field input (<a href="../../threads/auslander-reiten-counterexample/CLAIMS.md">Claim 72</a>), and cannot use a finitely generated polynomial shadow (Thm 2.3(2); <a href="../../threads/auslander-reiten-counterexample/CLAIMS.md">Claim 41</a>): any candidate needs non-polynomial / divided-power shadow returns $d(b_m) = c b_{m-1}$.</li>
+          </ul>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>5.2 Secondary ARC-to-ARC Amplification and Customization Operators</h3>
+  <p>
+    Once one seed ARC witness is available, four general operations modify or amplify it into new ARC witnesses with prescribed module-theoretic properties (all <code>proved/agent</code>, and all provable in a few lines from Sections 1–4):
+  </p>
+
+  <table>
+    <thead>
+      <tr>
+        <th style="width:26%">Secondary Operator</th>
+        <th style="width:36%">Input &amp; Algebraic Construction</th>
+        <th style="width:38%">Resulting ARC Witness &amp; Mechanism</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>1. Universal Injective Witness Conversion</strong><br>(<a href="../../threads/auslander-reiten-counterexample/CLAIMS.md">Claim 11</a>)</td>
+        <td>Any ARC witness $X \in \operatorname{mod} B$. Form $\tilde{A} = \begin{bmatrix} B & 0 \\ DX & \operatorname{End}_B(X)^{\mathrm{op}} \end{bmatrix}$.</td>
+        <td>The projective-dual / injective module $I$ at the second block is an <strong>injective ARC witness</strong> over $\tilde{A}$ over the same field $k$ ($\operatorname{RHom}_{\tilde{A}}(I, \tilde{A}) \simeq \operatorname{RHom}_B(X, B)$).</td>
+      </tr>
+      <tr>
+        <td><strong>2. Type II Derived Tensor Embedding</strong><br>(<a href="../../threads/auslander-reiten-counterexample/CLAIMS.md">Claims 12 &amp; 70</a>)</td>
+        <td>A Type II infinite-grade simple $(\Delta, T)$ ($\operatorname{RHom}_\Delta(T, T) = k$, $\operatorname{RHom}_\Delta(T, \Delta) = 0$) and <em>any</em> algebra $R$.</td>
+        <td>$U \mapsto T \otimes_k U$ embeds $D^b(\operatorname{mod} R) \hookrightarrow D_{\mathrm{sg}}(\Delta \otimes R)$ fully faithfully! Every nonzero self-orthogonal $R$-module becomes an ARC witness over $\Delta \otimes R$ (yielding a $41{,}040$-dim $\mathbb{Q}$-algebra with infinitely many mutually orthogonal indecomposable ARC witnesses containing all projectives).</td>
+      </tr>
+      <tr>
+        <td><strong>3. Join Absorption</strong><br>(Theorem 4.1(3))</td>
+        <td>Any seed $(R_1, V_1)$ with $\bar{S}(V_1) = 0$ ($V_1 \in \mathcal{D}_{\mathrm{bd}}(R_1)$) and <em>any</em> $(R_2, V_2)$ with bounded regular dual and bounded self-$\operatorname{Ext}$.</td>
+        <td>On their join $(T, X)$, $\bar{S}(X) \simeq (\bar{S}(V_1) \otimes \bar{S}(V_2))[-1] = 0$ and $X \in \mathcal{D}_{\mathrm{bd}}(T)$, so a high syzygy $\Omega^d_T X$ is an ARC witness!</td>
+      </tr>
+      <tr>
+        <td><strong>4. Augmented Fiber Product &amp; Leaf-Socle Gluing</strong><br>(<a href="../../threads/auslander-reiten-counterexample/CLAIMS.md">Claims 25 &amp; 63</a>)</td>
+        <td>The $1$-dim scalar witness $(A, k)$ of Thm 3.2(2) and any augmented algebra $\varepsilon_R : R \to k$ (or a split Brauer graph algebra cut at a leaf socle).</td>
+        <td>Over the fiber product $A \times_k R$ ($\dim = \dim A + \dim R - 1$), $R$ itself is an ARC witness with prescribed ordinary endomorphism ring $\operatorname{End}(R) = R$ and $\underline{\operatorname{End}}(R) = k$; gluing $k h$ to a truncated Brauer-graph leaf turns every other truncated leaf meeting it along a Green walk into a $1$-dim ARC witness.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p>
+    <strong>Sharp positive boundaries (where ARC <em>is</em> true):</strong> By contrast, ARC holds for all split algebras with $\operatorname{rad}^3 A = 0$ (<a href="../../threads/auslander-reiten-counterexample/CLAIMS.md">Claim 19</a>; <code>arXiv:2609.08679v1</code>, showing Loewy length $4$ is the sharp minimum), for all $B_0 \ltimes K$ ($\operatorname{gl.dim} B_0 \lt \infty$) when $B_0$ is piecewise hereditary or when $K = {}_\sigma B_0$ is an automorphism twist (<a href="../../threads/auslander-reiten-counterexample/notes/2026-12-06-165933-recurrence-flows-and-filtrations-behind-both-kinds-of-arc-witness.md">note 2026-12-06-165933</a>, Theorem F), and remains completely <strong>open</strong> for arbitrary <strong>commutative Noetherian (or Artinian) local rings</strong> (<a href="../../threads/commutative-auslander-reiten/LEDGER.md"><code>commutative-auslander-reiten</code></a>).
+  </p>
+</section>
+
+<!-- ===================================================================== -->
+<section id="sec-honest-audit">
+  <h2>6. Honest Audit: What I Can Verify by Hand vs. What I Cannot Fully Get Yet</h2>
+
+  <p>
+    Every theorem proved in Sections 1–4 above (including the complete characteristic-zero construction of Corollary 4.4 in dimension $12{,}769$, and the end-game reductions of Theorem 3.2 and Theorems 4.5–4.6) is completely transparent to me: every exact sequence, filtration degree, and adjunction sign was checked directly from first principles while writing this report.
+  </p>
+  <p>
+    However, several crucial pieces of the <strong>all-field / finite-field construction (Family I-B)</strong> and of the <strong>low-dimensional compressions (Families I-A and II-A)</strong> rely on long chains of repository notes that I <em>cannot</em> honestly claim to understand or verify from scratch at the same self-contained textbook level. Here are the exact three places where my own hand-verification hits a wall.
+  </p>
+
+  <div class="honest-gap">
+    <div class="gap-title">Gap 1 (Family I-B, Stage 1): Compressing the Odd-Cycle First-Return Equations into the Finite $5$- or $6$-Vertex Ordinary Algebra $D_0$</div>
+    <p>
+      <strong>What I <em>do</em> understand by hand:</strong> Why pairs of odd cycles of lengths $2x + 1$ and $2y + 1$ equipped with cyclic shift $T(e_i) = e_{i+1}$, doubling $D(e_i) = e_{2i}$ ($DT = T^2 D$), and marked root $e_0$ want to be orthogonal. Specifically, differentiating the covariance relation $1 - (DT)^{-1} T^2 D = 0$ on a pair of marks and eliminating interior shift differences reduces the degree-$1$ cochain operator on even-even differences to the elementary polynomial map
+    </p>
+    <div class="math-display">
+      $$P(z) \;\longmapsto\; P(z^2) - (z^x + z^y)\, P(z) \qquad (\deg P \le x + y).$$
+    </div>
+    <p>
+      I can check that polynomial kernel immediately: when $x \ne y$, $P_0(z) = z^x - z^y$ is in the kernel ($z^{2x} - z^{2y} - (z^x + z^y)(z^x - z^y) = 0$), and if $P(z)$ is any other solution then $R(z) = P(z)/(z^x - z^y)$ satisfies $R(z^2) = R(z)$, forcing $R(z)$ to be constant (pure gauge!); when $x = y$, $P(z^2) = 2 z^x P(z)$ forces $P = 0$ (comparing lowest or highest degree gives $2 d_{\min} = x + d_{\min}$ and $2 d_{\max} = x + d_{\max}$, so $P = c z^x$ with $c = 2c \implies c = 0$, unless $\operatorname{char} k = 2$ where $z^x + z^x = 0 \implies P(z^2) = 0 \implies P = 0$!).
+    </p>
+    <p>
+      <strong>What I <em>cannot</em> get cleanly on my own:</strong> Turning that raw polynomial calculation into an actual <em>finite-dimensional ordinary $\mathbb{Z}$-algebra $D_0$</em> satisfying all hypotheses of Theorem 4.5 simultaneously for all $n \ge 1$! Because $\deg P = x + y$ grows with $x$ and $y$, the raw relation has degree-two cokernel growing like $x + y + 1$. To kill those extra degree-two classes uniformly across <em>all</em> pairs $(x, y)$ using only finitely many generators and relations, <a href="../../threads/auslander-reiten-counterexample/notes/2026-12-08-054344-inserting-two-positions-on-orthogonal-marked-odd-cycles.md">note 2026-12-08-054344</a> and <a href="../../threads/auslander-reiten-counterexample/notes/2026-12-08-121706-a-single-ordinary-path-relation-realizes-the-sphere-and-all-its-marks.md">note 2026-12-08-121706</a> introduce four implicit "simultaneous forward/backward first-return state matrices" $W = A + V_Y T_Y W T_X^{-1} V_X$, two polynomial parameters $t_\pm$ with localized root operators $(K_\pm \mp t_\pm)^{-1}$, a $3$-layer homogenization with $67$ quadratic relators, and a Koszul-coalgebra quadratic-dual tilting equivalence to a $6$-vertex rank-$145$ (or $5$-vertex rank-$100$) algebra $D_0$. I cannot verify in my head that all $67$ relator eliminations have $\pm 1$ integral pivots and make $f_{ij} : \operatorname{RHom}_{D_0}(X_i, \Pi) \to \operatorname{RHom}_{D_0}(X_i, X_j)$ an isomorphism for <em>every</em> $i \ne j$ without relying on QPA checks (for small lengths $3, 5, 7$) and the ongoing $75$-claim Lean verification in <a href="../../threads/finite-field-arc-formalization/LEDGER.md"><code>finite-field-arc-formalization</code></a>.
+    </p>
+  </div>
+
+  <div class="honest-gap">
+    <div class="gap-title">Gap 2 (Family I-B, Stage 3): Why Odd-Cycle Insertion Is a Full Derived Equivalence on Arbitrary Punctured-Cube Modules, and the Existential Bimodule Lift</div>
+    <p>
+      <strong>What I <em>do</em> understand by hand:</strong> Why we cannot just take one finite algebra $C$ carrying the orthogonal $S^3$-marks $N_n$ (or reflected marks $E_n$) and expect a single bimodule endofunctor $F = K \otimes^{\mathbf L} -$ on $C$ to advance $E_n \mapsto E_{n+1}$ with an invertible left-adjoint counit $F^L F E_n \xrightarrow{\sim} E_n$ by an elementary formula. (In fact, <a href="../../threads/auslander-reiten-counterexample/notes/2026-12-08-212103-two-restrictions-of-the-punctured-cube-give-the-signed-orbit.md">note 2026-12-08-212103</a> proves a clean finite-rank Lefschetz trace obstruction showing that a single perfect bimodule endofunctor on $C$ fixing infinitely many orthogonal odd-sphere objects $N_i$ must induce $+1$, not $-1$, on $\operatorname{Ext}^3$ for almost all $i$; and on the finite window, $F$ is not a global autoequivalence, only an equivalence <em>after</em> localizing at finitely many compact cones.) I also understand the $K_0$-trick in <a href="../../threads/auslander-reiten-counterexample/notes/2026-12-08-204451-two-separate-lifts-and-the-kronecker-diagonal-give-a-finite-successor.md">note 2026-12-08-204451</a>: tensoring with a $2$-arrow quiver $W$ (arrows of degrees $0$ and $2$) makes $[\Delta_W] = [\operatorname{cone}(s)]$ in $K_0$ because $[-2]$ acts as $+1$ on $K_0$.
+    </p>
+    <p>
+      <strong>What I <em>cannot</em> get cleanly on my own:</strong> Two deep steps between Theorems 4.5–4.6 and Theorem 3.2:
+    </p>
+    <ol>
+      <li>To get the returning left-adjoint counit ($D_1$ of Theorem 2.2: $F^L F E_n \xrightarrow{\sim} E_n$, which tests maps out of $E_n$ into <em>all</em> regular projectives of the ambient category, not merely between the marks $E_m$!), the proof argues that inserting two cycle positions induces a <em>derived equivalence</em> from the entire unbounded derived category $D(C_d)$ of the localized punctured cube onto a further localization by two root words. Seeing why <em>every</em> abstract local module on the punctured cube has a unique predecessor before insertion—by recovering old arrows from bulk covariance residuals—is something I cannot verify without working line-by-line through the Lean formalization's Jacobian/roof files.</li>
+      <li>Even after one-sided lifts $A_L$ and $A_R$ of the equivalence graph exist, gluing them across the two-sided Verdier quotient $\ker L \cap \ker M$ invokes Neeman–Thomason compact lifting (or non-constructive filtered semifree roof cones) and then dg scalar-vertex shortening. Because that step is existential (even though a terminating search algorithm over $\mathbb{Z}$ was later proved in <a href="../../threads/auslander-reiten-counterexample/CLAIMS.md">Claim 5</a>), <strong>no explicit bound-quiver presentation or dimension of the final $\mathbb{F}_2$ ARC algebra $B$ or $A$ has ever been written down or tested on a computer</strong>. Until that multiplication table is extracted or the Lean proof finishes, I cannot inspect the final $\mathbb{F}_2$ algebra concretely the way I can inspect Corollary 4.4 or the $180$-dimensional $\mathbb{Q}$-algebra.</li>
+    </ol>
+  </div>
+
+  <div class="honest-gap">
+    <div class="gap-title">Gap 3 (Families I-A &amp; II-A Compressions): Ad-Hoc Bimodule Non-Factorization and Zero-Vertex Coefficient Selection</div>
+    <p>
+      <strong>In Family I-A (the degree-$0$ trap):</strong> If you try to build the lower-triangular $(1, q)$-twist comparison $\Lambda = \begin{bmatrix} E & 0 \\ F & E \end{bmatrix}$ naively with $F = E_1 \oplus E_q$ ($h = 1, q$ acting on $\operatorname{Ext}^{5m}_E(X, X) = k \varpi^m$ by $1$ and $q^{-m}$), then for $m \ge 1$ the map $(a, b) \mapsto (b - a, q^{-m} b - a)$ is invertible, <em>but at $m = 0$ both twists act by $1$</em>, so $(a, b) \mapsto (b - a, b - a)$ has a $1$-dimensional cokernel in degree $0$—which cobounds into a fatal nonzero $\operatorname{Ext}^1_\Lambda(Z, Z) = k$! To eliminate that degree-$0$ cokernel while keeping the negative class in degree $-1$, OpenAI and Chen map $E_1 \oplus E_q$ into a $4$-step cosyzygy truncation $Y$ representing $(E \otimes_B^{\mathbf L} E)[-1]$ and take $F$ to be the pullback/kernel. Proving that the twisted maps into $Y$ actually evaluate <em>nontrivially</em> on $X$ requires proving that a rank-$1$ character map $\eta : B \to DB$ does not factor through $\operatorname{perf}(B^e)$ (checked via mod-$2$ corner-dimension traces or an ad-hoc vertex-dimension weight killing projectives). I can follow the trace calculation once given the specific $10$-dimensional seed $C_1$, but I do not yet have a conceptual general theorem predicting when a Gorenstein seed admits such a non-factoring trace.
+    </p>
+    
+  </div>
+</section>
+
+<footer>
+  <p>
+    <strong>Summary of provenance:</strong> General proofs in Sections 1–4 are self-contained derivations synthesizing and strengthening <a href="../../threads/auslander-reiten-counterexample/CLAIMS.md"><code>auslander-reiten-counterexample/CLAIMS.md</code></a> (in particular dropping the boundedness hypotheses in the evaluation triangle and join theorem, and replacing $A_\infty$-model appeals in characteristic-zero cubic removal with an explicit $3$-step ungraded filtration). All repository counterexample claims remain at <code>proved/agent</code> status (with external OpenAI and Chen preprints at <code>proved/literature</code>), awaiting owner checking and completion of the <a href="../../threads/finite-field-arc-formalization/LEDGER.md"><code>finite-field-arc-formalization</code></a> Lean package.
+  </p>
+</footer>
+</main>
+</body>
+</html>

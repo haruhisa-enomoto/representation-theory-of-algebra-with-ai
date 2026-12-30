@@ -1,0 +1,29 @@
+# A nonsplit proper evaluation over a cyclic Nakayama factor
+
+Date: 2026-12-02T07:53:13+09:00
+Agent: finite_gluing
+Status: proved/agent.
+
+Let L₀ be the 82-vertex rational two-sheet marked algebra of dimension 158948. Write j for the first mark, P₀=jL₀ and T₀=Dₖ(L₀j). Use the ordinary return construction with inner satellite b, outer vertices f,g and branching index two. We use these old facts: jL₀j=k, the left simple is omitted in all degrees, pd(T₀)=∞, Hom(T₀,P₀)=kh, and the old 82-row Cartan C₀ satisfies C₀ᵀ=Π C₀ for sheet exchange Π. The infinite projective dimension of T₀ also follows directly by applying D Hom_F(G,−) to its marked module's infinite minimal injective coresolution over the Frobenius base F. Positive self-orthogonality makes that complex exact and every differential between regular terms remains radical.
+
+For n≥3 let R=kQ/radⁿ with Q the oriented n-cycle, source 0 followed by 1,2,… modulo n. Its indecomposable right projectives U_i have composition series S_i,S_(i+1),…,S_(i−1). Thus Dₖ(Re₀)=U₁ and End(U_i)=k. Form the old algebra L=L₀⊗R and mark the pair (j,0). Its left simple remains omitted by the tensor product of projective resolutions and the Künneth formula. Its corresponding right projective and injective are P=P₀⊗U₀ and T=T₀⊗U₁.
+
+Take X=T₀⊗U₂, with ε:X→T induced by U₂→U₁, the map given by the arrow from 1 to 2. It maps onto rad U₁ with kernel S₁. Complete X to a right inner-algebra module K by placing k at b, using evaluation induced by ε on X⊗_L L(j,0), and taking the other action to be zero. The old-to-b evaluation is onto since the map at (j,0) is an isomorphism. Its induced map K→Dₖ(Bb) has proper image, with equal kernel and cokernel
+
+    M=T₀⊗S₁.
+
+The sequence 0→M→X→T₀⊗rad U₁→0 is nonsplit over k=ℚ. Upon restriction to R it is a direct sum of copies of the nonsplit projective cover U₂→rad U₁. The unique old matching line T→P consists of scalar multiples of h tensored with U₁→U₀, the latter given by the arrow 0→1. Its composite with ε is nonzero because the length-two path 0→1→2 survives in R. Thus the elementary vanishing test for a proper image does not apply. Nonzero outer pairings occur; choose h_X=hε in one of the two channels. In Jg⊗X use the map ((q₁,q₂),u)↦q₁h_X(u) in the old-to-old block, and in gV⊗Jf use (u,η)↦η(h_X(u))β₁. All other generating components vanish. The identities follow by the same bimodule evaluations as for the original marked pairing: h_X(X)L(j,0)=0, and the ideal L(j,0)h_X(X) kills both X and T because the corresponding L₀-ideal kills T₀. These also show all additional products needed for balancing vanish. The matched pair is nonzero and the first associativity identity realizes a nonzero triple product.
+
+Every indecomposable R-projective has vector (1,…,1). Hence X has the same dimension vector as T and Kb=k. The old Cartan is C=C₀⊗1ₙₓₙ. Its transpose is a sheet permutation of its rows, so the row and column lattices coincide. The marked corner is scalar and the row and column at the mark are exchanged by the permutation. The usual full 85-row calculation, with the larger size here, gives equality for the complete integral Cartan as well. Concretely, with q=C e and w=eᵀC at the mark, the four block rows are (C,q,wᵀ,2q), (2qᵀ,1,1,1), (qᵀ,1,1,1), (qᵀ,1,2,1). Modulo any integer, both kernels are (ker C,0,0,0) by the scalar corner and because qᵀ,w are themselves old rows. The new algebra has dimension 158948n²+9584n+10 and 82n+3 vertices. In particular, n=3 gives dimension 1459294 on 249 vertices.
+
+Nevertheless the right b-injective has infinite projective dimension for every associative pair of products. Evaluation fA→I_b is ε on the old component and an isomorphism on its b,f,g components. Its kernel and cokernel are both the same inflated M. They are A-modules for all the products by exactness. If I_b had finite projective dimension, the exact sequence
+
+    0 → M → fA → I_b → M → 0
+
+would give Ext_A^(t+2)(M,A/rad A)≅Ext_A^t(M,A/rad A) in all sufficiently high degrees. Thus the total numbers of indecomposable projective summands of its minimal resolution would be bounded.
+
+In fact this minimal resolution is the extension of the old minimal L-resolution of M along e_L A. The left L-modules of its old,b,f,g columns are respectively L,L(j,0),DₖP,L(j,0)². The second and fourth contribute zero when tensored with M because its R-coordinate is 1. In the third, derived tensor is dual to RHom_L(M,P). By Künneth this is zero: R is self-injective and Hom_R(S₁,U₀)=0 since soc U₀=S_(n−1) and n≥3. Thus the extended resolution is exact, augmented to the inflated M in degree zero. Differentials in the old radical remain radical and extending an old primitive projective gives the corresponding primitive A-projective. The minimal L-resolution itself is the total tensor product of the minimal L₀-resolution of T₀ with the minimal R-resolution of S₁, since the ground field is split and the tensor-product radical contains both radical summands. Both resolutions are infinite: T₀ has infinite projective dimension, and S₁ is nonprojective over the self-injective R. In degree t there are at least t+1 indecomposable projective summands in the tensor resolution. This contradicts the periodicity forced by perfection of I_b.
+
+The independent old obstruction at the other marked injective also remains available by restricting along L₀. The calculation above locates failure at b itself despite the nonsplit extension, proper evaluation, active matching channel and full integral Cartan equality.
+
+The exact rational computation in [the reproduction manifest](../../../results/gorenstein-symmetry-counterexample/nakayama-coupling.md) checks the two kernel and cokernel labels, the nonzero composite, the Hom vanishing and the two-step syzygy of S₁ for n=3,4,5. The argument above applies to every n≥3.

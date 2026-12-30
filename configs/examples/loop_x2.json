@@ -1,0 +1,12 @@
+{
+  "case": "loop_x2",
+  "field": "GF(2)",
+  "vertices": 2,
+  "arrows": [
+    {"source": 1, "target": 2, "name": "a"},
+    {"source": 2, "target": 2, "name": "x"}
+  ],
+  "relations": [
+    {"name": "x_x", "path": ["x", "x"]}
+  ]
+}

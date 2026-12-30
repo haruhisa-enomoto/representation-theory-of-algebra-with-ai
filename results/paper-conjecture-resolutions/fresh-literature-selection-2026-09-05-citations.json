@@ -1,0 +1,264 @@
+{
+  "date": "2026-09-05T09:54:03+09:00",
+  "agent": "Codex (GPT-6)",
+  "purpose": "Literature selection during alignment; no claim of exhaustive literature coverage.",
+  "reports": [
+    {
+      "command": "uv run python tools/reference_citations.py arxiv:2512.08194v2 --json",
+      "report": {
+        "query": {
+          "raw": "arxiv:2512.08194v2",
+          "arxiv_id": "2512.08194v2",
+          "doi": "10.48550/arxiv.2512.08194",
+          "title": "The locally complexified-gentle algebras"
+        },
+        "providers": [
+          "semantic-scholar",
+          "openalex"
+        ],
+        "provider_reports": {
+          "semantic-scholar": {
+            "status": "ok",
+            "target_id": "f1140184967190eb0a1bc715c35ff4f920d08732",
+            "reported_citation_count": 0,
+            "retrieved": 0,
+            "pages": 1,
+            "complete": true
+          },
+          "openalex": {
+            "status": "ok",
+            "target_id": "W7114786090",
+            "reported_citation_count": 0,
+            "retrieved": 0,
+            "pages": 1,
+            "complete": true
+          }
+        },
+        "resolved_targets": {
+          "semantic-scholar": {
+            "title": "The locally complexified-gentle algebras",
+            "authors": [
+              "Jie Li",
+              "Chao Zhang"
+            ],
+            "year": 2025,
+            "publication_date": "2025-12-09",
+            "venue": "",
+            "arxiv_id": "2512.08194",
+            "doi": null,
+            "url": "https://arxiv.org/abs/2512.08194",
+            "semantic_scholar_id": "f1140184967190eb0a1bc715c35ff4f920d08732",
+            "openalex_id": null,
+            "sources": [
+              "semantic-scholar"
+            ]
+          },
+          "openalex": {
+            "title": "The locally complexified-gentle algebras",
+            "authors": [
+              "Li, Jie",
+              "Zhang, Chao"
+            ],
+            "year": 2025,
+            "publication_date": "2025-12-09",
+            "venue": "arXiv (Cornell University)",
+            "arxiv_id": null,
+            "doi": "10.48550/arxiv.2512.08194",
+            "url": "https://doi.org/10.48550/arxiv.2512.08194",
+            "semantic_scholar_id": null,
+            "openalex_id": "https://openalex.org/W7114786090",
+            "sources": [
+              "openalex"
+            ]
+          }
+        },
+        "citation_count": 0,
+        "citations": [],
+        "complete": true,
+        "coverage_note": "Complete means every enabled provider paginated successfully; no scholarly graph guarantees complete citation coverage."
+      }
+    },
+    {
+      "command": "uv run python tools/reference_citations.py arxiv:2407.00654v2 --json",
+      "report": {
+        "query": {
+          "raw": "arxiv:2407.00654v2",
+          "arxiv_id": "2407.00654v2",
+          "doi": null,
+          "title": "Symplectic Grassmannians and cyclic quivers"
+        },
+        "providers": [
+          "semantic-scholar",
+          "openalex"
+        ],
+        "provider_reports": {
+          "semantic-scholar": {
+            "status": "error",
+            "error": "HTTP 429 from provider: {\"message\": \"Too Many Requests. Please wait and try again or apply for a key for higher rate limits. https://www.semanticscholar.org/product/api#api-key-form\", \"code\": \"429\"}",
+            "retrieved": 0,
+            "complete": false
+          },
+          "openalex": {
+            "status": "error",
+            "error": "no exact title match for 'Symplectic Grassmannians and cyclic quivers'; nearest results: Non-commutative Symplectic Geometry, Quiver varieties,$\\,$ and$\\,$ Operads; Quivers, Floer cohomology, and braid group actions; Cluster algebras, quiver representations and triangulated categories",
+            "retrieved": 0,
+            "complete": false
+          }
+        },
+        "resolved_targets": {},
+        "citation_count": 0,
+        "citations": [],
+        "complete": false,
+        "coverage_note": "Complete means every enabled provider paginated successfully; no scholarly graph guarantees complete citation coverage."
+      }
+    },
+    {
+      "command": "uv run python tools/reference_citations.py doi:10.1007/s10231-024-01506-3 --json",
+      "report": {
+        "query": {
+          "raw": "doi:10.1007/s10231-024-01506-3",
+          "arxiv_id": null,
+          "doi": "10.1007/s10231-024-01506-3",
+          "title": "Symplectic Grassmannians and cyclic quivers"
+        },
+        "providers": [
+          "semantic-scholar",
+          "openalex"
+        ],
+        "provider_reports": {
+          "semantic-scholar": {
+            "status": "error",
+            "error": "HTTP 429 from provider: {\"message\": \"Too Many Requests. Please wait and try again or apply for a key for higher rate limits. https://www.semanticscholar.org/product/api#api-key-form\", \"code\": \"429\"}",
+            "retrieved": 0,
+            "complete": false
+          },
+          "openalex": {
+            "status": "ok",
+            "target_id": "W4403387960",
+            "reported_citation_count": 0,
+            "retrieved": 0,
+            "pages": 1,
+            "complete": true
+          }
+        },
+        "resolved_targets": {
+          "openalex": {
+            "title": "Symplectic Grassmannians and cyclic quivers",
+            "authors": [
+              "Evgeny Feigin",
+              "Martina Lanini",
+              "Matteo Micheli",
+              "Alexander Pütz"
+            ],
+            "year": 2024,
+            "publication_date": "2024-10-14",
+            "venue": "Annali di Matematica Pura ed Applicata (1923 -)",
+            "arxiv_id": null,
+            "doi": "10.1007/s10231-024-01506-3",
+            "url": "https://doi.org/10.1007/s10231-024-01506-3",
+            "semantic_scholar_id": null,
+            "openalex_id": "https://openalex.org/W4403387960",
+            "sources": [
+              "openalex"
+            ]
+          }
+        },
+        "citation_count": 0,
+        "citations": [],
+        "complete": false,
+        "coverage_note": "Complete means every enabled provider paginated successfully; no scholarly graph guarantees complete citation coverage."
+      }
+    },
+    {
+      "command": "uv run python tools/reference_citations.py arxiv:2605.27738v1 --json",
+      "report": {
+        "query": {
+          "raw": "arxiv:2605.27738v1",
+          "arxiv_id": "2605.27738v1",
+          "doi": "10.48550/arxiv.2605.27738",
+          "title": "Two-term tilting complexes of biserial fractional Brauer graph algebras"
+        },
+        "providers": [
+          "semantic-scholar",
+          "openalex"
+        ],
+        "provider_reports": {
+          "semantic-scholar": {
+            "status": "ok",
+            "target_id": "a6891ba4c5675b2542876a158ea137b45d206862",
+            "reported_citation_count": 1,
+            "retrieved": 1,
+            "pages": 1,
+            "complete": true
+          },
+          "openalex": {
+            "status": "ok",
+            "target_id": "W7162687985",
+            "reported_citation_count": 0,
+            "retrieved": 0,
+            "pages": 1,
+            "complete": true
+          }
+        },
+        "resolved_targets": {
+          "semantic-scholar": {
+            "title": "Two-term tilting complexes of biserial fractional Brauer graph algebras",
+            "authors": [
+              "Bohan Xing"
+            ],
+            "year": 2026,
+            "publication_date": "2026-05-26",
+            "venue": "",
+            "arxiv_id": "2605.27738",
+            "doi": null,
+            "url": "https://arxiv.org/abs/2605.27738",
+            "semantic_scholar_id": "a6891ba4c5675b2542876a158ea137b45d206862",
+            "openalex_id": null,
+            "sources": [
+              "semantic-scholar"
+            ]
+          },
+          "openalex": {
+            "title": "Two-term tilting complexes of biserial fractional Brauer graph algebras",
+            "authors": [
+              "Bohan Xing"
+            ],
+            "year": 2026,
+            "publication_date": "2026-05-26",
+            "venue": "arXiv (Cornell University)",
+            "arxiv_id": null,
+            "doi": "10.48550/arxiv.2605.27738",
+            "url": "https://doi.org/10.48550/arxiv.2605.27738",
+            "semantic_scholar_id": null,
+            "openalex_id": "https://openalex.org/W7162687985",
+            "sources": [
+              "openalex"
+            ]
+          }
+        },
+        "citation_count": 1,
+        "citations": [
+          {
+            "title": "Invariants of derived equivalences for admissible fractional Brauer graph algebras",
+            "authors": [
+              "Bohan Xing"
+            ],
+            "year": 2026,
+            "publication_date": "2026-04-08",
+            "venue": "",
+            "arxiv_id": "2604.06557",
+            "doi": null,
+            "url": "https://arxiv.org/abs/2604.06557",
+            "semantic_scholar_id": "ac54fb0a7e126ef67c8b9efc27b8faf91b6aea90",
+            "openalex_id": null,
+            "sources": [
+              "semantic-scholar"
+            ]
+          }
+        ],
+        "complete": true,
+        "coverage_note": "Complete means every enabled provider paginated successfully; no scholarly graph guarantees complete citation coverage."
+      }
+    }
+  ]
+}

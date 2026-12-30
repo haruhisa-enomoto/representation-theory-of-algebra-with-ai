@@ -1,0 +1,104 @@
+schema_version = 1
+mode = "frontier"
+run_name = "d25-p79-p67-route1-frontier"
+
+[resources]
+workers = 2
+job_timeout_seconds = 3600
+memory_budget_gib = 20
+per_job_memory_gib = 8
+min_free_disk_gib = 30
+poll_seconds = 0.25
+stop_on_candidate = true
+
+[[profiles]]
+id = "d25-p79"
+label = "D25-S15-(3,2)-P79"
+field = "GF(2)"
+global_dimension_bound = 5
+cartan = [[5, 4], [9, 7]]
+arrows = [[0, 3], [2, 0]]
+layers = [
+  [[0, 2], [3, 0]],
+  [[2, 0], [0, 4]],
+  [[0, 1], [4, 0]],
+  [[1, 0], [0, 2]],
+  [[0, 1], [2, 0]],
+  [[1, 0], [0, 0]],
+]
+terminal_degrees = [[4, 5, 4, 5]]
+terminal_degree_scope = "exhaustive-for-profile"
+terminal_degree_provenance = "profile-universal"
+terminal_degree_field_scope = "any field"
+terminal_degree_evidence = "cartan-determinant-counterexample:171"
+
+[[profiles.bound_providers]]
+id = "claim171-overlap"
+kind = "rank-two-overlap-capacity"
+role = "base"
+provenance = "profile-universal"
+field_scope = "any field"
+evidence = "cartan-determinant-counterexample:171"
+
+[[profiles]]
+id = "d25-p67"
+label = "D25-S20-(5,1)-P67"
+field = "GF(2)"
+global_dimension_bound = 5
+cartan = [[5, 4], [9, 7]]
+arrows = [[0, 5], [1, 0]]
+layers = [
+  [[0, 1], [5, 0]],
+  [[3, 0], [0, 3]],
+  [[0, 2], [3, 0]],
+  [[1, 0], [0, 2]],
+  [[0, 1], [1, 0]],
+  [[0, 0], [0, 1]],
+]
+terminal_degrees = [[5, 4, 5, 4]]
+terminal_degree_scope = "exhaustive-for-profile"
+terminal_degree_provenance = "profile-universal"
+terminal_degree_field_scope = "any field"
+terminal_degree_evidence = "cartan-determinant-counterexample:171"
+
+[[profiles.bound_providers]]
+id = "claim171-overlap"
+kind = "rank-two-overlap-capacity"
+role = "base"
+provenance = "profile-universal"
+field_scope = "any field"
+evidence = "cartan-determinant-counterexample:171"
+
+[[cases]]
+id = "d25-p79-route1"
+description = "P79 attempted exact Betti projection; a cap parks the case"
+[[cases.stages]]
+id = "base-direct"
+kind = "route1"
+profile = "d25-p79"
+variant = "direct"
+solver = "glpk"
+[[cases.stages]]
+id = "project"
+kind = "route1"
+profile = "d25-p79"
+variant = "projection"
+projection_degrees = [2, 3, 4, 5]
+projection_point_limit = 100000
+
+[[cases]]
+id = "d25-p67-route1"
+description = "P67 attempted exact Betti projection; a cap parks the case"
+[[cases.stages]]
+id = "base-direct"
+kind = "route1"
+profile = "d25-p67"
+variant = "direct"
+solver = "glpk"
+[[cases.stages]]
+id = "project"
+kind = "route1"
+profile = "d25-p67"
+variant = "projection"
+projection_degrees = [2, 3, 4, 5]
+projection_point_limit = 100000

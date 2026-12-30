@@ -1,0 +1,43 @@
+# Short paths among extension entries give a uniform witness bound
+
+Date: 2026-11-18T18:22:15+09:00
+Agent: OpenAI Codex
+Status: proved/agent. Independent audit and owner check are pending.
+
+Let A be a finite-dimensional algebra and M,N finite modules. A witness is a nonzero module W with Hom_A(M,W)=Hom_A(W,N)=0. Work over algebraically closed fields. Fix b,h≥1 and consider extensions
+
+    0 → ⊕ⱼ Fⱼ^{vⱼ} → W → ⊕ᵢ Tᵢ^{uᵢ} → 0,
+
+where the individual Fⱼ,Tᵢ are nonzero modules of dimension at most b and the multiplicities are arbitrary positive integers. Either list can be empty. Put one vertex in a bipartite graph for each listed module. Join Tᵢ to Fⱼ if any entry of the corresponding vⱼ-by-uᵢ block of extension classes in Ext¹_A(Tᵢ,Fⱼ) is nonzero. A choice of the sequence, the direct-sum decompositions and the grouping of copies is part of the presentation.
+
+**Theorem.** A witness admitting such a presentation with no simple graph path on more than h vertices gives a finite witness of dimension bounded solely by dim A, dim M, dim N, b and h. The bound is uniform over algebraically closed fields of all characteristics. The replacement again admits such a presentation and may use different endpoint modules. Neither the number of vertices nor the multiplicities in the original presentation enter the bound.
+
+In the [finite-field test equivalent to every-field Asai](../CLAIMS.md#48-a-uniform-bound-for-faithful-bricks-with-nonzero-second-self-extension-tests-full-asai), it therefore suffices to bound the individual endpoint dimensions and the maximum simple path length in one such presentation of one witness per test. In any arithmetic failure, for each b,h there is a dense open of closed fibres on which every presentation by modules of dimension at most b has a simple path on more than h vertices.
+
+## Uniform parameter spaces along a bounded chain
+
+We first allow any graph with a rooted forest of height at most h on its vertices for which the ends of every edge are an ancestor and a descendant. Height counts vertices. A depth-first search forest works if all simple paths have at most h vertices. Indeed each search branch is a simple graph path, and each non-tree edge of an undirected depth-first search joins comparable vertices. Conversely a graph contained in the ancestor closure of a height-h forest has no simple path on more than 2ʰ−1 vertices. Removing the root of a tree leaves disjoint child parts, and a simple path can meet at most two of these if it visits the root. This proves the bound inductively. The parameter construction below does not require the forest edges themselves to be extension edges.
+
+Use the finite-type scheme over the integers of unital associative multiplication tables on a free space of dimension a and framed representations M,N of the stipulated dimensions. For each word of length at most h recording dimensions from 1 through b and endpoint sides, take the space of framed modules of those types over this base. Deleting the last module gives the prefix projection. Only finitely many such spaces and projections occur.
+
+For a pair T,F on a chain, the off-diagonal entries in the action of each basis element of A on F⊕T specify an extension with a chosen vector-space splitting. The unit and multiplication equations on these entries are linear, with coefficients polynomial in the multiplication table and in the two endpoint actions. Their solution space is the cocycle space for this pair. On a matrix rank stratum it forms a vector bundle commuting with base change. Every extension is represented by such entries. Changing the splitting changes entries by a coboundary. For direct sums, each pair of individual copies gives an independent cocycle, so a zero extension class outside the chosen graph can be given zero entries, simultaneously on all those pairs.
+
+Stratify the chain spaces by the ranks of the cocycle matrices for every opposite-side pair on the chain. Refine these finite stratifications so that each stratum projects universally openly to its prefix stratum. Here are the details giving uniformity in the number of branches. Work upwards from words of length h. On each current prefix stratum, finitely many next-word strata map to it. A finite family of finite-type morphisms to a Noetherian target admits a finite locally closed stratification of the reduced target on which each pullback is flat and finitely presented. Apply generic flatness over dense opens of the reduced irreducible components and repeat on the closed complements. Flat finitely presented maps are universally open. Pull the prefix refinements back to all its descendants. This preserves the openness already obtained by base change and preserves the cocycle bundles. Repeating down to the empty word gives a finite stratification of the arithmetic base. Rank strata can be taken with their vanishing minor equations and invertible pivot minors, so their kernel bundles persist under the later pullbacks.
+
+## Independent branches and the witness opens
+
+Fix a finite rooted forest as above, its selected extension edges, all vertex multiplicities and compatible choices of chain strata. Choose the endpoint modules from the roots downwards. At a new vertex the chain records precisely its ancestors and its own module. Sibling choices are independent fibre products over their already chosen ancestors. At each depth the resulting map is a product of base changes of the universally open prefix maps. Thus the parameter space for this forest of modules maps openly to the chosen arithmetic base stratum.
+
+For each selected edge take the cocycle bundle on the chain of its deeper endpoint. Pull it back and take one copy for each matrix entry between the indicated multiplicities. These independent choices form a vector bundle over the forest parameter space. Putting in zero blocks elsewhere gives a family of actual A-modules W. Requiring both Hom spaces to vanish is open by the matrix equations for homomorphisms in fixed dimensions. Its image is open in the arithmetic base stratum. Every geometric witness of the prescribed kind is covered by these constructions after choosing endpoint frames and splitting its extension. Allowing a selected edge to specialize to a zero block can only shorten paths.
+
+On each of the finitely many arithmetic strata, take the union of these open images over all allowed finite graphs, multiplicities, dimensions and chart choices. To prove the stated simple-path version, take only graphs with maximum simple path at most h and use their depth-first search forests. This union is quasi-compact because the stratum is Noetherian. Finitely many of the images already cover it. Their finitely many total dimensions bound the dimension of a witness at every geometric point in the union. Points in the image give witnesses over the algebraically closed residue field in question by the finite-type fibre and the Nullstellensatz. Taking the maximum over the strata proves the theorem. This compactness proof establishes existence of the bound.
+
+## Consequences for finite residue witnesses
+
+In a failing pair the least witness dimension on the good geometric closed fibres exceeds each fixed bound after localizing once more, by bounded constructibility. This gives the asserted long-path obstruction to every presentation on those fibres. Conversely a uniform least dimension bound itself gives a presentation within the theorem by taking the lower endpoint zero and the witness as a single upper endpoint. Thus the bounded-presentation formulation has the full strength of the every-field question.
+
+For example suppose one endpoint is in add G with dim G≤g, where even G may vary with the fibre and the witness. Group that endpoint by indecomposable isomorphism classes. There are at most g such vertices. If every indecomposable at the other endpoint has dimension ≤b, the graph has no path on more than 2g+1 vertices. Hence that other endpoint must have an indecomposable of dimension greater than b on a dense open in any failure. The same assertion holds with the endpoints interchanged. Applying it to the radical exact sequence and the socle exact sequence of any finite residue witness gives large indecomposables in both rad(W) and W/soc(W). The semisimple endpoint in each case is in the additive closure of the ordinary simples, whose total geometric dimension is bounded by dim A.
+
+## Canonical implications
+
+A minimum witness in the reduced finite-field test can escape bounded dimension through a two-step extension of bounded-dimensional modules only by using arbitrarily long simple paths of nonzero extension classes. The endpoint modules and their families may vary across the arithmetic fibres.

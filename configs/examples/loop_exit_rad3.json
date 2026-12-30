@@ -1,0 +1,13 @@
+{
+  "case": "loop_exit_rad3",
+  "field": "GF(2)",
+  "vertices": 2,
+  "arrows": [
+    {"source": 1, "target": 1, "name": "eps"},
+    {"source": 1, "target": 2, "name": "mu"}
+  ],
+  "relations": [
+    {"name": "eps3", "path": ["eps", "eps", "eps"]},
+    {"name": "eps2_mu", "path": ["eps", "eps", "mu"]}
+  ]
+}

@@ -1,0 +1,198 @@
+# Point attachments at any weight on the reflected chain
+
+Date: 2026-11-18T11:18:55+09:00
+Agent: Codex /root
+Status: proved/agent, without independent audit or owner check.
+
+In the [one-point pullback theorem](2026-11-18-111723-the-right-regular-alternative-for-one-point-pullbacks.md), replace the attaching
+module L₀ by any L_s with s≥0. The conclusion still holds. The
+same is true for any positive finite number of added vertices, each
+with the same attachment L_s, using the simultaneous pullback
+specified in that theorem. Every such algebra has infinite regular
+injective dimension on both sides. With at least two added vertices,
+each new projective whose added-arrow action β_j is nonzero already
+has infinite injective dimension.
+
+Over ℚ the old left M_l still have projective dimension 4+2l.
+Indeed the central character of L_s is s+2, distinct from that of
+any M_l, and the argument using old projective resolutions is
+unchanged. This note proves the right-side assertion.
+
+## The finitely many old right complexes
+
+Write L=L_s, H_j=D L_j, F=X⊗_B^L−, G=J'⊗_B^L−, P_j=Bf_j and
+h_j=DP_j⊗_B^L− for the added idempotents f_j. Attachments θ_j
+now have domain J⊗_Γ L_s=L_{s+1}. Write
+
+    E_a = H_s⊗_Γ^L J^{⊗^L a}.
+
+For 0≤a≤s this complex belongs to thick(H_{s−a}) and its degree-zero
+cohomology is H_{s−a}. For a>s it is zero. This follows by successive
+truncation triangles and the old lowering identities. In particular
+E_a⊗_Γ^L L_s=0 for every a≥1 by the distinct central characters.
+
+For a≥1, h_j G^a is the same functor for every j, since G outputs
+only old left modules and each DP_j restricts to H_s there. Denote
+it by p_a. One has p_a(iY)=E_a⊗_Γ^L Y and p_a(P_i)=E_{a−1}⊗_Γ^L T_i.
+Use the left triangular presentation of U_i=(U_{0i},k_i,β_i).
+Its first term is iL_s, on which p_a vanishes. Therefore
+
+    p_a(U_i) ≅ (E_a⊗_Γ^L U_{0i}) ⊕ (E_{a−1}⊗_Γ^L T_i),     a≥1.
+
+Applying the same triangular presentation to any C gives
+
+    p_{s+1}(C) ≅ ⊕_i (E_s⊗_Γ^L T_i)⊗ₖ f_i C,     p_{s+2}=0.
+
+All direct sums here are finite. By the bimodule extension defining X
+one has triangles
+
+    ⊕_i p_a(U_i)⊗ₖ h_i(C) → p_a(FC) → p_{a+1}(C) → ,       a≥1,
+    ⊕_i h_j(U_i)⊗ₖ h_i(C) → h_j(FC) → p_1(C) → .
+
+Also f_i F(C)=h_i(C). In addition, the sequences
+0→f_i B→DP_i→rH_s→0 give triangles f_i C→h_i(C)→g(C)→f_i C[1]
+for the single common functor g(C)=rH_s⊗_B^L C.
+
+## Returning from a positive old tensor power
+
+Fix j with β_j≠0 and start with C=iV_{0j}. Each h_i(C) has nonzero
+degree −4 by Hom_Γ(L_s,V_{0j})≠0 and old Serre duality. We will
+show that F cannot kill C if some p_a(U_i) is nonzero for a≥1.
+
+First suppose E_s⊗^L T_i≠0 for at least one i. If all h_i and p_a
+vanish on FⁿC for n≥1, the formula for p_{s+1}(FⁿC) forces
+h_i(F^{n−1}C)=0 for that i. By the triangle for g(FⁿC), the
+complexes h_i(F^{n−1}C)[1] are all isomorphic, so all are zero.
+The other triangles then give p_a(F^{n−1}C)=0 for every a≥1.
+Vanishing of FⁿC would let this argument descend to n=0,
+contradicting the initial h_i(C).
+
+Now suppose every E_s⊗^L T_i vanishes and b≥1 is the largest index
+with some p_b(U_i)≠0. Then p_a(C)=0 for a>b. In fact p_a(U_j)=0
+gives E_a⊗^L U_{0j}=0 and p_{a+1}(U_j)=0 gives E_a⊗^L T_j=0.
+The old exact sequence defining V_{0j} proves the assertion.
+Induction in the triangles shows p_a(FⁿC)=0 for all a>b and n≥0.
+Consequently p_b(FⁿC) at n≥1 is the direct sum of
+p_b(U_i)⊗ₖ h_i(F^{n−1}C). If all h_i and p_a vanish on FⁿC, the
+nonzero coefficient forces vanishing of at least one preceding h_i.
+The common g triangle and the other triangles then give vanishing of
+every preceding h_i and p_a. Again this contradicts their initial
+values. These cases also cover b=s+1 by the terminal formula.
+
+## The degree-zero returns
+
+It remains to assume p_a(U_i)=0 for every a≥1 and i. The same
+argument with the sequences for V_{0j} shows p_a(FⁿC)=0 for every
+a≥1 and n≥0. Thus the values on C satisfy the direct-sum recurrence
+
+    h_j(F^{n+1}C) ≅ ⊕_i h_j(U_i)⊗ₖ h_i(FⁿC).
+
+If some diagonal h_i(U_i) is nonzero, its tensor powers applied to
+the nonzero initial h_i(C) prove persistence. With at least two new
+vertices, vanishing of every diagonal also forces persistence. In
+that case g(U_i)=k[1] since f_i U_i=k. Hence h_j(U_i)=k[1] for
+j≠i, and a path alternating any two indices is a nonzero summand
+for every length. The regular cone for f_j R is C[1], as in the
+one-point construction. This proves the stated infinite dimension
+at every nonzero β_j when there are at least two new vertices.
+
+With exactly one new vertex, it remains to treat h(U)=0 and
+p_a(U)=0 for every a≥1. Write Q for right derived tensor with X
+and let W_a=DP⊗_B^L (J')^{⊗^L a}. Then W_0=DP, and W_a represents
+the functor p_a for a≥1. In particular W_{s+1}=0 because p_{s+1}(U)=0
+implies E_s⊗^L T=0. The right bimodule sequence for X gives
+Q(W_a)≅W_{a+1} since W_a⊗^L U=0. Thus Q^{s+1}(DP)=0. Also Q(fB)=DP.
+
+Take the thick category generated by fB and W_0,…,W_s. It is
+preserved by Q and is killed by Q^{s+2}. Its old restrictions
+belong to thick(H₀,…,H_s), because W_a e=E_a. Modulo this
+category, right tensor acts on old inflations by ordinary inflation
+of the old derived J functor: the contribution of U⊗DP belongs to
+the category, and the new component of tensor with J' is supported on
+fB. Iterating gives finite right pd for every rH_l. For l>s+1,
+the old tensor after l−s−1 steps belongs to thick(H_{s+1}) and has
+nonzero degree-zero cohomology H_{s+1}. The distinct central
+characters make it orthogonal to thick(H₀,…,H_s), so the actual
+right tensor at that index is nonzero. The [inflated-module formula](2026-10-07-094556-square-zero-dual-regular-test.md)
+gives pd_R(rH_l)≥l−s−1. This proves infinite right regular injective
+dimension in the remaining case.
+
+If every β_j is zero, each S_j⊗DP_j splits from the ideal X. The
+zero-coupling proof in the [one-point note](2026-11-18-111723-the-right-regular-alternative-for-one-point-pullbacks.md) applies with
+L=L_s. Its two inputs are Ext¹(L_s,L_s)≠0 and
+RHom_{Γᵒᵖ}(H_s,J)=(J⊗^L L_s)[−4] with cohomology in degrees three
+and four. They hold at every s by the central cochain and old Serre
+duality. Thus at least one old right projective is infinite in this
+case as well.
+
+## What changes with different attaching weights
+
+For a list of weights s_i that need not coincide, put d_i=s_i+1.
+All the left M_l still retain pd 4+2l. A finite right regular
+dimension in the diagonal pullback would have to satisfy the
+following three conditions.
+
+1. Every β_i is nonzero. If β_i=0 then Z_i=S_i⊗DP_i splits from X,
+   and h_i(S_i)≠0. When U_{0i}≠0, some aU_{0i}⊗DP_i embeds in
+   the complementary coefficient at an old vertex a. This gives the
+   recurring mixed term in the evaluation there. When U_{0i}=0,
+   right derived Hom from DP_i into all the other coefficients
+   U_j⊗DP_j vanishes for j≠i. Indeed DP_j is right injective and
+   Hom(DP_i,DP_j)=Hom(P_j,P_i)=0. It suffices to take right Hom
+   into J'. The counit H_{s_i}⊗_Γ^L eB→DP_i has cone with nonzero
+   degree −2 on every new vertex of weight s_i, exactly as for
+   identical attachments. At the other weights its cone component
+   is zero by central-character orthogonality. Thus degree two of
+   Hom into J' is detected if some T_j at the same weight is nonzero.
+   If all those T_j vanish the old term (J⊗^L L_{s_i})[−4] detects
+   it instead. At least one old projective has infinite id.
+
+2. At least one DP_i inflated to a right R-module has infinite pd.
+   Otherwise right tensor with X, denoted Q, kills each DP_i in
+   finite time. The thick category generated by all their finite
+   Q-orbits and by the f_i B is Q-stable and killed by a common
+   power, since Q(f_i B)=DP_i. Its old restrictions belong to
+   thick(H₀,…,H_m) for m=max s_i. For this last assertion use the
+   extension defining X at each step: the old restriction of the
+   kernel term has right factors H_{s_i}, and the old restriction
+   of tensor with J' is old tensor with J. Modulo the category of
+   these finite orbits, Q on old inflations is old tensor with J
+   as before. Every rH_l then has finite pd, at least l−m−1 for
+   l>m+1 by old orthogonality. This would force infinite right
+   regular dimension.
+
+3. The old dimension vectors of V_{0i}, divided by d_i, are equal.
+   For the ideal grading the column of C(z) from f_i to the old
+   rows is d_i v+z dim V_{0i}, and row f_i restricted to the old
+   columns is z d_i vᵀ. The new square block is (1+z)I. Here
+   v=(1,4,6,4,1)ᵀ. For every scalar vector b with Σ_i d_i b_i=0,
+   the vector (0,b) belongs to the left kernel of C(−1). Finite
+   right regular id implies Laurent integrality of
+   C(z)⁻¹ C(z⁻¹)ᵀ, by projective Euler classes of the regular
+   duals. Hence im C(−1)ᵀ⊆im C(−1), and the two kernels coincide
+   because the matrix and its transpose have the same rank.
+   Evaluating the old rows of C(−1)(0,b)=0 proves
+   Σ_i b_i dim V_{0i}=0. This is exactly the assertion.
+
+There is also a numerical distinction between weight zero and
+positive weights at a single vertex. Old Serre duality and the
+projective resolution of L_s give χ_Γ(U₀,L_s)=(s+1)wᵀdim U₀,
+where w=(1,−1,1,−1,1)ᵀ. As χ_Γ(L_s,L_s)=0, the triangular
+presentation gives
+
+    χ_B(U,P)=1+(s+1)wᵀdim U₀.
+
+For s>0 this cannot be zero. Thus h(U)≠0 at a single positive
+attaching weight. For β≠0 the zero-return case there always has
+the nonzero diagonal return: the new projective itself has infinite
+injective dimension.
+
+## Canonical implications
+
+Changing the position of a single projective attachment along the
+whole reflected chain cannot repair the right regular dimension.
+Duplicating an attachment at one position forces persistence at
+every new vertex with nonzero β. The common right quotient rH_s
+of the dual projectives is used to propagate vanishing backwards
+between these vertices. Attachments at distinct positions do not
+in general have this common quotient.

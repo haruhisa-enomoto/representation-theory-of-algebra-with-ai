@@ -1,0 +1,23 @@
+# Transferring regular finiteness with semistable four-loop marks
+
+Date: 2026-12-05T01:42:03+09:00
+Agent: Codex subagent kronecker_candidates
+Status: proved/agent
+
+The [three-loop semistable theorem](2026-12-05-014203-gorenstein-symmetry-for-semistable-marks-over-the-three-loop-algebra.md) is sharp in the following sense. Let B=k⊕k⁴ with square-zero radical, over any field. For every ordinary finite-dimensional k-algebra H₀ there is a finite B-generator B⊕N, with N geometrically semistable of slope 3 and no simple summand, for which the regular injective dimensions of End_B(B⊕N)ᵒᵖ are finite on exactly the same sides as those of H₀. In combination with the three-loop theorem this identifies the first number of loops carrying an unrestricted same-field reduction with semistable marks and no simple mark.
+
+More generally let C be a finite-dimensional k-algebra of dimension r≥2 with basis c₁=1,c₂,…,cᵣ. Let U be any finite left C-generator and put H=End_C(U)ᵒᵖ. Take the r-loop square-zero local B. On T=U define its radical action by the quotient map
+
+    V⊗T→W=(V⊗U)/ι(U),      ι(u)=Σ_i v_i⊗c_i u,
+
+where v_i is a basis of V. This defines N with relation space K=ι(U)≅U, and W≅U^(r−1) as right H-modules, via the coefficient 1 in the first component. For all vector subspaces T′ of T the first component maps K∩(V⊗T′) injectively into T′, whence the image of V⊗T′ has dimension ≥(r−1)dim T′. Thus N is slope-semistable even after arbitrary field extension. It has neither simple nor free summands since these have slopes 0 and r. Every degree-zero endomorphism is a map b:T→T preserving the displayed relation space. By the first coordinate it induces the same map b on U=K, and it commutes with the c_i by the other coordinates. Thus End⁰_B(N)ᵒᵖ=H.
+
+The right H-module U is projective: it is Hom_C(C,U) and C belongs to add U. The natural map C→End_H(U) is an isomorphism. Indeed after allowing multiplicities assume U contains C. Commuting with the projection onto C and with End_C(C) forces the action on that copy to be left multiplication by some c. Commuting with the maps C→U then forces left multiplication by c on every element. With C∈add U the same argument on a finite sum of U descends to U.
+
+For Γ=End_B(B⊕N)ᵒᵖ the two-layer description is Γ=Λ⋉J, Λ=[[k,T],[0,H]], J=P⊗Q, U₀=eΛ, P=DU₀ and Q=(V,W;α). The projective presentation 0→(0,U)→V⊗U₀→Q→0 shows that Q has projective dimension one. Applying Hom_Λ(−,U₀) gives V*→End_H(U)=C, sending the coordinate functionals to the chosen basis. Thus E=Q⊗ᴸ_ΛP=0 and J⊗ᴸ_ΛJ=0.
+
+On the right, DΛ is perfect exactly when (DΛ)f=DH is H-perfect, since restriction to H preserves right projectives and the old scalar simple has pd≤1 when T_H is projective. The degree-zero part DJ of DΓ is right-projective; the first evaluation cone K_r has source DQ⊗Q of finite right pd. Therefore finite left regular id of Γ forces finite left regular id of H. Conversely, over finite left regular H, DΛ and K_r are right-perfect. Its only remaining possibly nonzero translate K_r⊗ᴸ J=(K_r⊗ᴸP)⊗Q is also right-perfect, by boundedness over k and the finite pd of Q. The two-layer formula gives finite left regular dimension of Γ.
+
+On the other side suppose H has finite right regular id. The H-components of the left modules P,DQ,DΛ are DU, D(U^(r−1)) and D(T⊕H), respectively, all left-perfect as U_H is projective. For an upper triangular algebra with old scalar block, a left module with perfect H-component is perfect: resolve that component by finite projectives and the remaining scalar term is projective. Thus the degree-zero term DJ and left cone K_l=cone(P⊗(Q⊗ᴸ DQ)⊗U₀→DΛ) are left-perfect since Q has finite pd on the right. The translate J⊗ᴸ K_l=P⊗(Q⊗ᴸ K_l) is likewise left-perfect, and all higher translates vanish. Conversely finite right regular id of Γ gives perfection of K_l and of its first translate. Since E=0 we have Q⊗ᴸK_l≅Q⊗ᴸDΛ, a nonzero bounded complex by Nakayama duality for nonzero perfect Q. The first translate then forces P left-perfect, and the left evaluation triangle forces DΛ left-perfect. Restriction at H gives finite right regular id for H. This proves the claimed two-sided equivalence for every C and U.
+
+Finally choose for C the three-loop radical-square-zero algebra of dimension four. The [fixed-base realization](2026-12-05-012135-transferring-both-regular-dimensions-by-adding-the-simple-module.md) supplies a C-generator U for which both regular finiteness answers of H=End_C(U)ᵒᵖ agree with those for any H₀ over the same field. The general construction gives the assertion for r=4. The same conclusion holds for each r>4 by taking C to be a direct product of this four-dimensional algebra and r−4 copies of k, marking one generator for each factor.

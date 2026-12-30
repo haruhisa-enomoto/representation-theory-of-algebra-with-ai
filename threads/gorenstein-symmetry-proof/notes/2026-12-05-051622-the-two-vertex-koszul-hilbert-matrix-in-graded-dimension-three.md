@@ -1,0 +1,46 @@
+# The two-vertex loopless quadratic Koszul calculation in dimension three
+
+Date: 2026-12-05T05:16:22+09:00
+Agent: Codex subagent graded_obstruction
+Status: proved/agent
+
+Let A_0=k², with A quadratic Koszul in its ordinary path-length grading, no loops, finite graded left socle, and maximum simple projective dimension at most three. Write (R) and (L) for finiteness of total graded right and left regular Ext of the augmentation. Suppose (R). The one-sided argument below proves (L) except possibly in one explicit linear-growth case over fields not algebraic over a finite field. The residual case also satisfies both tests over arbitrary fields if A is semiprime. Consequently every such algebra satisfies (R) ⇒ (L) over fields algebraic over finite fields. Exchanging sides gives the opposite implication under the opposite socle assumption.
+
+By the general results it suffices to address a strongly connected quiver and right simple projective dimensions (3,2), in that order after relabelling: dimension ≤2 is known, a right simple of dimension at most one can be deleted with no increase in dimension and one-vertex corners satisfy the implication, while two right dimensions equal to three are covered by the finite-socle dimension-three theorem. Write a,b>0 for the arrow counts 1→2, 2→1. Let r,s be the dimensions of the two minimal quadratic relation spaces, based at 1,2. Let u>0 count the third right projectives at 1 (Koszul degree three and hence terminal label 2). The right resolution matrix is
+
+    P = [ 1+r t²,   −a t−u t³ ]
+        [ −b t,       1+s t² ].
+
+Set x=t², D(x)=det P=1+c_1 x+c_2 x², with c_1=r+s−ab and c_2=rs−bu. For H=P^{-1}, H_21=b t/D. The Laurent-unimodular right Euler matrix E=H(t)P(t^{-1})^T forces D reciprocal up to sign (multiply the determinant ratio by a unit), in particular its leading coefficient is ±1.
+
+**Quartic determinant.** If c_2=−1, reciprocity forces c_1=0. Then H_21=b t/(1−t⁴) vanishes in degree three and is nonzero in degree five. Every length-three path from 2 ends at 1. Thus every length-five path starting at 2 has zero prefix, contradiction. Suppose c_2=1. The numerators of E_21 and E_12 after clearing Laurent units are, respectively,
+
+    −u +(br−a−ur)x +(b−ar)x²,
+    (as−b)+(a+us−bs)x+u x².
+
+Each is divisible by D, so comparing its constant and quadratic coefficients yields ar−b=u=as−b. Thus r=s=m, b+u=am and bu=m²−1. In particular m>0. Direct matrix multiplication gives
+
+    E = [ (m−au)t^{-2},   u t^{-1} ]
+        [    −u t^{-3},    m t^{-2} ].
+
+There is no nonzero finite graded module of projective dimension at most one on either side. For a right module let h_i be its highest nonzero internal weight at i and c_i>0 the dimension there if it occurs. For a pd≤1 module its Hilbert row multiplied by P is the Hilbert row of minimal generators minus first relations. In all degrees beyond the largest weight of the module its coefficients are nonpositive. If only one vertex occurs, the positive quadratic term at that vertex violates this at its highest weight plus two. If both occur, the first column forces h_2≥h_1+1, since otherwise the positive term at h_1+2 from vertex 1 cannot be canceled. The second column then forces h_2≤h_1+1 to cancel the positive term at h_2+2. At equality the highest coefficients yield m c_1≤b c_2 and m c_2≤u c_1 (here c_i denotes a module weight dimension). This contradicts bu=m²−1. For left modules multiply P by the column of vertex Hilbert series. The second row first forces h_1≥h_2+1, and the first row gives the reverse inequality; the same product contradiction follows.
+
+Here is the resulting bidual calculation. In dimension three if both sides have no nonzero finite modules of pd≤1, and a perfect proper right or left module U has proper regular dual Y, then Y has no cohomology in degrees zero or one. Indeed for its bottom term E=H^q(Y) the p=2,3 entries in the spectral sequence Ext^p(E,A) ⇒ H^{p−q}(D Y) survive. If q≤1 these entries must vanish since D Y is U in degree zero; the top nonzero Ext of a nonzero finite module equals its projective dimension by minimality. This would give pd E≤1. Apply this assertion to each right simple S_i. The cohomology of D S_i lies in degrees 2 and 3, and by the [finite-socle truncation theorem](../../gorenstein-symmetry-counterexample/notes/2026-12-05-050359-the-bidual-and-the-loewy-layers-of-finite-regular-ext-in-graded-dimension-three.md) every cohomology module of D S_i itself has a proper regular dual. Apply the same assertion in the reverse direction to these modules: their duals have cohomology only in degrees 2,3. Thus all differentials in the bidual spectral sequence vanish, since they raise p by at least two. Every nonzero row has a nonzero dual by perfectness, yet the limit is simple in total degree zero. It follows that exactly one row occurs and is concentrated in the simple's own projective dimension. Consequently the signed columns of E above are actual Hilbert series of the only regular Ext modules of the right simples. Each is supported in at most two adjacent weights, hence is killed by the square of the arrow ideal. The same Loewy-length theorem proves (L).
+
+**Constant and quadratic determinants.** D=1 gives polynomial H and finite-dimensional A, so both tests hold. For degree-one D, leading coefficient +1 is impossible by the negative coefficient of t³ in b t/(1+t²). The only remaining case is D=1−x, i.e.
+
+    rs=bu,    ab=r+s+1.
+
+Here r,s>0. Evaluating the numerator of E_21 at 1 gives (r+1)(b−a−u)=0, so b=a+u and b²=(r+1)(s+1). Write r+1=d m² and s+1=d n² with squarefree d. Since b=d m n divides r+s+1=d(m²+n²)−1 one has d=1, whence
+
+    r=m²−1, s=n²−1, b=mn, (m²+n²−1)=a m n, u=mn−a, with m,n≥2.
+
+All homogeneous components of A are bounded in dimension by H=adj(P)/(1−t²), giving linear growth. If A is semiprime, the Small–Stafford–Warfield theorem makes it finite over its noetherian centre. Therefore the regular Ext of a finite simple on either side is a finite module over that centre, annihilated by the central annihilator of the simple (the two actions agree). The corresponding central quotient is finite-dimensional over k. Thus both total Ext tests are finite, using the finite graded projective resolutions to identify the internally summed Ext with ordinary Ext. [Small–Stafford–Warfield, *Affine algebras of Gelfand–Kirillov dimension one are PI*](https://www.cambridge.org/core/journals/mathematical-proceedings-of-the-cambridge-philosophical-society/article/abs/affine-algebras-of-gelfandkirillov-dimension-one-are-pi/32FB64FD9C0C0E4BFD71DEEA581787DE).
+
+**Finite fields and bounded growth.** More generally over a finite field every standard graded Koszul algebra with bounded Hilbert components and the perfect-augmentation hypotheses has the graded symmetry implication. The right ideals I_h=A_{≥h} have h-linear resolutions. Indeed I_0=A, and I_h/I_{h+1} is semisimple concentrated in degree h. In the Tor exact sequence, if I_h is h-linear then Tor_i(I_{h+1},S) is supported in degrees h+i and h+i+1; its minimal generator lower degree h+1 precludes the smaller weight in homological degree i. This proves the induction using Koszulity of the simples. The ideals are right perfect by the finite simple resolutions and the quotient sequence A→A/I_h. If dim A_j≤C, the normalized I_h(h) have at most C generators in degree zero, and their relations are generated in degree one with at most C dim A_1 generators by the kernel of the degree-one free presentation. Thus only finitely many graded module isomorphism types occur over the finite field: both projective multiplicities and matrices of degree-one coefficients range over finite sets. In the perfect graded quotient by the thick subcategory of finite modules and their internal shifts, I_h(h) is isomorphic to A(h), from the finite quotient. Hence two distinct shifts of A coincide there. The internal shift is an automorphism, so the entire shift orbit is periodic. Arbitrarily positive shifts of A therefore generate that perfect quotient. The uniform orthogonality theorem of counterexample claim 190 now gives (R) ⇒ (L). Reversing sides gives the converse.
+
+If the base field is algebraic over a finite field, descend the finite quadratic quiver presentation to a finite subfield. Tensor extension recovers A and is faithfully flat. Tor with the split augmentation commutes with extension (e.g. by the bar complex), so Koszulity, its finite resolution ranks and the dimension bound descend. Total regular Ext commutes with extension by the descended finite graded projective resolutions. The finite-field result gives the assertion.
+
+**Residual range.** For this two-vertex loopless quadratic Koszul class, after the indicated side's finite socle assumption, only nonsemiprime algebras of the displayed D=1−t² form over fields not algebraic over a finite field remain. The integral data are necessary conditions and no realization with asymmetric Ext was obtained. Over an infinite field bounded linear presentations need not have finitely many isomorphism types, preventing the finite-field orbit argument.
+
+The [ordinary quadratic dual argument](2026-12-05-051622-gorenstein-symmetry-for-loopless-two-simple-koszul-algebras-of-loewy-length-four.md) also resolves the remaining linear-growth case and removes the socle assumption.

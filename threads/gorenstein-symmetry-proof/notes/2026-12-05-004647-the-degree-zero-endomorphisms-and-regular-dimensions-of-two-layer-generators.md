@@ -1,0 +1,49 @@
+# All regular dimensions over a two-layer local base
+
+Date: 2026-12-05T00:46:47+09:00
+Agent: Codex subagent cubic_rows
+Status: proved/agent
+
+Suppose B=k⊕V, V²=0, and G is a finite generator of B-modules. Grade its summands by placing their top in degree zero and their radical in degree one. Take A=End_B(G)ᵒᵖ and Λ=End_B⁰(G)ᵒᵖ. If Λ is Iwanaga–Gorenstein, the two regular dimensions of A have symmetric finiteness, without any upper bound on the finite side. In particular this holds for arbitrary finite lists of indecomposable nonprojective summands each having one-dimensional B-projective syzygy. Neither the number of summands nor their orbits enter this statement.
+
+## The actual bimodule and the regular comparisons
+
+We can take G basic and containing B. Put e for its B label. Its degree-zero covariant top functor is U=eΛ, because a homogeneous map B→Z is determined by the image of 1 in top Z. Its covariant radical functor is Q with Q(Z)=rad Z. Both are right Λ-modules. Any homogeneous map of positive degree is an arbitrary map of the source top into the target radical, and no degree other than zero or one occurs. Composition on the two sides is exactly pre- and postcomposition of these maps. Thus, as an ordinary split square-zero extension,
+
+    A=Λ⋉J,           J=P⊗ₖ Q,        P=D(eΛ).
+
+In particular P is an injective left Λ-module, D P=eΛ is right projective, and (D P)⊗ᴸ_Λ P=eP=D(eΛe)=k. These statements hold even if the simple B-module is marked.
+
+The right projective-dimension formula of Minamoto–Yamaura for graded modules over trivial extensions applies over any finite-dimensional base: a two-layer module M is perfect precisely when M₀ and every cone of its action tensored with the successive derived ideal powers are perfect over Λ, with those cones vanishing eventually. See arXiv:1710.01469v1, local TeX lines 2390–2461, or the [worked raw dual-regular specialization](../../gorenstein-symmetry-counterexample/notes/2026-10-07-094556-square-zero-dual-regular-test.md). Internal shifts put DA in degrees zero and one as D J and DΛ. On the right D J=DQ⊗ₖ(eΛ) is projective. The first cone is
+
+    K_r=cone(DJ⊗ᴸ_Λ J→DΛ)=cone(DQ⊗ₖ Q→DΛ),
+
+where the last map is dual to the Λ-action on Q. The cancellation of (eΛ)⊗ᴸ_ΛD(eΛ) uses eΛe=k. If id(_A A)<∞, K_r is right-perfect. When Λ is Iwanaga–Gorenstein DΛ is right-perfect, so DQ⊗Q is right-perfect and Q is right-perfect (or Q=0). Conversely if id(A_A)<∞, the degree-zero term D J is left-perfect, and its left Λ-structure is a finite direct sum of DQ; then Q has finite right injective dimension and hence is right-perfect over the Iwanaga–Gorenstein base. In either orientation, P,Q, their duals and DΛ are perfect on all required sides. The implication finite id⇒perfect over Λ here follows by resolving by finite injectives, which are themselves perfect over an Iwanaga–Gorenstein algebra; the converse follows from finite injective resolutions of its projectives.
+
+For clarity, in this situation the regular comparison works on per(Λ) without requiring finite global dimension. Write F=J⊗ᴸ_Λ− on left perfects, Fᴿ=RHom_Λ(J,−). It preserves perfects; so does Fᴿ, since it is the tensor functor of the appropriate dual of J, perfect on the left. Explicitly Fᴿ sends X to DQ⊗ₖ RHom_Λ(P,X), a finite sum of shifts of DQ. Both evaluation cones K_r,K_l, and all their successively tensored translates in the respective orientation, are perfect. Thus the only remaining demand in the dimension formula is eventual vanishing of K_r⊗ᴸ J^a respectively J^a⊗ᴸ K_l. Dualizing the first evaluation gives the usual outgoing Hom comparison
+
+    Hom(L,T[j]) → Hom(F L,F T[j])
+
+for L∈thick(F^aΛ), all T∈per(Λ) and all shifts. For completeness, the dual of K_r⊗ᴸ_Λ L at the target T is the cone, up to shift or k-duality, of this comparison, by left duality with the finite projectives representing L and T; testing T=Λ and its shifts suffices to detect a perfect dual cone. The opposite evaluation is the counit FFᴿ(DΛ)→DΛ since Fᴿ(DΛ)=D J. As DΛ is a perfect generator of per(Λ) for an Iwanaga–Gorenstein base, its vanishing after F^a is equivalent to eventual vanishing of all the counit cones. This is the same [comparison and counit argument](../../gorenstein-symmetry-counterexample/notes/2026-12-01-231905-periodic-words-in-a-split-square-zero-coefficient.md) as over a finite-global-dimension base, with the needed perfectness supplied above.
+
+Indeed the thick images stabilize: if K=Q⊗ᴸ_Λ P vanishes, then F²=0. Otherwise every positive power has image generating thick(P), since its kernel is P⊗ₖ K^(⊗(a−1))⊗ₖ Q and field complexes split. The analogous assertion in the opposite orientation uses Q. If the left comparison holds, choose a stabilized late image C. The comparison makes F fully faithful on maps from C to every perfect object, and F acts essentially surjectively on C (its fully faithful thick image generates C). The counit cones are therefore right perpendicular to C: for L∈C the map Hom(L,FFᴿ T)→Hom(L,T) is an isomorphism, by writing L=FL′ with L′∈C and using the comparison and adjunction. F^a kills every perfect object in that perpendicular, since its image lies in C and still receives no maps from C by full faithfulness on the source and essential surjectivity on C. It kills all the counit cones, in particular on DΛ. This proves the opposite regular dimension finite. Applying the same stabilized argument over Λᵒᵖ proves the converse. The zero ideal case is immediate.
+
+Without a Gorenstein hypothesis on Λ, finite left dimension still implies the exact right-perfectness of K_r. If Q is right-perfect this already forces finite id(_Λ Λ). If Q is not right-perfect then K_r⊗ᴸ_Λ P must vanish: otherwise the first translated cone, a nonzero finite sum of shifts of Q, violates the same perfectness test. Thus any asymmetric example outside the stated theorem must pass these conditions separately.
+
+## Finite lists of one-relation modules
+
+Let an indecomposable nonprojective summand N have ordinary B-projective cover B⊗U→N and one-dimensional kernel. The kernel lies in V⊗U and is spanned by a tensor whose U-components span U, since any unused top generator would split off B. Thus this tensor identifies U* with a nonzero subspace L of V. Up to isomorphism one may take U=L* and the canonical inclusion tensor ι_L∈V⊗L*; denote the module by N_L. A degree-zero map N_L→N_M is a top map T:L*→M* with (1⊗T)ι_L a scalar multiple of ι_M. A nonzero map exists precisely when M⊆L and in that case is the scalar multiple of restriction L*→M*. This description respects composition and End⁰(N_L)=k. Distinct labels therefore have a directed degree-zero category, namely the incidence category of the distinct subspaces ordered by reverse inclusion. Degree-zero maps from N_L to B vanish since a nonzero one would surject and split. The B label merely provides an additional source; its own degree-zero endomorphism algebra is k. Hence Λ is a split directed finite-dimensional algebra. Its global dimension is finite by resolving simples in the order of the vertices: the radical of each primitive projective has composition factors at strictly later vertices. This proves the stated all-dimension result for every such finite list. The argument more generally applies whenever the degree-zero endomorphism algebra of all marks, with the B source included, is Iwanaga–Gorenstein.
+
+## An exact regular dimension of three
+
+Let r=dim V≥2. If Ext¹_B(G,B)=0 then every indecomposable nonprojective summand is isomorphic to N₀=N_V, the module with presentation 0→S→B^r→N₀→0 sending a generator of the simple S to (v₁,…,v_r). In fact for N with top U, a-dimensional U, and relation space K⊂V⊗U of dimension h, applying Hom_B(−,B) to its cover shows that Ext¹(N,B)=0 exactly if U*→Hom_k(K,V) is surjective. Thus a≥rh. On the other hand the V-coordinate vectors of a basis for K span U, or else a free B-summand would split from N. There are rh such vectors, so equality holds and they form a basis. In that basis the h relations occur on mutually disjoint r-tuples of generators, giving N=N₀^h. Indecomposability gives h=1.
+
+For G=B⊕N₀ both regular dimensions are exactly three. Use the ordinary primitive-injective presentation in the [two-layer note](2026-12-05-000934-transitive-summands-over-a-radical-square-zero-local-algebra.md). For Y=B,N₀ put a_Y=dim top Y, b_Y=dim rad Y and h_Y=r b_Y−a_Y. Its second syzygy is Hom_B(C_Y,G) where C_Y has top of dimension h_Y. The degree-zero part of the kernel, at Z=B,N₀, has dimension
+
+    h_Y a_Z−b_Y b_Z+dim Hom⁰_B(Z,Y).
+
+This follows by taking the appropriate homogeneous component of P_(B^h)→P_(B^b)→I_Y: the first evaluates at the top of Z, the second at its radical by its internal shift, and the cokernel is D Hom⁰_B(Z,Y). This number vanishes identically. For Z=B it equals (rb_Y−a_Y)−rb_Y+a_Y. For Y=B, Z=N₀ it is r(r²−1)−r(r²−1), and for both equal to N₀ it is (r³−2r)r−(r²−1)²+1. The last +1 is End⁰_B(N₀)=k by the relation tensor. Hence every map C_Y→G is degree one, and Hom_B(C_Y,G)=Hom_B(S,G)^h_Y. The displayed S→B^r is a left add G approximation, because all target socles equal their radicals and the values of the composite (v₁,…,v_r) span that radical. This gives 0→P_(N₀)→P_B^r→Hom_B(S,G)→0. Splicing yields minimal ordinary rows
+
+    0→P_(N₀)^h_Y→P_B^(r h_Y)→P_B^h_Y→P_B^b_Y→I_Y→0.
+
+The two maps between B-labelled terms have radical entries, the first by the approximation of S and the second by the original injective presentation. The other projective map has distinct primitive labels. Since h_B=r²−1 and h_(N₀)=r³−2r are positive, the left regular dimension is three, and the preceding all-dimension theorem gives right regular dimension three. With no nonprojective summands the algebra is Morita equivalent to B and both regular dimensions are infinite for r≥2.

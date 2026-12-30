@@ -1,0 +1,314 @@
+# Regular-row kernel quotients and the singular-lift obstruction
+
+Correction (2026-10-15T08:18:11+09:00): [DB handedness and replacement arguments](2026-10-15-081811-correct-dual-dimension-vectors-and-retain-column-exclusions.md) correct the dual dimension vectors used below. The historical argument is retained here.
+
+Date: 2026-10-15T06:25:37+09:00
+Agent: assistant (pi)
+Status: proved/agent; not independently audited or owner-checked.
+Scope: the single-path regular-row family of claim123. No finite
+asymmetric regular dimension or GSC counterexample is established.
+
+The [regular-row construction](2026-10-15-055124-single-path-regular-rows-and-recurring-source-summands.md)
+provides an actual perfect regular Kronecker source. Its previously
+open singular lifts do not rescue the 28-dimensional regular-plus-simple
+family when that source is perfect. The argument also proves that the
+two vertex-0 simples have infinite projective dimension for EVERY member
+of the regular-row family, including lifts outside the right b-image.
+This does not exclude every regular-row context: infinite simple pd
+alone is not a failure of regular finiteness.
+
+The preceding results are /root's constructing-agent work and are used
+at that recorded evidence level, without an independent audit. The
+new quotient maps and the singular-lift argument below extend the attack.
+
+## 1. Actual data and retained finite source
+
+Over any field, use right modules and traversal-order products. Put
+
+    S=k(0 --a_0,a_1--> 1 --b--> 0)/(ba_0,ba_1),
+    B=S/(a_1b).
+
+Let N be a finite right B-module and Φ∈End_B(N). The bimodule
+K=w(N)⊕v(N) has left rows 0 and 1 respectively, with
+
+    a_0v(z)=w(z),       a_1v(z)=w(Φz),       bw(z)=0.
+
+Choose u_i∈Ne_1 and n∈(soc N)e_0 with Φn=u_1b. Adjoin x in
+corner (0,0) and retain
+
+    h(x)=a_1b,       h(K)=0,       xa_i=w(u_i),       bx=v(n).
+
+These define E=(M→S) and its ordinary context A=[[S,S],[M,S]], with
+M=K⊕kx and dim A=22+2 dim N. A nonzero right a_0b-action on N is
+allowed. Write c_0,c_1,d for the lower S-arrows and g,τ for the
+forward bridges, so
+
+    gc_i=a_iτ,       τd=bg,       gx=a_1b,       xg=c_1d,
+    dx=v(n),        c_0v(z)=w(z),       c_1v(z)=w(Φz).       (1)
+
+Use Q_i=e_iA for upper right projectives and P_i=f_iA for lower
+right projectives. Let S_0 and F_0 be the upper and lower simples at
+vertex 0. A bar denotes inflation of a right B-module to A.
+
+The preceding note gives the exact minimal resolution of bar R_μ,
+where R_μ has dimension (1,1), a_0=1, a_1=μ and b=0:
+
+    0→P_1→Q_1⊕P_0→Q_0→bar R_μ→0,                         (2)
+
+with generators sent to
+
+    (τ,μc_0-c_1),       (a_1-μa_0,g).
+
+It proves pd_A(bar R_μ)=2 when μ≠0 and μ-Φ is invertible. We retain
+that actual source resolution; no perfection of the entire dual follows
+from it.
+
+## 2. A projective-kernel quotient of the second lower-simple syzygy
+
+For every choice of the data above there is an exact sequence
+
+    0→Q_1²→Ω²F_0→V_n→0,                                  (3)
+
+where V_n is the following actual right A-module. Its upper part is
+bar N, its only lower space is one-dimensional at f_0, with generator y,
+and its additional action is
+
+    yx=-n.
+
+Every c_i and every negative generator in K kills y. This is compatible
+with (1), because n is a socle vector. Thus there is also an exact sequence
+
+    0→bar N→V_n→F_0→0.                                    (4)
+
+The sequence (3) has a projective KERNEL. It is not asserted to split.
+
+### The maps
+
+The minimal cover of rad P_0 is
+
+    Q_0⊕P_1²→rad P_0,       (x,c_0,c_1).
+
+Let T be its kernel. In T at upper vertex 1 put
+
+    η_i=(a_i,-v(u_i),0),       i=0,1.
+
+The two maps Q_1→T with these images are injective and have disjoint
+images. Their first coordinates are a_0A and a_1A inside Q_0; each
+is a copy of Q_1, with its actual basis a_i,a_ib,a_iτ,a_ibg.
+This gives the injection in (3).
+
+The remaining upper part of the quotient is the copy of N represented by
+
+    σ(z)=(0,-v(Φz),v(z)).                                 (5)
+
+At f_0 its additional generator is the class of
+
+    G=(g,0,-d).
+
+There are no remaining lower f_1 coordinates: those are the η_iτ.
+The upper cycle coordinates are removed by
+
+    η_ib=(a_ib,-v(u_ib),0).
+
+Using Φn=u_1b gives the important identity
+
+    Gx-η_1b=(0,v(u_1b),-v(n))=-σ(n).                     (6)
+
+Also Gc_i=η_iτ and GK=0. The σ-action is the actual B-action, since
+Φ is B-linear. Equations (5)–(6) therefore identify the quotient with
+V_n, including its primitive reverse-arrow action.
+
+These descriptions exhaust the kernel. Alternatively, its dimension is
+dim N+9, the two Q_1 images have dimension eight, and V_n has dimension
+dim N+1. This proves exactness of (3).
+
+## 3. A reverse-arrow module and the two vertex simples
+
+Let X have one basis vector at f_0, one at e_0, and nonzero x from
+the former to the latter; all other radical actions are zero. Then
+
+    Ω²X≅bar N.                                           (7)
+
+Indeed P_0→X has kernel generated by c_0,c_1. Its cover P_1² has
+injective lower S-part and negative differential
+
+    N²→N,       (z_0,z_1)↦z_0+Φz_1.
+
+Its kernel is N via z↦(-Φz,z). This is B-linear and gives (7), with
+all bridge actions zero. The displayed covers are minimal.
+
+We also use the preceding note's actual isomorphism
+
+    Ω²S_0≅ΩF_0.                                          (8)
+
+It is induced by the cover (a_0,a_1,g) of rad Q_0 and the images
+
+    x↦(0,-b,x),       c_0↦(-τ,0,c_0),
+    c_1↦(0,-τ,c_1),   w(z)↦(0,0,w(z)).
+
+We now prove the uniform conclusion
+
+    pd_A S_0=pd_A F_0=∞.                                 (9)
+
+Assume pd F_0=d<∞. The lower projective P_0 is not simple, so d>0.
+Equation (3) contains the nonzero kernel Q_1², so d cannot be one;
+thus d≥2. It gives
+
+    pd V_n≤max{d-2,1}.                                    (10)
+
+If n∈Ne_1b, the actual retraction in Section 3 of the preceding note
+puts bar N into Ω²F_0. Hence pd bar N≤d-2. Applying (4) and (10)
+would give
+
+    d≤max{pd V_n,1+pd bar N}≤d-1,
+
+a contradiction. This includes n=0, with no assumption that N contains
+a simple summand.
+
+Otherwise n∉Ne_1b. Since (rad N)e_0=Ne_1b and n is a socle vector,
+kn is a direct simple summand of N. Write N=kn⊕N'. Then (4)'s actual
+module is
+
+    V_n≅X⊕bar N',                                        (11)
+
+up to changing the sign of the lower generator. Finiteness of V_n and
+(7) make N perfect. In particular S_0 is perfect. Equation (8) gives
+pd S_0=d+1, while (7) and (11) imply
+
+    d+3≤2+pd bar N=pd X≤pd V_n≤max{d-2,1},
+
+again impossible. These cases cover every n, proving (9).
+
+This strengthens the earlier recurring-simple conclusion: the simples
+are infinite-pd even when n is outside the right b-image. It does not
+by itself put either simple in a regular injective resolution.
+
+## 4. All lifts of the perfect regular-plus-simple source are excluded
+
+Take N=R_μ⊕L_0. In bases r,h at 0 and z at 1 write
+
+    ra_0=z,       ra_1=μz,
+    Φr=λr+ηh,     Φz=λz,     Φh=θh,
+    u_i=κ_i z.
+
+All b-actions vanish. The vector n is a scalar multiple of h, with
+Φn=0. Assume the proposed source is actually perfect by (2):
+
+    μ≠0,       μ-Φ invertible.                            (12)
+
+Then for EVERY compatible n and κ_i,
+
+    id(_A A)=id(A_A)=∞.                                   (13)
+
+These algebras have dimension28. The proof covers both aligned and
+nonaligned right lifts, and both zero and nonzero reverse-arrow lifts.
+
+### Aligned right lifts
+
+Let I_1=D(Ae_1), a right injective. If κ_1=μκ_0, it has an upper
+submodule bar R_μ generated by
+
+    a_0^*+μa_1^*,       e_1^*.
+
+Every negative action from the lower part of I_1 lands in this submodule:
+K acts through the displayed regular source, and the primitive x-image
+is κ_0a_0^*+κ_1a_1^*. The forward bridges kill the upper submodule.
+Consequently the quotient is an ACTUAL direct sum
+
+    I_1/bar R_μ ≅ S_0 ⊕ (R_λ on the lower vertices).       (14)
+
+The lower summand has c_0=1,c_1=λ,d=0; every bridge and negative action
+on the quotient is zero. If I_1 were perfect, (2) and the short exact
+sequence for (14) would make S_0 perfect, contradicting (9).
+
+### Nonaligned lifts with n=0
+
+For κ_1-μκ_0≠0 and n=0, the preceding note constructs a split F_0
+inside ΩI_1. The universal conclusion (9), or its earlier special case,
+therefore excludes finite pd of I_1. This argument remains valid outside
+(12), as recorded previously.
+
+### Nonaligned lifts with n≠0
+
+Rescale h so that n=h; then θ=0. The projective cover P_0→I_1 from
+the preceding note is still surjective, because the images of x and w(r)
+at upper vertex 0 are the independent pairs (κ_0,κ_1) and (1,μ).
+Its kernel Z has spaces
+
+    upper 0: k·w(h),       upper 1: 0,
+    lower 0: span{c_0d,c_1d},
+    lower 1: k·q,          q=c_1-λc_0.                    (15)
+
+The additional actions, retaining the previously missing lift, are
+
+    c_0d x=w(h),       c_1d x=0,
+    qd=c_1d-λc_0d,
+    qv(r)=ηw(h),       qv(h)=-λw(h),       qv(z)=0.         (16)
+
+If λ≠0, the line kc_1d is a split F_0. Its inclusion is A-linear,
+since c_1d kills the radical. Project onto that line at f_0 by sending
+c_1d to its generator and c_0d to λ^(-1) times that generator; kill
+all other components. This kills qd and every other incoming radical
+image. Hence I_1 is not perfect by (9).
+
+If λ=0, the submodule spanned by c_0d,w(h) is X. Let V_low be the
+lower module with one-dimensional spaces at f_1,f_0 and d=1. Then Z
+is the pushout of
+
+    0→bar N→P_1→V_low→0
+
+along the actual map f:bar N→X given by
+
+    f(r)=ηw(h),       f(h)=f(z)=0.                         (17)
+
+Indeed the lift P_1→Z sends its generator to q=c_1, and its negative
+part has precisely the images (17). The map f factors through bar R_μ,
+which is perfect by (12). Also X is not perfect: its second syzygy N
+contains S_0, which is infinite-pd by (9).
+
+In D^b(mod A)/Perf(A), the pushout gives the triangle
+
+    bar N --f--> X → Z → bar N[1].
+
+The first morphism is zero there because of its actual factorization
+through bar R_μ. Thus Z≅X⊕bar N[1] in that quotient. Since X is nonzero
+in the quotient, Z is not perfect, and neither is I_1. This uses the
+explicit pushout and the finite resolution (2), not a replacement by
+cohomology or by dimension vectors.
+
+All cases prove id(_A A)=∞. The right socle of K is sincere through h
+and z. As in the preceding note, claim89 would identify a hypothetical
+perfect left dual with E[-1], but the left dimension vectors of H^0(DE)
+and H^0(E[-1]) are respectively (4,2) and (3,3). Claim88 therefore
+proves id(A_A)=∞, completing (13).
+
+## 5. Boundary and continuation
+
+The universal simple obstruction (9) does not exclude regular finiteness
+for every N,Φ. It must be connected to an actual injective as in Section 4.
+The 28-dimensional N=R_μ⊕L_0 family is now excluded whenever its advertised
+regular source is perfect, including singular Φ and n outside Ne_1b.
+The old n=0, nonaligned exclusion still covers additional resonant cases.
+
+A larger coefficient can have n outside Ne_1b but Φn nonzero inside that
+image. Then n and Φn are independent, so the annihilated lower-cycle line
+used in (16) need not exist. Such data require a different right module
+and actual nontrivial endomorphism action; they are not rescued merely
+by increasing a resolution bound. Unequal left rows and other pairing
+families also remain outside this result. No finite full-dual resolution
+has been supplied.
+
+No new computational claim is used in this proof, no independent audit
+was run, and no data/ files were produced.
+
+## Canonical implications
+
+Strengthen claim123 by the universal infinite-pd conclusion for S_0,F_0
+and by the all-lift exclusion (13) under its actual finite-source hypothesis.
+Retain the finite source resolution, the coefficient retraction, and the
+previous nonaligned zero-lift exclusion with /root's provenance.
+
+Remove the singular-lift R_μ⊕L_0 input with a perfect R_μ from the live
+finite-side frontier. General regular-row coefficients remain unresolved;
+infinite simple pd is not itself a regular-side certificate. No task of
+the counterexample goal is completed.

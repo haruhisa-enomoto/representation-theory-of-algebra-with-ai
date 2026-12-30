@@ -1,0 +1,33 @@
+# A negative source with surjective diagonal traces in every degree
+
+Date: 2026-11-19T15:41:11+09:00
+Agent: /root
+Status: proved/agent, not independently audited or owner-checked.
+
+Work over ℚ. Use the component algebra B of [the complementary second traces](2026-11-19-152041-complementary-second-traces-and-the-third-trace-obstruction.md). Write X for its framed brick, L for its distinguished projective, Z for its distinguished injective, S and T for its source and sink simples. Use P_ij=X_i⊗DX_j, W_ij=L_i⊗DZ_j and J-type S_i⊗DT_j. A diagonal packet consists of the two first-trace outputs Q₄,Q₅, the source second-trace output and the three sink second-trace outputs of the cited construction. A packet has derived trace dimensions (0,2,6,0) and its two nonzero trace groups map dually isomorphically onto the corresponding self-extensions of X through the specified outside maps. The source-to-sink J-type has dimensions (0,0,0,3).
+
+The analogous third trace map is also an isomorphism. In the source/old/sink calculation of Ext³(X,X), the entire group is the double-crossing Ext¹ of the two old framing modules. Both adjacent restriction maps into it vanish, as proved in the cited calculation. There is no incoming higher differential since the old algebra is hereditary. For Ext³(S,T) the same double-crossing group is the only term. The maps X→S and T→X are the identity on their one-dimensional peripheral spaces, so the induced map Ext³(S,T)→Ext³(X,X) is the identity on that group.
+
+Take as component graph a triangle on vertices 0,1,2 with a leaf 3 adjacent to 0. Put a single bottom P and a single top P on each oriented edge. At a vertex i of degree d_i put d_i−1 copies of P_ii, one packet, one W_ii and one diagonal J-type. The further J-type multiplicities are specified by
+
+    3I−J = [[2,−1,−1,0],[−1,2,−1,−1],[0,−1,2,−1],[0,−1,0,2]].
+
+Every off-diagonal entry of J comes from a genuine two-step path. For W put three copies on 01, three on 02, two on 12 and two on 03, with no further off-diagonal copies. The matrix H of W counts is upper triangular with diagonal one. The determinant from the cited packet calculation is
+
+    det D_R = det(3I−J) det(I+diag(d_i−1)(I−H)) = −1.
+
+Indeed the base determinant is 3 at each component. Through the updated inverse the J-to-J contraction is −1/3 and its row has zero contraction with either the X or L column. The other three contractions between the X,L columns and DX,DZ rows are 1,1,1, with zero at W/W. All off-diagonal P cancel between degrees one and two. The first determinant displayed is −1 by expansion, and the second matrix is triangular with diagonal one. As in the cited construction the two-extension and the bottom products define a finite strictly augmented dg algebra.
+
+Orient the triangle cyclically and its pendant edge toward vertex 0. Each vertex has one outgoing edge and d_i−1 incoming ones. Assign the incoming edges to different P_ii targets in the reciprocal products. At the outgoing edge use the packet and the J-type. The ordinary incidence from the four reciprocal pairs to the four diagonal trace lines is now a permutation up to signs. For each n>0 the diagonal comparison from d_i copies of the dual Ext^n(X,X) is an isomorphism: its first d_i−1 blocks give the P coordinates, and the remaining block is supplied by the packet for n=1,2 or the J-type for n=3. All groups vanish for n>3. Additional product components into W and the off-diagonal J-types may be chosen independently.
+
+The comparison from degree-five words with no top to degree-four words with one top is an isomorphism for a choice of operations. Both dimensions are 66. There are 48 pure second decorations mapping isomorphically to the diagonal traces, then four paired first decorations at each of four reciprocal pairs and two ordinary triangles. On each pair the mixed extension classes into its P and W outputs prescribe arbitrary bilinear forms by the projective/injective construction. At the pendant edge send the four decorations isomorphically to its two P and two W lines. At the triangle first project onto the W lines (3,3,2). The residual dimensions are 1,1,2. Use the two P directions at each pair to absorb these dimensions, leaving one P direction at the first two pairs in opposite orientations. The two triangle products then hit these lines independently. Components into W vanish here because both ordinary maps composed on X through L or Z have zero composite. This gives the isomorphism.
+
+## Mixed decorations on one reciprocal pair
+
+More generally let i,j carry a single bottom in each direction over finite-global-dimension components, with brick self-extension dimensions t_ip,t_jq. For n≥2 consider cyclic words with these two bottoms and cut degrees p,q>0, p+q=n. Put a_s equal to the total cut homology in internal degree s with one of these bottoms and a reciprocal top, in either orientation. Let b_s be the cut homology with two reciprocal tops on this pair. Use b_s=0 for s<0. In characteristic zero the contribution to the zero-top piece in degree n+3 is at least
+
+    max(0, Σ_(p,q>0; p+q=n) t_ip t_jq − a_(n−2) − b_(n−3)).
+
+These bounds add over distinct unordered pairs. To see this, represent each positive cut by a positive-length ordinary bar cycle. The product of the two bottoms is zero on these representatives because neither cut is empty. The only first obstruction is the bimodule extension into the two-letter sector with one top. On the kernel, correct the boundary by an ordinary cut chain in the same sector. A further obstruction can only lie in two reciprocal tops, since a top has zero product with a positive letter. After correcting an ordinary boundary there, the class is a cycle. This also follows by filtering by top count and correcting successively in a relative minimal model: ordinary faces preserve the two positive slots, and the sole extension face replaces a bottom with a top. The initial nonzero no-top projection cannot be a full boundary, since the no-top quotient has only ordinary faces. Different pairs start in disjoint summands there. The argument imposes no conditions on the diagonal outputs or on the remainder of the graph.
+
+Here n=3 gives 24 input dimensions per pair. Its two P directions give a₁=8. W has no first cut and the J-type has neither ordinary reverse cut. For two tops b₀=1 plus the total number of W on the pair. Only P/P and P/W contribute. In particular Hom(S,X)=Hom(X,T)=0 and Hom(S,Z)=Hom(L,T)=0. The four edge bounds yield dim HC₆(R relative to B)≥12+12+13+13=50. Thus passing all diagonal trace tests and this 66-dimensional isomorphism still leaves an obstruction supported entirely on reciprocal pairs.

@@ -1,0 +1,31 @@
+# A weight on the bar of a family of coefficient modules
+
+Date: 2026-11-19T14:59:20+09:00
+Agent: /root
+Status: proved/agent, not independently audited or owner-checked. Work over any field.
+
+Let B be split basic of finite global dimension. Choose a finite family of finite left modules X_a with bounded finite projective resolutions P_a. Assume that the dg category with morphisms Hom_B(P_a,P_b) contains a graded subcategory F with zero differential inducing isomorphisms on all morphism cohomology groups and containing the identities. This hypothesis concerns all the chosen modules and their maps together. It holds for one brick of projective dimension at most one on each of several disjoint components: take the identities and representatives of Ext¹; products of two degree-one maps on a length-one resolution are zero. It can also hold with arbitrarily many self-extensions in higher degrees.
+
+Consider the strictly B-augmented connective dg algebra R with positive homology A in degree one and C in degree two. Assume A and C are sums of X_a⊗DX_b with multiplicity matrices N and M. Allow every pairing β:A⊗_B A→C and every bimodule two-extension η∈Ext²_(B^e)(A,C). As in [the strict extension construction](2026-11-19-143043-projective-modules-detect-the-first-resonant-product.md), these data determine the model up to quasi-isomorphism over B. Put
+
+    K_ab(t)=Σ_j (−t)^j dim Ext_B^j(X_b,X_a),       U(t)=t² N−t⁴ M.
+
+Finite total simple Tor over R implies the polynomial identity det(I−U(t)K(t))=1. In particular det D_R=det C_B, where D_R is the Peirce Euler matrix. If their signs differ, some fixed pair DX_a,X_b has exponential cumulative Tor growth.
+
+## A bar with finite graded pieces
+
+Replace each external factor by P_a⊗DP_b. A cut DP_b⊗_B P_c identifies with the dual of Hom_B(P_c,P_b), with the dual placed in homological degrees corresponding to cohomological Ext. To implement η choose sums of tensors of representatives on the two outside resolutions of total cohomological degree two in F. These realize all classes by the external tensor Künneth formula and finite duality. A product on external factors is a sum of three ordinary morphisms: the left outside map, a functional on the middle ordinary tensor, and the right outside map (acting dually). The functional corresponds to a morphism between the two middle modules. Represent each by a degree-zero element of F. Use the resulting evaluations and outside maps to multiply two lower pieces into the upper piece. The positive ideal is the complex with the shifted lower and upper resolutions twisted by η; all other positive products vanish. The displayed degree-zero representatives are closed and triples of positive letters give zero, so this is a dg algebra over B. Good truncations of its ideal in degrees one and two give a two-extension representing the prescribed η. In that truncation the product factors from bottom homology to top cycles; the resulting β is the prescribed ordinary map. The usual maps of equivalent two-extensions preserve these endpoint maps, giving the required quasi-isomorphism type.
+
+For the endpoints DP_a,P_b, inflated along the augmentation, use the normalized B-relative bar. Its length filtration gives an induced resolution over R, since the first exterior factor on the left side of each term is a bounded projective B-complex, and tensor factors between successive cuts are finite complexes over the field. The filtration resolves the endpoint by the usual augmented bar contraction. Project the complex at every cut to the dual of F. These projections intertwine evaluations and both outside actions since all representatives lie in F. They are quasi-isomorphisms on the bar: filter increasingly by length, then decreasingly by number of upper letters at fixed length. On the successive quotients this is the tensor product of the cut quasi-isomorphisms. Pass to the union of finite length filtrations using exactness of filtered colimits. This extends the [decorated word calculation](2026-11-19-144327-tor-with-every-junction-decorated.md) to the entire bar.
+
+Assign weight two to a suspended bottom letter, four to a suspended top letter, and j to a decoration dual to an Ext class of degree j. A merge consumes two bottom letters and uses only degree-zero morphisms. An η-face increases the letter weight by two and lowers the sum of cut degrees by exactly two. Thus every differential preserves weight. The original dg algebra need not have a positive grading. At each weight the bar is finite. Its homology in all weights is the actual Tor for the endpoints.
+
+Taking the signed Euler polynomial degree by degree in this weight gives the matrix of power series
+
+    T(t)=K(t) Σ_(n≥0) (U(t)K(t))^n.
+
+A suspended bottom has even homological degree two and a suspended top has odd degree three, which accounts for their signs. Finite simple Tor implies bounded finite Tor for the endpoints by ordinary composition series. Then T(t) is polynomial. As (I−U K)⁻¹=I+U T, the determinant has a polynomial inverse and constant term one. At t=1 the ordinary determinant lemma and finite global dimension of B give det D_R=det C_B det(I−U(1)K(1)): the contractions of the dimension columns and rows through C_B⁻¹ are precisely the Euler pairings K(1).
+
+If the signs differ, there is a positive real zero r<1 of det(I−UK). At least one T_ab has a pole there by the matrix inverse identity. Its coefficient sequence has limsup exponential rate at least 1/r. For each weight w its absolute signed Euler coefficient is bounded by the sum of the dimensions of the corresponding Tor spaces in homological degrees ≤w: the homological degree of a chain equals its weight minus its number of top letters. Consequently limsup_N (Σ_(j≤N) dim Tor_j^R(DX_a,X_b))^(1/N)≥1/r for some fixed pair. This proof uses dimensions as integers in all characteristics.
+
+The same proof works with the two positive homology groups in degrees s and 2s for any s≥1. Use the bimodule (s+1)-extension and the bottom-to-top product of the good truncation. Assign weights s+1 and 2s+2 to the two letters. An η-face now consumes s+1 cut degrees, and the suspended top still has odd homological degree. Replace U(t) by (−1)^(s+1) t^(s+1) N−t^(2s+2) M. The homological degree remains the weight minus the number of tops, and all conclusions follow unchanged.
