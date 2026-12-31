@@ -1,7 +1,7 @@
 # Active state: bounded-poset Coxeter converse (dormant handoff)
 
-Status: dormant (last work 2026-08-11; parent `terminal-ideas-campaign` completed; see [`LEDGER.md`](LEDGER.md)).
-Last updated: 2026-08-06T20:38:48+09:00 by codex
+Status: dormant (last work 2026-12-31; parent `terminal-ideas-campaign` completed; see [`LEDGER.md`](LEDGER.md)).
+Last updated: 2026-12-31T19:25:17+09:00 by Codex
 
 ## Exact live subtarget
 
@@ -35,15 +35,18 @@ support of `P(x)` whenever `p` is bijective.
    decomposable terminal terms. Recorded as claim 1.
 2. **Upper-link translation — closed.** Claim 2 expresses every Bass
    multiplicity and Coxeter entry by reduced upper-link cohomology.
-3. **Coxeter-to-coverage bridge — active.** Prove the maximal-missing-label
+3. **Coxeter-to-coverage bridge — partial.** Claim 3 makes pivots intrinsic
+   and gives 2-Gorensteinness. Claim 4 proves the converse with pointwise
+   terminal equality in order dimension at most two. Claim 5 settles the converse for
+   Boolean completions through rank six and reduces it to simple
+   perfection at arbitrary Boolean rank. The general bridge
+   remains unresolved. Prove the maximal-missing-label
    lemma, the pointwise strengthening under bijectivity, or a Hall/rank
    substitute in the upper-link model.
 4. **Failure-directed exact search — conditional.** If stratum 3 exposes a
    genuinely false lemma, search its minimal failure shapes with the QPA
    engine and preserve a certificate for any campaign counterexample.
-5. **Final audit — pending.** Check arbitrary-field scope, side duality,
-   linear-extension invariance, and exact Bruhat equivalence before declaring
-   resolution.
+5. **Audit status.** Independent audits remain deferred by standing research conventions.
 
 ## Current evidence and cautions
 

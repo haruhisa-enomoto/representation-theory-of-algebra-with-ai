@@ -1,8 +1,8 @@
 # Thread: incidence-op
 
-Status: dormant / legacy (last work 2026-07-14; campaign target subsumed by `op-invariance:14,31` for rep-finite Artin algebras and `op-invariance:38` for finite-size equidistribution of arbitrary-type incidence algebras over fields)
+Status: dormant / legacy (legacy results updated 2026-12-31; campaign target subsumed by `op-invariance:14,31` for rep-finite Artin algebras and `op-invariance:38` for finite-size equidistribution of arbitrary-type incidence algebras over fields)
 Active mode: none (dormant)
-Last updated: 2026-12-30 (legacy & `op-invariance:38` sync)
+Last updated: 2026-12-31T18:53:20+09:00 by Codex
 Claim catalog: CLAIMS.md
 Active state: none
 
@@ -49,12 +49,18 @@ algebraically closed scope, the representation-directed input in
 claim 6 also places these algebras under the earlier Bruhat-interval
 theorem [op-invariance:14](../op-invariance/CLAIMS.md#14-representation-directed-graded-op).
 
-Identifying the circuits of a *specified* Hom-adapted AIRT word
-with the complete trace-minimal epimorphic implications is a further
-question. On the asymmetric seven-point `GF(2)` heart of claim 12,
-feasible deletion masks agree statewise with the lex-leftmost
-reduced-subword supports. The cyclic one-sided identity for strong
-Bautista steps is a different proposed mechanism.
+The [specified AIRT word](notes/2026-12-31-184848-tilted-root-words-are-ar-words.md)
+of a representation-finite tilted heart is its module-labelled AR
+word. The leftmost sorted deletion masks therefore encode precisely
+the full trace implications, including collective epimorphisms
+(claim 8). This identifies the actual word in the incidence problem.
+
+[Strong Bautista reflections](notes/2026-12-31-184959-strong-bautista-reflections-preserve-the-bruhat-element.md)
+preserve the orbit graph and the Bruhat element. Claim 15 gives a
+bijection respecting the two exceptional coordinates and the Boolean
+Hall one-sided comparison along any finite sequence of such steps.
+Its transfer to a generic quantum PBW model requires the appropriate
+Hall-cell identification.
 
 Dismantling gives common-base surjections but not locally balanced fibers.
 Cauchon/good-order and monomial-straightening hypotheses are sufficient only
@@ -65,13 +71,6 @@ ordinary APR cross-invariance, and local fiber induction are refuted.
 
 The [catalog](CLAIMS.md) records the structural statements and the
 obstructions to stronger assertions.
-
-## Current opportunities
-
-| ID | Question | Current leverage | Exact obstruction | Best next discriminator |
-|---|---|---|---|---|
-| O1 | Prove the Hom-adapted trace--sorting circuit equality for every representation-finite incidence heart. | Rows 6--9 construct the tilted heart, Hom-forward AIRT word, and exact complete trace system; row 12 is a large statewise witness; row 4 closes the Dynkin-Hasse quotient base. | Existence of the word/root set does not identify complete trace-minimal circuits outside that base; arbitrary PBW/PDS equality is false. | Prove that every complete trace-minimal epimorphism is exactly a suffix-descent circuit using the extra incidence-heart structure, or find a certified heart where the two circuit families differ. |
-| O2 | Prove a cyclic one-sided profile identity for strong Bautista deletion steps and aggregate it globally. | Row 14 verifies every `A_3` reduced word, independently of raw PBW=PDS. | Ordinary APR is too weak, and the Boolean-Hall formulation without a new cancellation merely restates the aggregate comparison. | Establish the identity for the first genuine strong-Bautista heart step, including all direct-sum trace rules, then test composition over a dismantling sequence. |
 
 ## Corrections and durable obstructions
 

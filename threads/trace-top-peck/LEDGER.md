@@ -2,7 +2,7 @@
 
 Status: dormant
 Active mode: none
-Last updated: 2026-07-20T11:23:59+09:00 by codex
+Last updated: 2026-12-31T18:18:09+09:00 by Codex
 Claim catalog: CLAIMS.md
 Active state: none
 
@@ -28,12 +28,12 @@ do not extend bounded censuses simply for more positive evidence.
 Trace-top semilattices classify copoints locally, and the resulting dependency
 graph detects supersolvability. Exact computations separate the main ranked
 properties: bowties are supersolvable and strongly Sperner but nonpalindromic;
-the loop-exit example is Peck but not log-concave; lollipops are
-nonsupersolvable and fail normalized matching yet are Peck throughout the
-computed range. The bowtie is computer-assisted minimal in the recorded
-monomial string/no-band scope. The central unfinished family theorem is the
-all-`r` lollipop parametrization and Peck proof; no unimodality or
-strong-Sperner failure is known.
+the loop-exit example is Peck but not log-concave. For every `r>=2` over
+every field, [the lollipop intervals](notes/2026-12-31-180926-lollipop-symmetric-chains.md) give a symmetric chain decomposition,
+hence Peckness, even though supersolvability and normalized matching fail
+for `r>=3`. The bowtie is computer-assisted minimal in the recorded
+monomial string/no-band scope. No unimodality or strong-Sperner failure
+is known.
 
 ## Durable claims
 
@@ -48,8 +48,7 @@ constraint apply.
 
 | ID | Question | Current leverage | Best next discriminator |
 |---|---|---|---|
-| P1 | All-`r` lollipop theorem (row 16) | Exact parametrization and profiles hold for `r=2..12`; dependency criterion proves the computed non-SS cases. | Prove the closed-set parametrization and a uniform Greene--Kleitman/Peck mechanism. |
-| P2 | Peckness beyond normalized matching | Lollipops and the section-7.6 variants are exact controls. | A structural chain decomposition, not another bounded positive scan. |
+| P2 | Peckness beyond normalized matching | Claim 16 supplies symmetric chains for the lollipops. The section-7.6 variants are exact controls. | A structural chain decomposition, not another bounded positive scan. |
 | P3 | Unimodality/Sperner failure (row 23) | All exact examples remain strongly Sperner. | A certified new failure mode; rank asymmetry alone is already understood. |
 | P4 | Palindromy mechanisms | Bowtie and loop-tail refute naive reversal/cycle laws. | Characterize loop attachments or use the active BH program. |
 | P5 | Minimality/Component A | Computer-assisted bowtie boundary and standalone nonrealization searches are filed. | A structural nonrealization or a genuinely broader certified class, without rerunning closed endpoints. |

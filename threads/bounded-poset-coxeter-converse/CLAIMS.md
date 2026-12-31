@@ -57,3 +57,44 @@ Evidence:
   1215--1221 and 1285--1295 (Euler and Coxeter-entry formulas)
 
 Dependencies: none
+
+### 3. Intrinsic Coxeter support and prime cuts
+
+Status: proved/agent
+
+Statement: For any finite bounded poset, suppose the Coxeter row pivots
+form a permutation `p` in one linear extension. Then
+`C[x,t]≠0 ⇒ p(x)≤t and p^{-1}(t)≤x`, with dual support for the inverse
+matrix. All linear extensions give the same pivots and the opposite poset
+gives inverse pivots. Every maximal element `m` outside a principal
+up-set satisfies `P ∖ ↓m = ↑p^{-1}(m)`. The MacNeille completion is
+distributive and the incidence algebra is 2-Gorenstein over any field.
+
+Evidence: [Projection and prime cuts](notes/2026-12-31-181114-coxeter-support-and-the-converse-in-order-dimension-two.md)
+
+Dependencies: none
+
+### 4. The bounded-poset converse in order dimension at most two
+
+Status: proved/agent
+
+Statement: Over any field, for a finite bounded poset admitting an order
+embedding in a product of two chains, the incidence algebra is Auslander
+regular if and only if the Coxeter row pivots are a permutation in a
+linear extension. In that case the terminal label in each row is unique
+and equals the row pivot.
+
+Evidence: [Two-chain coordinates and the coresolution](notes/2026-12-31-181114-coxeter-support-and-the-converse-in-order-dimension-two.md)
+
+Dependencies: Claims 1 and 3, forward direction arXiv:2604.02146v1,
+TeX lines 1319–1369
+
+### 5. The converse for Boolean completions through rank six
+
+Status: proved/agent (no independent audit or owner check)
+
+Statement: Over any field the Coxeter pivot condition implies Auslander regularity for bounded posets with Boolean MacNeille completion of rank at most six. In any Boolean rank, under the pivot condition, Auslander regularity is equivalent to perfection of every simple right module. Monotone self-dual Boolean functions on disjoint blocks give examples in unbounded order dimension.
+
+Evidence: [Boolean completions, perfection and the small ranks](notes/2026-12-31-191828-boolean-completions-and-the-coxeter-converse.md)
+
+Dependencies: Claims 1–3.

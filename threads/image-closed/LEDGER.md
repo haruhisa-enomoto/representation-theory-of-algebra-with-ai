@@ -1,8 +1,8 @@
 # Thread: image-closed
 
-Status: dormant (owner status audit 2026-12-30; last work 2026-09-13)
+Status: dormant (owner status audit 2026-12-30; legacy results updated 2026-12-31)
 Active mode: none (dormant)
-Last updated: 2026-09-13T13:50:16+09:00 by codex
+Last updated: 2026-12-31T19:24:45+09:00 by Codex
 Claim catalog: CLAIMS.md
 Active state: none
 
@@ -144,26 +144,32 @@ shift profile, not the limit of the theorem's scope.  Abstract convex geometry
 still has compact point closures with noncompact lower covers, so the positive
 result genuinely uses module approximation theory.
 
-Distributivity now has three equivalent local forms: nested cones plus
-gen/cogen primeness (F1), closed non-dominating loci (F1-U), and unique
-copoints (LOC). The full split basic class is now classified over every
-field (30, `proved/agent`): its connected members are `k[t]/(t^r)`, `kA_2`,
-the two source/sink `kA_3` algebras, and the two-vertex arrow with a
-square-zero loop whose composition with the arrow is zero, or its opposite.
-The last lattice has 20 elements; the other factors are chains or Boolean.
-The proof uses quotient descent to the radical-square-zero classification,
-then the two explicit obstructions with loop/arrow nilpotency parameters
-`(3,1)` and `(2,2)`. Nonsplit artin-algebra classification remains open.
-Distributivity also forces finite representation
-type for every artin algebra (23, `proved/agent`), resolving RF. More
-generally, a compact image-closed C with distributive `[0,C]` has finitely
-many indecomposables. A radical-endomorphism reduction computes the lower
-closure of one indecomposable using a strictly shorter quotient and
-submodule; distributivity turns this into a finite recursive construction.
-Its point closures have at most `2^(length M)-1` indecomposables, and strict
-dominance implies strict growth of module length. The rank boundary consists of unimodality
-(22/22 census cases), Sperner (18/18 exact-width cases), dominance-poset
-realizability, palindromy, and the refuted universal bottom-heavy law.
+[Distributive image closure is classified over Artin algebras](notes/2026-12-31-175853-distributive-image-closure-over-artin-algebras.md)
+(30, proved/agent). The connected cases up to Morita equivalence and
+opposition are local uniserial rings, plain or (1,2)-valued single
+edges, plain three-vertex source stars and the radical-square-zero
+plain arrow into a plain loop. The lattices are chains, Boolean
+lattices or the 20-element looped-arrow lattice. Products are normal
+and strongly Sperner with log-concave profiles, palindromic exactly
+without looped-arrow factors. Claim 23 separately bounds the size of
+principal ideals of indecomposables in any distributive interval.
+
+[Palindromy](notes/2026-12-31-190629-loopless-palindromy-and-sperner-products.md)
+is equivalent to Booleanity for loopless representation-finite Artin
+algebras, including all hereditary cases (66). The first coefficient
+counts bricks and strictly exceeds the penultimate coefficient in every
+non-Boolean loopless case. Even representation-directed algebras can
+violate bottom-heaviness (24). Every one-sided loop trap nevertheless has
+[nested chains](notes/2026-12-31-191339-nested-chains-for-loop-traps.md)
+and a unimodal, strongly Sperner lattice, with strict reverse
+bottom-heaviness at every inner pair (68).
+
+[Universal S-I is refuted](notes/2026-12-31-192044-sperner-failure-for-image-closure.md)
+over every field (25). A three-vertex loop component and equioriented
+paths give a failure of strong Sperner under direct products. The local
+chain factor (67) turns that failure into an antichain strictly larger
+than every rank level. The argument is asymptotic and uses disconnected
+algebras. It leaves unimodality U open.
 
 The three-geometry interaction layer (2026-07-16) is now structural
 theory: `Δ` identifies `L_I` with the extreme-point-tight pairs
@@ -190,11 +196,13 @@ For the full loop-trap family, all `h`-circuits are classified and
 three boundary is retained as established context, not as a live route under
 the owner's supersolvability pivot.
 
-The shuffle obstruction is stem-transversal leakage. SH descends to quotient
-algebras, and the connected Dynkin locus over `GF(2)` is now complete:
-`A₁,A₂`, all `A₃`, alternating `A₄`, and source/sink `D₄`, with no positive
-rank-at-least-five cases. This is a transfer theorem plus a boundary
-certificate, not a continuing Dynkin census. For every orientation of type A,
+The [shuffle classification](notes/2026-12-31-175709-shuffle-classification-for-split-algebras.md)
+holds for all split representation-finite algebras (45, 50).
+The radical-square-zero two-cycle gives a smallest failure. All
+nonsimple [copoints transfer](notes/2026-12-31-175709-copoints-from-top-and-socle-and-exact-transport.md)
+under separation, and top and socle data compute their counts (28).
+
+For every orientation of type A,
 q/s/h now have an exact source/sink cover model. Tight-pair alpha is also exact
 for homogeneous linear and cyclic Nakayama algebras, with defect
 `ceil(n/r)`, so the compatibility defect is unbounded.
@@ -243,7 +251,7 @@ realizability even inside hereditary type A.
 
 ## Durable claims
 
-Exact statements, statuses, and evidence for 65 stable claim IDs are in
+Exact statements, statuses, and evidence for 68 stable claim IDs are in
 [`CLAIMS.md`](CLAIMS.md). Historical references to a ledger row mean the
 claim with that ID in the catalog.
 
@@ -252,12 +260,10 @@ claim with that ID in the catalog.
 | ID | Question | Current leverage | Exact obstruction | Best next discriminator |
 |---|---|---|---|---|
 | O10 (EXT-MUT) | Classify the finer half-cancellation mutation profiles; compactness, the type-A rank maximum, and all maximal q/s words are solved. | Claims 61--65 give the exact radical update, compact=`functorially finite`, finite-layer candidates, `max |G|=floor((n-1)/2)`, the colour penalty `n>=2|G|+E+1`, and the exact six-word even-rank/two-word odd-rank maximum language. | Even at the maximum, support lengths and orientations are highly nonunique; the full attainable length/overlap vectors and near-maximum words remain unclassified.  In arbitrary type, first layers bound candidates but their normal/conormal minimalization is not structural. | Use claim 65's finite defect budget to classify maximum support-shape vectors, then the first near-maximum layer; alternatively determine first-layer survival without enumerating the layer. |
-| O8 (SH-1) | Characterize the algebras whose `L_I` word language is the shuffle product of the `L_Q` and `L_S` languages (Q1 refuted, row 45). | Lemma STL (48) isolates leakage; SH descends to quotients (50); the connected Dynkin locus over GF(2) is completely classified. | Field-independence of the negative D/E certificates is not proved, and quotient descent gives obstructions but no converse or non-hereditary positive criterion. | Identify quotient-minimal bad algebras and a structural sufficient condition for SH; do not extend the Dynkin rank census. |
+| O8 (SH-1) | Characterize the shuffle property beyond split algebras. | Claims 45, 50 give the split classification and AR graph transfer. | Valued cases outside the split list. | Use the marked valuations. |
+
 | O9 (TP-EX) | Exploit tight pairs and fiber intervals for compatibility defects, fiber statistics, and the `R_I`↔`L_Q` rank bridge. | Claim 46 gives the exact tight-pair law; claim 52 gives `δ=ceil(n/r)` for every homogeneous linear/cyclic Nakayama algebra; fibers are `[icl(sp Q),Q]`. | Arbitrary type-A orientations have larger defects not controlled solely by rank, while the minimal fiber section is non-monotone. | Derive the arbitrary-orientation path statistic from the source/sink cover model; keep systematic fiber generating functions in `enumeration`. |
-| O2 | Classify nonsplit artin algebras with distributive `L_I`. | Claim 30 settles all split basic algebras over every field; claim 23 proves finite representation type for all artin algebras, and F1/F1-U/LOC (12, 21, 32) remain available. | Division rings and valued species are not covered by the ordinary separated-quiver argument. | Determine which valued rank-two species satisfy the image-closure criterion before extending the looped-arrow classification. |
-| O3 | What rank properties follow for distributive image-closed lattices, and which dominance posets occur in nonsplit scope? | Claim 30 identifies every split basic lattice as a product of chains, Boolean lattices, and the 20-element looped-arrow lattice; claim 23 gives finite principal dominance ideals and strict module-length growth in general. | The arbitrary nonsplit dominance-poset classification is open; the old general ideal-lattice realizability obstruction no longer applies to the classified split locus. | Derive the rank consequences of the explicit split product factors and compare them with the first valued-species cases. |
-| O4 | Find a module-theoretic formula for `μ_I(x) ≥ 2` and decide exact μ-value transport. | LOC and F1-U identify `μ_I(x)` with maximal image-closed subclasses of `U_x`; rows 28–29 transport cones and `μ=1`, with matching B₂/D₄ values in the test case. | The separated-quiver map preserves Gen/Cogen cones but not the whole ambient image-closed lattice, so multiplicities above one are not yet controlled. | Express maximal avoiders by minimal independent F1-violation directions, or produce a transported pair with unequal μ. |
-| O6 | Characterize palindromy, hereditary bottom-heaviness, and possible strong-Sperner behavior. | Self-duality makes opposite-invariance automatic (6); BH-I is refuted (24), while all hereditary/Nakayama census cases are bottom-heavy and exact Sperner evidence is positive. | The failed universal BH law removes the main coefficient inequality, and exact widths are unavailable for the largest census lattices. | Search for a structural palindromy criterion first; treat hereditary BH-I′ and strong Sperner as separate conjectures, not repairs of BH-I. |
+| O6 | Characterize palindromy with loops and hereditary bottom-heaviness. | Claims 30, 66 settle distributive and loopless palindromy. Universal Sperner and strong Sperner are refuted (25), while all loop traps admit nested chains (68). | Directedness alone does not imply BH-I′ (24). Equal end coefficients need not settle palindromy with loops. | Use the end coefficients for algebras with loops. The hereditary question needs control of intermediate ranks. |
 | O7 | Identify exact literature precedents for Lemma SP, the copoint-count lemma, and the Boolean class. | CFY and Enomoto–Sakai statements already checked in 13 and 35; Edelman–Jamison/Saks pointers are recorded. | No exact source has yet been matched to these three statements with the ledger's conventions. | Check theorem-level statements and hypotheses before changing any status to `proved/literature`. |
 
 ## Corrections and durable obstructions

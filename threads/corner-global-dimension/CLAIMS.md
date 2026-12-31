@@ -211,12 +211,52 @@ Evidence: [Proof and sources](notes/2026-12-05-013109-corner-dimensions-of-trunc
 
 Dependencies: 1, 13 and self-orthogonal-pathologies:32.
 
-### 21. Second-syzygy finiteness for total-degree cubic truncations
+### 21. Second syzygies and corner dimension of total-degree cubic truncations
 
 Status: proved/agent
 
-Statement: Let R=k[x₁,…,xₑ]/(x₁,…,xₑ)³. Finite second-syzygy type holds exactly for e≤3. For e≥4 the corner global dimension is three. For e=3 the generator dimension is three despite finite second-syzygy type.
+Statement: For R=k[x₁,…,xₑ]/(x₁,…,xₑ)³ over any field, finite second-syzygy type holds exactly for e≤3. For e≥4 the corner global dimension is three. For e=3 both the generator dimension and the corner global dimension are three over every field, despite finite second-syzygy type.
 
-Evidence: [Proof and sources](notes/2026-12-05-013556-second-syzygies-in-total-degree-cubic-truncations.md)
+Evidence: [Second syzygies](notes/2026-12-05-013556-second-syzygies-in-total-degree-cubic-truncations.md) · [Six-dimensional algebra](notes/2026-12-31-191444-a-six-dimensional-algebra-for-the-cubic-truncation.md) · [Length-four test](notes/2026-12-31-191444-the-length-four-test-for-the-cubic-truncation.md) · [Perfect-field case split](notes/2026-12-31-192428-the-three-variable-cubic-truncation-has-corner-dimension-three.md) · [Uniform obstruction over every field](notes/2026-12-31-192943-the-cubic-corner-obstruction-over-every-field.md)
 
-Dependencies: 1, 5 and 20.
+Dependencies: 1, 5, 20 and 22.
+
+### 22. A criterion by torsionless modules with specified duals
+
+Status: proved/agent
+
+Statement: c.gldim R≤2 iff there is a finite list of finite right modules X with point-separating left submodules F⊆Hom_R(X,R), including the regular pair, whose sums and summands with maps preserving the specified duals under pullback admit categorical kernels. The minimum number of indecomposable pair types is n₂(R). There is a finite test per list and a positive semidecision over finite fields and ℚ.
+
+Evidence: [Reduction of projectives and the finite test](notes/2026-12-31-190321-corner-dimension-two-by-torsionless-modules-with-specified-duals.md)
+
+Dependencies: none.
+
+### 23. A sharp bound from the ambient simple count
+
+Status: proved/agent
+
+Statement: For R=eBe with gl.dim B≤2 and t=n(B)−n(R), both big finitistic dimensions of R are at most t+2, attained in finite global dimension for each t≥0. The number of types in add(Be) is unbounded at n(B)=3, n(R)=2 over each field.
+
+Evidence: [Bound and examples](notes/2026-12-31-190321-sharp-big-finitistic-bound-and-heredity-chain-for-monomial-hosts.md)
+
+Dependencies: 14 for sharpness.
+
+### 24. Quasi-hereditary hosts for monomial algebras
+
+Status: proved/agent
+
+Statement: For finite-dimensional split monomial R, c.gldim_qh R = c.gldim R ≤ 2. If R is acyclic the minimum over acyclic hosts also agrees. The append and delete host has a heredity chain obtained by removing words in decreasing length and is acyclic for acyclic R.
+
+Evidence: [Heredity chain](notes/2026-12-31-190321-sharp-big-finitistic-bound-and-heredity-chain-for-monomial-hosts.md#the-monomial-host-has-a-heredity-chain-cgd-005)
+
+Dependencies: self-orthogonal-pathologies:27.
+
+### 25. Finite second-syzygy type does not suffice
+
+Status: proved/agent
+
+Statement: Over each algebraically closed field of characteristic zero a 34-dimensional split basic algebra of radical cube zero has finite second-syzygy type on both sides and corner global dimension three. In particular uniform nonnegative integral factorization rank for the higher extension matrices in degrees at least three does not imply corner global dimension at most two.
+
+Evidence: [Algebra and finite type](notes/2026-12-31-191444-eight-source-modules-with-finite-second-syzygy-type.md) · [Host restrictions](notes/2026-12-31-191444-a-six-dimensional-algebra-for-the-cubic-truncation.md) · [Length-four test](notes/2026-12-31-191444-the-length-four-test-for-the-cubic-truncation.md) · [Obstruction from the source maps](notes/2026-12-31-191444-finite-second-syzygy-type-does-not-suffice-for-a-level-two-corner.md)
+
+Dependencies: 10, 21 and 22.

@@ -158,27 +158,30 @@ Evidence:
 
 Dependencies: none
 
-### 15. Lollipop family data
+### 15. Lollipop intervals and rank polynomial
 
-Status: verified-computationally (`r=2..12`, `GF(2)`); dependency-cycle inference uses row 1
+Status: proved/agent (all fields, `r>=2`)
 
-Statement: **Lollipop family data.** For `A_r`, every `r=2..12` has `2r+1` indecomposables, `(r+1)(r+2)` closed sets, profile `[r+1]_q[r+2]_q`, and the recorded interval parametrization. For `r>=3`, normalized matching fails and dependency cycles prove nonsupersolvability, yet exact Greene--Kleitman verifies Peckness.
-
-Evidence:
-- `results/lollipop_supersolvable_family.md`; `data/lollipop_supersolvable_family.json`; `archive/2026-07-11-structural-reset/scripts/python/lollipop_supersolvable_family.py`
-
-Dependencies: trace-top-peck:1
-
-### 16. Lollipop family theorem (all r)
-
-Status: open (owner Priority 1)
-
-Statement: Lollipop family theorem (all r): the row-15 formulas, parametrization, nonsupersolvability r>=3, and Peckness as a theorem for every r>=2.
+Statement: For A_r=k(1 → 2, loop x at 2)/(ax,x^r), r≥2, let U_i
+be the length-i Jordan block at 2 and W_i the extension with k at 1
+mapping onto its socle, with W_0 the simple at 1. The lollipop `A_r` has `2r+1` indecomposables. Its closed sets are the initial segments of the `U`'s with or without `W_0`, and such segments of lengths `t-1` or `t` together with `W_0,W_s,...,W_t` for `1<=s<=t<=r`. There are `(r+1)(r+2)` closed sets with polynomial `[r+1]_q[r+2]_q`.
 
 Evidence:
-- archive/2026-07-11-structural-reset/agents/codex/CURRENT-RESEARCH-DIRECTIONS.md (Current Priorities 1), archive/2026-07-11-structural-reset/agents/codex/OPEN-RESEARCH-DIRECTIONS.md item 7. Related but distinct: BAL-3 (archive/2026-07-11-structural-reset/agents/codex/2026-07-04-1600-balance-corrections-lollipop.md) proves the lollipop antimatroid BALANCED (1/3-2/3) via Eppstein's cdim-2 theorem, but cdim=2 is computed only for r=3,4 and the memo marks the all-r structural cdim proof "to write"; it assumes the row-15 parametrization pattern and does NOT close this row.
+- [All-r proof](notes/2026-12-31-180926-lollipop-symmetric-chains.md)
+- Earlier computations for `r=2..12` over `GF(2)` in `results/lollipop_supersolvable_family.md`, `data/lollipop_supersolvable_family.json` and `archive/2026-07-11-structural-reset/scripts/python/lollipop_supersolvable_family.py`.
 
-Dependencies: trace-top-peck:15
+Dependencies: none
+
+### 16. Lollipop symmetric chains, matching and dependency graph
+
+Status: proved/agent (all fields, `r>=2`)
+
+Statement: The lollipop lattice admits a symmetric chain decomposition, hence is Peck. Normalized matching and supersolvability each hold exactly for `r=2`. For `r>=3` the vertices `W_2,...,W_r` form a complete mutual-dependency graph with no other mutual pairs.
+
+Evidence:
+- [All-r proof](notes/2026-12-31-180926-lollipop-symmetric-chains.md)
+
+Dependencies: trace-top-peck:1, trace-top-peck:15
 
 ### 17. Fable's proposed kD4 log-concavity counterexample (248 closed sets, [1,4,9,16,23,34,46,47,35,19,9,4,1]) is
 

@@ -2,6 +2,8 @@
 
 Status: parked by owner on 2026-08-05
 
+The target was subsequently refuted as a consequence of [the bounded-poset result](../pure-injective-lattice-distributivity/notes/2026-12-31-190011-a-pure-incidence-algebra-which-is-not-auslander-regular.md) on 2026-12-31. The campaign was not resumed.
+
 ## Exact target
 
 For every field `K` and every finite-dimensional `K`-algebra `A` of finite

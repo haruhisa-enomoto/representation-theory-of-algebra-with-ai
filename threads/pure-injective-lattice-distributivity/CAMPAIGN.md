@@ -1,6 +1,6 @@
 # Campaign strand: pure injective lattice distributivity
 
-Status: conjecture resolved (proved/agent); theory-development follow-up dormant (idle since 2026-08-07)
+Status: conjecture resolved (proved/agent); theory-development follow-up dormant (legacy results updated 2026-12-31)
 
 The owner authorized the full-resolution umbrella campaign to pivot among any
 conjectures and asked that substantial targets be separated into threads. The

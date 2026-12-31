@@ -2,7 +2,7 @@
 
 Status: complete; published as [`arXiv:2610.00413v1`](https://arxiv.org/abs/2610.00413v1) (2026-09-30); no current allocation (Dynkin extremum set aside 2026-10-02)
 Active mode: none (Dynkin extremum direction set aside by the owner on 2026-10-02; manuscript submitted and frozen)
-Last updated: 2026-12-13T08:12:38+09:00 by Codex
+Last updated: 2026-12-31T18:03:52+09:00 by Codex
 Claim catalog: [`CLAIMS.md`](CLAIMS.md)
 Active state: none. [`ACTIVE.md`](ACTIVE.md) is a historical snapshot that uses pre-2026-10-07 claim numbers.
 Campaign contract: [`CAMPAIGN.md`](CAMPAIGN.md) (cover-free campaign, paused by the owner on 2026-09-05)
@@ -107,8 +107,8 @@ Serre inclusion, compensation `c>=r` under separated extension supports,
 head/socle functor formulas for `c` and `r`, graded interval asymptotics for
 any nonnegative grading, and the magnitude of representation-finite poset
 subspace categories. In the directed one-simple case the deletion step reads
-`chi(C)>=chi(S)+chi(C/[S])>=chi(S)+chi(C/S)`; arbitrary recollement
-superadditivity is open (Claim 25)
+`chi(C)>=chi(S)+chi(C/[S])>=chi(S)+chi(C/S)`; general recollement superadditivity now follows from local
+monotonicity (Claim 25)
 ([recollement account](notes/2026-09-22-184134-serre-quotients-and-recollement-picture.md)).
 
 **Exact surplus identities (Claims 2–3, 9–20).** Weighted top/socle and
@@ -122,22 +122,27 @@ magnitude-monotone (Claim 19).
 **Beyond Conjecture A.**
 
 - Arbitrary fields (Claims 21–24): valued AR count, hereditary formula
-  `chi=(h-1)chi(Lambda)`, local/colocal equality; generalized conjecture open.
+  `chi=(h-1)chi(Lambda)`, local/colocal equality. The
+  [generalized inequality and equality criterion](notes/2026-12-31-175010-magnitude-by-unfolding-valued-ar-quivers.md)
+  hold even with base lengths over commutative Artinian rings (proved/agent).
   Claim 21 uses [irreducibility of almost split components](../fd-atlas-problem-resolution/notes/2026-12-13-081238-tang-no-loop-audit.md#canonical-implications) to exclude loops over arbitrary fields.
-- Idempotents and vertex supports (Claims 25–32): recollement
-  superadditivity is proved for primitive idempotents, Dynkin and string
-  algebras, open in general; finite Galois covers multiply magnitude;
-  vertex-quotient excess has a Möbius expansion with proved positivity in
-  the node-splitting/radical-square-zero class; the nonstandard family of
-  Claim 29 has excess `2(m-1)` supported only on the whole vertex set;
-  augmented magnitude homology realizes the coefficients as Euler
-  characteristics. A cover-free node-splitting theorem is in the
-  [node-splitting note](notes/2026-09-05-091058-node-splitting-magnitude-surplus.md).
+- Idempotents and vertex supports (Claims 25–32). Both
+  [local monotonicity under corners and recollement superadditivity](notes/2026-12-31-180228-local-monotonicity-under-corners-and-recollement-superadditivity.md)
+  hold for every representation-finite algebra over an algebraically closed
+  field. The [vertex-support coefficients](notes/2026-12-31-175822-nonnegative-boolean-coefficients-for-magnitude-excess.md)
+  of excess are nonnegative in the same generality, giving all mixed
+  differences. Finite Galois covers multiply magnitude. The nonstandard
+  family of Claim 29 has excess `2(m-1)` supported only on the whole vertex
+  set. Augmented magnitude homology realizes the coefficients as Euler
+  characteristics.
+
 - Tau-categories (Claims 33–40): strict formula `chi=2N-a-p` with negative
   values possible; triangulated `chi=N-a/2`; monomial Auslander-regular
-  equality characterizes Nakayama algebras; ambient-simple bound for finite
-  hereditary torsionfree classes open (Claim 36), proved for Nakayama and
-  directed one-simple cases; Serre-localization defect formula.
+  equality characterizes Nakayama algebras; the
+  [ambient-simple bound](notes/2026-12-31-174814-ambient-simple-bound-for-hereditary-torsionfree-classes.md)
+  holds for all finite faithful hereditary torsionfree classes, including
+  over representation-infinite algebras (Claim 36). See also the
+  Serre-localization defect formula.
 - Dynkin-derived classes (set aside): type A has `chi=n` for every
   representative. D4: `chi` is 4 or 5, with 5 exactly for hereditary
   representatives (Claim 46). D5, E6: nonhereditary global-dimension-two
@@ -165,22 +170,19 @@ and the paused handoff.
 See [`CLAIMS.md`](CLAIMS.md). Claims 1–8 are the main theorem and its proof
 components; 9–20 are exact identities and reformulations; 21–45 develop
 magnitude beyond the conjecture; 46–47 record the set-aside Dynkin direction.
-Claims 24, 25, 31 and 36 are open conjectures.
+Claims 25, 31 and 36 are proved/agent by the constructing agent
+Codex /root/magnitude, without independent audit or owner check.
 
 ## Current opportunities
 
 Nonexhaustive; none is an owner allocation.
 
-- Generalized Conjecture A over arbitrary fields (Claim 24).
-- Recollement superadditivity and local monotonicity for nonprimitive
-  idempotents (Claim 25).
-- Positivity of vertex-support coefficients (Claim 31), and the proposed sharp
-  bound `s(s+1)/2` on the number of nonthin indecomposables of a directed
-  algebra of excess `s` (see the positive-excess note).
-- The ambient-simple bound (Claim 36), and the sharper Serre-localization
-  comparison `chi(F)>=chi(mod e Lambda e)`, with equality exactly when
-  localization preserves indecomposables. Strict positivity when some
-  indecomposable splits is the unproved part.
+- The proposed sharp bound `s(s+1)/2` on the number of nonthin
+  indecomposables of a directed algebra of excess `s` (positive-excess note).
+- The sharper Serre-localization comparison `chi(F)>=chi(mod e Lambda e)`,
+  with equality exactly when localization preserves indecomposables.
+  Strict positivity when some indecomposable splits remains unproved.
+
 - Non-strict finite tau-categories with boundary: the kernel functors
   correcting the strict mesh identity are the missing ingredient.
 - Magnitude homology: relative maps, the support filtration and Yoneda

@@ -15,16 +15,17 @@ Evidence:
 
 Dependencies: none
 
-### 2. Conjecture BH
+### 2. Bottom-heaviness
 
-Status: open
+Status: proved/agent (directed and radical-square-zero cases at the stated scopes), open in general
 
-Statement: Conjecture BH: a_k >= a_{n-k} for k <= n/2; equivalent: V_k <= V_{n-k} (violator counts); #closed_k >= #feasible_k; junction-closed ideals_k >= junction-traced filters_k (all forms for k <= n/2). Over an algebraically closed field, holds WITH EQUALITY on all rep-finite rad^2-zero algebras (palindromicity corollary of the cross-thread r2z theorem - see row 28)
+Statement: For every representation-finite algebra, BH asks whether `a_i>=a_{n-i}` for `i<=n/2`. For representation-directed algebras over an algebraically closed field, or with all indecomposable endomorphism residue fields the ground field, `a_i>=a_j` whenever `i<j` and `i+j>=n`. In particular the upper half is weakly decreasing. For radical-square-zero algebras over an algebraically closed field BH holds with equality.
 
 Evidence:
-- archive/2026-07-11-structural-reset/agents/bh_campaign_summary.html; archive/2026-07-11-structural-reset/agents/codex/2026-07-07-0900-recursion-corrected.md; archive/2026-07-11-structural-reset/agents/codex/2026-07-10-1200-r2z-theorem-proved.md; threads/result-audit/notes/2026-07-11-1354-q1-radical-square-zero-audit.md
+- `threads/bh-campaign/notes/2026-12-31-182822-directed-rank-inequalities-and-cyclotomy.md`
+- `threads/result-audit/notes/2026-07-11-1354-q1-radical-square-zero-audit.md`
 
-Dependencies: bh-campaign:28
+Dependencies: op-invariance:14, op-invariance:36
 
 ### 3. Conjecture S
 
@@ -61,45 +62,47 @@ Dependencies: none
 
 ### 6. BH and U FALSE for abstract convex geometries
 
-Status: verified-computationally (all 485 four-point geometries, exhaustive); proved/agent (V and claw exclusions); unverified (conditional Stanton exclusion)
+Status: verified-computationally (all 485 four-point geometries, exhaustive); proved/agent (module exclusions over algebraically closed fields)
 
-Statement: BH and U FALSE for abstract convex geometries: V-poset [1,1,2,1] at 3 points; 64/485 four-point geometries fail BH, 6/485 fail unimodality ([1,2,1,2,1]). The V is non-module-realizable by the proved common-top principle, and the claw is not a Fac-poset of any distributive algebra over an algebraically closed field. The Stanton-shape exclusion via Gottwald rectangles remains conditional on row 8's exact source audit.
+Statement: BH and U FALSE for abstract convex geometries: V-poset [1,1,2,1] at 3 points; 64/485 four-point geometries fail BH, 6/485 fail unimodality ([1,2,1,2,1]). The V is non-module-realizable by the proved common-top principle, and the claw is not a Fac-poset of any distributive algebra over an algebraically closed field. Claim 9 excludes nonunimodal distributive examples over algebraically closed fields.
 
 Evidence:
 - archive/2026-07-11-structural-reset/agents/codex/2026-07-06-2300-bh-dichotomy.md; archive/2026-07-11-structural-reset/agents/codex/2026-07-07-0300-unimodality-landscape.md; archive/2026-07-11-structural-reset/agents/fable4.md
 
-Dependencies: bh-campaign:8
+Dependencies: bh-campaign:9
 
-### 7. ORT: hereditary Dynkin profile = Poincare polynomial of the Weyl group (bijection Cw <-> w, |ind Cw| = N - l(w))
+### 7. Hereditary Dynkin profiles and type A Peckness
 
-Status: proved/literature (exact source audit in `result-audit/notes/2026-07-11-1415-q4-hereditary-schubert-audit.md` and `op-conjecture-paper`)
+Status: proved/literature (ORT profile), proved/agent (Peck cases)
 
-Statement: ORT: hereditary Dynkin profile = Poincare polynomial of the Weyl group (bijection C_w <-> w, \|ind C_w\| = N - l(w), which still yields the palindromic Poincare polynomial P_W(q)), orientation-independent, palindromic + unimodal (classical), so U and BH (with equality) hold there. S there is NOT literature - only computationally verified (rows 4-5)
-
-Evidence:
-- references/items/papers/oppermann-reiten-thomas-quotient-closed-subcategories-of-quiver-representations/source/
-
-Dependencies: bh-campaign:4, bh-campaign:5
-
-### 8. Gottwald
-
-Status: unverified (literature source cited; exact source audit pending)
-
-Statement: Gottwald: distributive L_Q = product of rectangle-grid ideal lattices (Gaussian binomials)
+Statement: Over an algebraically closed field, a hereditary Dynkin quiver has the Weyl-group Poincaré polynomial for its profile, with missing modules counted by Coxeter length. Its lattice is Peck for every orientation of type A. A radical-square-zero algebra in the same field scope is also Peck if the full separated graph is a disjoint union of paths, including isolated vertices.
 
 Evidence:
-- references/items/papers/gottwald-the-lattice-of-subobject-closed-subcategories-and-colocal-type/source/
+- `threads/bh-campaign/notes/2026-12-31-182515-weak-order-and-type-a-peckness.md`
+- `threads/result-audit/notes/2026-07-11-1415-q4-hereditary-schubert-audit.md`, `threads/result-audit/notes/2026-07-11-1354-q1-radical-square-zero-audit.md`
 
 Dependencies: none
 
-### 9. P1 (distributive case)
+### 8. Local type and the rectangle description
 
-Status: unverified (conditional on row 8's pending exact Gottwald audit; the elementary assembly is proved/agent)
+Status: proved/literature (CFY criterion and Gottwald theorem after duality)
 
-Statement: P1 (distributive case): CFY-distributive A (all indecs local) has R_A = product of Gaussian binomials: symmetric, unimodal, BH with equality; mechanism = common-top principle (two locals with a common quotient share their top simple; every abstract V completes to a diamond under the projective cover; common-top attribution vs Gottwald's own proof left unchecked at CODEX.md milestone 174)
+Statement: For a finite-dimensional algebra over an algebraically closed field, distributivity of `L_Q` is equivalent to all indecomposables having simple top. Under this hypothesis the lattice is a product of rectangular Young lattices, one per simple.
 
 Evidence:
-- archive/2026-07-11-structural-reset/agents/codex/2026-07-06-2300-bh-dichotomy.md; archive/2026-07-11-structural-reset/agents/bh_campaign_summary.html
+- `threads/bh-campaign/notes/2026-12-31-182139-distributive-rectangles-and-peckness.md`
+- [Campanini–Fedele–Yıldırım](https://arxiv.org/abs/2511.19223v1) `prop_iff_unique_max`, [Gottwald](https://arxiv.org/abs/1710.06027v3) `arxiv-source.tex` lines 1862–1915.
+
+Dependencies: none
+
+### 9. Peckness in the distributive case
+
+Status: proved/agent
+
+Statement: Over an algebraically closed field a distributive `L_Q(A)` is Peck and `R_A` is a product of Gaussian binomials, hence cyclotomic. Each rectangle of height `h` and width `w` contributes the Gaussian binomial with parameters `h+w,h`.
+
+Evidence:
+- `threads/bh-campaign/notes/2026-12-31-182139-distributive-rectangles-and-peckness.md`
 
 Dependencies: bh-campaign:8
 
@@ -224,16 +227,16 @@ Evidence:
 
 Dependencies: none
 
-### 21. "Self-injective => palindromic" was reported false on 9/14 self-injective zoo algebras, including symmetric
+### 21. Self-injective palindromy
 
-Status: unverified (legacy counterexample sweep lacks the required paired data artifact)
+Status: proved/agent (classification), refuted (unconditional self-injective implication)
 
-Statement: "Self-injective => palindromic" was reported false on 9/14 self-injective zoo algebras, including symmetric Brauer trees, preprojective A3 with profile `[1,3,7,13,18,23,23,21,17,11,6,3,1]`, and `fd_binomial_00017`; only Nakayama members were palindromic.
+Statement: For a representation-finite self-injective algebra over an algebraically closed field, rank symmetry, equality of rank two and corank two, and the Nakayama property are equivalent. In that case `L_Q` is a product of chains and `R_A` a product of q-integers. Even symmetric algebras can fail rank symmetry.
 
 Evidence:
-- archive/2026-07-11-structural-reset/agents/codex/2026-07-09-0000-selfinjective-refuted.md; archive/2026-07-11-structural-reset/scripts/python/selfinjective_palindromy_sweep.py
+- `threads/bh-campaign/notes/2026-12-31-182217-projective-deletion-and-self-injective-palindromy.md`
 
-Dependencies: none
+Dependencies: bh-campaign:29
 
 ### 22. Log-concavity FALSE
 
@@ -246,16 +249,16 @@ Evidence:
 
 Dependencies: none
 
-### 23. Normalized matching FALSE in general (only a sufficient certificate)
+### 23. Normalized matching is unnecessary
 
-Status: refuted
+Status: refuted (necessity)
 
-Statement: Normalized matching FALSE in general (only a sufficient certificate): lollipop family fails NM for every computed r = 3..12 yet is Peck (NM holds at r = 2); loop-tail and D4 also fail NM
+Statement: The lollipops for every `r>=3` over every field are Peck despite failing normalized matching. The matching condition holds at `r=2`.
 
 Evidence:
-- archive/2026-07-11-structural-reset/agents/codex/2026-06-09-0820-lollipop-nonsupersolvable-peck.md; results/lollipop_supersolvable_family.md; data/lollipop_supersolvable_family.json; archive/2026-07-11-structural-reset/scripts/python/lollipop_supersolvable_family.py; results/d4_fable_rank_check.md (D4 NM=False); results/counterexamples/loop_tail_rank_fail.md
+- `threads/trace-top-peck/notes/2026-12-31-180926-lollipop-symmetric-chains.md`
 
-Dependencies: none
+Dependencies: trace-top-peck:16
 
 ### 24. Middle-peak conjecture (max at middle rank) FALSE
 
@@ -268,49 +271,51 @@ Evidence:
 
 Dependencies: none
 
-### 25. The top-heavy step lemma (cube-edge removals are top-centered) was reported false
+### 25. Top-heavy cube step
 
-Status: unverified (legacy counterexample sweep lacks the required paired data artifact)
+Status: refuted
 
-Statement: The top-heavy step lemma (cube-edge removals are top-centered) was reported false: 30/92 nonzero edges had removal center of mass below the ambient center, including lollipop `[U2]+U1` with `3.30 < 3.5`.
+Statement: Removal along an edge of the deflation cube can have mean rank strictly below the ambient midpoint, already for the inward type A3 fork over any field.
 
 Evidence:
-- archive/2026-07-11-structural-reset/agents/codex/2026-07-06-2100-cube-rank-attack.md; archive/2026-07-11-structural-reset/scripts/python/rank_cube_attack.py
+- `threads/bh-campaign/notes/2026-12-31-182252-two-dynkin-counterexamples-to-local-rank-laws.md`
 
 Dependencies: none
 
-### 26. Conjecture LS (every socle-step fiber polynomial palindromic) was reported false
+### 26. Socle-step fiber palindromy
 
-Status: unverified (legacy counterexample run has no stored data or reverification script)
+Status: refuted
 
-Statement: Conjecture LS (every socle-step fiber polynomial palindromic) was reported false: loop-exit `C -> C/(eps^2)` had 4/20 non-palindromic fibers, despite global symmetry of `R_C`; monomiality did not rescue the claim.
+Statement: A one-dimensional socle ideal can give a nonpalindromic fiber of restriction to the quotient, even in a hereditary radical-square-zero algebra of type D4 over any field.
 
 Evidence:
-- archive/2026-07-11-structural-reset/agents/codex/2026-07-07-1700-ls-refuted.md
+- `threads/bh-campaign/notes/2026-12-31-182252-two-dynkin-counterexamples-to-local-rank-laws.md`
+
+Dependencies: bh-campaign:15
+
+### 27. The cost of projective deletion
+
+Status: proved/agent (formula), refuted (outdegree equality)
+
+Statement: For a representation-finite Artin algebra the number `d(S)` of nonprojective split projectives after deleting `P_S` is the number of distinct noninjective indecomposable summand types of `rad P_S`. Over an algebraically closed field this can be strictly smaller than the quiver outdegree, even for symmetric algebras.
+
+Evidence:
+- `threads/bh-campaign/notes/2026-12-31-182217-projective-deletion-and-self-injective-palindromy.md`
+- `archive/2026-07-11-structural-reset/agents/fable4.md`, `archive/2026-07-11-structural-reset/agents/codex/2026-07-08-2100-level2-theorem.md`
 
 Dependencies: none
-
-### 27. Fable deletion package
-
-Status: open (listed pieces proved/agent; level-two-symmetry consequence refuted)
-
-Statement: Fable deletion package: the zero case for `d(S)=outdeg(S)`, the split-projective identity `d(S)+(s-1)=#split projectives of C_S`, and the D4 relocation instance are retained. The claimed consequence `a_2=a_{n-2}` for all rep-finite algebras is false: row 29 gives `a_2-a_{n-2}=|Q_1|-a(A)`, generally positive. The full `d(S)=outdeg(S)` statement remains open.
-
-Evidence:
-- `archive/2026-07-11-structural-reset/agents/fable4.md`; `threads/bh-campaign/notes/2026-07-12-1910-claude-bh-level2-theorem-and-level3-reduction.md`
-
-Dependencies: bh-campaign:29
 
 ### 28. Palindromy characterization
 
-Status: open (characterization/converse); proved/agent (cyclotomic product implies palindromic); verified-computationally (278-profile converse scope); conditional/unverified components as cited
+Status: proved/agent (directed criterion and finite Coxeter case), verified-computationally (278 palindromic profiles), open (general converse)
 
-Statement: Palindromy characterization. Positive classes include hereditary Dynkin, Nakayama, the row-9 distributive package conditional on its Gottwald audit, and rep-finite radical-square-zero over an algebraically closed field. Certified negative families include bowties, loop-tail, and an acyclic gentle crossing algebra; the legacy self-injective sweep is row 21 certification debt. Neither gentleness, acyclicity, nor OP decides palindromy. Necessary obstruction: row 29. Empirical law: palindromic profile iff cyclotomic product; the forward implication is proved, while the converse is verified on 278/278 independently harvested palindromic profiles.
+Statement: In the directed scope of claim 2, palindromy is equivalent to the Kazhdan–Lusztig polynomial `P_{e,w_A}=1`. Its first nonconstant coefficient measures the first strict BH difference. If the ambient Coxeter group is finite, palindromy is equivalent to a cyclotomic product. For general representation-finite algebras cyclotomy implies palindromy and the converse remains open.
 
 Evidence:
-- `threads/bh-campaign/notes/2026-07-12-2330-claude-cyclotomic-law-sweep.md`; `threads/bh-campaign/notes/2026-07-12-1910-claude-bh-level2-theorem-and-level3-reduction.md`; `threads/result-audit/notes/2026-07-11-1354-q1-radical-square-zero-audit.md`; `archive/2026-07-11-structural-reset/agents/codex/2026-07-10-2100-crossing-counterexample.md`
+- `threads/bh-campaign/notes/2026-12-31-182822-directed-rank-inequalities-and-cyclotomy.md`
+- `threads/bh-campaign/notes/2026-07-12-2330-claude-cyclotomic-law-sweep.md`
 
-Dependencies: bh-campaign:9, bh-campaign:21, bh-campaign:29
+Dependencies: bh-campaign:2, op-invariance:14
 
 ### 29. BH2 theorem
 
@@ -323,16 +328,25 @@ Evidence:
 
 Dependencies: none
 
-### 30. Level-three package
+### 30. The third coefficient and its comparison
 
-Status: proved/agent (named tools and reduction); open (Lemma L, R3 aggregate, and BH3)
+Status: proved/agent (numerical formula and reduction), open (general BH3)
 
-Statement: **Level-three package.** Chain transport and the PP, MP, SDR, PO, R2, AS, and LP results give the corrected species decomposition of `a_3-a_{n-3}`. After the refutations of sharp `(dagger)` and global INT, BH at level three is reduced exactly to Lemma L (both-epi at a local summand forces injectivity) plus the R3 aggregate for local mono chains.
+Statement: For a basic representation-finite algebra over an algebraically
+closed field with v vertices and e arrows,
+a₃ = C(v,3) + (v−1)e + Σ_i (C(out_i,2) + C(in_i,2)) + U₃,
+where U₃ counts uniserial types of length three. The quotient-closed
+supports need not be quotient chains. The comparison with corank three
+reduces to the local both-epimorphism lemma and the aggregate bound
+for local monomorphism chains in the cited assembly.
 
 Evidence:
-- `threads/bh-campaign/notes/2026-07-13-1200-claude-program-milestone-synthesis.md`; `threads/bh-campaign/notes/2026-07-13-0210-claude-r2-theorem-proved.md`; `threads/bh-campaign/notes/2026-07-13-0225-claude-r3-shrunk-final-assembly.md`
 
-Dependencies: none
+- [Numerical coefficient via annihilator factors](notes/2026-12-31-183756-numerical-rank-three-by-annihilators.md)
+- [Difference](notes/2026-07-12-1910-claude-bh-level2-theorem-and-level3-reduction.md), [transport](notes/2026-07-12-2000-claude-chain-transport-bijection.md)
+- [Reduction](notes/2026-07-13-1200-claude-program-milestone-synthesis.md), [assembly](notes/2026-07-13-0225-claude-r3-shrunk-final-assembly.md), [two vertices](notes/2026-07-13-0240-claude-v2-case-falls.md)
+
+Dependencies: op-invariance:7, bh-campaign:29
 
 ### 31. Abstract Sperner boundary
 
@@ -378,24 +392,58 @@ Evidence:
 
 Dependencies: none
 
-### 35. Lazy-maximal/copoint trace package
+### 35. Copoint traces and lazy maximal submodules
 
-Status: proved/agent (structural and local theorems); verified-computationally (specified GF(2) scope); open (general equality and scope)
+Status: proved/agent (stated positive cases), refuted (unrestricted extension), open (general algebraically closed finite type)
 
-Statement: **Lazy-maximal/copoint trace package.** For every indecomposable, `lambda<=mu`; lazy maximals are exactly copoint traces that are maximal submodules, and every outside indecomposable co-covers such a trace. A local indecomposable has `lambda=mu=1`, with radical as its unique trace. Equality holds on 19 specified split GF(2) models (about 200 indecomposables). In general, coatom-hyperplane and radical-absorption remain independent residues; shallow-cover addresses only the latter. Whether representation-finiteness is necessary is open.
+Statement: Over every Artin algebra each copoint trace `V` in an indecomposable `N` contains its radical and `N/V` is semisimple isotypic. Lazy maximals correspond to copoints with simple quotient. All such quotients are simple for split representation-directed finite type (all indecomposable residues equal the field), representation-finite special biserial bound quiver algebras over any field, and indecomposables of Loewy length at most two in algebraically closed finite type. In infinite type `mu=2, lambda=0` can occur over any field.
 
 Evidence:
-- `threads/bh-campaign/notes/2026-07-13-0830-claude-lambda-trace-theorem.md`; `threads/bh-campaign/notes/2026-07-13-0900-claude-trace-maximality-scoped.md`; `threads/bh-campaign/notes/2026-07-13-0930-claude-local-lambda-mu-theorem.md`; `threads/bh-campaign/notes/2026-07-13-1030-claude-algebra-b-certification.md`; `results/bh-campaign/lambda_mu_scan_v1.md`
+- `threads/bh-campaign/notes/2026-12-31-181855-copoint-quotients-and-directed-peeling.md`
+- `threads/bh-campaign/notes/2026-12-31-183128-copoints-on-strings-and-separated-quivers.md`
+- `threads/bh-campaign/notes/2026-12-31-183156-zero-lazy-maximals-at-a-two-copoint-module.md`
+- `threads/bh-campaign/notes/2026-07-13-0830-claude-lambda-trace-theorem.md`, `threads/bh-campaign/notes/2026-07-13-0930-claude-local-lambda-mu-theorem.md`
 
 Dependencies: none
 
-### 36. Lollipop-quotient witness conjecture
+### 36. Supersolvability and quotient-minimal obstructions
 
-Status: proved/agent (descent implication); unverified (reported 4/4 sweep lacks paired data/results); open (converse)
+Status: refuted (lollipop converse), proved/agent (classification in the displayed family)
 
-Statement: **Lollipop-quotient witness conjecture.** By QF, any algebra with a lollipop `A_r` (`r>=3`) quotient has non-supersolvable `L_Q`. Conversely every currently known non-supersolvable example has such a quotient: four reported new/target cases in an interrupted 25-config sweep, with a radical-cube threshold. The converse classification is open.
+Statement: A lollipop quotient of length at least three forces nonsupersolvability.
+Over every field there are quotient-minimal loopless radical-cube-zero
+obstructions of unbounded order. More generally take an oriented path
+or cycle with admissible monomial relations and attach one distinct new
+source arrow at each marked vertex, killing all continuations of new
+arrows. These algebras have finite representation type. Nonsupersolvability
+occurs exactly on a cycle with nonempty markings where at each mark e
+a path ending at e survives of length one more than the positive forward
+distance from the preceding mark (one full turn for a single mark).
 
 Evidence:
-- `threads/bh-campaign/notes/2026-07-13-1230-claude-lollipop-witness-4of4.md`; row 33
 
-Dependencies: bh-campaign:33
+- [Full criterion and minimal quotients](notes/2026-12-31-183756-quotient-minimal-supersolvability-obstructions.md)
+- [Original conjecture](notes/2026-07-13-1230-claude-lollipop-witness-4of4.md)
+
+Dependencies: bh-campaign:32,33, trace-top-peck:16
+
+### 37. Fourth coefficient and corank counts
+
+Status: proved/agent (formulas), open (general fourth inequality)
+
+Statement: In Claim 30's setting let D count ideals whose quotient has
+four indecomposable torsionless types, m count nonloop arrows, F,G count
+unordered arrow pairs sharing head or tail without and with a loop,
+respectively, and U,V count uniserial length-three types with unequal
+outer factors or equal outer factors different from the middle,
+respectively. Then a₄ = D + m(v−2) + 3F + 2G + 2U + V. For every
+representation-finite Artin algebra the number of closed complements
+omitting precisely X among nonprojectives and t projectives equals the
+number of t-subsets of simple types meeting every residual top support
+of x in X after dividing by the trace of all nonprojectives outside X.
+
+Evidence:
+
+- [Exact difference and remaining sign comparison (4)](notes/2026-12-31-183756-fourth-rank-difference-and-top-supports.md)
+
+Dependencies: op-invariance:7, bh-campaign:29,30

@@ -1,39 +1,15 @@
 # Active state: pure injective lattice distributivity (dormant handoff)
 
-Status: dormant (idle since 2026-08-07; original conjecture resolved; see [`LEDGER.md`](LEDGER.md)).
-Last updated: 2026-08-06T21:29:07+09:00 by codex
+Status: dormant (legacy results updated 2026-12-31; original conjecture resolved; see [`LEDGER.md`](LEDGER.md)).
+Last updated: 2026-12-31T19:15:59+09:00 by Codex
 
 ## Resolved base theorem
 
 Claim 2 proves the original lattice conjecture at full scope over every field.
 
-## Active poset bridge
+## Poset results
 
-The theory-development target is Conjecture A from the ledger: a bounded
-poset with a pure regular injective coresolution has an Auslander regular
-incidence algebra.
-
-Claim 9 isolates the current bridge. If all simples are perfect and the
-incidence algebra is not Auslander regular, prove that some indecomposable
-injective `I(x)` contains a principal interval submodule `J[a,x]` with
-
-```text
-grade J[a,x] > pd S(x).
-```
-
-This global higher-grade interval assertion implies Conjecture A immediately
-from claim 1. It is verified over `GF(2)` on all 2,452 bounded posets through
-nine elements (1,426 simple-perfect cases, 12,406 injectives, 47,098
-intervals; 1,361 non-Auslander-regular cases).
-
-The stronger local assertion from claim 8 fails for exactly two injectives at
-the nine-element boundary; the same algebras have witnesses in neighboring
-injectives. Among the 1,361 non-Auslander-regular cases, 1,360 already have a
-degree-one/grade-two interval obstruction. Only the nine-element index-826
-poset needs a degree-two/grade-three witness. Current proof route: first
-formalize the degree-one defect relay using the thin up-sets
-`U(a) \ D(x)` and an extremal non-Auslander injective; then lift the argument
-one degree when every degree-one exit certificate is exhausted.
+[Claim 14](notes/2026-12-31-190011-a-pure-incidence-algebra-which-is-not-auslander-regular.md) refutes the proposed global interval implication and Conjecture A. The earlier finite censuses remain valid in their recorded ranges. [Claim 13](notes/2026-12-31-185343-punctured-boolean-lattices-realize-every-finite-purity-depth.md) gives all positive finite depths. [Claim 15](notes/2026-12-31-190148-a-classification-of-pure-finite-posets-by-order-complexes.md) classifies pure finite posets by relative cohomology.
 
 ## Secondary resolved question
 

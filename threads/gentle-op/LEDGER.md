@@ -1,8 +1,8 @@
 # Thread: gentle-op
 
-Status: dormant / legacy (last work 2026-07-14; campaign target subsumed by `op-invariance:31` for rep-finite Artin algebras and `op-invariance:38` for finite-size equidistribution over all gentle algebras over fields)
+Status: dormant / legacy (legacy results updated 2026-12-31; campaign target subsumed by `op-invariance:31` for rep-finite Artin algebras and `op-invariance:38` for finite-size equidistribution over all gentle algebras over fields)
 Active mode: none (dormant)
-Last updated: 2026-12-30 (legacy & `op-invariance:38` sync)
+Last updated: 2026-12-31T19:04:04+09:00 by Codex
 Claim catalog: CLAIMS.md
 Active state: none
 
@@ -62,26 +62,19 @@ OP thread adds unbounded terminal-overlap lines, terminal chains and fans,
 the corrected three-line source class, and equioriented double-fork families
 (claim 1). These results give more explicit class formulas.
 
-The first campaign phase also establishes a sharp negative boundary.  Scalar
-or bounded local transfer loses repeated `A_3/A_2` data; even complete
-single-line `A_3` states have incompatible reversal ranks; leaf and terminal-
-ear interfaces have unbounded remote-port memory.  A viable continuation must
-therefore perform cancellation only after several lines or the complete
-global path response are retained.
+[Claim 19](notes/2026-12-31-185441-from-interval-cuts-to-full-overlap-transfer.md)
+gives the direct global transfer on the labelled maximal strings and
+closed non-hit intents. Paired interval cuts recover the mesh, and
+middle sorting acts on the complete overlap state. The map preserves
+the selected size and the entire visible directed path set. This also
+couples arbitrary full separator contractions. The scalar and bounded
+local obstructions below remain in force.
 
 ## Durable claims
 
 The [catalog](CLAIMS.md) records the occurrence models, formulas and
 counterexamples to finer transfers. The [computational survey](../op-invariance/notes/2026-08-08-224243-computational-op-verification-status.md)
 retains the bounded census scope.
-
-## Current opportunities
-
-A direct transform on the full maximal-string or non-hit model remains
-a separate structural question. Claims 9–11 give the inputs. Reversal
-on individual lines or individual contexts need not work. The numerical
-equality for tilted type A, cluster-tilted type A and radical-cube-zero
-gentle algebras is already included in the universal theorem.
 
 ## Corrections and durable obstructions
 

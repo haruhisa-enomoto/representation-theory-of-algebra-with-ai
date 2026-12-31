@@ -195,3 +195,51 @@ Evidence:
 - `notes/2026-11-28-172755-gonality-and-the-rank-of-a-torsion-core-over-a-curve.md`
 
 Dependencies: `large-torsion-fibers:13–14`, `brick-semibrick-bicompact:76`; Tsen's theorem.
+
+### 16. A set-sized fiber without pure-semisimplicity
+
+Status: proved/agent
+
+Statement: Over any field, tensoring with a finite-dimensional local k-algebra with residue field k preserves the full restriction map up to order isomorphism. Tensoring with k[x,y]/(x,y)² makes every nonzero core fail pure-semisimplicity. For the preinjective class of the Kronecker algebra over algebraically closed k this gives a set-sized fiber with a core containing a non-pure-injective module.
+
+Evidence:
+
+- `notes/2026-12-31-182455-a-set-sized-torsion-fiber-with-a-non-pure-injective-core-module.md`
+
+Dependencies: `large-torsion-fibers:1`, `large-torsion-fibers:6`
+
+### 17. Finite pp length forces a singleton
+
+Status: proved/agent
+
+Statement: Over every field a core has finite pp¹ length iff it is zero. Equivalently both the core and its elementary dual are pure-semisimple exactly at singleton fibers. No nonzero core is Add of finitely many endofinite modules.
+
+Evidence:
+
+- `notes/2026-12-31-183827-no-nonzero-torsion-core-has-finite-pp-length.md`
+
+Dependencies: `large-torsion-fibers:1`, `large-torsion-fibers:2`, `large-torsion-fibers:3`
+
+### 18. Wide cores and two-element fibers
+
+Status: proved/agent
+
+Statement: Over every field a nonzero wide core contains a semibrick of size 2^ℵ₀ and its fiber contains a copy of the corresponding power set. A two-element fiber would have a brickless core, hence no nonzero endofinite, Σ-pure-injective or scattered-pp pure-injective module.
+
+Evidence:
+
+- `notes/2026-12-31-184503-wide-cores-and-the-obstruction-at-two-lifts.md`
+
+Dependencies: `large-torsion-fibers:1`, `large-torsion-fibers:2`, `large-torsion-fibers:3`, `large-torsion-fibers:17`, `brick-semibrick-bicompact:116`
+
+### 19. Geometric tests over all fields
+
+Status: proved/agent
+
+Statement: Over every field the minimum rank of a nonzero core object over a commuting extension equals the supremum of the minimum witness dimensions for finite Hom tests after scalar extension to an algebraic closure. A finite minimum gives max(ℵ₀,|k|) pairwise Hom-orthogonal objects and a power set of lifts on that index set. Every finite fiber has both finite-module classes countably generated on their respective sides.
+
+Evidence:
+
+- `notes/2026-12-31-184726-geometric-finite-tests-and-specialization-over-arbitrary-fields.md`
+
+Dependencies: `large-torsion-fibers:1`, `large-torsion-fibers:9`

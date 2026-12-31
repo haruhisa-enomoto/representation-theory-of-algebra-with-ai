@@ -145,3 +145,22 @@ Evidence:
 - [Uniserial-extension theorem](notes/2026-08-17-102349-gorsky-williams-jhp-partial-theorems.md).
 
 Dependencies: none
+
+### 10. Finite rank classification of one-sided global torsion JHP
+
+Status: proved/agent
+
+Statement: For a basic finite-dimensional algebra over any field, form
+H_i as in Claim 4. Require one submodule isomorphism type per length in
+each H_i. Sum the submodule polytopes of all their nonzero flag terms,
+using vertex-space dimensions. Global torsion JHP holds iff the requirement
+holds and each maximal normal cone has a lattice basis of primitive rays
+with jointly presilting generic projective differentials of those signed
+shapes. Both conditions have finite determinantal tests. On success the
+normal fan is the two-term silting fan. For split algebras this gives
+field-extension invariance and uses path matrices with projective
+multiplicities at most L^{n−1} for Loewy length L and n vertices.
+
+Evidence: [Rank classification and finite-field descent](notes/2026-12-31-181246-a-finite-rank-test-for-global-torsion-jhp.md).
+
+Dependencies: Claims 1, 3 and 4, Adachi–Iyama–Reiten and Demonet–Iyama–Jasso.

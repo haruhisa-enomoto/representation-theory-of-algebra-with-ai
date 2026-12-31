@@ -303,3 +303,33 @@ Evidence:
   certificate-free eight- and nine-element bounded posets over `GF(2)`
 
 Dependencies: claims 4 and 5
+
+### 13. Every finite purity depth occurs
+
+Status: proved/agent (Conjecture B refuted, no independent audit or owner check)
+
+Statement: Over every field, deleting one r-set from the Boolean lattice on n elements, n≥2r and r≥2, gives a bounded poset with pure terms through degree r−1 and an impure term in degree r. The possible depths for bounded posets are all nonnegative integers and infinity.
+
+Evidence: [Punctured Boolean lattices](notes/2026-12-31-185343-punctured-boolean-lattices-realize-every-finite-purity-depth.md)
+
+Dependencies: 3 for depth zero and infinity.
+
+### 14. A pure incidence algebra failing Auslander regularity
+
+Status: refuted (Conjecture A and the general implication, no independent audit or owner check)
+
+Statement: Purity of the minimal injective coresolution of the regular right module does not imply Auslander regularity even for incidence algebras of bounded posets. A single sixteen-element poset works over every field, with global dimension four and a summand of projective dimension two in degree one. This also refutes the unrestricted global higher-grade interval assertion proposed after Claim 9.
+
+Evidence: [The order, minimal coresolutions, purity for mixed submodules and projective dimension](notes/2026-12-31-190011-a-pure-incidence-algebra-which-is-not-auslander-regular.md)
+
+Dependencies: none.
+
+### 15. A relative order-complex classification of pure finite posets
+
+Status: proved/agent (no independent audit or owner check)
+
+Statement: Over a given field let B(W) be the degrees of nonzero Ext from the thin module of a convex set W to the incidence algebra, given by the relative order complexes in (1) of the proof. Purity holds exactly when the B({z}) are singletons {p_z}, p is order reversing, and p_z belongs to B(W_z) for each z, where W_z is ↓z with ↓r removed for all r<z of the same p-value. At most 2|P|² relative complexes suffice. The individual-term test (2) in the proof reduces in degree one on bounded posets to a common-lower-bound test for each occurring label. Under purity the grade of a nonzero module is the minimum p-value on its support.
+
+Evidence: [Classification and termwise test](notes/2026-12-31-190148-a-classification-of-pure-finite-posets-by-order-complexes.md)
+
+Dependencies: none.

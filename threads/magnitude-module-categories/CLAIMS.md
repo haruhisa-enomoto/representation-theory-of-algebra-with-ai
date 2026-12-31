@@ -737,51 +737,41 @@ Evidence:
 
 Dependencies: none.
 
-### 24. Generalized Conjecture A over arbitrary fields
+### 24. Generalized Conjecture A for Artin algebras
 
-Status: open (conjecture); consistent with Claims 22 and 23 and with
-scalar restriction
+Status: proved/agent (no independent audit or owner check)
 
-Statement: For every representation-finite algebra `Lambda` over a field,
-`chi(mod Lambda) >= chi(Lambda/rad Lambda) = sum_S 1/dim_k End(S)`, with
-equality iff every almost split sequence has at most two nonprojective
-indecomposable middle summands counted with multiplicity.
+Statement: Let A be a representation-finite Artin algebra over a commutative
+Artinian ring R. On indecomposable right modules put H(X,Y)=length_R Hom_A(X,Y).
+Then 1ᵀH⁻¹1 ≥ Σ_S 1/length_R End_A(S), over simple classes S.
+Equality holds iff every almost split sequence has at most two
+nonprojective indecomposable middle summands counted with multiplicity.
+This includes all fields.
 
 Evidence:
 
-- [`2026-09-04-113000-magnitude-over-arbitrary-fields.md`](notes/2026-09-04-113000-magnitude-over-arbitrary-fields.md), Conjecture 3.
+- [Unfolding the valued AR quiver](notes/2026-12-31-175010-magnitude-by-unfolding-valued-ar-quivers.md)
+- [Original Conjecture 3](notes/2026-09-04-113000-magnitude-over-arbitrary-fields.md)
 
-Dependencies: Claim 1 for the split case.
+Dependencies: 1, 21
 
 ### 25. Recollement superadditivity and local monotonicity
 
-Status: open (two conjectures).  (RS) is proved/agent for primitive `e`
-and every `A` (Claim 7), for Dynkin path algebras and every `e`, and for
-string algebras and every `e` (where (LM) also holds); both are
-verified-computationally in the finite scopes of the linked census.
+Status: proved/agent
 
-Statement: For representation-finite `A` over an algebraically closed field
-and idempotents `x <= f`, `x` primitive, `e` arbitrary,
+Statement: For every finite-dimensional representation-finite algebra A
+over an algebraically closed field, primitive idempotent x, idempotent f
+with x≤f and arbitrary idempotent e,
 
-```text
-(RS)  chi(mod A) >= chi(mod eAe) + chi(mod A/AeA),   i.e.  sigma(A) >= sigma(eAe) + sigma(A/AeA);
-(LM)  Delta_x(A) >= Delta_x(fAf),                   Delta_x(B) = sigma(B) - sigma(B/BxB).
-```
+    Δ_x(A) ≥ Δ_x(fAf),     Δ_x(B)=σ(B)−σ(B/BxB),
+    χ(mod A) ≥ χ(mod eAe)+χ(mod A/AeA).
 
-(LM) implies (RS) by telescoping along a primitive decomposition of `e`,
-and (RS) implies Conjecture A's inequality by induction on the rank.  For
-`A = kQ` Dynkin and `e` a set of vertices, (RS) is the Coxeter-number
-inequality `h_Q - 1 >= sum_C (h_C - 1) + sum_D (h_D - 1)` over the
-components `C` of the valued graph of `eAe` and `D` of the complement.
+The second inequality also holds with χ replaced by surplus σ.
 
-Evidence:
+Evidence: [Both inequalities](notes/2026-12-31-180228-local-monotonicity-under-corners-and-recollement-superadditivity.md).
 
-- [`2026-09-04-121500-recollement-superadditivity.md`](notes/2026-09-04-121500-recollement-superadditivity.md)
-- [`2026-09-04-134500-hereditary-superadditivity-highest-root.md`](notes/2026-09-04-134500-hereditary-superadditivity-highest-root.md)
-- [`results/magnitude-module-categories/recollement-superadditivity-census.md`](../../results/magnitude-module-categories/recollement-superadditivity-census.md)
-
-Dependencies: Claim 7 (the general primitive case); Auslander's recollement
-`mod A/AeA -> mod A -> mod eAe`.
+Dependencies: Claim 31 (support labels and interval comparison), standard
+forms and Auslander recollement.
 
 ### 26. Finite Galois coverings multiply magnitude
 
@@ -895,24 +885,17 @@ criterion and the finite-type biserial/special-biserial equivalence used in F1.
 
 ### 31. Nonnegative vertex-support coefficients in general
 
-Status: open (conjecture)
+Status: proved/agent
 
-Statement: For every basic representation-finite algebra over an algebraically
-closed field and every subset T of its primitive vertices, the coefficient
-mu_A(T) of Claim 28 is nonnegative. Equivalently, the unique multiaffine
-polynomial with values chi(mod A_S)-|S| at the Boolean vertex subsets S has
-nonnegative coefficients. This predicts nonnegative mixed differences of
-all orders for the excess of vertex quotients, including supermodularity.
-By Claim 28 it suffices to prove this for standard representation-finite
-algebras. First-order monotonicity is already established in Claim 7.
+Statement: For a basic representation-finite algebra over an algebraically
+closed field, the unique multiaffine polynomial with values χ(mod A_S)−|S|
+at the Boolean vertex subsets S has nonnegative integer coefficients, where
+A_S kills the complementary vertices. All mixed differences on disjoint
+coordinates are nonnegative, including supermodularity.
 
-Evidence:
+Evidence: [Support coefficients and directed formula](notes/2026-12-31-175822-nonnegative-boolean-coefficients-for-magnitude-excess.md).
 
-- [`2026-09-12-181432-positive-excess-support-and-stability.md`](notes/2026-09-12-181432-positive-excess-support-and-stability.md), Section 7.
-- [Finite-scope computation](../../results/magnitude-module-categories/support-excess.md)
-
-Dependencies: Claims 28 and 29 supply proved cases. No general proof is known
-in this thread; Claim 1 alone does not establish coefficient positivity.
+Dependencies: Claims 28, 42 and 43, standard forms.
 
 ### 32. Augmented magnitude homology and its vertex-support quotients
 
@@ -1020,29 +1003,19 @@ source locators and an all-field proof of the thin counterexample.
 
 ### 36. Ambient-simple lower bound for finite hereditary torsionfree classes
 
-Status: open
+Status: proved/agent
 
-Statement: Conjecturally, if (T,F) is a faithful hereditary torsion pair over
-a finite-dimensional algebra over an algebraically closed field and F has
-finitely many indecomposables, then chi(F) is at least the number of ambient
-simple modules belonging to F. Dually, the same bound holds for a finite
-cofaithful torsion class with Serre torsionfree complement. Equivalently,
-every basic finite-dimensional Auslander-regular Gamma of global dimension
-at most two satisfies chi(proj Gamma)>=|ind(proj Gamma intersect inj Gamma)|.
-No general equality characterization is asserted; the analogous algebraic
-inequality without the global-dimension bound is false.
+Statement: For a faithful hereditary torsion pair (T,F) over a finite-dimensional
+algebra over an algebraically closed field with finitely many indecomposables
+in F, χ(F) is at least the number of ambient simples in F. Dually the bound
+holds for a finite cofaithful torsion class with Serre torsionfree complement.
+Equivalently, for every finite-dimensional Auslander-regular Γ of global
+dimension at most two, χ(proj Γ) ≥ |ind(proj Γ ∩ inj Γ)|.
 
-Evidence:
+Evidence: [Ambient-simple bound](notes/2026-12-31-174814-ambient-simple-bound-for-hereditary-torsionfree-classes.md).
 
-- [`2026-09-12-200023-auslander-regular-magnitude-and-monomial-branching.md`](notes/2026-09-12-200023-auslander-regular-magnitude-and-monomial-branching.md), Sections 2 and 5.
-- [`2026-09-12-202725-torsionfree-magnitude-localization-and-nakayama.md`](notes/2026-09-12-202725-torsionfree-magnitude-localization-and-nakayama.md)
-- [`2026-09-12-205030-serre-localization-adjunction-and-splitting.md`](notes/2026-09-12-205030-serre-localization-adjunction-and-splitting.md), Section 4, for the sharper open localization criterion.
-- [Finite GF(2) comparisons](../../results/magnitude-module-categories/torsionfree-localization.md)
-
-Dependencies: Claim 35 proves the monomial case and identifies the count;
-Claim 1 proves the module-category case; Claims 37–39 give further cases.
-The finite computations do not prove the general conjecture or extend their
-field scope.
+Dependencies: Iyama's realization theorem and τ-categories, boundary count
+in Claim 35, directed one-simple case of Claim 38.
 
 ### 37. Nakayama torsionfree classes attain the ambient-simple bound
 

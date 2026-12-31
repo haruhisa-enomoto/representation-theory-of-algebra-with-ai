@@ -312,3 +312,36 @@ Either way: a general exclusion mechanism or its precise limitation; retain the
 since a balanced example alone would not refute the global JHP criterion.
 
 Retired: 2026-11-08; answered: [unique directed runs exclude balanced opposed-cut diamonds](notes/2026-11-08-204456-unique-directed-runs-and-unlabelled-jhp.md), even for arbitrary piece families. Hence the full finite-string JHP criterion requires no label comparison. Status: proved/agent, not independently audited or owner-checked. The owner-selected full-resolution campaign is complete.
+
+## input-simple-families: Can morphism data recognize a proposed intrinsic-simple family?
+
+Serves: the owner's general input-only simple-family classification, without
+first constructing Filt B or extension-and-summand closure.
+Observation: All binary input extensions can pass while a three-factor
+filtration introduces an unfiltered summand, even for rigid Hom-orthogonal
+inputs ([obstruction](notes/2026-10-10-075903-binary-input-checks-miss-a-three-factor-obstruction.md)).
+Explanations: approximation maps may control these longer filtrations; or
+an input-only rule needs additional higher-extension information.
+Next action: find a morphism condition that detects this three-factor
+obstruction and prove how it propagates through arbitrary filtration length;
+retain semibricks and the valid nonbrick four-simple family as positive controls.
+Either way: a recognition mechanism, or a precise further information barrier.
+
+Retired: 2026-12-31; answered: [lifting against the input presentations detects every length of filtration](notes/2026-12-31-190538-recognizing-intrinsic-simple-families-by-lifting.md). Status: proved/agent, without independent audit or owner check.
+
+## general-simple-mutation: What determines a minimal enlargement from its simple generators?
+
+Serves: mutation of extension-closed subcategories for arbitrary finite-type
+algebras, with no Nakayama or type-A-specific target.
+Observation: Every cover has added intrinsic simples, but one cannot always
+choose one equivariantly, and actual cuts still enter the exact update
+([general update](notes/2026-10-09-230158-simple-exchange-and-symmetric-cover-labels.md)).
+Explanations: extension and approximation maps on the simple generators may
+determine the update; or full support information remains indispensable.
+Next action: test whether relative left and right approximations of an added
+simple by the old simple generators determine which old simples cease to
+be simple, isolating the necessary longer extensions.
+Either way: a general categorical mutation rule, or an explicit obstruction
+to a generator-only rule and the extra information it requires.
+
+Retired: 2026-12-31; answered: [lost lifting tests recognize covers and update the simple family](notes/2026-12-31-190802-mutating-simple-generators-by-the-lifting-tests-they-remove.md). Status: proved/agent, without independent audit or owner check.

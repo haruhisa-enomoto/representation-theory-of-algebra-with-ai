@@ -275,27 +275,35 @@ Evidence:
 Dependencies: none; the proof rederives the matrix-image and point-closure
 facts used in the argument.
 
-### 24. BH-I REFUTED
+### 24. Bottom-heaviness fails even in directed type
 
-Status: refuted (certified: probe artifacts; profile exact)
+Status: refuted (proved/agent counterexample, Codex 2026-12-31)
 
-Statement: BH-I REFUTED: bottom-heaviness a_k ≥ a_{n−k} FAILS for L_I — R_I(Λ₂;q) = (1+q)²(1+q+2q²+q³), profile [1,3,5,6,4,1], a₂ < a₃; also Λ₃ and (non-distributively) the two-socket trap B₂. All hereditary/Nakayama census cases ARE bottom-heavy: BH-I′ (hereditary BH) open data-question
+Statement: BH-I, the assertion a_i ≥ a_(n−i) for every i ≤ n/2,
+fails even for representation-directed radical-square-zero algebras
+over every field. The hereditary version BH-I′ remains open.
 
 Evidence:
-- `2026-07-12-2310-claude-con-dichotomy-cfy-check-sperner-bh.md` §3; paired BH/Sperner probe artifacts
+- [Directed failure](notes/2026-12-31-190629-loopless-palindromy-and-sperner-products.md)
+- [Earlier loop-trap refutations](notes/2026-07-12-2310-claude-con-dichotomy-cfy-check-sperner-bh.md) §3
 
 Dependencies: none
 
-### 25. CONJECTURE S-I
+### 25. Failure of Sperner and strong Sperner
 
-Status: open; verified-computationally — exact scope: 18 GF(2) cases with `#L_I ≤ 800`, width by exact matching
+Status: refuted (proved/agent counterexamples, Codex 2026-12-31)
 
-Statement: CONJECTURE S-I: L_I(A) is Sperner (width = max rank level). Verified exactly by Dilworth matching on all 18 census cases with `#L_I ≤ 800` (including the two-socket trap, 736), covering non-BH loop-traps and non-distributive cases. General distributive lattices need not be Sperner, so S-I asserts that realizable dominance posets (ind A, ⪯) are special; strong Sperner remains untested.
+Statement: Over every field some representation-finite finite-dimensional
+algebras have image lattices of width strictly exceeding their largest
+rank size. This refutes universal S-I and universal strong Sperner.
+The construction uses direct products. The positive exact-width census
+remains valid on its recorded 18 cases over GF(2).
 
 Evidence:
-- `2026-07-12-2310-claude-con-dichotomy-cfy-check-sperner-bh.md` §4; paired `data/image-closed/li_sperner_bh_probe.json` and `results/image-closed/li_sperner_bh_probe.md`
+- [Sperner failure via products](notes/2026-12-31-192044-sperner-failure-for-image-closure.md)
+- [Census](../../results/image-closed/li_sperner_bh_probe.md)
 
-Dependencies: none
+Dependencies: type-a-pretorsion-combinatorics:1, image-closed:49
 
 ### 26. LEMMA FE (free = extreme, general finite convex geometries; independent anti-exchange proof, re-proving the
 
@@ -319,14 +327,21 @@ Evidence:
 
 Dependencies: none
 
-### 28. QUESTION T (μ-transport)
+### 28. Copoints from the top and socle and exact transport
 
-Status: open residual (the cone-level part is settled by claim 29)
+Status: proved/agent
 
-Statement: QUESTION T (μ-transport): B₂'s copoint counts at non-simple modules equal D₄-subspace's at corresponding modules (3,3,3,1,6; all proj/inj 1) despite different lattices (736 vs 2816). The cone-level part is superseded by row 29; exact transport of values μ ≥ 2 remains open as opportunity O4.
+Statement: For any representation-finite Artin algebra and indecomposable
+X, the image copoints at X are the distinct maximal sets among
+{Y : p Hom(Y,X)=0} and {Y : Hom(X,Y)i=0}, for simple quotients p and
+simple submodules i of X. For split basic radical-square-zero algebras,
+all quotient, submodule and image copoints at nonsimples correspond under
+separation, replacing the set of all simples by that of the other side.
+In particular every such μ is preserved.
 
 Evidence:
-- `2026-07-13-0010-claude-rad2zero-dictionary-two-socket.md` §3
+
+- [The formula and transport](notes/2026-12-31-175709-copoints-from-top-and-socle-and-exact-transport.md)
 
 Dependencies: image-closed:29
 
@@ -341,33 +356,29 @@ Evidence:
 
 Dependencies: none
 
-### 30. Split basic distributivity classification
+### 30. Distributive image closure over Artin algebras
 
 Status: proved/agent
 
-Statement: For every field k, a connected finite-dimensional split basic
-k-algebra A has distributive `L_I(A)` if and only if it is isomorphic to
-one of the following algebras:
-
-- `k[t]/(t^r)`, for `r>=1`;
-- the path algebra of `1 -> 2`;
-- the path algebra of `1 -> 2 <- 3` or its opposite;
-- `kQ/(rho^2,a rho)`, where Q has `a:u -> v` and a loop rho at v, or
-  its opposite; paths are composed from left to right.
-
-The corresponding lattices are, respectively, a chain of r+1 elements,
-a Boolean lattice on three points, a Boolean lattice on six points, and
-the product of a Boolean lattice on two points with the ideal lattice of
-the poset `x<y,z` with y and z incomparable (20 elements). For disconnected
-split basic algebras take finite products. Over algebraically closed fields
-the list classifies all finite-dimensional algebras up to Morita
-equivalence. Nonsplit artin algebras are not included.
+Statement: For a connected basic Artin algebra, L_I is distributive
+exactly for local uniserial rings, two vertices with one edge of
+dimensions (1,1) or (1,2), plain three-vertex source stars, and
+a plain arrow into a vertex with a plain loop and radical square
+zero, allowing opposites. Dimensions are left and right dimensions
+of the first radical bimodule and plain means (1,1). The respective
+dominance posets are a chain of the regular length, antichains on
+three or four points, an antichain on six points, and x<y,z with
+two isolated points. Take disjoint unions for products. All resulting
+ideal lattices are normal and strongly Sperner with log-concave
+profiles. Lower ranks are no larger than their reflected ranks, with
+symmetry exactly when there is no looped-arrow factor.
 
 Evidence:
-- [Full split basic classification](notes/2026-09-13-135016-split-basic-distributivity-classification.md)
-- [Radical-square-zero input](notes/2026-07-13-0100-claude-transport-theorem-rad2zero-classification.md), Section 2
 
-Dependencies: image-closed:12, image-closed:29, image-closed:31.
+- [Artin classification and ranks](notes/2026-12-31-175853-distributive-image-closure-over-artin-algebras.md)
+- [Split presentations](notes/2026-09-13-135016-split-basic-distributivity-classification.md)
+
+Dependencies: image-closed:23
 
 ### 31. Hereditary distributivity is Booleanity
 
@@ -527,17 +538,24 @@ Evidence:
 
 Dependencies: image-closed:39, pretorsion-partner:72
 
-### 45. REFUTED: shuffle question Q1 (join-words vs Fac/Sub-words) + positive locus
+### 45. The shuffle property for split representation-finite algebras
 
-Status: refuted-with-certificates (claude 2026-07-16; corrected/strengthened codex 2026-07-20); positive and negative hereditary orientation loci verified-computationally over GF(2) by exact frontier-state exhaustion through A₅
+Status: proved/agent (general shuffle assertion refuted)
 
-Statement: REFUTED (two-geometries Q1 / TGI open problem 1): not every basic word of the join geometry L_I is a shuffle of a Fac-word and a Sub-word. Witnesses: Λ₂ word S_u, N₁, M_ρ¹, S_v, M_a (5 indecomposables — minimal known); self-injective cyclic Nakayama (3, rad²) word M(1,2), M(1,1), M(2,1), M(2,2), M(3,1), M(3,2); hereditary equioriented A₄ has the shortest bad prefix M[1,3], M[2,3], M[2,4], M[2,2], extending to a full word (the former five-letter prefix remains valid but was not shortest). Positive locus: A₂, all A₃ orientations, k[x]/x³, linear Nakayama (3, rad²), the two alternating A₄ orientations, and the source/sink D₄ stars. Every other A₄/D₄ orientation fails, as does every A₅ orientation (claim 48). Thus the property is implied by none of heredity, Nakayama-ness, constituent distributivity, or source--sink orientation in rank ≥5. Converse inclusion trivial: shuffles of q- and s-words partitioning ind A are always join-words
+Statement: A split basic connected representation-finite algebra over
+any field has every full image deletion word a shuffle of a quotient
+and a submodule deletion word exactly for truncated polynomial rings,
+hereditary A₂, any hereditary A₃, alternating A₄, source or sink D₄,
+and the three-vertex line with its length-two path killed. Take products
+and Morita equivalences. The minimum number of indecomposables for
+failure is four, attained by the radical-square-zero two-cycle.
 
 Evidence:
-- `2026-07-16-234420-claude-three-geometry-interaction-package.md` §7; refutation artifacts (row 44: W4–W6); probe K7 artifacts (row 40)
-- Strengthening/correction: `2026-07-20-173856-stem-leakage-hereditary-shuffle.md`; `experiments/image-closed/li_shuffle_orientation_frontier.py` + paired data/results
 
-Dependencies: none
+- [Classification and four-object obstruction](notes/2026-12-31-175709-shuffle-classification-for-split-algebras.md)
+- [Original shuffle obstructions](notes/2026-07-16-234420-claude-three-geometry-interaction-package.md) §7
+
+Dependencies: image-closed:29, image-closed:50
 
 ### 46. THEOREM EP-T + exact α tight-pair law
 
@@ -571,7 +589,7 @@ Evidence:
 - `2026-07-20-173856-stem-leakage-hereditary-shuffle.md`
 - `experiments/image-closed/li_shuffle_orientation_frontier.py`; `data/image-closed/li_shuffle_orientation_frontier.json`; `results/image-closed/li_shuffle_orientation_frontier.md`
 
-Dependencies: image-closed:43, image-closed:45
+Dependencies: image-closed:43
 
 ### 49. THEOREM A-OC (oriented type-A cover model)
 
@@ -584,17 +602,24 @@ Evidence:
 
 Dependencies: image-closed:43
 
-### 50. THEOREM SH-Q + connected-Dynkin SH classification
+### 50. Shuffle descent and invariance under AR graph isomorphism
 
-Status: SH-Q proved/agent (codex 2026-07-20), field-independent; D5 census verified-computationally over GF(2) — exact scope: all 16 labelled orientations, every failure with BFS-shortest h-prefix, independent all-coloring check, terminal STL certificate, and full 20-letter extension; DYN-SH proved/agent from SH-Q and the certified A4/D4/A5/D5 censuses, exact scope GF(2)
+Status: proved/agent (Dynkin boundary computations verified-computationally over GF(2))
 
-Statement: For representation-finite A and B=A/I, q_A(C)=q_B(C), s_A(C)=s_B(C), h_A(C)=h_B(C) for every C⊆ind B. Consequently the shuffle property SH descends to quotient algebras; equivalently a bad quotient forces the ambient algebra to be bad. Every orientation of hereditary D5 over GF(2) fails SH; only source--sink OOOI/IIIO escape bad rank-four quotients, and both first fail at length 8 by dual STL. Therefore a connected Dynkin path algebra over GF(2) has SH exactly for A1, A2, every A3 orientation, alternating A4, and source/sink D4; no connected rank-at-least-five Dynkin quiver passes.
+Statement: SH descends to quotient algebras in finite type. The three
+deletion languages, colorings and shortest obstruction lengths are
+determined by the marked valued AR graph. The GF(2) Dynkin tests
+therefore hold over every field. In particular all D₅ orientations
+fail, with first failure at length eight for the two source–sink
+orientations escaping rank-four obstructions.
 
 Evidence:
-- `2026-07-20-181407-quotient-descent-dynkin-shuffle.md`
-- `experiments/image-closed/li_shuffle_d5_frontier.py`; `data/image-closed/li_shuffle_d5_frontier.json`; `results/image-closed/li_shuffle_d5_frontier.md`
 
-Dependencies: image-closed:45, image-closed:48
+- [Quotient descent and Dynkin reduction](notes/2026-07-20-181407-quotient-descent-dynkin-shuffle.md)
+- [AR graph transfer](notes/2026-12-31-175709-shuffle-classification-for-split-algebras.md)
+- [D₅ certificate summary](../../results/image-closed/li_shuffle_d5_frontier.md)
+
+Dependencies: image-closed:48, op-invariance:32
 
 ### 51. LEMMA OS + THEOREM RAD2-ACY
 
@@ -901,3 +926,49 @@ Evidence:
 - exact data already recorded under image-closed:62
 
 Dependencies: image-closed:49, image-closed:61, image-closed:62, image-closed:64
+
+### 66. Palindromy for loopless Artin algebras
+
+Status: proved/agent (Codex 2026-12-31)
+
+Statement: For a representation-finite Artin algebra the coefficient
+a_1 of R_I counts bricks. If no simple has a self-extension then
+a_1 ≥ a_(n−1) for n indecomposable classes, with equality precisely
+for Boolean L_I, equivalently precisely for palindromic R_I. In
+particular this decides palindromy for every representation-finite
+hereditary algebra.
+
+Evidence:
+- [The extreme rank gap](notes/2026-12-31-190629-loopless-palindromy-and-sperner-products.md)
+
+Dependencies: image-closed:30
+
+### 67. The chain test for S-I
+
+Status: proved/agent (Codex 2026-12-31)
+
+Statement: For a representation-finite Artin algebra A with n
+indecomposable classes, L_I(A) is strongly Sperner with unimodal
+profile iff L_I(A) × C_m is Sperner for 1 ≤ m ≤ n+1, where C_m has
+m elements. In particular universal S-I implies universal U and is
+equivalent to universal strong Sperner when products are allowed.
+
+Evidence:
+- [Products with a local factor](notes/2026-12-31-190629-loopless-palindromy-and-sperner-products.md)
+
+Dependencies: none
+
+### 68. Nested chains for all loop traps
+
+Status: proved/agent (Codex 2026-12-31)
+
+Statement: Over any field and for all r ≥ 2 the loop trap Λ_r of
+Claim 47 has a partition of its image lattice into saturated chains
+with nested rank intervals. In particular L_I(Λ_r) is strongly
+Sperner with unimodal profile, and a_i < a_(2r+1−i) for every
+1 ≤ i ≤ r.
+
+Evidence:
+- [Nested chains](notes/2026-12-31-191339-nested-chains-for-loop-traps.md)
+
+Dependencies: image-closed:47

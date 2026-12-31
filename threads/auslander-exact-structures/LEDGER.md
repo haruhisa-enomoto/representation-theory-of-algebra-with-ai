@@ -1,8 +1,8 @@
 # Thread: Auslander bijections and exact structures
 
-Status: dormant (owner status audit 2026-12-30; last work 2026-10-23)
+Status: dormant (owner status audit 2026-12-30; last work 2026-12-31)
 Active mode: none (dormant)
-Last updated: 2026-10-23T08:53:31+09:00 by Codex
+Last updated: 2026-12-31T18:06:06+09:00 by Codex
 Claim catalog: [CLAIMS.md](CLAIMS.md)
 
 ## Owner direction
@@ -57,9 +57,18 @@ using the classification by projectivity ideals; it is not a new
 classification claim.
 
 Finitely many determiner modules distinguish every exact structure exactly in
-representation-finite type. A type-A3 example shows that one such interval does
-not determine the interval of a join. A Kronecker example exhibits a projective
-line of maps excluded by the smallest exact structure containing all AR sequences.
+representation-finite type. A Kronecker example exhibits a projective line
+of maps excluded by the smallest exact structure containing all AR sequences.
+
+[Row fibers and joins](notes/2026-12-31-180606-fibers-of-auslander-rows-and-finite-join-tests.md) (Claims 4–5).
+For finitely many determiners and all targets, each nonempty fiber is an
+order interval with explicit extremal definable classes. In finite type it
+is Boolean. Even complete equal rows can give different joins. A fixed
+output (C,Y) of a join is computable from finitely many fixed intervals
+exactly when only finitely many indecomposables carry stably nonzero
+composites from C to Y. Each must occur on both sides of some test. This
+uses the Ziegler loci of coherent functors and also explains the possible
+obstruction from infinite points.
 
 These deductions are proved/agent, not independently audited or owner-checked.
 Schlegel's exact-structure/ideal correspondence and the AR-generated structure
@@ -71,15 +80,8 @@ are existing literature inputs, not discoveries of this investigation.
   analogue and the restricted deflation bijection must not be conflated.
   Zhao--Tan--Huang's extriangulated continuation is the next direct source;
   only its abstract and introduction have been checked here.
-- Use the intervals to study fibers of restriction to a fixed finite set of
-  determiners. The first result rules out global finite detection in infinite
-  type, but does not classify these fibers or their maximal elements.
-- Determine what additional data make joins of exact structures calculable
-  from finitely many intervals in a specified family. The A3 witness rules out
-  any rule using only the two intervals at the same pair (C,Y).
-- Compare the geometric loci defined by P_E(C,Y) with Schlegel's classification
-  by purity and generic modules. Fixed dimension-vector loci are Grassmannians
-  of quotients; a new result must go beyond this formal observation.
+The previous fiber, finite join-test and geometric comparison problems
+are treated in Claims 4–5.
 
 The companion [extension-generation thread](../auslander-extension-generation/LEDGER.md)
 studies functorial finiteness and Auslander coordinates for torsion classes (compare [`exact-structures`](../exact-structures/LEDGER.md) for joins/maximum exact structures outside weakly idempotent-complete categories). Existing parked

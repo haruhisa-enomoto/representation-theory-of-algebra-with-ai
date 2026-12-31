@@ -1,9 +1,9 @@
 # Thread: higher double-Ext duality
 
-Status: dormant (owner status audit 2026-12-30; last work 2026-10-03)
+Status: dormant (owner status audit 2026-12-30; legacy results updated 2026-12-31)
 Active mode: none (dormant)
-Last updated: 2026-10-03T03:04:50+09:00 by Codex (iteration strand shelved by dot)
-Claim catalog: inline
+Last updated: 2026-12-31T18:31:59+09:00 by Codex
+Claim catalog: [CLAIMS.md](CLAIMS.md)
 Active state: none
 
 ## Paper attribution — 1 October 2026
@@ -49,7 +49,7 @@ The live manuscript is
 `paper/higher-double-ext/main.tex`,
 with a compiled
 `PDF`.  It proves the higher
-triangle identity, develops claims 1 and 2 below, and includes claim 3 as the
+triangle identity, develops the original special cases of Claims 1 and 2, and includes claim 3 as the
 sharpness example.  It deliberately omits the relative bimodule result in
 claim 4 and the computational calibration routes.
 
@@ -62,45 +62,29 @@ of `N` is at least `n`, then Gélinas's higher evaluation maps satisfy
 Ext_Lambda^n(sigma_n(M),Lambda) sigma_n(N) = id_N.
 ```
 
-The proof identifies both higher evaluations with bottom-cohomology edge maps
-for the contravariant derived adjunction `(D,D')`; the equation is the
-degree-`n` shadow of its triangle identity.  This has three immediate pieces of
-unused leverage:
+The bottom-cohomology argument now gives a natural transposition on
+two modules of grade at least n. An embedding of one into the degree-n
+Ext of the other forces injective higher evaluation and exact grade n,
+with no grade requirement on the ambient Ext image. Adjacent vanishing
+then suffices for the ordinary delooping bound. This also sharpens the
+simple-module test for the depth and finitistic dimension equalities
+([Claims 1–2](CLAIMS.md)). The full triangle can fail completely with
+one surviving lower degree. Claim 8 calculates its defect and provides
+weaker sufficient conditions for a section.
 
-1. the mechanism exists for more general dualizing bimodules and complexes;
-2. the identity makes the first Ext image a functorial retract of its third
-   iterate and forces exact grade, not merely a nonzero higher evaluation; and
-3. the same retraction can detect injectivity of the first evaluation through
-   maps induced from simple submodules, which can feed Gélinas's higher
-   Auslander--Bridger delooping criterion.
+Huang–Qin's quasi-Auslander-Gorenstein purity question is refuted
+(Claim 3). Claims 5–6 give the functorial impurity filtration, its
+delooping bounds and the exact Tor test for purity, recovering the
+Auslander flat-dimension bound from universal first-image purity.
+Claim 7 supplies strict individual hosted simples with any prescribed
+single lower double-Ext group below the adjacent one.
 
-No broader novelty claim has yet been made for these directions.
-
-The first developed consequence is an Ext-host principle.  Naturality of
-the higher evaluation transfers the split monomorphism on
-`Ext^n(M,Lambda)` to every submodule whose grade is at least `n`.  This
-forces exact grade and, after only the adjacent double-Ext vanishing, gives
-a module-level delooping bound.  Over an `n`-Gorenstein ring, Auslander's
-strong-grade conditions make these hypotheses automatic for every nonzero
-submodule of a first nonzero degree-`n` Ext module.
-
-The finite-level strong-grade hypothesis is sharp.  Huang--Qin's own
-three-vertex hereditary example is two-sided quasi
-Auslander-Gorenstein but has a grade-one simple `S` for which
-`Ext^1(S,Lambda)` contains a grade-zero simple submodule.  This negatively
-answers their unnumbered purity question and shows that the grade-`n-1`
-defect permitted by quasi-Gorensteinness is genuine.
-
-The mechanism is relative: for a faithfully balanced selforthogonal
-`Lambda`--`Gamma` bimodule `U`, the two contravariant derived Hom functors
-have the same triangle identity.  The resulting degree-`n` relative
-evaluation makes every nonzero submodule of `Ext_Lambda^n(M,U)` have exact
-`U`-grade `n` when `U` is an `n`-Gorenstein bimodule.  This supplies a
-finite-level endpoint purity theorem complementary to Huang's preservation
-of monomorphisms in degrees below `n`.  Huang's Lemma 2.2 already forces
-the whole nonzero Ext module to have exact `U`-grade `n`; the new content is
-that every one of its nonzero submodules also has exact grade `n`, together
-with the canonical monomorphism supplied by relative higher evaluation.
+For a faithfully balanced selforthogonal bimodule, transposition
+gives endpoint purity at finite Gorenstein level (Claim 4). Claim 9
+identifies the relative torsionfreeness criterion, and under the full
+grade bound gives ordinary delooping level at most n plus the projective
+dimension of the coefficient on the module side, when finite. The
+relative results remain separate from the manuscript.
 
 The Nakayama route is now calibration rather than the principal novelty
 route.  Ringel proves
@@ -141,130 +125,8 @@ catalog claim. No substantive unresolved question survived the bounded
 comparison. This thread is now dormant (`paper/higher-double-ext/main.tex`
 retains the manuscript; no further search is active).
 
-## Current opportunities
+## Literature status
 
-- Determine whether the relative endpoint-purity theorem has appeared under
-  another formulation in semidualizing or Wakamatsu-tilting theory, and seek
-  a relative torsionfreeness/delooping interpretation.
-- Determine whether finite-level purity of `Ext^n(M,Lambda)` under the
-  `n`-Gorenstein hypothesis has appeared explicitly in the literature; the
-  uniform bound `dell(L) <= n` for all its nonzero submodules is the stronger
-  current statement.
-- Classify or control the grade-`n-1` impurity layer over quasi
-  Auslander-Gorenstein rings.  Its existence is now witnessed at `n=1`; a
-  functorial description may extend the higher triangle theory beyond the
-  strong-grade regime.
-- Find a strict hosted-simple example where the adjacent obstruction vanishes
-  but a lower double-Ext group does not.  Small Nakayama and ordered
-  quadratic-monomial strata, as well as all four-vertex loopless
-  radical-square-zero quivers with source modules of length at most two, were
-  negative and are calibration data only.
-- Compute the defect of the triangle identity when only part of
-  `Ext^{<n}(Ext^n(M,Lambda),Lambda)` vanishes.  A useful defect factorization
-  could weaken the grade hypotheses in existing finitistic-dimension criteria.
-
-## Durable claims
-
-### 1. Ext hosts force finite-level delooping purity
-
-Status: proved/agent
-
-Statement: Let `Lambda` be a two-sided Noetherian semiperfect ring, let
-`n >= 1`, let `M` be a finitely presented right module of grade `n`, and put
-`N=Ext_Lambda^n(M,Lambda)`.  Assume `grade_{Lambda^op}N >= n`.  If a
-nonzero finitely presented left module `L` embeds in `N` and has
-`grade_{Lambda^op}L >= n`, then its higher evaluation is injective and
-`grade_{Lambda^op}L=n`.  If additionally
-
-```text
-Ext_Lambda^{n-1}(Ext_{Lambda^op}^n(L,Lambda),Lambda)=0,
-```
-
-then `dell_{Lambda^op}L <= n`.  Consequently, over an `n`-Gorenstein
-ring every nonzero submodule `L` of the first nonzero Ext module
-`Ext_Lambda^n(M,Lambda)` has grade exactly `n` and delooping level at most
-`n`.
-
-Evidence:
-
-- [`2026-08-07-085757-ext-host-delooping-purity.md`](notes/2026-08-07-085757-ext-host-delooping-purity.md)
-
-Dependencies:
-
-- [`paper-conjecture-resolutions:2`](../paper-conjecture-resolutions/CLAIMS.md)
-
-### 2. Hosted simples compute finitistic dimension from depth
-
-Status: proved/agent
-
-Statement: Let `Lambda` be two-sided Noetherian semiperfect.  Suppose every
-simple left module `S` has finite grade `n_S`.  For each `S` with `n_S>=1`,
-assume that `S` embeds into `Ext_Lambda^{n_S}(M_S,Lambda)` for some
-grade-`n_S` right module `M_S` whose Ext module has opposite grade at least
-`n_S`, and that only the adjacent vanishing
-
-```text
-Ext_Lambda^{n_S-1}
-  (Ext_{Lambda^op}^{n_S}(S,Lambda),Lambda)=0.
-```
-
-holds.  (A grade-zero simple embeds in the left regular module and already
-has delooping level zero.)  Then
-
-```text
-depth(Lambda^op) = findim(Lambda) = dell(Lambda^op).
-```
-
-If `Lambda` is Artinian, these also equal `Findim(Lambda)`.  This is an
-alternative to Gelinas's full first double-Ext grade condition: the Ext host
-supplies evaluation injectivity, so only the adjacent outer Ext group is
-required.
-
-Evidence:
-
-- [`2026-08-07-085757-ext-host-delooping-purity.md`](notes/2026-08-07-085757-ext-host-delooping-purity.md)
-
-Dependencies:
-
-- [`higher-double-ext-duality:1`](notes/2026-08-07-085757-ext-host-delooping-purity.md)
-
-### 3. Quasi-Auslander-Gorenstein first Ext need not be pure
-
-Status: refuted (proved/agent counterexample)
-
-Statement: The unnumbered question following Proposition 3.8 of Huang--Qin,
-*Homological Behavior of Auslander's k-Gorenstein Rings*, has a negative
-answer.  Let `Lambda=kQ` for the quiver with arrows `1 -> 2` and `1 -> 3`.
-This hereditary algebra is left and right quasi Auslander-Gorenstein.  For
-the right simple `S_1`, one has `grade S_1=1`, but
-`N=Ext_Lambda^1(S_1,Lambda)` has grade one and contains the grade-zero left
-simple at vertex `1`.  Hence the first nonzero Ext module is not pure.  The
-opposite algebra gives the left-module form of the counterexample.
-
-Evidence:
-
-- [`2026-08-07-090544-quasi-auslander-ext-purity-counterexample.md`](notes/2026-08-07-090544-quasi-auslander-ext-purity-counterexample.md)
-
-Dependencies: none
-
-### 4. Relative endpoint purity for n-Gorenstein bimodules
-
-Status: proved/agent
-
-Statement: Let `Lambda` and `Gamma` be Artin algebras and let
-`_Lambda U_Gamma` be a faithfully balanced selforthogonal bimodule.  If a
-left `Lambda`-module `M` has `U`-grade `n`,
-`N=Ext_Lambda^n(M,U)` has `U`-grade at least `n`, and a nonzero right
-`Gamma`-submodule `L <= N` has `U`-grade at least `n`, then the relative
-degree-`n` evaluation of `L` is injective and `L` has `U`-grade exactly
-`n`.  Consequently, if `U` is an `n`-Gorenstein bimodule, every first
-degree-`n` Ext module `Ext_Lambda^n(M,U)` is either zero or `U`-pure of
-grade `n`; symmetrically on the other side.
-
-Evidence:
-
-- [`2026-08-07-091115-relative-gorenstein-bimodule-purity.md`](notes/2026-08-07-091115-relative-gorenstein-bimodule-purity.md)
-
-Dependencies:
-
-- [`paper-conjecture-resolutions:2`](../paper-conjecture-resolutions/CLAIMS.md)
+The existing priority questions for finite-level (ordinary and relative)
+purity and the submodule delooping bound remain unverified. The bounded
+comparisons in the August notes do not establish novelty.

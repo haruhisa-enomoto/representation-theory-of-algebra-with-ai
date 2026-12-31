@@ -1,8 +1,8 @@
 # Thread: pure injective lattice distributivity
 
-Status: dormant (owner status audit 2026-12-30; original conjecture resolved, follow-up idle since 2026-08-07)
+Status: dormant (owner status audit 2026-12-30; original conjecture resolved, legacy results updated 2026-12-31)
 Active mode: none (dormant)
-Last updated: 2026-10-01T23:03:15+09:00 by /root (paper attribution only)
+Last updated: 2026-12-31T19:15:59+09:00 by Codex
 Claim catalog: [CLAIMS.md](CLAIMS.md)
 Active state: none (dormant; historical handoff in [`ACTIVE.md`](ACTIVE.md))
 Strand mandate: [CAMPAIGN.md](CAMPAIGN.md)
@@ -115,21 +115,14 @@ special cases; the claim 11 fork is the first multi-minimal obstruction.
 Claim 1 remains a reusable general-algebra consequence of purity. It is not
 needed for Claim 2.
 
-## Open program targets
+## Poset questions resolved on 31 December 2026
 
-- Conjecture A (pure implies Auslander regular, bounded posets): exact
-  GF(2) support through 9 elements. Claim 9's global higher-grade interval
-  obstruction is the sharp proof target; claim 8's stronger local bridge is
-  false at nine elements. A proof of the global bridge would answer the
-  incidence-algebra case of the source's general question.
-- Conjecture B (depth trichotomy for bounded posets): purity depth is
-  always `0`, `1`, or `infinity`; complete data through 7 elements.
-- Simplify claim 12's complete component-exit criterion into recognizable
-  structural poset classes and use it in the full pure-poset classification.
-- Classify pure bounded posets (the source's Problem): expected shape is
-  Auslander regular + diagonal + all injectives perfect; mine the `n = 8`
-  census (the first pure non-lattices, e.g. the source's crown example,
-  appear there).
+The [sixteen-element counterexample](notes/2026-12-31-190011-a-pure-incidence-algebra-which-is-not-auslander-regular.md) refutes Conjecture A over every field. Its regular coresolution is pure, including on mixed submodules, but a degree-one summand has projective dimension two. Thus the positive implication and global interval test in the small censuses do not extend. The [punctured Boolean family](notes/2026-12-31-185343-punctured-boolean-lattices-realize-every-finite-purity-depth.md) refutes Conjecture B and realizes every positive finite depth. The lattice trichotomy stands.
+
+The [classification by relative order complexes](notes/2026-12-31-190148-a-classification-of-pure-finite-posets-by-order-complexes.md) answers the paper's finite-poset problem over each given field. It gives a test for each term, and reduces Claim 12's test of all up-sets to one common-lower-bound check per label. These are constructing-agent results without independent audit or owner check.
+
+## Current opportunities
+
 - Simplify claim 10's cohomology-concentration criterion into structural
   lattice classes, or enumerate its field-dependent torsion phenomena.
 
@@ -139,12 +132,7 @@ See [CLAIMS.md](CLAIMS.md).
 
 ## Resolution boundary
 
-The lattice conjecture is resolved. The broader question in
-arXiv:2511.03385v2, TeX lines 468--471, asking whether every
-finite-global-dimension algebra with a pure minimal injective coresolution is
-Auslander regular, remains open and belongs to
-`pure-coresolution-auslander-regularity`; this thread's Conjecture A is its
-incidence-algebra shadow.
+The lattice conjecture is proved. [Claim 14](notes/2026-12-31-190011-a-pure-incidence-algebra-which-is-not-auslander-regular.md) also refutes the general implication of arXiv:2511.03385v2, TeX lines 468–471, as a direct consequence of the bounded-poset result. Its [separate campaign](../pure-coresolution-auslander-regularity/LEDGER.md) stays parked.
 
 ## Durable caution
 

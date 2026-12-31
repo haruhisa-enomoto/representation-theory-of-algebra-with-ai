@@ -1,8 +1,8 @@
 # Thread: Global Jordan–Hölder properties
 
-Status: dormant (owner status audit 2026-12-30; last work 2026-10-03)
+Status: dormant (owner status audit 2026-12-30; last work 2026-12-31)
 Active mode: none (dormant)
-Last updated: 2026-10-03T22:17:11+09:00 by Claude Opus 5.5 (Claude Code)
+Last updated: 2026-12-31T18:12:46+09:00 by Codex
 Claim catalog: [CLAIMS.md](CLAIMS.md)
 Active state: none
 
@@ -57,9 +57,12 @@ The migration changes neither correctness status nor priority claims.
   simples and Hom/Ext finiteness.
 - [Claims 8–9](CLAIMS.md#8-relative-simples-along-a-jhp-cover)
   retain the independently useful local-cover and extension criteria.
-
-The general one-sided quiver-and-relations classification is not settled.
-This is a remaining research boundary, not a newly allocated campaign.
+- [Claim 10](notes/2026-12-31-181246-a-finite-rank-test-for-global-torsion-jhp.md) gives a finite
+  quiver-and-relations classification of the one-sided property, including
+  loops. It uses the normal fan of submodule polytopes of the canonical
+  tails and generic ranks of matrices of path products. It proves invariance
+  under field extension for split algebras. A flag test replaces uniseriality
+  for nonsplit finite-dimensional algebras. This is a research note only.
 
 ## Examples
 

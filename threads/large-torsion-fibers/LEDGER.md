@@ -1,8 +1,8 @@
 # Thread: Large torsion fibers
 
-Status: dormant (owner status audit 2026-12-30; last work 2026-11-28)
+Status: dormant (owner status audit 2026-12-30; last work before that audit 2026-11-28)
 Active mode: none (dormant)
-Last updated: 2026-12-14T11:12:29+09:00 by Codex (consequence of Asai over every field)
+Last updated: 2026-12-31T18:52:56+09:00 by Codex
 Claim catalog: [CLAIMS.md](CLAIMS.md)
 Active state: none
 Question catalog: none
@@ -21,6 +21,9 @@ Interpretation (agent): establish this thread as a free directed investigation o
 Unless stated otherwise, `A` is a finite-dimensional algebra over a field `k`, modules are left modules, and `D = Hom_k(-, k) : mod A <-> mod A^{op}`. For `t in tors(mod A)` with `f = t^{perp_0} cap mod A`, write `t^* = D(f) in tors(mod A^{op})`, `U(t) = Gen(t) = lim-> t`, `V(t) = {}^{perp_0} f`, and `D(t) = U(t)^{perp_0} cap V(t)`. `VP` denotes full Vopěnka's principle with the class conventions of [lpac-implications](../lpac-implications/LEDGER.md). All issues raised in the [independent audit](notes/2026-11-25-074130-mathematical-audit.md) (point-level vs. open-lattice Ziegler duality in Claim 1, Ziegler-clopen vs. finite coherent axiomatizability in Claim 4, the lacunary witness and basis size in Claim 5, infinite proper sub-tube classes in Claim 6, and AR duality direction in Claim 7) are addressed in [the audit-correction note](notes/2026-11-25-074446-audit-corrections-and-euclidean-reduction.md) and checked in the [second audit](notes/2026-11-25-075152-reaudit-of-the-euclidean-reduction.md), which supplies three proof details for Claim 6 (`proved/agent`).
 
 ## Current theory map
+
+**Set-sized and finite fibers over all fields (Claims 16–19, proved/agent).**
+The [local tensor construction](notes/2026-12-31-182455-a-set-sized-torsion-fiber-with-a-non-pure-injective-core-module.md) refutes the proposed converse from a set-sized fiber to pure-semisimplicity while preserving the entire order map. [Finite pp length](notes/2026-12-31-183827-no-nonzero-torsion-core-has-finite-pp-length.md) occurs exactly at singleton fibers, excluding every proposed finite list of endofinite generators in a nonzero core. A [nonzero wide core](notes/2026-12-31-184503-wide-cores-and-the-obstruction-at-two-lifts.md) gives a power set of lifts on 2^ℵ₀ generators. [Geometric tests](notes/2026-12-31-184726-geometric-finite-tests-and-specialization-over-arbitrary-fields.md) extend the commutative-field obstruction to finite fibers over every field. For E-finite algebras every non-singleton fiber already contains a descending ordinal class chain by [brick-semibrick-bicompact, Claim 103](../brick-semibrick-bicompact/notes/2026-12-22-041845-maximum-semibricks-in-every-infinite-dimension-over-arbitrary-fields.md) and its order construction.
 
 - **Fiber intervals, definable cores, and elementary duality ([Claim 1](CLAIMS.md#1-fiber-intervals-definable-preabelian-cores-and-elementary-duality)):** Over every field `k`, `Fib(t) = [U(t), V(t)]` has a unique finite-type bottom `U(t)` and a unique definable top `V(t)`. The core `D(t) = U(t)^{perp_0} cap V(t)` is definable, extension-closed, complete and cocomplete preabelian, with `D(t) cap mod A = 0`, a projective generator `H = S/uS`, and an injective cogenerator `J = v(C_U)`. Under Herzog--Krause--Prest elementary duality, `D(t)^d = D(t^*)`, giving `O(Zg(D(t))) ~= O(Zg(D(t^*)))` (Ziegler open-set lattices / soberifications), `pp^1(D(t)) ~= pp^1(D(t^*))^{op}`, and `KG(D(t)) = KG(D(t^*))`.
 - **Cardinality, ordinal chains, and symmetric pure-semisimplicity ([Claim 2](CLAIMS.md#2-cardinality-ordinal-chain-and-symmetric-pure-semisimplicity-criteria-for-fibers)):** `|Fib(t)| = 1` iff `t` is functorially finite; `|Fib(t)| = 2` iff `D(t) != 0` has no nonzero Hom-orthogonal pair; `Ord` (resp. `Ord^{op}`) embeds in `Fib(t)` iff some `T in Fib(t)` fails single generation (resp. single cogeneration). Both `D(t)` and `D(t^*)` are pure-semisimple iff `pp^1(D(t))` has finite length iff `D(t) = Add(G_1 (+) ... (+) G_r)` for finitely many endofinite `G_i`. Every infinite-dimensional brick `B` lies in `D(t_B)` for `t_B = {}^{perp_0} B cap mod A`.
@@ -51,8 +54,7 @@ See [CLAIMS.md](CLAIMS.md) for individual statuses. Cross-thread dependencies: [
 
 ## Current opportunities
 
-- **Finite nontrivial fibers (`2 <= |Fib(t)| < infinity`):** Can a finite-dimensional algebra `A` and non-ff `t in tors(mod A)` have `|Fib(t)| = 2` (or finite `>= 2`), or `D(t) = Add(G_1 (+) ... (+) G_r)` with `1 <= r < infinity`? By Claim 2(4), `D(t) = Add(G)` requires a rigid generic module `G` whose definable hull is the entire core `D(t)`; by Claim 3, such an algebra must be E-infinite. By Claim 9 over an algebraically closed field, a finite nontrivial fiber would have no nonzero core module finite-dimensional over a commutative coefficient field.
+- **Finite nontrivial fibers.** Existence of a two-element fiber or any finite non-singleton fiber remains open. Such a core must be nonwide, with no nonzero object of finite rank over a commuting field. Its algebra is E-infinite. A two-element fiber would also require a brickless core (Claims 17–19).
 - **Gentle and string algebras.** Classify restriction fibers for tame domestic and non-domestic gentle/string algebras beyond Euclidean quivers.
-- **Set-sized fibers.** Is Fib(t) being a set equivalent to D(t) being pure-semisimple? The wild Kronecker preinjective core has a proper-class fiber by Claim 10.
 - **ENO-021 beyond generic bricks:** Since Claim 7 rules out generic bricks and Sigma-pure-injective modules for `I` over `K_3`, determine whether non-pure-injective almost-torsion bricks or superdecomposable/dense-pp pure-injectives (or completely join-irreducible definable lifts `V(t)`) classify join-irreducible non-cji torsion classes in general.
 - **Duality-symmetric fiber invariants:** Explore which properties of `Fib(t)` survive elementary duality `D(t) <-> D(t^*)` beyond `Zg` and `KG` (for instance, whether `KG(D(t)) = infinity` forces wildness of at least one of `Fib(t)` and `Fib(t^*)`).

@@ -59,16 +59,24 @@ Evidence:
 
 Dependencies: none
 
-### 6. Theorem N1 (capped realizability)
+### 6. Pretorsion partner boxes for arbitrary Kupisch series
 
-Status: proved/agent conditional on PT-row-1; verified-computationally on 1,500,240 `(T,Z)` pairs over eight grid points
+Status: proved/agent
 
-Statement: **Theorem N1 (capped realizability).** For `A_{n,l}=kA_n/rad^l`, pretorsion pairs are described by column-closed `Z` containing the capped stopper set `Z_0(T)`; this gives the capped alpha formula, partner box `prod_d(1+c_d)`, sum formula, and pair criterion.  The uncapped criterion is false already at `(n,l)=(3,2)`.
+Statement: For linear and cyclic Nakayama algebras over any field with
+projective lengths c and quotient-closed row lengths b, set
+`p_d=max({b_a : 0<b_a<c_a, a+b_a=d} ∪ {0})` in socle column d
+and let E_d be the lengths in that column belonging to the rows b.
+The partner lengths independently range over the full column height
+and j−1 for j in E_d with j>p_d. The least choices give φ. Bounded
+transfers count pairs, torsion classes and distinct outputs of φ.
 
 Evidence:
-- `2026-07-12-2045-claude-capped-transfer-theorems.md`; paired `nakayama_capped_box_check` artifacts.
 
-Dependencies: pretorsion-partner:2
+- [Kupisch transfer](notes/2026-12-31-174925-pretorsion-transfer-for-arbitrary-kupisch-series.md)
+- [Linear capped test](notes/2026-07-12-2045-claude-capped-transfer-theorems.md)
+
+Dependencies: pretorsion-partner:36, pretorsion-partner:37
 
 ### 7. Theorems N2/N3 (linear transfer)
 
@@ -92,27 +100,35 @@ Evidence:
 
 Dependencies: none
 
-### 9. Theorem C (cyclic trace law; former C2)
+### 9. Homogeneous cyclic pretorsion trace
 
-Status: proved/agent conditional on PT-row-1 and the classical serial decomposition; verified-computationally on 1,756,447 pairs over seven algebras
+Status: proved/agent
 
-Statement: **Theorem C (cyclic trace law; former C2).** For `2<=k<=n`, cyclic capped realizability gives the partner box and sum formula, and `#PT(Lambda(n,k))=tr(M_k^n)`, with the analogous torsion trace.  In particular the PT A327765 identity at `k=2` follows.
-
-Evidence:
-- `2026-07-12-2125-claude-cyclic-trace-theorem.md`; paired `cyclic_box_check` and `nakayama_transfer_dp` artifacts.
-
-Dependencies: pretorsion-partner:2
-
-### 10. Radical-square-zero companion data
-
-Status: verified-computationally (cyclic scopes stated); **alias:** linear/PT components merged into IDs 9 and 12
-
-Statement: **Radical-square-zero companion data.** The cyclic identities `|im phi(Lambda(n,2))|=L_{2n}-1` (`2<=n<=6`) and `|L_I(Lambda(n,2))|=A206776(n)` (`2<=n<=6`) remain finite computations.  The linear companions and the PT A221731/A327765 identifications are superseded by the proofs in IDs 9 and 12.
+Statement: For every n,k≥2 the pretorsion and torsion counts for
+Λ(n,k) are tr(M_k^n) and tr((M_k^tors)^n), with the age-set matrices
+of Claim 7. At k=2 the former is tr([[1,2],[3,4]]^n).
 
 Evidence:
-- `2026-07-12-2045-claude-capped-transfer-theorems.md`, section 4.
 
-Dependencies: none
+- [Cyclic trace and specialization](notes/2026-07-12-2125-claude-cyclic-trace-theorem.md)
+- [Periodic lifetimes including winding](notes/2026-12-31-174925-pretorsion-transfer-for-arbitrary-kupisch-series.md)
+
+Dependencies: enumeration:6, enumeration:7
+
+### 10. Cyclic companion identities
+
+Status: proved/agent
+
+Statement: For Λ(n,2) over any field and n≥2, |im φ|=L_(2n)−1
+with Lucas initial values 2,1. The number of image-closed supports
+is tr([[2,2],[2,1]]^n), equivalently A206776(n).
+
+Evidence:
+
+- [Distinct cyclic outputs](notes/2026-12-31-174925-pretorsion-transfer-for-arbitrary-kupisch-series.md)
+- [Forced simple choices](notes/2026-12-31-174925-cyclic-image-quasipolynomials-and-permutation-cells.md)
+
+Dependencies: enumeration:6
 
 ### 11. Alternating-image conjecture (alias C3)
 
@@ -203,14 +219,22 @@ Evidence:
 
 Dependencies: none
 
-### 18. Cyclic-Nakayama LI maxima model (alias T-I3)
+### 18. Image-closed supports of Nakayama algebras
 
-Status: proved/agent (general maxima structure); verified-computationally (formula scopes just stated); open (all-parameter formulas, general degree/period claim, structural A087035 bijection)
+Status: proved/agent (exact coefficient arithmetic for n=2,3 also verified-computationally)
 
-Statement: **Cyclic-Nakayama `L_I` maxima model (alias T-I3).** For every `n`, image-closed subcategories of `Lambda(n,k)` are exactly the valid `n^2` column-residue-maxima tuples with full residue columns and the stated gap conditions.  For `n=2`, the proposed A087035 quasi-cubic matches tuple counts at `2<=k<=25` and the honest engine at `2<=k<=9`; for `n=3`, the proposed period-three quintic matches tuple counts at `2<=k<=22` and the honest engine at `2<=k<=6`.  The all-`k` formulas, the asserted general degree/period law, and a permutation bijection are not proved by these finite interpolations.
+Statement: For line and cyclic Nakayama algebras over any field, decreasing
+length with state the previously used rows and columns computes R_I
+for every Kupisch series. For Λ(n,k), |L_I| is a quasi-polynomial
+in k from k=1, of degree 2n−1 on each residue modulo n, with the
+binomial coefficients of (1) in the note. For n=2 it is A087035(k+1),
+with a bijection to unit contributions of a maximizing permutation.
+For n=3 it is the period-three quintic displayed in the note.
 
 Evidence:
-- `2026-07-13-0320-claude-ri-corank1-and-lambda2k-theorems.md`; `2026-07-13-0735-claude-lambda3k-reduction.md`; `2026-07-13-0810-claude-lambda3k-closed-form.md`; paired `lambda2k_li_formula` artifacts.
+
+- [Decreasing-length transfer and formulas](notes/2026-12-31-174925-cyclic-image-quasipolynomials-and-permutation-cells.md)
+- [Exact expansion](../../results/enumeration/cyclic_image_coefficients.md)
 
 Dependencies: none
 
@@ -291,24 +315,53 @@ Evidence:
 
 Dependencies: none
 
-### 26. Branched-tree and type-D corank package
+### 26. Branched trees and the first type D correction
 
-Status: proved/agent (branched-tree theorem and the conditional structural implication); verified-computationally / unconditional at the explicitly certified `4<=n<=6` orientations; unverified input for the general `n>=7` scope
+Status: proved/agent (D₄ corank four uses the certified GF(2) table)
 
-Statement: **Branched-tree and type-D corank package.** A hereditary tree algebra has a projective-injective iff its quiver is linearly oriented type `A`; hence type `D_n` has corank one `2n`.  Under loss-vanishing and coincidence-free boundary tau-orbits, the partner graph is two copies of the quiver boundary, corank two is `C(2n,2)+2(n-1)`, and the blocking-forest/degree-square argument gives `[q^{N-3}]R_I=C(2n,3)+4n(n-1)` for every orientation of `D_n`, `n>=5` (also all-in `D_4`).  The orbit hypotheses were directly certified at the recorded `D_4`, all six `D_5`, and four `D_6` orientations, so those computed specializations are unconditional; the advertised general `n>=7` statement still depends on an unsourced AR-orbit bound and coincidence-free refinement.
+Statement: A hereditary tree has a projective-injective iff linearly
+oriented type A. For every D_n orientation over any field, let d be
+the number of directed paths of length n−2. Through corank n−2 the
+image-closed counts are the coefficients of the squared Weyl length
+polynomial. At corank n−1 subtract (n−1)d. At corank four D₄ gives
+249 for a source or sink star and 210 otherwise. E₆,E₇,E₈ agree with
+the squared polynomial through corank four.
 
 Evidence:
-- `2026-07-13-1500-claude-degree-identity-d-series-law.md`; `2026-07-13-1130-claude-partner-graph-identified-cherry-proved.md`; `2026-07-13-1330-claude-tail-lemma-allin-law-proved.md`.
+
+- [Shortest AR paths, including the orbit-length proof](notes/2026-12-31-175411-type-d-coranks-by-shortest-ar-paths.md)
+- [Projective-injective criterion](notes/2026-07-13-1000-claude-d-series-corank1-proved.md)
+
+Dependencies: enumeration:16, image-closed:55, image-closed:56, op-invariance:32
+
+### 27. Corank-four boundary strata
+
+Status: verified-computationally (two D₅ orientations over GF(2))
+
+Statement: Grading four-element deletions by the number of projective
+or injective members, from four to zero, gives (210,265,116,13,0)
+for the all-in orientation and (210,280,103,7,0) for the linear example
+of the note.
+
+Evidence:
+
+- [Strata and third moments](notes/2026-07-13-1600-claude-corank4-imperfect-compensation.md)
 
 Dependencies: none
 
-### 27. Corank-four opening
+### 28. A common Dynkin transfer for images and pretorsion
 
-Status: verified-computationally (two stated `D_5` orientations); open (general depth-three formula)
+Status: proved/agent
 
-Statement: **Corank-four opening.** At two `D_5` orientations the coefficient decomposes as `604=210+265+116+13+0` and `600=210+280+103+7+0`.  The T1 taxonomy shows the new mechanism: third moments such as `sum C(delta,3)` differ (`1` versus `0`), while depth-three chain redistribution supplies the remaining orientation-sensitive contribution.  Thus second-moment compensation cannot control corank four.
+Statement: For every ordinary Dynkin path algebra over any field,
+the two root-set scans of the note, with initial empty sets and
+one extra bit per vertex in pretorsion mode, compute R_I and the
+pretorsion polynomial graded by middle size. For each quotient-closed
+T the common summands count distinct intersections T ∩ S with S
+submodule-closed containing sp(T) or τsp(T), respectively.
 
 Evidence:
-- `2026-07-13-1600-claude-corank4-imperfect-compensation.md`, including the 16:40 addendum.
 
-Dependencies: none
+- [Root-set recurrence](notes/2026-12-31-175411-dynkin-transfer-for-image-closure-and-pretorsion.md)
+
+Dependencies: image-closed:56, op-invariance:32, pretorsion-partner:37

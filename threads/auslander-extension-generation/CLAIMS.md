@@ -186,3 +186,50 @@ ringel-brick-chain-filtrations:1 (Enomoto's torsion-part finiteness and
 bound, arXiv:2609.10217v2); Adachi--Iyama--Reiten,
 arXiv:1210.1036v4, support-tau-tilting/torsion-class bijection. Not
 independently audited or owner-checked; novelty not established.
+
+### 10. Minimal determiners are irredundant cogenerators
+
+Status: proved/agent
+
+Statement: In Claim 9, F_C consists exactly of the left Hom-orthogonals
+of Q in add C with Sub Q extension-closed. Its cardinality is at most
+2^s for s distinct indecomposable summands of C, sharply. For each member
+T the minimal left determiner is the unique basic irredundant cogenerator
+of T^⊥, with irredundancy tested by embedding in sums of the other summands.
+
+Evidence: [Cogenerator theorem, §1](notes/2026-12-31-180804-minimal-determiners-and-corrected-intersections.md).
+
+Dependencies: Claims 8–9, Auslander's first theorem.
+
+### 11. Correction and finite stopping for intersections
+
+Status: proved/agent
+
+Statement: For finite Q and T=^⊥Q, iterate the reject p of Q by composing
+left ideal approximations from the zero Q-coordinate, minimizing at each
+step, starting at the identity of A. At step n the target belongs to T iff
+pⁿ=t_T iff every member of T^⊥ has a filtration of at most n Sub Q layers.
+A stop gives the minimal left T-approximation and occurs iff T is
+functorially finite. For finite intersections of functorially finite
+torsion classes take Q the sum of their minimal determiners. The first
+step is the inverse of the intersection of their coordinates for a common
+determiner.
+
+Evidence: [Iteration and proof, §2](notes/2026-12-31-180804-minimal-determiners-and-corrected-intersections.md).
+
+Dependencies: Claims 8 and 10.
+
+### 12. Kronecker coordinates for preprojective determiners
+
+Status: proved/agent
+
+Statement: For the two-arrow Kronecker quiver over any field, let P_j have
+dimensions (j,j+1) and arrows multiplication by x,y on binary forms.
+For C the sum of the P_j indexed by a finite set J, F_C is a chain of
+size |J|+1 consisting of mod A and ^⊥P_m for m in J. The latter coordinate
+is the sum of the summands with j>m. On P_i for i=0,1 its inverse is the
+tuple of all monomials of degree m+1−i mapping into copies of P_{m+1}.
+
+Evidence: [Candidates and inverse maps, §3](notes/2026-12-31-180804-minimal-determiners-and-corrected-intersections.md).
+
+Dependencies: Claims 8 and 10.

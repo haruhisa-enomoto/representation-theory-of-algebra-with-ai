@@ -872,30 +872,28 @@ Evidence:
 
 Dependencies: none from the claim catalog.
 
-### 38. Admissible derived targets have Brauer graph orbit algebras
+### 38. Derived closure of biserial fractional Brauer graph algebras
 
-Status: `proved/agent`.
+Status: proved/agent
 
-Statement: Let A be a connected admissible biserial fractional Brauer graph
-algebra over an algebraically closed field, with specified Nakayama
-automorphism of order r and reduced Brauer graph algebra R. Every basic
-algebra B derived equivalent to A admits a Nakayama automorphism g of order
-r acting freely on primitive idempotents, such that the basic orbit-category
-algebra B/<g> is a Brauer graph algebra derived equivalent to R. No
-characteristic restriction is required. The necessary cover structure alone
-does not force special biseriality: over every field of characteristic
-not two there exists a self-injective algebra with a free cyclic Nakayama
-action of order two and Brauer graph orbit algebra which is not stably
-biserial. No full derived-closure assertion is included.
+Statement: Over every algebraically closed field, every basic
+finite-dimensional algebra derived equivalent to a biserial fractional
+Brauer graph algebra is again a biserial fractional Brauer graph algebra.
+This includes non-admissible sources and characteristics dividing the
+Nakayama order. For an admissible source the cyclic Nakayama cover
+descends to a Brauer graph orbit algebra derived equivalent to the
+source orbit algebra. A free cyclic action and Brauer graph orbit
+algebra alone need not give stable biseriality, as shown by the
+earlier example in characteristic different from two.
 
-Evidence:
+Evidence: [Derived closure](notes/2026-12-31-193011-derived-closure-of-biserial-fractional-brauer-graph-algebras.md), constructing agent
+Codex /root/coxeter. No independent audit or owner check. The
+[admissible descent theorem](notes/2026-09-13-105917-xing-cyclic-cover-reduction.md)
+and its example excluding unrestricted ascent remain valid.
 
-- [Cyclic descent proof, explicit obstruction, and QPA certificate](notes/2026-09-13-105917-xing-cyclic-cover-reduction.md).
-
-Dependencies: Xi--Zhang's derived invariance of self-injectivity and Nakayama
-permutation cycle type; Xing's admissible reduction; Antipov--Zvonareva's
-derived closure of ordinary Brauer graph algebras, with source locators in
-the evidence note.
+Dependencies: Xing, arXiv:2605.27738v1, Conjecture 1.3. Xi–Zhang,
+arXiv:2310.04012v3. Antipov–Zvonareva, arXiv:1908.09645v3. Rouquier,
+arXiv:1008.1971v1. Exact locators are in the evidence.
 
 ### 39. Signed combinatorial Serre formality need not imply Serre formality
 

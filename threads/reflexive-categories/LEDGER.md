@@ -1,8 +1,8 @@
 # Thread: Reflexive categories
 
-Status: resolved (lattice–finiteness campaign refuted; published as [`hexagon:2610.00024v1`](https://hexagonmath.org/2610.00024v1))
-Active mode: none
-Last updated: 2026-10-20T22:08:08+09:00 by /root
+Status: directed investigation of ref-rigidity (lattice–finiteness refuted, reflexive equivalence paper [`hexagon:2610.00024v1`](https://hexagonmath.org/2610.00024v1))
+Active mode: directed investigation
+Last updated: 2026-12-30T23:17:46+09:00 by /root
 Claim catalog: [CLAIMS.md](CLAIMS.md)
 Active state: none
 Completed campaign: [CAMPAIGN.md](CAMPAIGN.md)
@@ -11,9 +11,15 @@ Completed campaign: [CAMPAIGN.md](CAMPAIGN.md)
 
 The owner directs mathematical discussion of reflexive equivalence, its
 representatives and extrema, recognition, and structural conditions for
-ref A=proj A, with significant findings recorded. Recent discussion concerns
-explicit classifications and sufficient classes for ref-rigidity. The present
-work curates the canonical state; it does not activate a new research campaign.
+ref A=proj A, with significant findings recorded. Owner direction
+(2026-12-30, following the discussion of Problem 5.11):
+
+> Okay pursue homological characterization of ref-rigidity.
+
+> I am not interested in small cases like radical cube zero or rank <= 3 or similar things.
+
+Interpretation (agent): pursue structural homological recognition for arbitrary
+finite-dimensional algebras. This is a directed investigation.
 
 The lattice–finiteness campaign is complete at proved/agent status. Preserve
 the independent benchmark: do not read `-claude` threads, their new findings,
@@ -225,7 +231,36 @@ External products of reflexives remain reflexive, so the obstruction involves
 modules beyond external products. [Proof and bounded trial handoff](notes/2026-10-02-170124-tensor-products-create-nonprojective-reflexives.md).
 
 The general Ext¹/Ext² projectivity test is an equivalent reformulation
-(claim 18); a structural classification for all algebras remains open.
+(claim 18). [Stable reflexive categories](notes/2026-12-30-225424-stable-reflexives-and-undecidable-recognition.md)
+realize all categories of finite-dimensional modules over finitely presented
+algebras (claim 80). Ref-rigidity and finite reflexive type are undecidable
+over every fixed field, even among one-point extensions of a single Frobenius
+algebra. These extensions have only projective 3-torsionfree modules.
+
+[Claim 81](notes/2026-12-30-230409-ref-rigidity-from-the-first-four-regular-injectives.md) characterizes ref-rigidity
+by survival of one map of perfect complexes from the regular resolution
+under change of scalars to nonzero PI algebras. Equivalently use ideal
+membership in one tensor algebra for all alternating degrees. There is no
+computable cutoff. [Claim 82](notes/2026-12-30-230409-extension-generation-and-the-finite-restriction.md) identifies
+the stronger condition of extension generation by A, DA and ΩDA on the
+left. Its exact extra requirement under ref-rigidity is existence of right
+approximations of the simples in that extension and summand closure.
+
+The [first two projective covers of DA](notes/2026-12-30-231248-two-covers-and-the-missing-almost-split-sequences.md)
+generate an exact structure on mod A whose projectives are ref A.
+Its missing almost split sequences end at exactly the nonprojective
+indecomposable reflexives (claim 83). Ref-rigidity means no omissions,
+and finite type means finitely many. Generating all sequences amounts to the
+stronger condition of claim 82, which is [left–right symmetric](notes/2026-12-30-231248-two-double-duals-and-left-right-symmetry.md)
+and extends the lifting test to countably generated modules (claim 84).
+
+There is a second reduction to the proper quotient acting faithfully
+on J². [Extension inequalities](notes/2026-12-30-231746-ref-rigidity-over-the-quotient-acting-on-the-radical-square.md) bound
+the number of distinct indecomposable types needed over the quotient,
+with no computable dimension bound (claim 85). Dually, [two flags](notes/2026-12-30-231746-two-flags-and-a-hom-dimension-inequality.md)
+in spaces at the simples give a criterion by Hom dimension comparisons
+on the quotient (claim 86).
+
 Morita rigidity additionally requires full compulsory support K(A).
 The catalog separates its general criterion, corner-stable sufficient
 classes, local case and dominant-dimension case (claims 24–27).
@@ -349,8 +384,9 @@ a selection depending only on the reflexive minimum
 
 These are available questions, not an assigned sequence of campaigns.
 
-- **Ref-rigidity:** structural recognition beyond the settled families;
-  global-dimension bounds alone cannot classify the property.
+- **Ref-rigidity:** structural ways to certify generation of all almost
+  split sequences in claim 83 without generation of all short exact
+  sequences. The decision obstruction of claim 80 applies.
 - **Lattice refinements:** decide whether dualizing or coherent reflexive
   completions of finite-dimensional algebras must have finite type when
   P(E) is a lattice. The known infinite Boolean witness lacks weak kernels;

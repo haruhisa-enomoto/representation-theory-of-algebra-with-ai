@@ -1,8 +1,8 @@
 # Thread: fac-minimal-polynomial
 
-Status: dormant (owner status audit 2026-12-30; last work 2026-07-30)
+Status: dormant (owner status audit 2026-12-30; legacy results 2026-12-31)
 Active mode: none (dormant)
-Last updated: 2026-07-30T23:55:04+09:00 by Codex
+Last updated: 2026-12-31T17:59:29+09:00 by Codex
 Claim catalog: [`CLAIMS.md`](CLAIMS.md)
 Active state: none
 
@@ -52,83 +52,62 @@ The dual conormal polynomial is denoted `F_A^vee(t)`; standard duality gives
 
 ## Current theory map
 
-The normal-module/quotient-closed-subcategory bijection and the
-extreme-point description are inherited from the quotient-closure convex
-geometry and the classical normalization theorem.  In finite
-representation type every quotient-closed subcategory occurs.
+**Ultra-log-concavity is false**, even for path algebras of Dynkin type
+`A` over any field. For every fixed `k ≥ 4` a family of orientations
+violates log-concavity of the counts divided by `binom(|ind A|,k)`.
+[Claim 6](notes/2026-12-31-175828-ultra-log-concavity-fails-in-type-a.md) gives an explicit family at `k=4`.
+This also rules out universal real-rootedness. It does not give a
+failure of ordinary log-concavity. The [earlier positive finite
+sample](../../results/fac-minimal-polynomial/existing_profile_shape_audit.md)
+retains its stated scope.
 
-An OP-style equality with the conormal polynomial is false.  The existing
-certified `GF(2)` inward-`A_3` computation gives
+Basic normal modules form a simplicial complex. Its faces correspond
+to quotient-closed subcategories and its minimal nonfaces are rooted
+circuit supports. Write `B_A(q,t) = Σ_C q^|C| t^|ex(C)|`. The coefficient
+of `q^s u^r` in `B_A(q,1+u)` counts Boolean intervals of rank `r` with
+top of size `s` (Claim 1). For every representation-finite Artin
+algebra, [op-invariance:31](../op-invariance/CLAIMS.md#31-quotientsubmodule-equidistribution)
+implies `B_A(q,1)=B_(A^op)(q,1)`.
 
-```text
-F_A(t)     = 1 + 6t + 11t^2 + 6t^3,
-F_A^vee(t) = 1 + 6t + 10t^2 + 6t^3 + t^4.
-```
+For finite-dimensional string algebras of out-degree at most one over
+any field, [Claim 5](notes/2026-12-31-175828-minimal-generators-at-each-level-for-string-algebras.md) factors `B_A` into terms
+`1+t(q+...+q^i)`, including loops and cycles. Both summand polynomials
+are real-rooted. At every threshold the number of conormal modules
+with at least that many summands is at least the normal count. At each
+level and rank there are at least as many Boolean intervals on the
+submodule side. Both equalities hold throughout exactly in the absence
+of incoming forks. The [inward three-vertex fork](notes/2026-07-30-222941-fac-independence-complex-and-ulc-frontier.md)
+already separates normal from conormal summand counts.
 
-The intrinsic organizing model is now exact.  Basic normal modules form the
-Fac-independence simplicial complex `Delta_Fac(A)`, and quotient closure
-identifies its faces bijectively with `L_Q(A)`.  Rooted-circuit supports are
-its minimal nonfaces.  The shifted polynomial `F_A(1+u)` counts Boolean
-intervals of `L_Q(A)` by rank, so its linear coefficient is the number of
-covers and its full coefficient vector satisfies Kruskal--Katona.
+In the distributive case the antichain model gives the Nakayama and
+rectangular products (Claims 2 and 4). In hereditary type A the
+quadratic coefficient is maximal exactly for orientations with no
+interior source, and precisely these give `F_A(t)=∏_(i=1)^n(1+i t)`.
+[Claim 7](notes/2026-12-31-175828-ultra-log-concavity-fails-in-type-a.md#the-quadratic-coefficient-in-any-orientation)
+also gives the opposite difference at degree two and an interval
+recurrence for arbitrary orientations and admissible relations.
+For basic representation-directed algebras over algebraically closed
+fields a [sorting formula](notes/2026-12-31-175828-ultra-log-concavity-fails-in-type-a.md#the-sorting-formula-beyond-hereditary-algebras)
+uses the full Bruhat interval of the Auslander–Reiten word (Claim 3).
 
-In the distributive case `F_A` is the antichain polynomial of the unary
-generation poset.  This gives the closed Nakayama formula
-
-```text
-F_A(t)=product_i(1+ell(P_i)t),
-```
-
-and proves the first class theorem for the live shape conjecture.
-
-For a hereditary Dynkin algebra `kQ`, there is an exact
-Coxeter-theoretic formula.  If `c` is adapted to the orientation and
-`omega_c=sort_c(w_0)`, then `F_(kQ)(t)` is the upper-cover-degree
-enumerator of Armstrong's `omega_c`-sorting order on the full Weyl group:
-
-```text
-F_(kQ)(t)=sum_(w in W_Q) t^udeg_c(w).
-```
-
-This is an effective finite formula and explains orientation dependence:
-the orientation selects the commutation class of `omega_c`.  It is not an
-enumerator over only the `c`-sortable elements, which instead index
-torsion-theoretic subfamilies.
-
-When a type-`A` orientation word gives a distributive sorting order,
-the recent binary-tree classification of type-`A` middle orders turns
-this into a closed product of rectangular antichain polynomials.  These
-factors are Jacobi transforms, hence real-rooted; this proves the live
-ultra-log-concavity conjecture for that larger class and includes the
-outward-`A_3` fork as well as the equioriented comb.
-
-The first global candidate is ultra-log-concavity of
-`a_k/binom(N,k)`.  It holds on both sides of all nineteen algebras in the
-existing certified `GF(2)` profile corpus, but remains open.  It is genuinely
-representation-theoretic: a distributive abstract convex geometry already
-has a nonunimodal extreme-basis polynomial.  Universal real-rootedness is
-refuted by the `GF(2)` bowtie polynomial.
+The December 31 proofs are constructing-agent results by Codex
+`/root/fac`, without independent audit or owner check.
 
 ## Durable claims
 
-Exact statements, statuses, and evidence for seven current claims are in
-[`CLAIMS.md`](CLAIMS.md).
+See [CLAIMS.md](CLAIMS.md) for the current seven claims and evidence.
 
 ## Current opportunities
 
-| ID | Question | Present leverage |
+| ID | Question | Current scope |
 |---|---|---|
-| O1 | Is `F_A` always ultra-log-concave? | Claims 2 and 4 prove the Nakayama and distributive type-`A` sorting-order cases; all 38 side profiles in the nineteen-algebra control corpus pass exactly.  Abstract convex geometries fail even unimodality, so a general proof must use module structure. |
-| O2 | Which larger classes admit closed formulas? | Claim 3 gives an exact sorting-order formula for every hereditary Dynkin algebra, and Claim 4 gives a rectangular product for distributive type-`A` orientation words.  Classifying the remaining orientation words and extending the mechanism to nonhereditary representation-directed algebras are the next targets. |
-| O3 | What module structure enforces coefficient shape? | The minimal nonfaces are rooted-circuit supports, with a unique generated root.  A local-to-global negative-dependence or injection mechanism is not yet known. |
-| O4 | What controls normal/conormal asymmetry? | In Dynkin type, Claim 3 identifies it with the change from the `c_Q` sorting order to the opposite-orientation sorting order; Claim 5 gives the exact field-independent inward-`A_3` failure.  The bivariate `(level, extreme-size)` corpus can test finer asymmetry statistics. |
-| O5 | Which Boolean-interval identities have representation-theoretic content? | Claim 1 identifies every Taylor coefficient at `t=1` with Boolean intervals of a fixed rank; the corresponding module interpretation uses simultaneous deletion of relative split projectives. |
+| O2 | Which larger classes admit closed formulas? | Claim 3 gives the representation-directed extension. Claims 5 and 7 give products and orientation tests. |
+| O3 | What module structure enforces coefficient shape? | The proof of Claim 6 isolates the obstruction from short central intervals with a single top. Claim 5 proves real-rootedness on both sides in its class. |
+| O4 | What controls normal/conormal asymmetry? | Claim 5 determines the direction of all summand-count tails in its class. Claim 7 computes the quadratic difference on every hereditary line. |
+| O5 | Which Boolean-interval identities have representation-theoretic content? | Claim 5 compares every rank at each top size in its class. |
 
 ## Corrections and durable obstructions
 
-- The Fac-minimal polynomial is not the OP level polynomial expressed in
-  different coordinates.  The former weights a normal module by its number
-  of summands; the latter weights it by `|ind Fac(M)|`.
-- Total normal/conormal equinumeracy, even if universal OP holds, does not
-  imply equality by number of summands.  The inward-`A_3` witness already
-  refutes that refinement.
+The Fac-minimal polynomial weights by the number of summands. The
+quotient-closure level polynomial weights by the size of the generated
+subcategory. Equal totals do not imply equal summand counts.

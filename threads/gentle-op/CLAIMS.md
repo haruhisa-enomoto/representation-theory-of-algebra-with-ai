@@ -204,3 +204,14 @@ Evidence:
 - `2026-07-12-0840-codex-adjacent-crossing-boundary-memory.md`; paired `adjacent_crossing_tree_probe` artifacts
 
 Dependencies: none
+
+### 19. Global transfer by signed interval cuts
+
+Status: proved/agent, no independent audit or owner check
+
+Statement: For representation-finite string algebras over an algebraically closed field, signed pairs of nearest factor and image cuts recover the valued AR graph from the labelled maximal strings. Middle sorting then bijects compatible quotient and submodule tuples and their closed non-hit intents, preserving size and the entire visible directed path set. Reversing the presentation inverts the transform. This gives a nonnegative coupling of full separator contractions with arbitrary boundaries.
+
+Evidence:
+- [Interval cuts and the global transfer](notes/2026-12-31-185441-from-interval-cuts-to-full-overlap-transfer.md)
+
+Dependencies: gentle-op:9, gentle-op:10, gentle-op:11, op-invariance:30, op-invariance:31

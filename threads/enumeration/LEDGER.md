@@ -1,8 +1,8 @@
 # Thread: enumeration
 
-Status: dormant (owner status audit 2026-12-30; last work 2026-09-13)
+Status: dormant (owner status audit 2026-12-30; legacy results updated 2026-12-31)
 Active mode: none (dormant)
-Last updated: 2026-09-13T14:06:13+09:00 by codex
+Last updated: 2026-12-31T17:54:11+09:00 by Codex
 Claim catalog: CLAIMS.md
 Active state: none
 
@@ -48,22 +48,20 @@ counting problems outside that focused type-A program.
 
 ## Current theory map
 
-The linear and constant-Loewy Nakayama region now has exact product,
-box-realizability, and finite-state transfer descriptions.  The cyclic trace
-law and gap-capped Bell law turn several former numerical patterns into
-structural counting theorems.  For `L_I` of cyclic Nakayama algebras, a uniform
-column-residue-maxima model is proved; the advertised closed formulas for two
-and three vertices remain finite exact computations, not yet all-parameter
-proofs.
+Arbitrary Kupisch series now admit [partner boxes and transfers](notes/2026-12-31-174925-pretorsion-transfer-for-arbitrary-kupisch-series.md)
+for pretorsion, torsion and distinct minimum partners, and a
+[decreasing-length transfer](notes/2026-12-31-174925-cyclic-image-quasipolynomials-and-permutation-cells.md) for image-closed supports.
+In the homogeneous cycle on n vertices the image count has degree 2n−1
+on each residue of the Loewy length k modulo n, from the start.
+The two- and three-vertex formulas, the permutation interpretation
+(A087035 at **k+1**) and both cyclic companion identities are proved/agent.
 
-The other organizing mechanism is the extreme-corank theory of `R_I`.
-Coranks one and two are controlled by projective/injective boundary modules and
-boundary AR arrows.  Corank three is a blocking-forest census with a
-second-moment compensation formula; for type `D` this gives a uniform law once
-the relevant AR-orbit hypothesis is available.  Corank four is the first
-orientation-sensitive layer: third moments of partner degrees and depth-three
-chains survive the earlier compensation.  This is presently the sharpest
-structural frontier.
+For D_n, [shortest AR paths](notes/2026-12-31-175411-type-d-coranks-by-shortest-ar-paths.md)
+give agreement with the squared Weyl polynomial below corank n−1.
+At n−1 each directed diameter costs n−1. This proves the general
+corank-two and -three laws and explains the corank-four variation in
+D₅. A [common recurrence](notes/2026-12-31-175411-dynkin-transfer-for-image-closure-and-pretorsion.md)
+counts both image-closed supports and pretorsion pairs in all Dynkin types.
 
 The existing type-A orientation spectra are therefore inputs to
 `type-a-pretorsion-combinatorics`, rather than an independent census target
@@ -73,19 +71,15 @@ discriminator requested by that program.
 
 ## Durable claims
 
-Exact statements, statuses, and evidence for 27 stable claim IDs are in
+Exact statements, statuses, and evidence for 28 claims are in
 [`CLAIMS.md`](CLAIMS.md). Historical references to a ledger row mean the
 claim with that ID in the catalog.
 
 ## Current opportunities
 
-| ID | Question | Current leverage | Exact obstruction | Best next discriminator |
-|---|---|---|---|---|
-| O1 | Corank four of `R_I` for type `D` and hereditary trees | IDs 22--27 give boundary pairs, blocking forests, compensation, and the third-moment signal. | No depth-three tail lemma or complete quadruple collapse; third moments survive orientation changes. | Derive the T3/T2 inherited terms symbolically and prove the depth-three chain rule on one orientation pair with equal second moments but different third moments. |
-| O2 | Remove the conditionality from the general `D_n` corank-two/three law | ID 26 isolates the only external input and certifies every computed instance. | The AR-orbit lower bound and no-boundary-coincidence refinement have no exact checked source or independent general proof. | Locate and convention-check the Dynkin AR-orbit theorem, or prove the two boundary consequences directly from the `D_n` translation quiver. |
-| O4 | Extend Nakayama counting beyond constant Loewy length | IDs 5--13 provide capped boxes and finite-state scans; ID 15 handles `R_Q` for arbitrary Kupisch series. | Varying Kupisch windows destroy the stationary transfer used for `#PT`, `|im phi|`, and `|L_I|`. | Formulate the nonstationary age-set automaton for one natural Kupisch family and prove its local-state completeness. |
-| O5 | Natural type `D/E` formulas for `#PT` and `|L_I|` | The generic reflection/census engine is calibrated; IDs 16 and 26 reveal stable extreme coefficients. For `L_I`, [image-closed claim 56](../image-closed/CLAIMS.md#56-theorem-ort-i-image-closure-is-the-join-of-two-sorting-antimatroids) gives an exact two-sorting Coxeter model for every ordinary Dynkin orientation. | Full lattice counts grow rapidly; extracting a family-level recurrence or generating function from the two-sorting model remains open here. | Compute a connected `E_6`/small `D_n` package only if it distinguishes a proposed recurrence or representation-theoretic decomposition. |
-| O7 | Prove the cyclic-Nakayama `L_I` formulas and explain A087035 | ID 18 gives a correct finite-dimensional maxima model and long exact sequences. | Finite interpolation supplies no stabilization bound or symbolic chamber summation; equality of numbers gives no bijection. | Perform the residue-wise polyhedral/chamber sum for `n=2`; only then pursue a statistic-preserving permutation bijection. |
+The five listed counting targets O1, O2, O4, O5 and O7 have answers
+in Claims 6, 9–10, 18, 26 and 28. The alternating type-A conjecture
+(Claim 11) belongs to the type-A program.
 
 ## Corrections and durable obstructions
 
@@ -93,11 +87,10 @@ claim with that ID in the catalog.
   recurrence is checked literature, but the AIR convention bridge remains
   unverified.  Do not transfer `proved/literature` across that bridge without
   an exact source audit.
-- ID 18 corrects the former theorem-level formula claim.  Fixed-piece Ehrhart
-  language plus 18 or 24 fitted values does not by itself provide a
-  stabilization threshold or prove an all-`k` quasipolynomial.  The early
-  quadratic guess already failed at `k=6`; do not repeat finite interpolation
-  as proof.
+- The July interpolation alone did not prove the cyclic formulas. Claim
+  18 supplies a degree bound without a stabilization assumption and
+  corrects the permutation-size shift.
+
 - For ID 14, born-dead-free representatives, size vectors, and prefix-branching
   parameterizations were tested and refuted.  Full join closure still has one
   residual configuration, but it is no longer a dependency: the exact
@@ -105,8 +98,7 @@ claim with that ID in the catalog.
   its Stirling refinement directly.
 - `Lambda`-defect orientation invariance is refuted by mixed versus bipartite
   `D_4`.  Likewise, “one depth-two chain per partner edge” is false: hub edges
-  can spawn two and other edges none.  The weighted degree-square identity is
-  the correct type-D mechanism.
+  can spawn two and other edges none.  Claim 26 bypasses the chain count.
 - T2 chains in the corank-three taxonomy are possible in principle (a
   projective-to-injective boundary seed); their absence in the initial six
   datasets was not a theorem.

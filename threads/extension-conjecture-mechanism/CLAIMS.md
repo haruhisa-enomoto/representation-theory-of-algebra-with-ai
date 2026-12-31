@@ -82,15 +82,24 @@ Evidence: [Specialization of the finite resolution and the comparison of degree 
 
 Dependencies: extension-conjecture-proof:100, gorenstein-symmetry-counterexample:20.
 
-### 8. Truncated polynomial parameters over locally finite fields force eventual periodicity
+### 8. A common period without a separability assumption
 
 Status: proved/agent
 
-Statement: Let k be algebraic over a finite field and A finite-dimensional and free over a central k[t]/(tʰ) with h≥2 and gldim(A/tA) finite. Every finite right A-module has eventually periodic minimal syzygies, allowing the zero tail. Every module of infinite projective dimension has nonzero self-extensions in infinitely many degrees.
+Statement: Let k be any field of characteristic p>0 and A finite-dimensional
+and free over a central B=k[t]/(tᵐ), m≥2. Suppose g=gldim(A/tA) finite.
+Let N be twice the smallest p-power P≥1 with 2P≥g. For every finite
+A-module M one has Ω^{r+N}M ≅ ΩʳM for minimal syzygies at r≥g+2.
+If pd M is infinite, the restriction from self-Ext over A to self-Ext
+over B is nonzero in every degree jN, j≥1.
 
-Evidence: [A bound from the two scalar Tor groups and descent to finite fields](notes/2026-12-01-093631-late-self-extensions-and-noetherianity-in-positive-characteristic.md#a-restriction-on-changing-the-finite-field).
+Evidence:
 
-Dependencies: gorenstein-symmetry-counterexample:20.
+- [Scalar Jordan blocks and the relative resolution](notes/2026-12-31-184314-a-common-period-without-separability.md)
+- [Exact-pair comparison](notes/2026-12-31-183130-uniform-periods-over-truncated-polynomial-deformations.md)
+- [Earlier locally finite field case](notes/2026-12-01-093631-late-self-extensions-and-noetherianity-in-positive-characteristic.md#a-restriction-on-changing-the-finite-field)
+
+Dependencies: extension-conjecture-mechanism:12 (exact-pair construction).
 
 ### 9. A cyclic cover has a self-orthogonal simple with nonrigid Gorenstein-projective syzygies
 
@@ -101,3 +110,94 @@ Statement: For the length-grading cover of Tang's characteristic-zero algebra mo
 Evidence: [Weights in the ordinary and complete projective resolutions](notes/2026-12-01-093807-ordinary-and-stable-self-extensions-in-a-cyclic-cover.md).
 
 Dependencies: 4, gorenstein-symmetry-counterexample:20.
+
+### 10. The order-three associator detects scalar periodicity
+
+Status: proved/agent
+
+Statement: Let A be finite-dimensional and free over a central
+k[t]/(t³), with R=A/tA. Let α and β be the linear multiplication
+coefficient and the order-three associator of a unital expansion
+through order two. For every nonzero finite right R-module U the
+degree-two scalar identity lifts to Ext²_A(U,U) exactly when the
+bar class β_U lies in Ext¹_R(U,U) composed with α_U. A free
+associative lift of A modulo t⁴ therefore forces nonzero self-Ext
+for every such U in every positive even degree.
+
+Evidence: [The bar classes and the scalar edge](notes/2026-12-31-182916-the-associator-and-the-degree-three-differential.md).
+
+Dependencies: none.
+
+### 11. Computing Ext from cubic overlaps
+
+Status: proved/agent
+
+Statement: Under the hypotheses of claim 10, suppose A is nonnegatively
+graded, t has degree one, A₀ is a product of copies of k, and R is
+Koszul. For vertex simples S_i,S_j set W=Ext*_R(S_i,S_j). Then
+Ext*_A(S_i,S_j) is the cohomology of copies W h_b for b≥0, |h_b|=b,
+with differential (−1)^b floor(b/2) L lowering b by two. Here L is
+composition with the cubic class β_(S_i), computed on overlaps by
+c(ℓ⊗1−1⊗ℓ) from the corrections tℓ+t²c to quadratic multiplication.
+In characteristic zero and finite-dimensional W, bounded Ext is
+equivalent to ker L=im L.
+
+Evidence: [Cubic overlaps and the complete graded calculation](notes/2026-12-31-182916-the-associator-and-the-degree-three-differential.md).
+
+Dependencies: 10.
+
+### 12. Periods over arbitrary fields of positive characteristic
+
+Status: proved/agent
+
+Statement: Let A be finite-dimensional over a field of characteristic
+p>0, free over k[t]/(tᵐ), m≥2, with at=tσ(a) for an automorphism
+σ fixing t. Set R=A/tA. Let N(d) be twice the smallest p-power P≥1
+with 2P≥d. For nonzero finite U of projective dimension d over R,
+Ext_A^(jN(d))(U,U twisted by σ^(−jmN(d)/2)) is nonzero for every j≥1,
+and the minimal syzygies repeat eventually up to the twist at j=1.
+If t is central and the diagonal R-bimodule has finite projective
+dimension D, the diagonal A-bimodule has an eventually N(D)-periodic
+projective resolution.
+
+Evidence: [Exact pairs and the bimodule comparison](notes/2026-12-31-183130-uniform-periods-over-truncated-polynomial-deformations.md).
+
+Dependencies: none.
+
+### 13. Geometric twists leave a low-degree obstruction
+
+Status: proved/agent
+
+Statement: Let A be a finite-dimensional nonnegatively graded algebra
+in characteristic p>0, A₀=E a product of copies of the field. Suppose
+t in A₁ commutes with E, tA=At, A is left free over k[t]/(t³), and
+A/tA is Koszul. On an E-bimodule complement V to tE in A₁ assume
+at=tσ(a) for an invertible E-bimodule map. For some m≥1, at
+a vertex e with eVe=0 the simple has nonzero self-Ext in degree
+2j, 2j+2 or 2j+4 whenever mp divides j>0. If the fibre has no
+degree-one loops, such V is automatic. For diagonalizable twists
+whose eigenvalues generate a group lacking elements of order two
+or lacking elements of order three, the alternatives 2j and 2j+2
+suffice at every vertex even when eVe is nonzero. For integral
+powers of an indeterminate one may take m=1.
+
+Evidence: [The moving constant term](notes/2026-12-31-183727-a-degree-two-obstruction-to-geometric-coefficients.md).
+
+Dependencies: none.
+
+### 14. Ordinary Auslander–Reiten for normal truncated parameters
+
+Status: proved/agent
+
+Statement: Over a finite-dimensional algebra, a nonprojective finite
+module X with Ext^{>0}(X,A)=0, Ext¹(X,X)=0 and eventually vanishing
+self-Ext has minimal syzygy dimensions tending to infinity. For A free
+on one side over k[t]/(tᵐ), m≥2, with tA=At and g=gldim(A/tA) finite,
+every finite module has bounded syzygy dimensions. Thus ordinary ARC
+holds on both sides. If M of infinite projective dimension has eventually
+vanishing self-Ext, ΩʳM has nonzero first self-Ext for every r≥g.
+This applies to Tang's algebra and its finite cyclic length-grading covers.
+
+Evidence: [Rigidity and the scalar Tor bound](notes/2026-12-31-184314-ordinary-arc-for-normal-parameters.md).
+
+Dependencies: gorenstein-symmetry-counterexample:20, extension-conjecture-mechanism:2.

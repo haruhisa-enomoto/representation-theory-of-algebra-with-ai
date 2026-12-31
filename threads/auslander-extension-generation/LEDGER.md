@@ -1,8 +1,8 @@
 # Thread: Auslander bijections and functorial finiteness
 
-Status: dormant (owner status audit 2026-12-30; last work 2026-10-23)
+Status: dormant (owner status audit 2026-12-30; last work 2026-12-31)
 Active mode: none (dormant)
-Last updated: 2026-10-23T10:09:24+09:00 by Codex
+Last updated: 2026-12-31T18:08:04+09:00 by Codex
 Claim catalog: [CLAIMS.md](CLAIMS.md)
 
 ## Owner direction
@@ -100,12 +100,18 @@ the deductions are proved/agent, not independently audited or
 owner-checked, and novelty is not established. No work in the owning
 brick-chain thread has been resumed or changed.
 
-Intersections of coordinates need not represent intersections of ordinary
-subcategories. The note gives all eight fully invariant coordinates for
-an additive generator of k(1->2); exactly five pass the tests. A rejected
-intersection constructs an ideal approximation whose target lies outside
-the intersection of the two torsion classes. No general lattice-closure
-claim is made.
+[Minimal determiners and intersections](notes/2026-12-31-180804-minimal-determiners-and-corrected-intersections.md)
+(Claims 10–12). The irredundant cogenerator of the torsionfree class is
+exactly the minimal determiner. A fixed C with s distinct indecomposable
+summands therefore gives at most 2^s ordinary classes. The full list and
+inverse maps are explicit for finite sets of preprojective summands over
+the Kronecker algebra.
+
+The coordinate intersection can fail to represent the ordinary intersection,
+as in the earlier type A₂ example. Iterating the Auslander ideal
+approximations corrects it. One target-membership test certifies a stop,
+which occurs iff the intersection is functorially finite. These are
+proved/agent results without independent audit or owner check.
 
 The [second-Ext obstruction](notes/2026-10-23-094233-second-ext-obstructs-functorial-finiteness.md)
 gives a finite negative test. Over an algebraically closed field, a brick B
@@ -155,15 +161,9 @@ results, outside the current allocation.
 
 ## Current opportunities
 
-- Use the finite set of torsion parts of C as candidates for the inverse
-  Auslander construction in an example of infinite representation type;
-  the construction is currently a proof, not an implemented algorithm.
-- Seek structural ways to choose a useful determiner C or verify the two
-  tests. The existence of a common C for all classes is equivalent to
-  tau-tilting finiteness, so merely restating it is not a resolution.
-- Understand how to correct an intersection of ideal approximations to
-  an ordinary subcategory approximation. Source membership is a real
-  obstruction, already visible in the recorded type-A_2 example.
+The three fixed-determiner applications are settled in Claims 10–12.
+The stopping test gives positive certificates. It supplies no universal
+time bound for declaring a negative answer.
 
 The [exact-structure thread](../auslander-exact-structures/LEDGER.md) treats
 submodule intervals and their finite-detection limits. Existing finite

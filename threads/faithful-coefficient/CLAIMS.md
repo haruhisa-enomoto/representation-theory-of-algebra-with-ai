@@ -201,12 +201,12 @@ Dependencies: none
 
 ### 18. Linear descent
 
-Status: verified-computationally (exactly linear `kA_m`, m = 3,4,5; closed-set counts 6/24/120)
+Status: proved/agent, no independent audit or owner check
 
-Statement: Linear descent: the faithful relative geometry of linear `kA_m` is isomorphic to `L_Q(kA_{m-1})` (peeling the injective core drops rank by one). The memo's heading lists it among "Proved lemmas", but unlike L1-L3 no proof argument for L4 is recorded anywhere — the only recorded evidence is the machine check.
+Statement: For linearly oriented `A_j` over any field, `j>=2`, the faithful relative quotient geometry is isomorphic to the quotient geometry of the linearly oriented `A_(j-1)`. The dual statement holds for submodules.
 
 Evidence:
-- `archive/2026-07-11-structural-reset/agents/codex/2026-07-10-hereditary-faithful.md` (L4)
+- [Proof](notes/2026-12-31-184347-one-word-for-both-faithful-boundaries.md)
 
 Dependencies: none
 
@@ -232,16 +232,16 @@ Evidence:
 
 Dependencies: none
 
-### 21. Type D/E palindromicity data and D-flow product formula P = [m-1]q^2 [2]q[4]q...[2(m-2)]q
+### 21. Faithful symmetry and the flow product in types D and E
 
-Status: verified-computationally (exactly: D4 all 8, D5/D6 exhaustive, E6 all 32; formula D4-D7)
+Status: proved/agent, no independent audit or owner check
 
-Statement: Type D/E palindromicity data and D-flow product formula `P = [m-1]_q^2 [2]_q[4]_q...[2(m-2)]_q`: D_m (m>=5) palindromic only for the two flow orientations (exhaustive D5, D6); D4: 6 of 8 orientations; E6: never (all 32 orientations swept); D-flow formula verified D4 (72), D5 (768), D6 (9600), D7 (138240, predicted-then-confirmed). No proofs in types D/E.
+Statement: Over an algebraically closed field, a hereditary Dynkin algebra of type `D_n`, `n>=5`, has a symmetric faithful profile exactly when all edges point toward the long endpoint or all point away. For `D_4` allow any distinguished leaf. In these cases `F_Q=F_S=q^n [n−1]_q^2 product_(i=1)^(n−2) [2i]_q`. No orientation of `E_6,E_7,E_8` has a symmetric faithful profile. These criteria also classify smoothness of the associated Schubert varieties.
 
 Evidence:
-- `archive/2026-07-11-structural-reset/agents/codex/2026-07-11-schubert-faithful-geometry.md` secs. 2-3; data recorded in paper as rem:DEdata ("We have not written proofs for types D, E"), `paper/op_invariance/op_theorem.tex`
+- [Proof](notes/2026-12-31-184124-faithful-symmetry-in-types-d-and-e.md)
 
-Dependencies: none
+Dependencies: faithful-coefficient:15, faithful-coefficient:19
 
 ### 22. The exp/log bridge (OEIS A111537)
 
@@ -331,14 +331,16 @@ Evidence:
 
 Dependencies: none
 
-### 30. FL1-orbit ballot conjecture
+### 30. The FL1-orbit ballot conjecture fails
 
-Status: open; verified-computationally on exactly 23 case-library algebras over `GF(2)`; strict alternation refuted
+Status: refuted, no independent audit or owner check
 
-Statement: **FL1-orbit ballot conjecture.**  On each tau-orbit, Q- and S-killer counts are conjecturally equal and their signed prefix charge is nonnegative from the projective end; FL1 is the orbit sum.  This holds on every orbit of all 23 controls.  Strict alternation is refuted by charge 2 on `grid_2x3`, and cores/outsiders/addable counts are not orbit-local.  Missing: endpoint duel, multi-charge conservation, and cyclic orbits.  Owner verdict: background only, not a campaign.
+Statement: For representation-finite bound tree algebras over any field the Q- and S-killer totals can differ on a linear translation orbit, even without interior killers. A proper prefix read from the projective end can already contain more S-killers than Q-killers. A representation-finite bound quiver algebra over any field can have killer counts (0,1) on a three-element periodic translation orbit.
 
 Evidence:
-- `2026-07-11-1443-claude-fl1-orbit-balance.md`; `2026-07-11-1450-claude-fl1-alternation.md`; correction `2026-07-11-1528-claude-ogr-refuted.md`
+- [Linear orbits](notes/2026-12-31-183842-orbit-ballot-counterexamples.md)
+- [Periodic orbit](notes/2026-12-31-185230-cyclic-killer-imbalance.md)
+- [Original formulation](notes/2026-07-11-1443-claude-fl1-orbit-balance.md)
 
 Dependencies: none
 
@@ -368,9 +370,20 @@ Dependencies: none
 
 Status: refuted; verified-computationally in the paired row-32 scopes
 
-Statement: The full orbit-graded faithful identity is refuted in middle ranks on `D_4`, loop-two-exits, star-tail, string-cycle, and hereditary `D_5`; after the tail corrections even ranks `m` and `m+1` are not generally orbit-graded.  Unit cross-orbit charge migrations preserve total rank counts while changing orbit content.  Only row 30's killer marginal survives.
+Statement: The full orbit-graded faithful identity is refuted in middle ranks on `D_4`, loop-two-exits, star-tail, string-cycle, and hereditary `D_5`; after the tail corrections even ranks `m` and `m+1` are not generally orbit-graded.  Unit cross-orbit charge migrations preserve total rank counts while changing orbit content.
 
 Evidence:
 - `2026-07-11-1522-claude-orbit-graded-verdict.md`; correction `2026-07-11-1528-claude-ogr-refuted.md`
 
-Dependencies: faithful-coefficient:30, faithful-coefficient:32
+Dependencies: faithful-coefficient:32
+
+### 34. A common word for the two faithful boundaries
+
+Status: proved/agent, no independent audit or owner check
+
+Statement: For a representation-finite Artin algebra, sums of composition images in the costable boundary have coordinate lengths given by differences of valued factor-Hom lengths. For the projective and translated injective marks, saturated row and column sets of each size correspond by the two sorting directions of the same periodic word. This matches their minimal nonzero coordinate ideals. The faithful profiles admit a finite sorting test on `L+3` heights for full radical-layer bound `L`. In representation-directed type over an algebraically closed field they equal `q^N B_d(q^(-1))` for `N=|ind A|` and `d` the Demazure product of the AR word with injectives erased, with first faithful coefficient the number of Bruhat coatoms of `d`.
+
+Evidence:
+- [Proof](notes/2026-12-31-184347-one-word-for-both-faithful-boundaries.md)
+
+Dependencies: faithful-coefficient:1, faithful-coefficient:26, op-invariance:14, op-invariance:30, op-invariance:31, op-invariance:32

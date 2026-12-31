@@ -2,7 +2,7 @@
 
 Status: active
 Active mode: theory-development program, question-driven variant (pilot)
-Last updated: 2026-12-02T21:47:18+09:00 by OpenAI coding agent (factor multiplicities on first syzygies)
+Last updated: 2026-12-31T19:17:40+09:00 by Codex (top criterion for the Jordan–Hölder counting converse)
 Claim catalog: [CLAIMS.md](CLAIMS.md)
 Active state: none
 Research question list: RESEARCH-QUESTIONS.md
@@ -168,7 +168,7 @@ indecomposable or brick information is allowed, as in the owner's
 cofinal-closedness criterion; do not silently restrict the question to
 pairwise data internal to S. The earlier singleton comparison using
 isomorphic endomorphism rings does not obstruct this intended criterion.
-The requested general Artin-algebra characterization remains unresolved.
+The later general Artin-algebra characterization is recorded in Claim 45.
 Claim 21 now supplies an input-only recognition criterion for finite-type
 strings, and claim 25 supplies its stronger ordinary-dimension-cone
 specialization for linear Nakayama algebras.
@@ -273,13 +273,14 @@ hypothesis. No general realization assertion for abstract graphs is made.
 
 - [Claim 41](CLAIMS.md#41-jordanhölder-is-equivalent-to-the-projectivesimple-count-in-every-finite-type-exact-category) proves JHP iff the simple and indecomposable-projective counts agree for every Hom-finite Krull–Schmidt exact k-category of finite type, over any field, without a cotilting hypothesis.
 - [Claim 42](CLAIMS.md#42-an-infinite-type-frobenius-category-has-jhp-with-two-simples-and-one-projective) shows that a progenerator does not suffice in infinite type: an explicit Frobenius subcategory of mod k[x,y]/(x²,y²) has JHP, two simples and one indecomposable projective, in characteristic zero.
+- [Claim 47](notes/2026-12-31-191725-ordinary-tops-of-two-factor-extensions-and-the-counting-converse.md) gives a finite sufficient test by ordinary tops of nonsplit two-factor extensions under surjectivity on top endomorphisms, automatic in the split case.
 - Equality of counts implies JHP for [nonsingular Cartan matrices](CLAIMS.md#43-nonsingular-cartan-matrix-makes-equality-of-counts-imply-jordanhölder-in-arbitrary-type) and [radical-cube-zero algebras](CLAIMS.md#44-first-syzygies-detect-jordanhölder-under-equality-of-counts). In the open general case any failure on a first syzygy requires a dependence among the [intrinsic simples annihilated by the left annihilator of J²](notes/2026-12-02-214718-which-simple-factors-can-disappear-from-a-syzygy-top.md).
 
 The current theory includes the following structural package; evidence
 levels and audit scope are recorded in the catalog:
 
 - [Claim 40](CLAIMS.md#40-peaks-and-valleys-in-common-matches-recognize-relative-projectives) recognizes relative projectives by counting peaks and designated valleys in compatible maximal common matches of endpoint-completed strings with intrinsic simples.
-- [Claim 34](CLAIMS.md#34-binary-input-extensions-do-not-suffice-for-simple-family-recognition) refutes propagation from input-pair extension checks: a three-factor filtration can introduce a summand outside the input filtration category.
+- [Claim 45](notes/2026-12-31-190538-recognizing-intrinsic-simple-families-by-lifting.md) recognizes intrinsic simple families over Artin algebras using maps from the inputs and lifting against their projective presentations, including [Claim 34’s three-factor obstruction](CLAIMS.md#34-binary-input-extensions-do-not-suffice-for-simple-family-recognition).
 
 - [Claim 33](CLAIMS.md#33-three-interval-return-configurations-characterize-relative-linear-nakayama-anti-exchange) characterizes relative anti-exchange by two return configurations in linear Nakayama subcategories; this area is now excluded from further allocation by the owner.
 - [Claim 32](CLAIMS.md#32-linear-nakayama-covers-have-a-unique-least-added-interval) gives linear Nakayama covers a least added interval and an order ideal of endpoint choices; full rectangularity remains open, while hereditary blocks share an endpoint.
@@ -287,8 +288,8 @@ levels and audit scope are recorded in the catalog:
 - [Claim 30](CLAIMS.md#30-anti-exchange-classifies-radical-square-zero-nakayama-algebras-in-the-main-case) characterizes algebraically closed finite-type anti-exchange by radical-square-zero Nakayama factors.
 - [Claim 29](CLAIMS.md#29-interval-simple-generators-support-mutation-without-full-support-reconstruction) computes linear Nakayama mutation on simple generators by crossing repairs and transitive reduction.
 
-- [Claim 28](CLAIMS.md#28-completed-implication-graphs-enumerate-every-upper-cover) gives every upper-cover block and shortest-simple label set; [incident cuts update the simple family, while D₄ symmetry obstructs an equivariant single-simple choice](notes/2026-10-09-230158-simple-exchange-and-symmetric-cover-labels.md).
-- [Claim 27](CLAIMS.md#27-sufficient-conditions-for-numerical-simplicity-recognition) gives numerical simplicity under cancellation, unique length, or pointwise exclusion of indecomposable degenerations; in the main case the general question is equivalent to preservation of simplicity along minimal indecomposable degenerations.
+- [Claim 46](notes/2026-12-31-190802-mutating-simple-generators-by-the-lifting-tests-they-remove.md) determines covers and updates intrinsic simples from the old simple generators and ambient morphism data. [Claim 28](CLAIMS.md#28-completed-implication-graphs-enumerate-every-upper-cover) retains the AR-only support method and [D₄ symmetry obstructs an equivariant single-simple choice](notes/2026-10-09-230158-simple-exchange-and-symmetric-cover-labels.md).
+- [Claim 27](CLAIMS.md#27-sufficient-conditions-for-numerical-simplicity-recognition) gives numerical simplicity under cancellation, unique length or for [all finite-type strings](notes/2026-12-31-191238-lifting-admissible-subobjects-through-a-degeneration.md). A general false positive in the main case must lose maps at every proper admissible cut of a nonsimple degeneration.
 - [Claim 26](CLAIMS.md#26-indecomposable-endpoints-detect-intrinsic-nonsimplicity)
   reduces nonsimplicity of an indecomposable X to an exact sequence with
   middle exactly X and two nonzero indecomposable endpoints in the category.
@@ -380,7 +381,7 @@ relations needed for the JHP and length tests. The earlier
 [covering-chain proof](notes/2026-10-03-000616-cut-propagation-and-string-simples.md)
 remains historical evidence. Status is proved/agent, not independently
 audited or owner-checked. The three latest proof-replacement goals are complete;
-the thread's other questions remain open.
+other questions have their own entries in the research list.
 
 The structural specializations remain useful. In
 [type A with every orientation](CLAIMS.md#17-endpoint-graphs-classify-type-a-simples-jordanhölder-and-unique-length),

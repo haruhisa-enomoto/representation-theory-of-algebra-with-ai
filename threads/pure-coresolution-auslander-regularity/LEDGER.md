@@ -1,9 +1,13 @@
 # Thread: pure coresolutions and Auslander regularity
 
 Status: parked
-Last updated: 2026-10-01T23:03:15+09:00 by /root (paper attribution only)
+Last updated: 2026-12-31T19:16:18+09:00 by Codex
 Campaign contract: [CAMPAIGN.md](CAMPAIGN.md)
 Claims: [CLAIMS.md](CLAIMS.md)
+
+## Answer from the bounded-poset thread
+
+The implication is **refuted** over every field by [pure-injective-lattice-distributivity:14](../pure-injective-lattice-distributivity/notes/2026-12-31-190011-a-pure-incidence-algebra-which-is-not-auslander-regular.md). The sixteen-element incidence algebra has global dimension four. The proof gives the entire minimal injective coresolution, treats mixed submodules of its terms and exhibits a summand of projective dimension two in degree one. This is a constructing-agent counterexample without independent audit or owner check. The campaign remains parked by the owner.
 
 ## Paper attribution — 1 October 2026
 
@@ -59,8 +63,8 @@ grade I(S) = p.
 ```
 
 Every indecomposable injective occurs in some regular coresolution term.
-Consequently, under the campaign hypothesis the following missing assertions
-are equivalent routes to the target:
+Consequently, under the campaign hypothesis the following assertions
+are equivalent and fail on the counterexample.
 
 1. every indecomposable injective `I` is perfect, `pd I = grade I`;
 2. every summand of `I^i` has projective dimension at most `i`;
@@ -86,26 +90,9 @@ of grade `g`, occurs in `I^g`, and has `pd I > g`.
   Finite global dimension then upgrades Auslander--Gorenstein to Auslander
   regular.
 
-## Restart map
+## Consequences for the earlier reductions
 
-- Prove the local terminal-grade-submodule lemma: under simple perfection, an
-  injective `I` of projective dimension `d` contains a nonzero submodule of
-  grade `d`. Claim 5 verifies this throughout the exact four-vertex boundary;
-  combined with purity, the lemma would force `pd I=grade I`.
-- Prove Hall's condition for the top-support graph
-  `S--U iff U is a quotient of D Ext_A^{grade S}(S,A)`. By
-  [`pure-coresolution-auslander-regularity:2`](CLAIMS.md), this strictly weaker
-  substitute for a well-defined grade bijection already proves the target.
-  Claim 3 proves the analogous matching for full composition supports, so the
-  precise remaining step is to move matched factors into the tops.
-- Extract from a hypothetical terminal term in degree `d>g` a submodule of
-  the injective with grade greater than `g`, generalizing the lattice interval
-  construction.
-- Use terminal coverage: prove that purity makes every indecomposable
-  projective occur among the terminal terms of injective resolutions, then
-  apply the terminal-coverage criterion from the bounded-poset strand.
-- A further exact search should test one of these mechanisms. Merely extending
-  the unfinished five-vertex monomial range has low theoretical leverage.
+The example also rules out deriving the terminal-grade-submodule statement or the sufficient Hall condition of Claim 2 from purity alone. The finite checks below retain their exact scopes.
 
 ## Current evidence
 

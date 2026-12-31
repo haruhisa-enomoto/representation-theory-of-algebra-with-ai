@@ -2322,6 +2322,7 @@ functorially finite. The dual holds.
 
 Evidence:
 - [The local test without ambient AR duality](notes/2026-12-29-093306-one-finite-count-without-ambient-ar-serre-duality.md)
+- [One simple object and arbitrarily long compatible lists over an algebraically closed field](notes/2026-12-31-121313-how-one-simple-object-supplies-the-closed-families-in-a-one-sided-hull.md)
 - [Splitting families in each one-sided hull and the cardinal comparison](notes/2026-12-29-045954-finite-size-equidistribution-up-to-the-cardinal-bound-of-the-residue-field.md)
 - [The algebraically closed case by module quotients](notes/2026-12-29-090404-inflation-sources-as-ordinary-module-quotients.md#application-to-the-finite-count-problem)
 - [Generic presentations over the algebraically closed field](notes/2026-12-29-091509-splitting-all-quotients-of-generic-powers-by-lifting-projections.md)
@@ -2570,6 +2571,7 @@ n closed both ways when Q(0)=0.
 
 Evidence:
 - [One finite count without ambient AR–Serre duality](notes/2026-12-29-093306-one-finite-count-without-ambient-ar-serre-duality.md)
+- [The missing end by traces of cokernels and simultaneous changes of basis over an algebraically closed field](notes/2026-12-31-182128-finding-the-missing-end-by-evaluating-maps-between-projectives.md)
 - [Direct induction at the given size using the finite count in the quotient](notes/2026-12-29-111506-passing-a-finite-count-to-the-costable-quotient.md)
 - [One test of the same composition vector as a sum of submodules of W](notes/2026-12-29-100121-one-tensor-test-by-equality-of-composition-vectors.md)
 - [The pencil proof over an algebraically closed field, with all repetitions](notes/2026-12-29-095710-lemma-two-by-a-pencil-of-extensions-and-a-trace.md)
@@ -2757,10 +2759,16 @@ uniqueness of the multiset of stable factors at every weight in
 the cone and every positive multiple of [S]. Failure gives a single
 primitive integral weight at which for each r≥1 some such multiple
 has a projective r-space of semistable extensions with only finitely
-many points per multiset.
+many points per multiset. For sincere S the equivalent conditions
+also characterize simultaneous inversion. For every collection
+of modules of one fixed positive multiple of [S], if every finite
+part together with S sends some nonisomorphism between projectives
+to an isomorphism by Hom into those modules, then the entire
+collection together with S does so for a single nonisomorphism.
 
 Evidence:
 - [The criterion and a basepoint-free system of determinants](notes/2026-12-29-121443-the-stable-factors-of-all-multiples-of-one-composition-vector.md)
+- [Simultaneous inversion, parallel maps and realization of the obstruction](notes/2026-12-31-180027-when-one-map-between-projectives-suffices-for-infinitely-many-modules.md)
 
 Dependencies: relative-program:135, relative-program:151, asai-bicompact:1.
 
@@ -3621,3 +3629,779 @@ Evidence:
 - [Intersections, the least ideal with the prescribed readings and matrix transport](notes/2026-12-30-171229-intersect-the-object-ideals-in-a-component.md)
 
 Dependencies: relative-program:188, relative-program:191, relative-program:196.
+
+### 201. Exchange with a fixed complement is a rigid relative syzygy
+
+Status: proved/agent. No independent audit or owner check.
+
+Statement: In the graph of claim 191 a nonidentity arrow from
+R ∪ {x} to R ∪ {y}, with x,y indecomposable outside R, amounts
+to a conflation y → r → x with r in R, both R-approximations
+and (C/[R])(y,x)=0. The vanishing is equivalent to rigidity
+of either end for the conflations exact under both Hom tests
+against R. The quotient endomorphism rings are isomorphic.
+These arrows form a partial bijection at fixed R. For an arrow
+changing m types the number of distinct nonsplit minimal rows
+at indecomposable arguments lies between m and 2m and equals
+one exactly for m=1. This is equivalent to no subdivision
+A → X → B through a third vertex with all maps B → A factoring
+through X. For m=1 the exchange maps are almost split in the
+additive union precisely if `End(x)/[R](x,x)` is a division ring,
+equivalently H(A,B) has only one nonsplit indecomposable
+conflation up to isomorphism, or just the types in A ∪ B.
+
+Evidence:
+- [Uniqueness among all nonsplit indecomposable sequences](notes/2026-12-30-213511-one-minimal-row-versus-one-nonsplit-indecomposable-sequence.md)
+- [Four criteria for adjacency and the almost split test](notes/2026-12-30-212220-four-ways-to-recognize-an-adjacent-arrow.md)
+- [Approximations, rigidity and three small module examples](notes/2026-12-30-210808-one-exchange-as-a-relative-syzygy.md)
+
+Dependencies: relative-program:191.
+
+### 202. Lattice covering a component with finite neighbourhoods
+
+Status: proved/agent. No independent audit or owner check.
+
+Statement: In any component of claim 191 with finite incoming and
+outgoing neighbourhoods, distinguishing paths up to subdivision
+in hereditary intervals gives a locally finite lattice with unique
+lifting of arrows both ways, canonical on fixing a base lift.
+Each arrow interval is the full-size rigid lattice of its
+hereditary category. Covers are exactly single exchanges.
+Outgoing and incoming neighbours including identities form
+intervals [a,s(a)] and [q(a),a] with q left adjoint to s.
+A source or sink makes projection an isomorphism. In a finite
+component acyclicity, existence of a source and existence of a
+sink are equivalent. In that case reachability is a finite
+lattice. Otherwise the covering lattice of a finite component
+is infinite and there are no closed vertices.
+
+Evidence:
+- [Gluing the hereditary intervals, comparing paths and detecting the ends](notes/2026-12-30-211004-a-lattice-over-every-component-of-the-hereditary-graph.md)
+- [Finite neighbourhoods and the one-sided hereditary argument](notes/2026-12-30-212342-finite-neighbourhoods-suffice-in-arbitrary-representation-type.md)
+
+Dependencies: relative-program:189, relative-program:191, relative-program:196, relative-program:200, relative-program:201.
+
+### 203. Simultaneous mutation and polygon relations
+
+Status: proved/agent. No independent audit or owner check.
+
+Statement: At any A in claim 191 the join in the local outgoing
+order of any subset of outgoing single exchanges replaces
+the chosen summands by the first terms of minimal right
+approximations by the remaining R. Its interval is the poset
+of functorially finite torsion classes in mod(A/[R]). These
+joins are exactly the arrows with one distinct minimal nonsplit
+row per type removed. For finite outgoing neighbourhoods the
+interval is the whole torsion lattice. Every representation-finite
+Artin algebra occurs as the quotient algebra up to Morita
+equivalence in a finite-type exact example. Under claim 202 two
+outgoing covers give a polygon up to their join, and the polygon
+moves relate all cover paths with given lifted ends.
+
+Evidence:
+- [Simultaneous approximations, counting common rows and polygon relations](notes/2026-12-30-211613-simultaneous-mutation-and-the-polygons-between-exchange-sequences.md)
+- [Local orders without finiteness of the ambient category](notes/2026-12-30-212342-finite-neighbourhoods-suffice-in-arbitrary-representation-type.md)
+
+Dependencies: relative-program:169, relative-program:191, relative-program:201, relative-program:202.
+
+### 204. Obstructions for components missing both closed vertices
+
+Status: proved/agent. No independent audit or owner check.
+
+Statement: For a representation-directed finite-type exact category
+all components in claim 191 are acyclic. Even in linear A₃ a
+two-vertex component can lack both closures, and in linear A₄
+such a component lattice can fail join-semidistributivity.
+For the five-cycle truncated at length three, identifying
+mutually reachable vertices in a cyclic component can give a
+poset without binary joins. These examples work over any field.
+
+Evidence:
+- [The two-vertex component and a cycle](notes/2026-12-30-210808-one-exchange-as-a-relative-syzygy.md)
+- [Missing joins after identification and failure of semidistributivity](notes/2026-12-30-211940-two-limits-on-the-order-in-components-without-closed-vertices.md)
+
+Dependencies: relative-program:193, relative-program:194, relative-program:201, relative-program:202.
+
+### 205. Recognizing closed ends from one family
+
+Status: proved/agent. No independent audit or owner check.
+
+Statement: In claim 191 an inflation-closed vertex exists in the
+component of a size-n vertex A iff the following iteration
+succeeds. Start at X=A. At each of n steps require H⁺(X)
+to have enough projectives of size n and replace X by them.
+Require the final vertex to be inflation-closed.
+It is the unique sink and every vertex reaches it. Dually for
+a deflation-closed source. Either end implies both in finite
+components and in mod Λ for any Artin algebra Λ. In mod Λ
+the test reduces to finite AR and approximation operations,
+including a submodule-closure test by one inverse image per
+indecomposable in the final family.
+
+Evidence:
+- [The one-sided tests and finite recognition in mod Λ](notes/2026-12-30-212846-recognizing-a-component-with-closed-ends-without-enumerating-it.md)
+- [From either end to the other in a finite component](notes/2026-12-30-212342-finite-neighbourhoods-suffice-in-arbitrary-representation-type.md)
+
+Dependencies: relative-program:189, relative-program:191, relative-program:200, relative-program:202.
+
+### 206. A perfect matching for the shortest possible mutation paths
+
+Status: proved/agent. No independent audit or owner check.
+
+Statement: For an arrow A → B of claim 191 put H=H(A,B) and
+m=|A ∖ B|. Join x in A ∖ B and y in B ∖ A if E_H(x,y)≠0.
+There is a perfect matching, unique iff a directed path of m
+single exchanges goes from A to B. For a matching xᵢ ↔ yᵢ use
+the preorder generated by j ≼ i for E_H(xⱼ,yᵢ)≠0. The full-size
+rigid families in H using only A ∪ B form a distributive lattice
+of lower sets, with joins and meets in the full local order.
+When the matching is unique its linear extensions are exactly
+the m-step paths.
+
+Evidence:
+- [Matching by extension groups and three different counts in A₄](notes/2026-12-30-213346-a-perfect-matching-detects-when-temporary-summands-are-needed.md)
+
+Dependencies: relative-program:191, relative-program:201, relative-program:202, relative-program:203.
+
+### 207. Rigid completion and the silting orders of the graph
+
+Status: proved/agent. No independent audit or owner check.
+
+Statement: For H⁺(A) of claim 191 every finite rigid family
+has a least completion to size |A| in the local order, given
+by universal extensions over the injectives. If H⁺(A) has
+enough projectives there is a greatest completion too and
+all completions form the interval. The local order and each
+arrow interval are the silting orders of their hereditary
+categories. An arrow is a simultaneous mutation of claim 203
+iff its category is 0-Auslander, equivalently its target is
+right silting mutation of its source at the common summands
+in that category.
+
+Evidence:
+- [Universal extensions, elimination by radical powers and the local results of Adachi–Tsukamoto, Gorsky–Nakaoka–Palu and Pan–Zhu](notes/2026-12-30-214458-rigid-completion-and-the-local-silting-orders.md)
+
+Dependencies: relative-program:160, relative-program:191 for H⁺ and heredity, relative-program:201. The identification of all silting families uses the Adachi–Tsukamoto basis theorem.
+
+### 208. Comparing the exchange partner with AR translation
+
+Status: proved/agent. No independent audit or owner check.
+
+Statement: For A → B of claim 191 put R=A ∩ B, Γ=A/[R],
+H=H(A,B) and M_Z=E_H(−,Z)|A with image the torsion class N.
+In N the Ext-projectives are M_B and the Ext-injectives
+are M_{τ_H A}. For L_X=(H/[R])(X,−)|A one has
+E_H(X,Z) ≅ M_Z ⊗_Γ L_X and M_{τ_H X} ≅ t_N D L_X.
+In a simultaneous mutation the exchange partners give the
+indecomposable projectives of Γ and τ_H gives the corresponding
+injectives. In one exchange the objects agree iff Γ is
+self-injective. When τ_C x exists the row y → r → x is almost
+split in C iff y ≅ τ_C x and Γ is a division ring.
+
+Evidence:
+- [The two exact boundaries of the torsion class and the Nakayama functor](notes/2026-12-30-214657-the-exchange-partner-and-the-auslander-reiten-translate.md)
+
+Dependencies: relative-program:159, relative-program:191, relative-program:201, relative-program:203.
+
+### 209. The two common closures of a finite component
+
+Status: proved/agent. No independent audit or owner check.
+
+Statement: In a finite size-n component of claim 191 the
+reachability poset modulo mutual reachability is bounded.
+The deflation targets and inflation sources of the intersection
+of all vertex object ideals are precisely the intersections
+of the respective closures, attained at the least and greatest
+classes. Each has at least n types. Either has size n iff the
+component has both closed vertices. In a two-vertex component
+of the four-leaf star one intersection has five types and the
+other infinitely many. The lower bound can fail for infinite
+components of exact categories.
+
+Evidence:
+- [The common ideal, a star and the Kronecker preprojectives](notes/2026-12-30-215158-the-two-closures-in-components-without-closed-vertices.md)
+
+Dependencies: relative-program:113, relative-program:202, relative-program:205.
+
+### 210. The reachability order in a presilting component
+
+Status: proved/agent. No independent audit or owner check.
+
+Statement: A component of claim 191 containing a closed end
+or a family with no positive self-extensions is acyclic. For every arrow its
+reachability interval is exactly the local silting poset of
+its hereditary category. Covers are precisely single exchanges.
+
+Evidence:
+- [Passing the vanishing along paths without finiteness assumptions](notes/2026-12-30-220246-the-order-in-a-presilting-component-without-any-finiteness-of-neighbourhoods.md)
+
+Dependencies: relative-program:187, relative-program:189, relative-program:191, relative-program:201, relative-program:207, positive extension sequences of Gorsky–Nakaoka–Palu.
+
+### 211. Acyclic infinite components without joins or common upper bounds
+
+Status: proved/agent. No independent audit or owner check.
+
+Statement: Over every field for Γ the path algebra of the
+transitively oriented triangle, the size-three component of
+the injectives in claim 191 has both closed ends but can
+lack binary joins. Adding a source 0 with an arrow d to the
+old source and equating the two paths from 0 to the old sink
+gives a component on triples with a source, no sink and a pair
+without any common upper bound. Both components are acyclic
+and all comparisons are arrows.
+
+Evidence:
+- [The two pairs, their entire components and a uniform obstruction](notes/2026-12-30-220422-two-vertices-without-a-join-and-two-without-any-common-upper-bound.md)
+
+Dependencies: relative-program:169, relative-program:191, relative-program:203, relative-program:210.
+
+### 212. The poset of hereditary subcategories by restriction
+
+Status: proved/agent. No independent audit or owner check.
+
+Statement: Order the size-n hereditary subcategories of claim
+191 by full inclusion with equality of the restricted extension
+structures. The principal lower set at H is the poset of
+nonempty closed intervals of its silting order under inclusion.
+The minimal elements and those covering them give the once
+subdivided graph of single exchanges. Each edge is directed
+by the two boundaries of its hereditary category.
+
+Evidence:
+- [The order by restriction, directed unions and small sizes](notes/2026-12-30-221326-recovering-the-exchanges-from-a-poset-of-hereditary-subcategories.md)
+
+Dependencies: relative-program:191, relative-program:201, relative-program:207.
+
+### 213. A silting poset covering a component with arbitrary neighbourhoods
+
+Status: proved/agent. No independent audit or owner check.
+
+Statement: In the setting of claim 191 for exact C, any
+component with vertex T has a connected graph covering by
+tilting subcategories in Kᵇ(T) ordered by reachability. Every
+arrow interval upstairs is the entire silting interval and
+projects isomorphically to its local order downstairs. The
+covers upstairs are exactly the lifted single exchanges. For
+extriangulated C with a dg realization as in claim 170 the
+same holds with silting subcategories in per 𝒯.
+
+Evidence:
+- [The graph over one family and the equivalence on each interval](notes/2026-12-30-221531-lifting-the-entire-component-to-silting-subcategories-over-one-vertex.md)
+
+Dependencies: relative-program:170, relative-program:191, relative-program:201, relative-program:207.
+
+### 214. Summands which disappear and return on a directed path
+
+Status: proved/agent. No independent audit or owner check.
+
+Statement: In claim 191 on a directed k-arrow path from A to
+B let F be the family present throughout. Use either the
+ambient structure or the one making F projective-injective.
+Every type r in (A ∩ B) ∖ F has Eⁱ(r,B) ≠ 0 and Eʲ(A,r) ≠ 0
+for some 1 ≤ i,j ≤ k. Every family on the path lies in
+Sub(F ∪ (A ∖ B)) ∩ Q(F ∪ (B ∖ A)). A bypass of a single
+exchange with neither endpoint in its interior must lose such
+an r. The bound k on the first positive self-extension degree
+is attained at both ends over finite-dimensional algebras.
+
+Evidence:
+- [A return test and correction of the former degree bound](notes/2026-12-30-222201-how-a-summand-can-disappear-and-return-and-a-correction-to-the-degree-bound.md)
+
+Dependencies: relative-program:191, relative-program:201, positive extension sequences of Gorsky–Nakaoka–Palu.
+
+### 215. A join with the least completion of a rigid family
+
+Status: proved/agent. No independent audit or owner check.
+
+Statement: In claim 191 suppose A → M and T rigid in H⁺(A)
+with all T → A maps factoring through M. Then T is rigid in
+H⁺(M) and c_T(M)=M ∨ c_T(A) in O(A) for the least completions
+of claim 207. In an acyclic component, any k-arrow detour
+of claim 214 across an exchange removing x and adding y
+forces Eᵈ(y,B) and Eᵉ(A,x) nonzero for some 1 ≤ d,e ≤ k.
+If k=2 neither map of the exchange row can factor through
+the intermediate family.
+
+Evidence:
+- [The completion square and the two failures of factorization](notes/2026-12-30-223204-carrying-a-rigid-family-along-a-path-and-two-obstructions-to-a-detour.md)
+
+Dependencies: relative-program:191, relative-program:201, relative-program:207, relative-program:214.
+
+### 216. Isomorphic subgraphs at a relative syzygy
+
+Status: proved/agent. No independent audit or owner check.
+
+Statement: In claim 191 fix F, make it projective-injective
+by the two Hom tests and write E′ for the resulting extensions.
+For a retained row y → f → x with f in F, x,y indecomposable
+outside F and E′(x,x)=0, the subgraph on V containing F,x
+with E′(x,V)=0 is isomorphic by least completion at y to that
+on U containing F,y with E′(U,y)=0. Their outgoing and
+incoming neighbourhoods respectively coincide and partition
+into the disjoint local intervals between paired vertices.
+
+Evidence:
+- [Transport of arrows, the partition and the gap in a detour](notes/2026-12-30-223419-isomorphic-subgraphs-on-the-two-sides-of-a-relative-syzygy.md)
+
+Dependencies: relative-program:191, relative-program:201, relative-program:203, relative-program:207, relative-program:215.
+
+### 217. An acyclic interval with a detour across a single exchange
+
+Status: proved/agent. No independent audit or owner check.
+
+Statement: Over any field the preprojective algebra of type
+A₃ has a size-seven component of claim 191 with a single
+exchange and a path of six single exchanges between the
+same endpoints. The entire reachability interval of eight
+vertices is acyclic. Thus the exchange gives a strict
+non-cover between singleton classes even after identification
+of mutually reachable vertices.
+
+Evidence:
+- [Seven summands, the twelve modules and all possible exchanges](notes/2026-12-30-224102-a-single-exchange-with-an-acyclic-interval-and-a-six-step-detour.md)
+
+Dependencies: relative-program:201, relative-program:202.
+
+### 218. Finite components by two defect supports
+
+Status: proved/agent. No independent audit or owner check.
+
+Statement: A component of claim 191 is finite if only finitely
+many indecomposable types both enter and leave on its arrows.
+A finite list of arrows survives in a substructure with finite
+components if the unions of the supports of their contravariant
+and covariant row defects have finite intersection. In an
+acyclic component a path across an arrow satisfying this test
+for the path and the arrow stays in its local interval and
+respects the order there.
+
+Evidence:
+- [Finiteness from the types that can return and the two relative structures](notes/2026-12-30-224208-two-defect-supports-and-a-sufficient-condition-for-finite-components.md)
+
+Dependencies: relative-program:191, relative-program:202.
+
+### 219. Distributive lattices when choices of exchange commute
+
+Status: proved/agent. No independent audit or owner check.
+
+Statement: In a component of claim 191 suppose at every vertex
+all maps between distinct individually removable types factor
+through the remaining family after deleting both. Each component
+of the single-exchange graph is covered by the Hasse diagram
+of a locally finite distributive lattice. In the acyclic case
+projection is an isomorphism. If all exchange middle terms lie
+in a permanently fixed family, the hypothesis holds and every
+arrow has Boolean local interval and factors into exchanges.
+
+Evidence:
+- [Boolean intervals, rectangular grids and injectivity of projection](notes/2026-12-30-224901-when-pairs-of-mutations-commute-acyclicity-gives-a-distributive-lattice.md)
+
+Dependencies: relative-program:191, relative-program:201, relative-program:202, relative-program:203, relative-program:206.
+
+### 220. All components when extensions have at most one partner each way
+
+Status: proved/agent. No independent audit or owner check.
+
+Statement: Suppose E(x,y)≠0 defines a partial permutation
+on indecomposables in claim 191. Each such pair has a canonical
+row y → pₓ → x with projective-injective middle, almost split
+if x≠y. For a fixed set of projective-injectives keep only
+the edges supported by them. Arrows move any subset of occupied
+sites to initially unoccupied immediate successors, components
+are given by counts per path and cycle, and closure means
+occupying all tails or all heads respectively. The quotient
+by mutual reachability is a distributive lattice.
+
+Evidence:
+- [The canonical rows, the position orders and the two ends](notes/2026-12-30-225037-placing-marks-on-the-chains-and-cycles-of-the-extension-relation.md)
+
+Dependencies: relative-program:191, relative-program:201, relative-program:219.
+
+### 221. Short detours across an exchange
+
+Status: proved/agent. No independent audit or owner check.
+
+Statement: Suppose a single exchange R+x → R+y of claim
+201 has neither endpoint on a directed cycle. A directed
+path between its ends through a third vertex needs at least
+five steps if all steps are single exchanges. A path by two
+arbitrary arrows forces [x] to lie in the rational span of
+the classes of R modulo the conflation relations of just the
+three arrows.
+
+Evidence:
+- [Constraints at the first two moves, cancellation of middle maps and additive functions](notes/2026-12-30-230654-how-short-can-a-detour-across-a-single-exchange-be.md)
+
+Dependencies: relative-program:201, relative-program:203, relative-program:206, relative-program:216.
+
+### 222. A lattice of lifts with infinite arrow intervals
+
+Status: proved/agent. No independent audit or owner check.
+
+Statement: If the orders of outgoing choices have binary joins
+and the incoming orders have binary meets at all vertices in a
+component of claim 191, it has a lattice of lifts with unique
+arrow lifting in both directions, the same local intervals
+and the single exchanges as covers. A source or a sink makes
+projection an isomorphism. The hypotheses always hold in size
+two, also in the induced graph with at most two places free
+after fixing summands.
+
+Evidence:
+- [The two grids, fractions of paths and the rank-two weight](notes/2026-12-30-231705-a-lattice-of-lifts-without-finite-neighbourhoods.md)
+
+Dependencies: relative-program:191, relative-program:201, relative-program:202.
+
+### 223. Completing local orders and changing injectives
+
+Status: proved/agent. No independent audit or owner check.
+
+Statement: The full lattice of extension- and deflation-closed
+subcategories in H⁺(A) containing A calculates every existing
+join and meet of outgoing neighbours. Each strict comparison
+with a represented element allows a single exchange from it
+toward the other element. An arrow A → B identifies the whole
+upper interval above H(A,B) with the lower interval at B cut
+out by the vanishing E(−,B)=0 in H⁺(A). These partial
+bijections compose with nonempty domain exactly on paths in
+the local order of one arrow. The associated total adjunctions
+are invariant under local subdivisions.
+
+Evidence:
+- [Exchange toward a subcategory from either side and the two interval maps](notes/2026-12-30-231833-completing-the-outgoing-orders-and-passing-across-an-arrow.md)
+
+Dependencies: relative-program:191, relative-program:202, relative-program:207, relative-program:208.
+
+### 224. The triangulated part when two places are free
+
+Status: proved/agent. No independent audit or owner check.
+
+Statement: Fix F and consider the induced graph with two free
+places. In an acyclic component, failure of injectivity of the
+lattice projection of claim 222 forces the entire component
+into the triangulated part after making F projective-injective
+and dividing it out. A rigid pair there has infinitely many
+distinct syzygies. In an exact category failure thus requires a
+nonperiodic rigid indecomposable Gorenstein-projective module
+over the endomorphism algebra of the basic sum of F.
+
+Evidence:
+- [Branching above every point, arbitrarily many shifts and complete resolutions](notes/2026-12-30-232315-two-free-summands-and-the-triangulated-part-of-the-category.md)
+
+Dependencies: relative-program:191, relative-program:203, relative-program:222.
+
+### 225. A shift bound for the lattice on an acyclic component of pairs
+
+Status: proved/agent. No independent audit or owner check.
+
+Statement: In a triangulated category an acyclic size-two component
+is the lattice of claim 222 if one pair is contained in a proper
+subcategory of its thick closure closed under extensions, summands
+and [1], or dually [−1]. Eventual vanishing of positive self-extensions
+of one pair suffices. In claim 224 the same tests apply inside the
+triangulated part. For exact categories one can test eventual
+vanishing over the endomorphism algebra of the fixed family.
+
+Evidence:
+- [The shift height, rigid paths and comparability at a constant height](notes/2026-12-30-232706-a-shift-bound-detects-the-order-when-two-summands-vary.md)
+
+Dependencies: relative-program:203, relative-program:222, relative-program:224.
+
+### 226. Infinite paths forced by a detour in an acyclic component
+
+Status: proved/agent. No independent audit or owner check.
+
+Statement: In any acyclic component of claim 191 a path from
+A to B outside the local order of an arrow A → B forces an
+infinite forward path of single exchanges from B and an infinite
+backward one from A. They can stay in the extension and summand
+closure of the diagram, keeping its common types. They preserve
+respectively the closure under extensions and cones of B and
+under extensions and cocones of A. Thus absence of either kind
+of path suffices for equality of the local and reachability
+intervals, with their orders.
+
+Evidence:
+- [Filling squares without joins and reading the bottom path backwards](notes/2026-12-30-233150-a-detour-forces-infinite-paths-in-both-directions.md)
+
+Dependencies: relative-program:191, relative-program:201, relative-program:202.
+
+### 227. One order on all families above a deflation-closed family
+
+Status: proved/agent. No independent audit or owner check.
+
+Statement: For size-n families of claim 191 let A ≼ B mean that
+the basic generator a of A admits a conflation X → Y → a with
+X,Y in B, rigid first differential in the termwise split morphism
+category, and all endomorphisms of a lifting to Y. On families
+above some deflation-closed T this is a partial order, realized
+by right divisibility of the greatest ideals generated by
+the last maps for T ≼ A, or inclusion of full subcategories
+of the morphism category. Its principal filters at minimal elements
+are exactly the full components with a deflation-closed vertex.
+Its covers are precisely their single exchanges. Requiring all
+maps from B to a to lift gives the full arrow relation.
+
+Evidence:
+- [The presentation test, ideals and covers with only one closed end](notes/2026-12-30-235718-one-order-on-all-families-above-a-deflation-closed-family.md)
+
+Dependencies: relative-program:187, relative-program:189, relative-program:190, relative-program:191, relative-program:192, relative-program:210.
+
+### 228. A self-dual poset without choosing either closed end
+
+Status: proved/agent. No independent audit or owner check.
+
+Statement: In finite type under claim 191 keep size-n A when,
+for every opposite presentation b → v → w of claim 227 in A
+with n types in b and every inflation x → bᵐ which is a left
+add b-approximation, the cone of x → bᵐ → vᵐ belongs to A.
+Equivalently use the dual test or the finite iteration of
+approximations and lifts at A alone. Claim 227's comparison
+on these vertices is a self-dual construction. Its Hasse
+components are exactly the lattices of single exchanges with
+deflation-closed least and inflation-closed greatest families,
+each such family occurring once. Equivalently compare the
+terminal ideals by simultaneous factorization (10).
+
+Evidence:
+- [The two tests, the new existence argument and the factorization order](notes/2026-12-31-002858-a-self-dual-poset-of-families-in-finite-type.md)
+
+Dependencies: relative-program:187, relative-program:190, relative-program:191, relative-program:202, relative-program:227.
+
+### 229. Two numerical inequalities for every basic object
+
+Status: proved/agent. No independent audit or owner check.
+
+Statement: In finite type under claim 191 the two counts (1)–(3)
+from self-extensions, traces and evaluation at a size-n family
+decrease weakly and are at least n. Equality at r detects a
+directed path of at most r full arrows to an inflation-closed
+vertex or from a deflation-closed vertex respectively. At n
+either equality selects precisely claim 228's poset inside
+the factorization order on the pairs of ideals for all inputs.
+At an arbitrary A the torsion classes of defects stable under
+F = − ⊗ D𝔼(a,a) on which F is locally nilpotent form a finite
+lattice and are all functorially finite.
+
+Evidence:
+- [The tensor and evaluation tests and the order on all pairs](notes/2026-12-31-004024-detecting-the-vertices-by-two-numerical-inequalities.md)
+
+Dependencies: relative-program:187, relative-program:189, relative-program:192, relative-program:202, relative-program:228.
+
+### 230. A perpendicular in a tilted heart and a uniform displacement
+
+Status: proved/agent. No independent audit or owner check.
+
+Statement: In finite modules over a finite-dimensional algebra
+over an algebraically closed field let S be a finite semibrick
+semistable at a rational p with length tilt Hₚ at tₚ. Here tₚ
+tests strict positivity on all nonzero quotients, Tₚ uses weak
+positivity and Fₚ=tₚ^⊥. Functorial finiteness of the left
+perpendicular of S among p-semistables is equivalent to that
+of S[1] in Hₚ and to a rational weight v killing each summand
+of S uniformly positive on {}^⊥S ∩ Fₚ. For every x making S
+semistable with tₚ ⊆ tₓ, x+εv is uniformly positive on
+{}^⊥S ∩ Tₓ for all sufficiently small ε>0. Uniformity is per
+unit of ordinary length.
+
+Evidence:
+- [Transport in a regular heart and the boundary argument](notes/2026-12-31-121313-a-hom-perpendicular-in-the-tilted-heart-controls-the-boundary.md)
+
+Dependencies: asai-bicompact:1.
+
+### 231. A uniform lifting identity for relations in arbitrary multiplicity
+
+Status: proved/agent. No independent audit or owner check.
+
+Statement: Over a finite-dimensional k-algebra, allow left
+modules with a projective presentation inverted by tensoring
+with a fixed finite list of finite right modules. Fix E=U⊗−
+for a finite right module U and an algebraic family N of
+finite allowed modules over an integral affine variety. Suppose
+over its function field, for every surjection π from a direct
+sum of copies of N onto an allowed module, ker E(π) is the sum
+of im E(h) over maps h from N killed by π. Include infinite
+sums. Then one nonempty open has this property at all points
+over all extension fields, with a finite formula for the lifts
+given vector space splittings.
+
+Evidence:
+- [The universal quotient, its representable functor and simultaneous splitting](notes/2026-12-31-121313-one-universal-quotient-suffices-for-every-multiplicity.md)
+
+Dependencies: none.
+
+### 232. A perpendicular category closed under admissible submodules
+
+Status: proved/agent. No independent audit or owner check.
+
+Statement: For a finite-dimensional hereditary algebra over an
+algebraically closed k and a sincere finite right W with left
+Hom-perpendicular failing functorial finiteness, there is H
+of the same composition vector as a submodule of a power of W
+whose summands span a hyperplane with nonpositive Euler quadratic
+form on the right orthogonal line. The simultaneous right Hom
+and Ext¹ perpendicular to H contains |k| simple objects of this
+perpendicular of one class with Ext¹(W,−)=0. Any submodule
+with that vanishing of any object in the perpendicular stays
+in it.
+
+Evidence:
+- [Euler inequalities, lifting perpendiculars and transfer through hereditary quotients](notes/2026-12-31-123619-a-perpendicular-category-in-which-admissible-submodules-split.md)
+
+Dependencies: asai-bicompact:1.
+
+### 233. Two scalar parameters through a prescribed presentation
+
+Status: proved/agent. No independent audit or owner check.
+
+Statement: Let k be algebraically closed and p a prime congruent
+to 3 modulo 4 different from char k. On a GLₚ-invariant open
+in a finite-dimensional space of maps Pᵖ → Qᵖ with simultaneous
+basis changes, take an equivariant rank-p vector bundle on which
+scalars act by themselves and an equivariant endomorphism.
+Through any nonscalar value there is a Laurent polynomial family
+in s,t on which the characteristic polynomial is irreducible
+and separable over k(s,t).
+
+Evidence:
+- [Finite symmetries, interpolation and the application to simultaneous splitting](notes/2026-12-31-174917-two-scalar-parameters-suffice-to-make-all-powers-split.md)
+
+Dependencies: none.
+
+### 234. Simultaneous splitting from one tensor functor detecting isomorphisms
+
+Status: proved/agent. No independent audit or owner check.
+
+Statement: For a finite-dimensional algebra over an infinite
+field k, allow left modules with a projective presentation d
+such that H ⊗ d is invertible. Assume U ⊗ − detects isomorphisms
+on them, allowing infinite sums of finite projectives.
+Here H,U are fixed finite right modules. For positive r,q
+suppose that on a nonempty open of maps Pʳ → Qʳ
+between finite projectives, d gives an allowed cokernel N with
+dim(U ⊗ N)=r. For a dense set of q-tuples of these maps, every
+surjection from any finite sum of their cokernels to an allowed
+module splits.
+
+Evidence:
+- [One cyclic shift in all characteristics and one kernel vector for specialization](notes/2026-12-31-193031-one-cyclic-shift-for-ranks-and-splitting.md)
+- [Two simultaneous changes of basis and specialization by Fitting's lemma](notes/2026-12-31-181035-moving-several-blocks-together-and-splitting-all-their-quotients.md)
+
+Dependencies: none.
+
+### 235. The torsion radical as the trace closure of one cokernel
+
+Status: proved/agent. No independent audit or owner check.
+
+Statement: Fix finite projectives P,Q over a finite-dimensional
+algebra over an infinite field k. For each finite X the maximum
+R of rank Hom(f,X)/m over f:Pᵐ → Qᵐ is integral and attained
+for every positive m≥R. For every maximizing
+f the smallest L ⊆ X with Hom(coker f,X/L)=0 is the radical
+in X of the intersection of all Filt Fac(coker g) for maps g
+of the indicated form, allowing all sizes. Hom(f,L) is onto.
+One f can be used on any prescribed finite list of modules.
+
+Evidence:
+- [A size bound and a separate ground-field proof of eventual attainment](notes/2026-12-31-193031-one-cyclic-shift-for-ranks-and-splitting.md)
+- [The trace construction, optimal ranks and two torsion pairs](notes/2026-12-31-181816-the-torsion-pair-obtained-by-taking-traces-of-cokernels.md)
+
+Dependencies: none.
+
+### 236. Enough projectives among the maps inverted by a semibrick
+
+Status: proved/agent. No independent audit or owner check.
+
+Statement: Let S be a sincere finite semibrick over a finite-dimensional
+algebra over an algebraically closed field. Take the two-term
+complexes F of finite projectives for which Hom(F,S) is acyclic,
+with triangles in the homotopy category. Suppose for some one F
+the summands of S are simple among the modules X with Hom(F,X)
+acyclic. The category of these complexes has enough projectives
+iff the left Hom-perpendicular to S is functorially finite, iff
+the torsion class generated by all their cokernels is functorially
+finite. In that case the two torsion classes coincide. Dually it
+has enough injectives iff Filt Fac S is functorially finite.
+
+Evidence:
+- [The generator from one approximation and the separation of two simples](notes/2026-12-31-184449-enough-projectives-among-the-maps-inverted-by-a-semibrick.md)
+
+Dependencies: asai-bicompact:1.
+
+### 237. The two closures and the double perpendicular for inversion
+
+Status: proved/agent. No independent audit or owner check.
+
+Statement: Over a finite-dimensional algebra over an algebraically
+closed field let J(h) be the modules X inverting a given map h
+of finite projectives under Hom(−,X). Let D(S) be the two-term
+complexes f with S in J(f), up to homotopy. For a finite sum S
+of distinct simples of one J(h), the two closures of D(S) under
+deflations and inflations in the two-term category are exactly
+the complexes evaluating on S to injections and surjections,
+respectively. Quotients of cokernels of members of D(S) exhaust
+the left Hom-perpendicular to S. The intersection of their J(f)
+is Filt S. Every D(X) for a finite module X equals such a D(S).
+
+Evidence:
+- [Simultaneous completion by adjoining equations](notes/2026-12-31-185635-the-two-closures-of-a-category-defined-by-inverting-maps.md)
+
+Dependencies: none.
+
+### 238. Rigidity and simultaneous inversion on a line
+
+Status: proved/agent. No independent audit or owner check.
+
+Statement: With the conventions of claim 237 let H be sincere
+and assume the indices of D(H) span a line. Let J consist of the
+modules inverting some nonzero object of D(H). An object of D(H)
+is rigid exactly when every member of J inverts it. Either D(H)
+is the additive closure of one rigid indecomposable or it has no
+nonzero rigid object. In the latter case take a sincere W such
+that some nonzero f in D(H) evaluates injectively on W and [H]
+is the class of a submodule of a sum of W. There are arbitrarily
+long lists of distinct indecomposable admissible left modules
+of bounded length with all admissible quotients of mixed sums
+split. Admissibility means W tensors the minimal presentation
+to an injection.
+
+Evidence:
+- [The two perpendiculars and the deformation of one differential](notes/2026-12-31-191457-rigidity-and-simultaneous-inversion-when-the-indices-span-a-line.md)
+
+Dependencies: relative-program:234, relative-program:235, relative-program:237, asai-bicompact:1.
+
+### 239. Finiteness or a strictly descending chain of categories of inverted maps
+
+Status: proved/agent. No independent audit or owner check.
+
+Statement: For sincere S as in claim 237 consider all D(S ⊕ Y)
+with [Y] a positive integral multiple of [S]. For f in D(S)
+write B(f) for the distinct simple factors of S in J(f). The
+collection satisfies the descending chain condition iff it
+consists precisely of the finitely many D(B(f)), iff all these
+D(B(f)) have enough projectives, iff all have enough injectives.
+Equivalently every member of the collection whose indices span
+a line contains a nonzero rigid object. Failure gives a member
+meeting the second alternative of claim 238.
+
+Evidence:
+- [Finite lists, restrictions and the two perpendiculars](notes/2026-12-31-191903-finitely-many-categories-of-inverted-maps-or-a-descending-chain.md)
+
+Dependencies: relative-program:235, relative-program:236, relative-program:237, relative-program:238, asai-bicompact:1.
+
+### 240. The change in a module under reflection into J(h)
+
+Status: proved/agent. No independent audit or owner check.
+
+Statement: For a rigid two-term projective complex h over a
+finite-dimensional algebra, the inclusion of the finite modules
+inverting h under Hom has both adjoints. For the unit of the
+left adjoint at X, the sum of the lengths of the kernel and
+cokernel is bounded by a fixed constant times the sum of the
+kernel and cokernel dimensions of Hom(h,X), uniformly in X.
+The same holds for the counit of the right adjoint.
+
+Evidence:
+- [The pushout, the trace quotient and transport of the internal perpendicular](notes/2026-12-31-192925-reflecting-a-module-into-the-modules-that-invert-a-rigid-map.md)
+
+Dependencies: none.

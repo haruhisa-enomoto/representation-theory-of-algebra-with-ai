@@ -1,8 +1,8 @@
 # Thread: complete rank-three g-fan realization
 
-Status: dormant (owner status audit 2026-12-30; last work 2026-09-09)
+Status: dormant (owner status audit 2026-12-30; last work 2026-12-31)
 Active mode: none (dormant)
-Last updated: 2026-09-09T21:07:22+09:00 by Codex
+Last updated: 2026-12-31T18:23:32+09:00 by Codex
 Claim catalog: [CLAIMS.md](CLAIMS.md)
 Active state: none
 
@@ -77,20 +77,20 @@ New arguments are `proved/agent`, not owner-checked.
 The [initial finite diagnostic](../../results/g-fan-rank-three-realization/subdivision-probe.md)
 checks 1,710 edge subdivisions. Within the convex classified fans, only
 15 classes are reachable from the coordinate fan by these moves.
-The 351 nonconvex operations passing positivity and wall-normal checks
-remain unclassified candidates; these are operation counts, not class counts.
+[Coordinate-parallel walls and gluing](notes/2026-12-31-182332-coordinate-parallel-walls-and-gluing-two-active-branches.md)
+give an intrinsic exclusion of the ten-ray example and settle 173 of
+the 351 nonconvex operations passing the basic tests. Projected links
+and interior walls exclude 115, and disjoint gluing realizes 58 over every
+field. These are [operation counts](../../results/g-fan-rank-three-realization/coordinate-walls.md).
+The same note constructs a fork with two nonzero radical actions at the
+shared vertex and a rectangular grid in the mixed orthant.
 
 ## Current opportunities
 
-- Extend the gluing construction to overlapping cross bimodules with
-  nonzero radical actions; the radical-square-zero fork is the first
-  controlled overlap.
 - Control the complementary half of a mutated fan, or identify hypotheses
   that permit gluing it to a known half-fan.
-- Seek an algebraic explanation of the ten-ray nonrealizable example beyond
-  comparison with the convex catalog.
-- Test stronger compatibility conditions on the nonconvex survivors before
-  investing in a proposed sufficiency theorem.
+- The September finite list has 178 nonconvex cases undecided by the
+  current obstructions and gluing tests.
 
 The unrestricted complete rank-three realization problem remains open in
 this thread. The short investigation refutes a proposed generation method;

@@ -667,31 +667,27 @@ Dependencies: none; claim 15 supplies an alternative deduction.
 
 Status: proved/agent
 
-Statement: Let A be a representation-finite Artin algebra and C⊆mod A
-full additive, isomorphism-, summand- and extension-closed. If its
-Grothendieck monoid M(C) is cancellative or C has the unique length property,
-an indecomposable X∈C is
-nonsimple precisely when nonzero indecomposables U,V∈C satisfy
-[X]=[U]+[V] in ordinary K₀(A) and h_X≤h_U+h_V for the ambient
-normalized incoming Hom vectors. The endpoints of an actual exact
-decomposition of X need not be that prescribed pair. Without either sufficient hypothesis,
-a false positive requires a simple class to become decomposable in the
-positive image of M(C) in K₀(C); no general sufficiency is asserted.
-For finite-dimensional A over an algebraically closed field, the test is
-also correct at any X with no proper degeneration to another indecomposable
-of C. The unrestricted test on C is equivalent to preservation of intrinsic
-simplicity under minimal degenerations between indecomposables of C.
+Statement: Let A be a representation-finite Artin algebra and C full additive,
+isomorphism-, summand- and extension-closed. If its Grothendieck monoid is
+cancellative, C has unique length, or A is a finite-type string algebra
+over a field, an indecomposable X∈C is nonsimple iff some nonzero
+indecomposables U,V∈C satisfy [X]=[U]+[V] in ordinary K₀ and
+h_X≤h_U+h_V for the ambient normalized incoming Hom columns.
+Over an algebraically closed field the unrestricted test on C is equivalent
+to simplicity persisting under minimal indecomposable degenerations.
+If a simple X degenerates to Y∈C and 0<dim U<dim Y with U∈C, the gain in
+dim Hom(U,−) is at least the dimension of every linear space of maps U→Y
+with all nonzero members admissible monomorphisms. The dual bound also holds.
 
 Evidence:
 
-- [Cancellation proof and complete seven-object gentle test](notes/2026-10-09-222906-numerical-simplicity-and-cancellation.md)
-- [Unique-length extension and the remaining obstruction](notes/2026-10-10-064526-unique-length-protects-numerical-simplicity.md)
-- [Two-generator reduction and separately scoped D₂ computation](notes/2026-10-10-071618-two-generator-numerical-simplicity-test.md)
-- [Indecomposable-degeneration reduction and minimal stable witnesses](notes/2026-10-10-074756-numerical-simplicity-and-indecomposable-degenerations.md)
+- [Cancellation proof](notes/2026-10-09-222906-numerical-simplicity-and-cancellation.md)
+- [Unique length](notes/2026-10-10-064526-unique-length-protects-numerical-simplicity.md)
+- [Two-generator reduction and D₂ computation](notes/2026-10-10-071618-two-generator-numerical-simplicity-test.md)
+- [Indecomposable degenerations](notes/2026-10-10-074756-numerical-simplicity-and-indecomposable-degenerations.md)
+- [Admissible maps and finite-type strings](notes/2026-12-31-191238-lifting-admissible-subobjects-through-a-degeneration.md)
 
-Dependencies: claim 26; the Artin Hom-order theorem and nilpotent-Fitting
-argument in claim 1's evidence; Zwara's minimal-degeneration theorem
-with source and scope checked in the last note.
+Dependencies: Claims 1, 20 and 26, Zwara's minimal-degeneration theorem.
 
 ### 28. Completed implication graphs enumerate every upper cover
 
@@ -956,3 +952,58 @@ composition series has Jordan–Hölder.
 Evidence: [Syzygies, projective covers and two-factor series](notes/2026-12-02-213839-simple-counts-first-syzygies-and-the-radical-cube.md). [Radical layers, multiplicity formula and a Loewy-four example](notes/2026-12-02-214718-which-simple-factors-can-disappear-from-a-syzygy-top.md).
 
 Dependencies: resolving-pic:31 (minimum projective quotients).
+
+### 45. Lifting against input presentations recognizes intrinsic simple families
+
+Status: proved/agent (no independent audit or owner check)
+
+Statement: Let B be a set of nonzero indecomposable types over an Artin algebra.
+Call X separated if some additive contravariant functor on finite modules
+to abelian groups is nonzero at X and sends every monomorphism with cokernel
+in B to an injection. Then B is the intrinsic simple family of an extension-
+and summand-closed category iff every proper monomorphism between inputs has
+separated cokernel and every indecomposable outsider with this property
+for all proper monomorphisms from inputs is itself separated. In finite
+type, separation of X is equivalent to a map to X without right inverse
+having the right lifting property against the kernel inclusions of
+projective covers of the inputs.
+
+Evidence: [Proof, ambient morphism tests in arbitrary type and finite list in finite type](notes/2026-12-31-190538-recognizing-intrinsic-simple-families-by-lifting.md).
+
+Dependencies: none beyond elementary module theory.
+
+### 46. Lost lifting tests determine covers and mutate the simple generators
+
+Status: proved/agent (no independent audit or owner check)
+
+Statement: Over a representation-finite Artin algebra take the minimal
+right approximations of each indecomposable by every additive support.
+Keep those without right inverse passing the lifting tests of Claim 45
+for the old intrinsic simples. Write Δ(X) for the retained maps failing X.
+The minimal nonempty Δ(Y) for indecomposable Y parametrize the upper
+covers. For such a set D, consider old simples and all indecomposables X
+with Δ(X)=D in increasing length. Keep X unless a proper monomorphism
+from an earlier survivor has cokernel W with Δ(W)⊆D. The survivors are
+the upper simples. The two approximations of one added simple by the old
+generators alone do not determine the losses.
+
+Evidence: [Cover test, exchange rule and identical approximation diagrams](notes/2026-12-31-190802-mutating-simple-generators-by-the-lifting-tests-they-remove.md).
+
+Dependencies: Claim 45.
+
+### 47. Simple ordinary tops of nonsplit two-factor extensions suffice for Jordan–Hölder
+
+Status: proved/agent (no independent audit or owner check)
+
+Statement: Under Claim 44's count hypothesis write Tᵢ for the ordinary
+simple top of Δᵢ. If End(Δᵢ)→End(Tᵢ) is onto for every i, in particular
+when Γ is split, Jordan–Hölder follows if each nonsplit extension of an
+intrinsic simple by another has simple ordinary top. Equivalently this
+sufficient test requires injectivity of Ext¹(Δⱼ,Δᵢ)→Ext¹(Δⱼ,Tᵢ) for
+all i,j. A shortest first syzygy violating Jordan–Hölder has discrepant
+series ending in the same Δᵢ, and the difference of their suitably
+normalized epimorphisms into Δᵢ cannot extend to the ambient projective.
+
+Evidence: [The radical difference and descent to two factors](notes/2026-12-31-191725-ordinary-tops-of-two-factor-extensions-and-the-counting-converse.md).
+
+Dependencies: Claim 44.

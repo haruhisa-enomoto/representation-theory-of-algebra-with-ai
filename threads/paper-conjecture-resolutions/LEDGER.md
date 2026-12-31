@@ -1,13 +1,13 @@
 # Thread: paper-conjecture resolution umbrella
 
-Status: dormant (owner status audit 2026-12-30; last note 2026-10-07)
+Status: dormant (owner status audit 2026-12-30; legacy result updated 2026-12-31)
 Active mode: none (dormant)
-Last updated: 2026-12-23T11:07:12+09:00 by Codex /root
+Last updated: 2026-12-31T19:31:21+09:00 by Codex
 Claim catalog: [`CLAIMS.md`](CLAIMS.md)
 Settled-conjecture index: [`SETTLED-CONJECTURES.md`](SETTLED-CONJECTURES.md)
 Open-resolution campaign record: [`OPEN-RESOLUTION-CAMPAIGN.md`](OPEN-RESOLUTION-CAMPAIGN.md)
 Brick-related status overview: [conjectures around bricks](../brick-conjectures/LEDGER.md)
-Active state: none; the Xing derived-closure conjecture is open, and admissible targets descend to Brauer graph orbit algebras, with a certified obstruction to unrestricted ascent
+Active state: none. [Claim 38](CLAIMS.md#38-derived-closure-of-biserial-fractional-brauer-graph-algebras) proves the Xing derived-closure conjecture in full scope at proved/agent.
 
 History: the [former ledger](notes/2026-10-07-080127-ledger-history-before-compaction.md)
 (verbatim: dated owner-direction diary, per-target narratives, full exclusion
@@ -40,7 +40,7 @@ This umbrella keeps only their outcomes, in the settled index.
 
 ## Owner direction
 
-### Current allocation: Xing derived closure
+### Xing derived closure
 
 On 2026-09-13 the owner authorized a fresh resolution campaign and then
 instructed it to move to the next conjecture. Target selection remains
@@ -63,7 +63,7 @@ characteristics, both admissible and non-admissible cases. The paper's
 tilting-discrete result is already known and is not the campaign target.
 The renewed citation audit completed on both providers and returned only
 Xing's invariants paper, arXiv:2604.06557v2, which still calls closure
-conjectural. No full settlement was located.
+conjectural. No full settlement was located in that search.
 
 The mandate permits proofs, literature, and exact computations, with eligible
 pivots. Success means an agent-produced proof of the full selected conjecture
@@ -75,7 +75,7 @@ manuscript editing is allocated.
 The formerly allocated Marczinzik Serre-formality conjecture is refuted in its
 recorded signed interpretation
 ([Claim 39](CLAIMS.md#39-signed-combinatorial-serre-formality-need-not-imply-serre-formality));
-the Xing allocation continues separately.
+the Xing allocation is now resolved separately.
 
 ### Open-resolution campaigns
 
@@ -209,7 +209,7 @@ restarting their earlier search.
   32); trust the link anchor and title, not the label.
 - A campaign *resolution* is an agent-produced proof at the full selected
   scope or an agent-produced certified refutation.
-- Agents supplied the original proofs for claims 39, 43 and 45--72. Independent audits of those proofs were deferred by standing research conventions. Claims 2 and 40--42 were independently audited. Claim 65 now includes the audited literature generalization.
+- Agents supplied the original proofs for claims 38–39, 43 and 45--72. Independent audits of those proofs were deferred by standing research conventions. Claims 2 and 40--42 were independently audited. Claim 65 now includes the audited literature generalization.
 
 ## Resolution overview
 
@@ -219,11 +219,11 @@ threads, are indexed in [SETTLED-CONJECTURES.md](SETTLED-CONJECTURES.md).
 
 | Kind | Claims |
 |---|---|
-| Formal conjecture proved by an agent | 2, 4, 12, 17, 18, 19, 22, 26, 30, 31, 34, 35, 43, 50, 57, 60, 69, 70 |
+| Formal conjecture proved by an agent | 2, 4, 12, 17, 18, 19, 22, 26, 30, 31, 34, 35, 38, 43, 50, 57, 60, 69, 70 |
 | Formal conjecture refuted by an agent | 3, 6, 13, 14, 15, 16, 25, 27, 28, 29, 33, 39 (signed interpretation), 40, 41, 42, 45--49, 51--56, 58, 59, 61--68 |
 | Settled in literature | 20, 21, 23, 32, 44, 73–79 |
 | Paper Question or Problem answered | 1, 5, 7, 8, 9, 10, 24, 72, 77–78 |
-| Partial results, not conjecture resolutions | 11 (no-gap subfamily), 36 (Li--Zhang, finite-dimensional), 37 (symplectic cell/orbit correction), 38 (Xing reduction), 71 (Martínez--Mendoza Conjecture 3, square-zero annihilators) |
+| Partial results, not conjecture resolutions | 11 (no-gap subfamily), 36 (Li--Zhang, finite-dimensional), 37 (symplectic cell/orbit correction), 71 (Martínez--Mendoza Conjecture 3, square-zero annihilators) |
 
 Claims 73–75 record the Noetherian generic dichotomy counterexample, Ringel’s finite-type Prüfer ladders and Shaw’s one-sided preprojective comparison. [Proof audit](../fd-atlas-problem-resolution/notes/2026-12-06-105454-four-hexagon-preprints.md)
 
@@ -232,18 +232,9 @@ Gorsky--Williams Conjecture 3.26 is proved for every Artin algebra in
 
 ## Current theory map: Xing derived closure
 
-The [first attack](notes/2026-09-13-105917-xing-cyclic-cover-reduction.md)
-proves a structural reduction for arbitrary tilting complexes over admissible
-sources: every derived target admits a free cyclic Nakayama action whose orbit
-algebra is an ordinary Brauer graph algebra
-([Claim 38](CLAIMS.md#38-admissible-derived-targets-have-brauer-graph-orbit-algebras)).
-This does not assume mutation-connectedness. The cover structure alone is
-insufficient: an explicit 12-dimensional self-injective cover is not even
-stably biserial (QPA checks over Q, GF(3), and GF(5)). This is an obstruction
-to unrestricted ascent, not a counterexample to Xing. The remaining step is to
-establish a compatible homogeneous presentation using the stably-biserial
-condition satisfied by actual derived targets. Non-admissible stabilizers
-remain outside this reduction. The full conjecture is open.
+[Claim 38](CLAIMS.md#38-derived-closure-of-biserial-fractional-brauer-graph-algebras) proves Xing’s Conjecture 1.3 over every algebraically closed field. The [proof](notes/2026-12-31-193011-derived-closure-of-biserial-fractional-brauer-graph-algebras.md) lifts the admissible grading to an integral grading and treats non-admissible sources through a separate graded cover and its deck action, including order-two stabilizers in characteristic two. This is a constructing-agent proof, without independent audit or owner check.
+
+The [earlier descent and obstruction](notes/2026-09-13-105917-xing-cyclic-cover-reduction.md) remain useful. A free cyclic Nakayama action with a Brauer graph orbit algebra alone does not suffice for ascent. The new proof uses the additional structure coming from a derived equivalence.
 
 ## Current selection boundary
 
@@ -322,6 +313,7 @@ scope shown. Full former tables with verification details are in the
 | Hu--Luo--Xiong--Zhou, CM-freeness of tensor products (arXiv:1702.08669v3, TeX 898--902) | Prior literature (Kvamme); [homological-implications:75](../homological-implications/CLAIMS.md#75-tensor-products-do-not-preserve-cm-freeness) |
 | Ringel, more than `m!` brick chain filtrations (arXiv:2411.18427v4, TeX 613--618) | [ringel-brick-chain-filtrations:18](../ringel-brick-chain-filtrations/CLAIMS.md#18-generic-kronecker-filtration-counts-and-failure-of-the-factorial-bound) |
 | Gottesman--Klász--Kleinau--Marczinzik, perfect antichain modules (arXiv:2511.03385v2, TeX 253--263) | [pure-injective-lattice-distributivity:10](../pure-injective-lattice-distributivity/CLAIMS.md) |
+| Gottesman--Klász--Kleinau--Marczinzik, poset classification and purity implying Auslander regularity (arXiv:2511.03385v2, TeX 462–471) | [pure-injective-lattice-distributivity:14–15](../pure-injective-lattice-distributivity/CLAIMS.md) gives a relative order-complex classification and refutes the implication over every field. |
 | Marczinzik--Owens, `det C(End_A(M))=1` for precluster tilting (arXiv:2505.12915v1, TeX 356--364) | [cartan-determinant-counterexample:4](../cartan-determinant-counterexample/CLAIMS.md#4-an-e8-trivial-extension-refutes-the-precluster-cartan-criterion); strengthened variants differ |
 | Klász--Marczinzik, Auslander-regular linear Nakayama enumeration (arXiv:2508.19079v1, TeX 1392--1395) | [linear-nakayama-enumeration:1](../linear-nakayama-enumeration/CLAIMS.md) |
 | Auslander--Reiten--Smalø problem `P10` | Smalø--Venås (1998); [bounded-endomorphism-rings](../bounded-endomorphism-rings/LEDGER.md) |

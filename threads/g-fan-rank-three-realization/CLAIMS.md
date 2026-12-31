@@ -53,8 +53,10 @@ Evidence:
 - [Construction and exclusion](notes/2026-09-09-204546-subdivision-obstructions.md#a-subdivision-that-passes-the-basic-tests-but-is-not-realizable).
 - [Exact certificate and verification](../../results/g-fan-rank-three-realization/subdivision-probe.md).
 
-Dependencies: AHIKM III exhaustive convex rank-three classification;
-finite exact checks in the linked computation record.
+- [Intrinsic nonrealizability proof, §1](notes/2026-12-31-182332-coordinate-parallel-walls-and-gluing-two-active-branches.md).
+
+Dependencies: Claim 6 and finite exact checks for the example's geometric
+and order properties. The earlier exclusion also uses AHIKM III.
 
 ### 4. Gluing algebras with disjoint active orthants
 
@@ -98,3 +100,48 @@ Evidence:
 
 Dependencies: AHIKM II sign decomposition; Aoki's signed separated-quiver
 finiteness criterion; AHIKM III fork template and exact finite comparison.
+
+### 6. Coordinate-parallel walls continue along lines
+
+Status: proved/agent
+
+Statement: In a complete g-fan over any field, if the span of a wall
+contains a coordinate axis, every line parallel to that axis meeting the
+relative interior of the wall is contained in the union of walls. In
+rank three the two opposite coordinate links agree after projection and
+contain every ray projected from a wall parallel to that axis.
+
+Evidence: [Line argument and ten-ray obstruction](notes/2026-12-31-182332-coordinate-parallel-walls-and-gluing-two-active-branches.md).
+
+Dependencies: AHIKM I, Newton polytopes and complete g-fans.
+
+### 7. Two active branches with independent triangular actions
+
+Status: proved/agent
+
+Statement: For m,n≥1 and any field, use the upper block triangular
+algebra with diagonal R_m ×_k R_n, k, k, where R_d is scalar plus strictly
+lower triangular d by d matrices, and with just the two natural column
+modules from vertex 1. Its g-fan is complete, with mixed orthant (+,−,−)
+given by the unit grid on (1,−a,−b) for 0≤a≤m, 0≤b≤n, decreasing
+diagonals and exterior strips coned to the corresponding negative axes.
+It is nonconvex for max(m,n)≥3.
+
+Evidence: [Construction and calculation, §2](notes/2026-12-31-182332-coordinate-parallel-walls-and-gluing-two-active-branches.md).
+
+Dependencies: Two-term completion and corner restriction.
+
+### 8. Decisions on nonconvex edge subdivisions
+
+Status: verified-computationally (exact finite incidence) with proved/agent deductions
+
+Statement: Among the 351 September nonconvex subdivisions passing the
+basic tests, 115 are impossible over any field and 58 admit realizations
+over every field. This counts operations and leaves 178 undecided by
+these tests.
+
+Evidence: [Certificate manifest](../../results/g-fan-rank-three-realization/coordinate-walls.md)
+and [algebraic deductions](notes/2026-12-31-182332-coordinate-parallel-walls-and-gluing-two-active-branches.md).
+
+Dependencies: Claims 4 and 6, AHIKM II rank-two realization and AHIKM III
+elementary seeds.

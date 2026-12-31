@@ -2,6 +2,7 @@
 
 Status: resolved (universal finite-size equidistribution & Artin periodic sorting `proved/agent` 2026-12-27; earlier paper [`arXiv:2608.18024v2`](https://arxiv.org/abs/2608.18024v2))
 Active mode: none (resolution recorded)
+Last updated: 2026-12-31T18:38:14+09:00 by Codex
 Claim catalog: [CLAIMS.md](CLAIMS.md)
 
 ## Result
@@ -227,8 +228,7 @@ overstated several packages.  Its audit and cap-free replacement are
   `{U,U/soc U,top U}` is not collectively quotient closed because
   `U²↠P` for an indecomposable length-four module `P`; the closed
   replacement `{P,U/soc U,top U}` was omitted.  The associated proposed
-  upper-radical `Ext¹` rank-one bound is also false.  The displayed
-  degree-three formula remains `unverified`.
+  upper-radical `Ext¹` rank-one bound is also false.  The numerical degree-three formula is now [proved via annihilator factors](../bh-campaign/notes/2026-12-31-183756-numerical-rank-three-by-annihilators.md) (bh-campaign:30, proved/agent).
 - The [small-coefficient proof audit](notes/2026-08-02-130313-paper-gap-versus-primary-evidence-audit.md)
   distinguishes the corrected numerical statements from the failed
   classification. The [computer-assisted](notes/2026-08-14-223821-small-support-certificate-and-ar-diagnostic.md)

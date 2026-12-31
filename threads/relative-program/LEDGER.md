@@ -1,13 +1,34 @@
 # Thread: relative-program
 
-Status: finite type and the finite-size AR question in arbitrary cardinality resolved (`proved/agent`); conceptual simplification directed investigation active/recorded through 2026-12-30 (Claims 149–200, `proved/agent`); Dec 16 general theory program paused.
-Active mode: directed investigation (2026-12-29 conceptual simplification); [Finite-size AR campaign](CAMPAIGN.md) resolved.
+Status: finite type and the finite-size AR question in arbitrary cardinality resolved (`proved/agent`); conceptual simplification directed investigation through 2026-12-31 (Claims 149–200, 230–240, `proved/agent`); mutation, orders and recognition of closed ends recorded (201–229, `proved/agent`); Dec 16 general theory program paused.
+Active mode: directed investigation ([questions on the hereditary graph](QUESTIONS.md), 2026-12-30); [Finite-size AR campaign](CAMPAIGN.md) resolved.
 Companion Lean formalization: `extriangulated-equidistribution-formalization` (active).
-Last updated: 2026-12-30T17:33:35+09:00 by Codex /root
+Last updated: 2026-12-31T19:30:31+09:00 by Codex /root
 Claim catalog: CLAIMS.md
 Active state: none
 
 ## Owner direction
+
+[Owner direction, 2026-12-31, on simplifying the missing-end
+argument](QUESTIONS.md#original-questions-and-scope).
+
+[Owner direction, 2026-12-31, on a poset defined without either
+kind of closed family](QUESTIONS.md#original-questions-and-scope).
+Finite type suffices first.
+
+Owner direction, 2026-12-30, on realizing components as Hasse quivers
+
+> Actually I am not interested in components not containing quot-closed. So you may consider question variant which exclude it, and so pursue it.
+
+Interpretation (agent) — restrict the current poset question to
+components containing a deflation-closed vertex. Keep infinite
+extriangulated and exact categories in scope.
+
+[Owner direction, 2026-12-30, questions about adjacency, mutation, orders and
+the two ends of components](QUESTIONS.md). The graph is the one drawn
+in the local AR Atlas.
+The [scope includes infinite components in extriangulated and
+exact categories](QUESTIONS.md#when-the-component-itself-is-infinite).
 
 Owner direction, 2026-12-29, conceptual simplification of the infinite-type proof
 
@@ -73,6 +94,191 @@ object. Relative OP profiles use the number of present indecomposable
 isoclasses. Memo numbers are forked; cite filenames.
 
 ## Current theory map
+
+**[One cyclic shift](notes/2026-12-31-193031-one-cyclic-shift-for-ranks-and-splitting.md)**
+suffices both for optimal ranks and for splitting in arbitrary
+multiplicities (234–235). Both statements work over infinite
+fields at sizes divisible by the characteristic as well. The
+rank part also has a proof by a single variation over the ground
+field.
+
+**[Reflection into J(h) by one pushout](notes/2026-12-31-192925-reflecting-a-module-into-the-modules-that-invert-a-rigid-map.md)**
+gives the boundary estimate in (239) from ordinary modules.
+The change in length is controlled by the kernel and cokernel
+of the evaluation on h (240).
+
+**[A finite poset or a descending chain](notes/2026-12-31-191903-finitely-many-categories-of-inverted-maps-or-a-descending-chain.md).**
+For sincere S, the categories of maps inverted by S and by
+a module of class m[S] form a finite collection exactly when
+the categories obtained by taking simple factors of S for
+individual maps all have enough projectives, equivalently
+enough injectives (239). Failure gives the second case of
+(238). This proof of the missing end uses no pencil. It retains
+the convexity of attainable ranks and tilted hearts.
+
+**[When the indices span a line](notes/2026-12-31-191457-rigidity-and-simultaneous-inversion-when-the-indices-span-a-line.md)**
+the maps inverted by H either form the additive closure of
+one rigid object or have no nonzero rigid object (238).
+In the latter case minimizing Hom between pairs of complexes
+distinguishes the blocks in the missing-end proof, with no
+need for a pencil of extensions.
+
+**[The two closures of D(S)](notes/2026-12-31-185635-the-two-closures-of-a-category-defined-by-inverting-maps.md)**
+are given by injection and surjection on S when S is a sum
+of simples for one inversion test. Every module in the left
+Hom-perpendicular to S is a quotient of a single cokernel
+from D(S), without a finiteness assumption on the torsion class.
+
+**[The category of projective maps inverted by S](notes/2026-12-31-184449-enough-projectives-among-the-maps-inverted-by-a-semibrick.md).**
+Its two ends test functorial finiteness of Filt Sub S and
+Filt Fac S when the summands of S are simple for one such
+map (236). This characterization uses ordinary approximations
+and separation of simple objects.
+
+**[The missing end by evaluating maps between projectives](notes/2026-12-31-182128-finding-the-missing-end-by-evaluating-maps-between-projectives.md).**
+For arbitrary finite algebras over algebraically closed fields
+the [trace of a cokernel](notes/2026-12-31-181816-the-torsion-pair-obtained-by-taking-traces-of-cokernels.md) (235) replaces the tests of
+numerical inequalities on submodules. The proof still uses
+convexity in the multiplicities of the projectives and sizes on
+tilted hearts. The resulting torsion pairs agree with those of
+numerical stability.
+
+**[Simultaneous inversion of maps between projectives](notes/2026-12-31-180027-when-one-map-between-projectives-suffices-for-infinitely-many-modules.md).**
+For arbitrary algebras the obstruction is witnessed by a
+collection of modules of one class for which every finite
+part inverts some nonisomorphism, while no nonisomorphism
+works for all of them (158).
+
+**[Moving several blocks together](notes/2026-12-31-181035-moving-several-blocks-together-and-splitting-all-their-quotients.md).**
+Two scalar parameters and one tensor functor detecting
+isomorphisms suffice for all multiplicities (234). This avoids
+both the matrix of independent indeterminates and the
+[irreducibility argument](notes/2026-12-31-174917-two-scalar-parameters-suffice-to-make-all-powers-split.md) (233).
+
+**[A perpendicular category for the missing end](notes/2026-12-31-123619-a-perpendicular-category-in-which-admissible-submodules-split.md).**
+When the finite algebra of T/[Q(0)] is hereditary, an equality
+of composition vectors forces all admissible submodules to stay
+in a wide subcategory. Its simples give the required families.
+The proof uses the Euler inequalities and a maximal-rank
+argument. It extends to certain hereditary quotients, including
+radical-square-zero inputs (232).
+
+**[Why the missing end forces infinitely many choices](notes/2026-12-31-121313-how-one-simple-object-supplies-the-closed-families-in-a-one-sided-hull.md).**
+Over an algebraically closed field the parameter comes from
+one simple in a Serre quotient with an infinite-dimensional
+endomorphism division ring. For two arrows this ring is k(t).
+A [Hom-perpendicular in a tilted heart](notes/2026-12-31-121313-a-hom-perpendicular-in-the-tilted-heart-controls-the-boundary.md)
+controls the boundary of the weight cone. [One representable
+functor](notes/2026-12-31-121313-one-universal-quotient-suffices-for-every-multiplicity.md)
+handles arbitrary repetitions in the specialization step
+(230–231). General presentations are still used.
+
+**[A self-dual poset in finite type](notes/2026-12-31-002858-a-self-dual-poset-of-families-in-finite-type.md).**
+One condition on rigid presentations at A, equivalently an
+iteration of approximations and lifting in A alone, selects the
+vertices. The condition is self-dual and the order reverses.
+The Hasse components are finite lattices pairing all the
+required families. The proof of the bijection can use just
+the descent of ideals and local hereditary categories (228).
+A [numerical test using self-extensions and traces](notes/2026-12-31-004024-detecting-the-vertices-by-two-numerical-inequalities.md)
+recognizes these components inside an order on pairs of ideals
+defined for every basic object, and gives the distances to
+the two ends (229).
+
+**[One order on the original families](notes/2026-12-30-235718-one-order-on-all-families-above-a-deflation-closed-family.md).**
+In each finite size a single presentation test compares the families
+above deflation-closed vertices in C. Equivalently use right
+divisibility of ideals or inclusion of classes of deflations.
+The principal filters of the minimal
+elements are the selected components. Their single exchanges are
+precisely the Hasse arrows, even without an inflation-closed end
+(227).
+
+**[Commuting choices and distributive lattices](notes/2026-12-30-224901-when-pairs-of-mutations-commute-acyclicity-gives-a-distributive-lattice.md).**
+When all single exchanges have permanently fixed middle terms,
+acyclicity suffices for a distributive lattice in any type.
+If extensions have at most one partner each way, the [complete
+graph description](notes/2026-12-30-225037-placing-marks-on-the-chains-and-cycles-of-the-extension-relation.md) uses marked sites
+on paths and cycles (219–220).
+
+**[A poset in arbitrary type](notes/2026-12-30-221326-recovering-the-exchanges-from-a-poset-of-hereditary-subcategories.md).**
+Order hereditary subcategories by restriction. Its bottom two
+levels recover all single exchanges. For exact and dg-realizable
+extriangulated categories, [a covering by silting subcategories](notes/2026-12-30-221531-lifting-the-entire-component-to-silting-subcategories-over-one-vertex.md)
+keeps the directions and the entire order on each arrow interval,
+even in infinite neighbourhoods (212–213).
+
+**[Lattices with infinite intervals](notes/2026-12-30-231705-a-lattice-of-lifts-without-finite-neighbourhoods.md).**
+Local binary joins going out and binary meets coming in suffice
+for the lattice of lifts. This includes size two. The [complete
+local orders](notes/2026-12-30-231833-completing-the-outgoing-orders-and-passing-across-an-arrow.md) test existence of
+joins and meets and identify intervals across each arrow (222–223).
+With [two free places](notes/2026-12-30-232315-two-free-summands-and-the-triangulated-part-of-the-category.md), distinct lifts
+in an acyclic component force arbitrarily many shifts in both
+directions modulo the fixed family F. In exact categories they
+require a nonperiodic rigid indecomposable Gorenstein-projective
+over the endomorphism algebra of F (224). [A shift bound](notes/2026-12-30-232706-a-shift-bound-detects-the-order-when-two-summands-vary.md)
+rules this out if one pair in the triangulated part has vanishing
+positive self-extensions in all sufficiently high degrees (225).
+
+**[Infinite components](QUESTIONS.md#when-the-component-itself-is-infinite).**
+In [presilting components](notes/2026-12-30-220246-the-order-in-a-presilting-component-without-any-finiteness-of-neighbourhoods.md)
+the single exchanges are still the covers for reachability.
+Even then one can [lose joins, or all common upper bounds of a pair](notes/2026-12-30-220422-two-vertices-without-a-join-and-two-without-any-common-upper-bound.md)
+in module categories (210–211). The possibility of a bypass of a
+single exchange in an arbitrary infinite acyclic component is open.
+[Two infinite paths of exchanges](notes/2026-12-30-233150-a-detour-forces-infinite-paths-in-both-directions.md)
+would be necessary, one forward from the target and one backward
+from the source, both within the extension and summand closure
+of the finite diagram (226).
+The [return test](notes/2026-12-30-222201-how-a-summand-can-disappear-and-return-and-a-correction-to-the-degree-bound.md)
+forces self-extensions in degrees up to the number of arrows of
+a detour, inclusive (214, correcting the auxiliary bound in §3
+of the presilting note).
+[Completion along a path](notes/2026-12-30-223204-carrying-a-rigid-family-along-a-path-and-two-obstructions-to-a-detour.md) gives
+additional obstructions at the exchanged objects. [At least five single exchanges](notes/2026-12-30-230654-how-short-can-a-detour-across-a-single-exchange-be.md)
+are needed for a detour if neither endpoint is on a cycle (221).
+A [relative
+syzygy pairs two induced subgraphs](notes/2026-12-30-223419-isomorphic-subgraphs-on-the-two-sides-of-a-relative-syzygy.md)
+and partitions their neighbouring vertices into local intervals
+(215–216).
+An [acyclic interval alone](notes/2026-12-30-224102-a-single-exchange-with-an-acyclic-interval-and-a-six-step-detour.md)
+can have a detour for the preprojective algebra of A₃. For acyclic components
+[finite intersections of defect supports](notes/2026-12-30-224208-two-defect-supports-and-a-sufficient-condition-for-finite-components.md)
+suffice to rule it out (217–218).
+
+**[Local silting orders](notes/2026-12-30-214458-rigid-completion-and-the-local-silting-orders.md).**
+Universal extensions complete a rigid family and give a short
+proof of the size bound and the reverse approximation in the
+hereditary graph. The simultaneous arrows correspond to
+0-Auslander categories. The [AR translates of the removed
+summands](notes/2026-12-30-214657-the-exchange-partner-and-the-auslander-reiten-translate.md) correspond to injectives
+of the quotient algebra, while the exchange partners correspond
+to projectives (207–208).
+
+**[Exchange of a single summand](notes/2026-12-30-212220-four-ways-to-recognize-an-adjacent-arrow.md).**
+Among hereditary arrows an adjacent one changes just one
+summand, equivalently has one nonsplit minimal sequence. It is
+a [relative syzygy](notes/2026-12-30-210808-one-exchange-as-a-relative-syzygy.md).
+The [join of several mutations](notes/2026-12-30-211613-simultaneous-mutation-and-the-polygons-between-exchange-sequences.md)
+is given by approximations by the remaining summands. Two
+mutations give polygon relations in finite neighbourhoods
+(201, 203). Uniqueness among [all nonsplit indecomposable
+sequences](notes/2026-12-30-213511-one-minimal-row-versus-one-nonsplit-indecomposable-sequence.md) requires a division ring.
+A [perfect matching](notes/2026-12-30-213346-a-perfect-matching-detects-when-temporary-summands-are-needed.md) detects exactly
+when temporary summands are necessary on a mutation path (206).
+
+**[The order on components](notes/2026-12-30-211004-a-lattice-over-every-component-of-the-hereditary-graph.md).**
+Every [finite component, even in infinite type](notes/2026-12-30-212342-finite-neighbourhoods-suffice-in-arbitrary-representation-type.md),
+is either an acyclic lattice under reachability, or cyclic
+without sources or sinks. Remembering paths up to subdivision
+gives a lattice above both kinds. There are [limits on the
+order and on collapsing cycles](notes/2026-12-30-211940-two-limits-on-the-order-in-components-without-closed-vertices.md).
+Even a two-vertex chain may lack both closed families. The
+[finite test in module categories](notes/2026-12-30-212846-recognizing-a-component-with-closed-ends-without-enumerating-it.md)
+detects closed ends without enumerating the component (202, 204–205).
+The [common object ideal in a finite component](notes/2026-12-30-215158-the-two-closures-in-components-without-closed-vertices.md)
+also detects its closed ends by the size on either side (209).
 
 **[From the AR quiver of A₃ to the bijection](hereditary-graph.html).**
 This offline introduction works out all three matches of size five

@@ -2,7 +2,7 @@
 
 Status: refuted by audited literature examples in characteristic zero and over F₂
 Active mode: refutation target settled in the literature
-Last updated: 2026-12-13T08:12:38+09:00 by Codex
+Last updated: 2026-12-31T18:43:45+09:00 by Codex
 Claim catalog: CLAIMS.md
 Campaign contract: [CAMPAIGN.md](CAMPAIGN.md)
 Active state: none
@@ -74,7 +74,7 @@ Over F₂, [fd-atlas-problem-resolution:86](../fd-atlas-problem-resolution/CLAIM
 
 The [mechanism thread](../extension-conjecture-mechanism/LEDGER.md) identifies the six continuing projectives and proves that the marked syzygies have infinitely many indecomposable summand types. It also gives the regular-module calculation for GARC.
 
-In characteristic p≥5 the self-extensions in Tang's presentation resume in degree 2p after the gap following degree eight. The marked syzygies have least eventual period 2p. Over a field algebraic over a finite field, a free central truncated-polynomial deformation with finite-global-dimension fibre gives eventual periodicity for all finite modules. [Extension mechanism, claims 7–8](../extension-conjecture-mechanism/notes/2026-12-01-093631-late-self-extensions-and-noetherianity-in-positive-characteristic.md)
+In characteristic p≥5 the self-extensions in Tang's presentation resume in degree 2p after the gap following degree eight. The marked syzygies have least eventual period 2p. Over every positive-characteristic field, a free central truncated-polynomial deformation with finite-global-dimension fibre gives a common eventual period for all finite modules. Ordinary ARC holds for the normal-parameter family in every characteristic, including Tang’s algebra. [Extension mechanism, Claims 7–8 and 14](../extension-conjecture-mechanism/CLAIMS.md)
 
 ### Earlier constructions and positive cases
 

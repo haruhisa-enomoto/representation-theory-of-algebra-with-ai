@@ -1,8 +1,8 @@
 # Thread: bh-campaign
 
-Status: dormant (owner status audit 2026-12-30; last work 2026-07-13)
+Status: dormant (owner status audit 2026-12-30)
 Active mode: none (dormant)
-Last updated: 2026-07-20T11:23:59+09:00 by codex
+Last updated: 2026-12-31T18:38:14+09:00 by Codex
 Claim catalog: CLAIMS.md
 Active state: none
 
@@ -26,24 +26,31 @@ trace-top convex geometry on `ind A`. Write
 
 ## Current theory map
 
-The module-side conjectures U, S, and BH remain open, but they are now known to
-be genuinely representation-theoretic: all three fail for abstract convex
-geometries, while the recorded module censuses have no counterexample. BH is
-proved through level two; level three has an exact transport/species toolkit and
-is reduced to Lemma L plus one R3 aggregate. Palindromy is exceptional and has a
-necessary radical/socle obstruction plus a strong cyclotomic-product law.
+The module-side conjectures U, S and BH remain open in general. In split
+representation-directed finite type, the reversed Bruhat formula gives
+BH in all ranks and a Kazhdan–Lusztig test for palindromy. In finite
+Coxeter type this also proves the cyclotomic converse. For self-injective
+algebras over an algebraically closed field, palindromy is equivalent to
+the Nakayama property. The distributive case, hereditary type A and
+radical-square-zero algebras with separated paths are Peck over an
+algebraically closed field. The lollipops admit symmetric chains.
 
-The program also produced a second structural axis. Left-modular closed sets are
-exactly union-compatible ones; quotient algebras give principal ideals and
-lattice quotients; hence supersolvability descends to algebra quotients. Copoints
-and lazy maximal submodules are linked by trace, with `lambda=mu` proved for
-local indecomposables. In general, full equality has two independent residues:
-copoint coatoms must be codimension-one top hyperplanes, and copoint traces
-must absorb the radical; shallow-cover exclusion is only a route to the second.
+Copoint traces always contain the radical, with semisimple isotypic
+quotient. Only its multiplicity remains to control. Claim 35 proves
+`lambda=mu` for split directed finite type, representation-finite special
+biserial algebras and the stated Loewy-length-two case. The general
+extension to infinite type fails. Left-modular closed sets are exactly
+union-compatible ones. Supersolvability descends to algebra quotients. The lollipop converse
+is false. Claim 36 gives a family of loopless, quotient-minimal obstructions
+of unbounded size, even with radical cube zero.
+
+The third bottom coefficient is restored by annihilator factors (Claim 30).
+The original list of supports was false. Claim 37 evaluates the fourth
+difference using the residual top supports of at most three nonprojectives.
 
 ## Durable claims
 
-Exact statements, statuses, and evidence for 36 stable claim IDs are in
+Exact statements, statuses, and evidence for 37 claims are in
 [`CLAIMS.md`](CLAIMS.md). Historical references to a ledger row mean the
 claim with that ID in the catalog.
 
@@ -52,23 +59,22 @@ claim with that ID in the catalog.
 | ID | Question | Current leverage | Exact obstruction | Best next discriminator |
 |---|---|---|---|---|
 | O1 | BH at level three | Row 30 gives a complete corrected species/transport architecture. | Lemma L and the R3 local-mono aggregate; earlier sharp `(dagger)` and INT shortcuts are false. | Attack the pure-mesh both-epi statement or produce one certified failure; do not reopen the old local inclusion-exclusion assembly. |
-| O2 | Full `lambda=mu` / lazy-maximal characterization | Rows 34--35 give the copoint dictionary, trace theorem, local case, and a large exact GF(2) control set. | Independently: a copoint coatom can fail to be a codimension-one top hyperplane, or its trace can fail to absorb the radical. | Test the coatom-hyperplane and radical-absorption conditions separately. Shallow-cover exclusion addresses only the second; valued-field scans must target one of these exact boundaries. |
-| O3 | Classify supersolvable `L_Q(A)` | UC and QF turn the question into junction-digraph acyclicity stable under quotients; every known failure has a lollipop quotient. | No proof that every junction cycle descends to a lollipop quotient. | Seek a minimal junction cycle without such a quotient, or contract a general minimal cycle to the radical-cube lollipop pattern. |
-| O4 | Characterize palindromic profiles | Radical/socle obstruction, rad-square-zero theorem, crossed-flow failures, and 278/278 cyclotomic evidence. | No mechanism forcing a palindromic profile's roots onto the unit circle. | Test/prove the cyclotomic converse in a new structural family; do not rerun covered corpora. |
-| O5 | Module-side U and strong Sperner | Extensive exact data; abstract counterexamples show module structure is essential. NM is known insufficient. | No chain decomposition or module-realizability theorem excludes the abstract killers. | Build a quotient-compatible chain/flow mechanism or isolate the representation-theoretic obstruction to the minimal abstract witnesses. |
-| O6 | BH at level four | `op-invariance:7` now gives independently audited bottom- and corank-four formulas at its exact scope. | OP compares Q with S across opposition; BH needs the same-algebra bottom-versus-top difference, with field and computational dependencies imported literally. | Independently derive the level-four BH difference from `op-invariance:7` and state its exact remaining sign problem. |
+| O2 | Full `lambda=mu` in algebraically closed finite type | Claim 35 gives radical absorption and several positive classes. | Only a repeated simple in a copoint quotient could obstruct equality. | Exclude multiplicity above one in the remaining nondirected cases. |
+| O4 | Palindromy and cyclotomy | Claims 21 and 28 give the self-injective classification and directed criterion. | The cyclotomic converse is proved for directed algebras with finite ambient Coxeter group. | Address the remaining cases without revisiting the closed sweeps. |
+| O5 | Module-side U and strong Sperner | Claims 7 and 9 prove Peckness in the stated families. Claim 2 gives upper-half monotonicity in the directed case. | The general module case lacks a chain or flow theorem. | Use the weak-order comparison or module-specific chain partitions where applicable. |
+| O6 | BH at level four | Claim 37 gives the exact difference and cancels every singleton contribution. | The remaining sign is inequality (4) in [the difference formula](notes/2026-12-31-183756-fourth-rank-difference-and-top-supports.md). | Compare the pair and triple contributions with the residual positive terms. |
 
 ## Corrections and durable obstructions
 
 - Level-three shortcuts sharp `(dagger)` and global INT are refuted.  The
   current boundary is claim 30's Lemma-L-plus-R3 reduction; do not restart
   the old local inclusion-exclusion assembly.
-- Full `lambda=mu` has two independent residues: the coatom-hyperplane
-  condition and radical absorption.  Shallow-cover exclusion addresses only
-  the second, and pointwise `lambda=mu` does not imply that a module is local.
+- Only the hyperplane condition remains for copoint traces. Pointwise
+  `lambda=mu` does not imply locality. The infinite-type failure of
+  claim 35 concerns a particular indecomposable.
 - The multiplicity-free-top and pointwise junction converses are refuted.
-  Claims 21, 25, and 26 also lack complete durable certification and remain
-  `unverified` until paired artifacts or independent checks exist.
+  Claims 21, 25 and 26 now have direct proofs. These do not certify
+  historical numerical sweep statistics.
 - Self-injectivity, cycle shape, local step inequalities, normalized
   matching, and deletion minors do not force palindromy, BH, or strong
   Sperner.  The module class is not minor-closed, so local recursion leaks

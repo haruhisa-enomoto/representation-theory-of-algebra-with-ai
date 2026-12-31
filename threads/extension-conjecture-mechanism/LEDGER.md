@@ -1,8 +1,8 @@
 # Why a simple at a loop can have bounded self-extensions
 
-Status: dormant (owner status audit 2026-12-30; last work 2026-12-01)
+Status: dormant (owner status audit 2026-12-30; legacy results updated 2026-12-31)
 Active mode: none (dormant)
-Last updated: 2026-12-13T08:12:38+09:00 by Codex
+Last updated: 2026-12-31T18:43:35+09:00 by Codex
 Claim catalog: [CLAIMS.md](CLAIMS.md)
 
 ## The mechanism
@@ -19,7 +19,7 @@ Tang's algebra has Cartan determinant 3⁷. Each nonempty vertex corner has dete
 
 ## Ordinary and generalized Auslander–Reiten
 
-The marked simple violates numerical GARC. Its first self-extension stays nonzero on restriction to the scalar subalgebra, and this detection survives every syzygy. Thus none of these modules witnesses failure of ordinary ARC. Whether some other module over this specific algebra violates ordinary ARC is undecided here. The same syzygies have bounded dimensions but infinitely many indecomposable summand types, so the example lies outside the Ω-finite case of Extension. [Proof](notes/2026-11-30-215653-projective-dimension-and-the-auslander-reiten-conditions.md)
+The marked simple violates numerical GARC. Its first self-extension stays nonzero on restriction to the scalar subalgebra, and this detection survives every syzygy. Thus none of these modules witnesses failure of ordinary ARC. In fact [ordinary ARC holds for all modules](notes/2026-12-31-184314-ordinary-arc-for-normal-parameters.md) over the algebra and its finite cyclic length-grading covers. A nonprojective rigid module orthogonal to the regular module with eventually vanishing self-Ext must have syzygy dimensions tending to infinity. All finite modules here have bounded syzygy dimensions. The same syzygies have bounded dimensions but infinitely many indecomposable summand types, so the example lies outside the Ω-finite case of Extension. [Proof](notes/2026-11-30-215653-projective-dimension-and-the-auslander-reiten-conditions.md)
 
 In the cyclic grading cover modulo m≥9 the lifted simple has no positive self-extension and has nonzero degree-ten Ext into the regular module. After ten or more syzygies precisely one positive self-extension survives, in degree one. It has internal weight zero in the complete resolution and persists in every such cover. [Claim 9](notes/2026-12-01-093807-ordinary-and-stable-self-extensions-in-a-cyclic-cover.md)
 
@@ -27,7 +27,9 @@ In the cyclic grading cover modulo m≥9 the lifted simple has no positive self-
 
 A separate [F₂ example](../fd-atlas-problem-resolution/notes/2026-12-13-081238-tang-no-loop-audit.md#field-scope-and-further-consequences) has a three-dimensional simple whose entire resolution terminates. The Frobenius twist keeps the loop over F₂(v) as well. The deformation problem below concerns an elementary algebra with a one-dimensional simple.
 
-The same integral presentation over any field of characteristic p≥5 gives a loop whose first self-extension after degree eight occurs in degree 2p. The marked syzygies have least eventual period 2p. The comparison giving this period makes the full Yoneda algebra left and right Noetherian, although both Noetherian conditions fail in characteristic zero. More generally, over a field algebraic over a finite field, every finite module over a free central truncated-polynomial deformation with finite-global-dimension fibre has eventually periodic syzygies. [Claims 7–8 and their proofs](notes/2026-12-01-093631-late-self-extensions-and-noetherianity-in-positive-characteristic.md)
+The same integral presentation over any field of characteristic p≥5 gives a loop whose first self-extension after degree eight occurs in degree 2p. The marked syzygies have least eventual period 2p. The comparison giving this period makes the full Yoneda algebra left and right Noetherian, although both Noetherian conditions fail in characteristic zero. [Modular calculation](notes/2026-12-01-093631-late-self-extensions-and-noetherianity-in-positive-characteristic.md)
+
+For every positive-characteristic field and every free central truncated-polynomial deformation with fibre of finite global dimension g, [all finite modules have a common eventual period](notes/2026-12-31-184314-a-common-period-without-separability.md), twice the least p-power P with 2P≥g. Infinite projective dimension gives nonzero self-extensions detected on restriction in every positive multiple of this period. There is no field separability condition. Claim 12 also treats a normalizing automorphism for inflated modules and the diagonal bimodule in the smooth central case.
 
 ## Auslander’s condition on vanishing of cohomology
 
@@ -41,8 +43,8 @@ On 2026-11-30, following the audit of hexagon:2611.01451v1, the owner wrote:
 
 Interpretation (agent): explain which features produce finite marked self-Ext, which features ensure an infinite ambient resolution, and how these tests interact in an ordinary algebra.
 
-## Current opportunity
+## Multiplication and the elementary positive-characteristic case
 
-The finite-fibre Ext groups and the higher differential can be read separately. A remaining structural question is how to recognize this degree-three differential directly from the multiplication in a central cubic deformation, before constructing a Koszul resolution. The flat comparison gives two algebras with the same quotient on which such a criterion must give opposite answers. [Claims 1–2](CLAIMS.md)
+The [order-three associator](notes/2026-12-31-182916-the-associator-and-the-degree-three-differential.md) identifies the degree-three operator directly from multiplication. The lifting test uses the first-order multiplication class as well. In the graded Koszul setting the cubic overlap formula computes the entire simple-pair cohomology (Claims 10–11).
 
-For the elementary positive-characteristic Extension question over 𝔽ₚ(v), coefficients (vʲ−1)/(v−1) would keep every positive pair cancellable. Tang's scalar commutator forces successive coefficients to differ by one. An ordinary algebra realizing the required twisted commutator and square-zero differential is missing. [The coefficient recurrence](notes/2026-12-01-093631-late-self-extensions-and-noetherianity-in-positive-characteristic.md#a-restriction-on-changing-the-finite-field)
+For the elementary positive-characteristic Extension question over 𝔽ₚ(v), coefficients (vʲ−1)/(v−1) would keep every positive pair cancellable. Tang's scalar commutator forces successive coefficients to differ by one. [Claim 13](notes/2026-12-31-183727-a-degree-two-obstruction-to-geometric-coefficients.md) rules out diagonal geometric twists in the graded normal cubic Koszul setting and all such normal parameters with loopless Koszul fibre. The unrestricted elementary case remains open. [The coefficient recurrence](notes/2026-12-01-093631-late-self-extensions-and-noetherianity-in-positive-characteristic.md#a-restriction-on-changing-the-finite-field)

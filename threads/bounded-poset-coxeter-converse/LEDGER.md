@@ -1,8 +1,8 @@
 # Thread: bounded-poset Coxeter converse
 
-Status: dormant (owner status audit 2026-12-30; last work 2026-08-11)
+Status: dormant (owner status audit 2026-12-30; last work 2026-12-31)
 Active mode: none (dormant)
-Last updated: 2026-10-01T23:03:15+09:00 by /root (paper attribution only)
+Last updated: 2026-12-31T19:25:17+09:00 by Codex
 Claim catalog: [CLAIMS.md](CLAIMS.md)
 Active state: [ACTIVE.md](ACTIVE.md)
 Strand mandate: [CAMPAIGN.md](CAMPAIGN.md)
@@ -44,7 +44,8 @@ Question 5.3 of Klász--Marczinzik--Thomas asks whether boundedness plus the
 Coxeter condition characterizes Auslander regular incidence algebras. The
 forward implication is now literature: every naturally labelled acyclic
 Auslander regular algebra has `C = Pi U` (arXiv:2604.02146v1, TeX lines
-1319--1369). The converse remains the campaign target.
+1319--1369). The converse holds in order dimension at most two. The general converse
+remains open.
 
 The paper's preceding, more general 1-Gorenstein converse is now refuted by
 the cyclic Nakayama algebra in
@@ -77,6 +78,15 @@ statement:
 p bijective  =>  every injective label occurs in some terminal term.
 ```
 
+[Claims 3–4](notes/2026-12-31-181114-coxeter-support-and-the-converse-in-order-dimension-two.md)
+settle independence of the linear extension, force a distributive
+MacNeille completion and the 2-Gorenstein condition in general, and
+prove terminal-label equality and the full converse for posets of order
+dimension at most two, over every field. These are proved/agent by
+Codex /root/coxeter, without independent audit or owner check.
+
+[Claim 5](notes/2026-12-31-191828-boolean-completions-and-the-coxeter-converse.md) also proves the converse for Boolean MacNeille completions through rank six, and reduces it to perfection of all simples at arbitrary Boolean rank. The examples include a 32-point nonlattice and families of unbounded order dimension (proved/agent).
+
 Exact `GF(2)` censuses now exclude counterexamples through eleven-element
 bounded posets for every linear extension, not only the representative order.
 At ten points, 116 of 16,999 posets pass the Coxeter condition; at eleven
@@ -97,7 +107,7 @@ See [CLAIMS.md](CLAIMS.md).
   coresolutions of incidence-algebra projectives and the Euler formula for
   Coxeter entries; its all-linear-extension verification through eleven
   points makes it the sharpest remaining bridge.
-- Replace labelwise control by a Hall/rank argument showing that bijective
+- In order dimension at least three, use a Hall/rank argument to show that bijective
   row pivots force terminal-support coverage.
 - Prove a cancellation-free upper-link statement: bijectivity of the earliest
   nonzero reduced-Euler labels forces coverage by the labels attaining maximal
