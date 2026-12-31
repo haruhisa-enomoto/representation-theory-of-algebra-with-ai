@@ -1,8 +1,8 @@
 # Thread: homological conjecture proof campaign (claude, parallel)
 
-Status: dormant (owner status audit 2026-12-30; last work 2026-09-09)
+Status: dormant (owner status audit 2026-12-30; legacy results updated 2026-12-31)
 Active mode: none (dormant)
-Last updated: 2026-12-13T08:12:38+09:00 by Codex
+Last updated: 2026-12-31T20:01:29+09:00 by Codex
 Claim catalog: none
 Campaign record: [CAMPAIGN.md](CAMPAIGN.md)
 
@@ -67,6 +67,8 @@ current target. See its [ledger](../homological-conjecture-proof-campaign/LEDGER
 The Ω-finite assertion for arbitrary Artin algebras fails by [fd-atlas-problem-resolution:86](../fd-atlas-problem-resolution/CLAIMS.md#86-a-loop-at-finite-global-dimension). The simple has finite projective dimension, so only finitely many syzygies are nonzero. Its endomorphism field F₈ over F₂ puts it outside the [elementary scope of the September reduction](notes/2026-09-02-132741-omega-finite-reduction-and-the-cap-gap.md). That case remains open.
 
 The unrestricted target is refuted by [extension-conjecture-proof:100](../extension-conjecture-proof/CLAIMS.md#100-a-loop-with-last-self-extension-in-degree-eight). The marked syzygies have bounded dimensions and infinitely many indecomposable summand types. Thus this characteristic-zero witness also leaves the elementary Ω-finite case open. See the [syzygy proof](../extension-conjecture-mechanism/notes/2026-11-30-215653-projective-dimension-and-the-auslander-reiten-conditions.md#why-passing-to-syzygies-cannot-produce-an-arc-witness-here).
+
+**December restricted proofs.** [The approximation theorem](notes/2026-12-31-200129-approximation-and-a-finite-projective-dimension-test-for-extension.md) proves Extension for one-dimensional simples over every corner of an algebra of global dimension at most two, including torsionless-finite algebras. It also suffices for the torsionless total left perpendicular to admit right approximations of torsionless modules. The auxiliary simple has the same self-Ext dimensions and would have finite projective dimension. [Finite diagrams](notes/2026-12-31-200129-the-finite-syzygy-diagram-descends-to-finite-fields.md) reduce the whole elementary Ω-finite problem to finite fields, preserving all projective multiplicities at once. Both proofs are proved/agent, with no independent audit or owner check. The reduction alone does not settle the remaining case. No computation or campaign restart was involved.
 
 ### September proof record
 
@@ -909,17 +911,15 @@ Round 54 (2026-09-02,
 [Ω-finite note](notes/2026-09-02-132741-omega-finite-reduction-and-the-cap-gap.md)):
 owner narrowed the campaign to the Ω-finite theorem by proof only and
 stopped the running syzygy-graph census (86 of 252 graphs computed; all
-had a marked vertex on a cycle, always `S`, `ΩS` or `Ω^2S`).  PROVED: for
-Ω-finite `S`, EC fails iff the union `Z` of strongly connected components
-reachable from `S` lies in `^⊥S`, and then `Ext^i(S,S) = 0` for
-`i > |V| - |Z|`.  PROVED: `N in ^⊥S` iff `L ⊗^L_A N = 0`; a "cap" (marked
-module whose syzygy lies in `^⊥S`) is exactly a module whose derived
-restriction to the local quotient is free, which re-proves
-`Ext^2(S,S) != 0` in one line; EC fails iff some `Ω^N S` is a sum of caps
-and members of `^⊥S`.  PROVED at the submodule level the two cycle
-mechanisms of the examples (loop-power cycle `x^jA <-> x^{n-j}A`; bridge
-cycle `ΩS -> aA -> b·ΩS ≅ ΩS` under `xa = 0`, `x^2 = ab`, `b` injective on
-`ΩS`); the direct-summand (splitting) conditions are the exact gap.
+had a marked vertex on a cycle, always `S`, `ΩS` or `Ω^2S`). As
+[corrected in December](notes/2026-12-31-200129-the-finite-syzygy-diagram-descends-to-finite-fields.md), the relevant nonprojective
+vertices Z are the descendants of reachable cycles. This is the union of
+supports over every tail of degrees. Eventual vanishing is equivalent to
+all these vertices lying in the total left perpendicular of S, and gives
+vanishing above |V|−|Z|. For right modules use X⊗ᴸ_A L. A nonzero free
+restriction in degree zero requires the syzygy to lie in the total
+perpendicular, including its projective summands. The loop-power and
+bridge-cycle mechanisms here are at the submodule level only.
 
 Round 55 (2026-09-02,
 [killed-generator note](notes/2026-09-02-133416-killed-generator-lemma.md)):
@@ -962,7 +962,7 @@ step; no computation was run.
 |---|---|---|---|
 | Gorenstein bimodule conjecture (`GBC_all`) | finite-dimensional algebras, per Cruz--Marczinzik arXiv:2508.18398v1 | parked 2026-08-07 | All routes converge on symmetric `TC2_all` / relativized `YamDom`; owner directed pivot away from stratum iteration; 28 rounds of durable theorems retained |
 | Periodicity conjecture (`PerC_all`) | twisted-periodic implies periodic | skipped 2026-08-07 | Preferred pivot, but `threads/periodicity-conjecture-proof` reactivated by codex at 23:05:39 — active-thread collision forbidden |
-| Extension conjecture (`EC_all`) | census claim 36, all Artin algebras | universal statement refuted in characteristic zero and over F₂ | The elementary Ω-finite case remains open. |
+| Extension conjecture (`EC_all`) | census claim 36, all Artin algebras | universal statement refuted in characteristic zero and over F₂ | The elementary Ω-finite case holds for level-two corners and reduces in general to finite fields. |
 
 ## Completion status
 
@@ -970,12 +970,12 @@ Not complete.  No qualifying proof yet.
 
 ## Corrections and durable obstructions
 
+- [December graph and cap conventions](notes/2026-12-31-200129-the-finite-syzygy-diagram-descends-to-finite-fields.md) supersede the corresponding statements of round 54.
 - The target-selection statement that `GBC` carries "no TC2 kernel" was
   wrong and is corrected (2026-08-07): on the gendo-symmetric stratum
   `(H1) => (H2)`, so GBC there equals NC there and contains the open
-  generator-relative TC2 statement over symmetric algebras.  `GBC` remains
-  the weakest open census node, but every full proof must pass the
-  symmetric-algebra Tate-degree `{-1,0}` wall.
+  generator-relative TC2 statement over symmetric algebras. The later
+  all-field refutation of GBC is recorded in [the campaign table](CAMPAIGN.md#route-history).
 - Round 30's "monomial theorem" for EC is a rederivation of a known
   result (Green--Solberg--Zacharia 2001, per ILP arXiv:1103.5361v1
   lines 645--647); status corrected to proved/literature on 2026-08-07.

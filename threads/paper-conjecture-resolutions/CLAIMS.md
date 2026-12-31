@@ -84,9 +84,11 @@ Evidence:
 
 Dependencies: none
 
-### 5. The v1 1-Gorenstein Coxeter-Bruhat converse is false
+<a id="5-the-v1-1-gorenstein-coxeter-bruhat-converse-is-false"></a>
 
-Status: proved/agent; verified computationally over `Q`, `GF(2)`, and `GF(5)`
+### 5. The Coxeter-Bruhat converse fails in both versions
+
+Status: refuted by proved/agent examples. The v1 example was also verified computationally over `Q`, `GF(2)`, and `GF(5)`.
 
 Statement: Over every field `k`, let `A` be the cyclic Nakayama algebra with
 Kupisch series `(4,4,5,6,5,5)`.  For right modules, `A` has global dimension
@@ -100,8 +102,15 @@ This is version-specific: arXiv:2501.09447v2, TeX lines 907--912, replaces the
 question by a `2`-Gorenstein acyclic-quiver version.  The witness is cyclic and
 has `pd I^1=6`, so it does not address the v2 question.
 
+For v2, for each positive multiple m of four and every field there
+is a connected split basic acyclic example with 3m simples, dimension
+6(2m−1), global dimension 3m−1 and dominant dimension at least m−1.
+The factorization holds in every non-increasing grade order, but
+pd I^(3m−3)=3m−1 for the regular module's injective resolution.
+
 Evidence:
 
+- [Acyclic v2 examples](notes/2026-12-31-202442-acyclic-counterexamples-to-kmt-v2-in-unbounded-dominant-dimension.md) (constructing subagent coxeter, no independent audit or owner check)
 - [`2026-08-11-001621-kmt-bruhat-counterexample.md`](notes/2026-08-11-001621-kmt-bruhat-counterexample.md)
 - [`2026-08-11-155106-kmt-v2-scope-correction.md`](notes/2026-08-11-155106-kmt-v2-scope-correction.md)
 - [`kmt-bruhat-counterexample.md`](../../results/paper-conjecture-resolutions/kmt-bruhat-counterexample.md)
@@ -130,8 +139,16 @@ is false as stated.  The complete finite verification has 19 indecomposable
 modules, 64 support-`tau`-tilting states, 698 maximal green sequences, 83
 rank-two polygons, and 70 square-equivalence classes.
 
+For every finite-dimensional algebra over every field, the summand
+and Harder–Narasimhan orders coincide. The stable factors for G′
+refine those for G in the source's multiset sense exactly when the
+support τ-tilting summands along G′ are contained among those along G.
+The stable multiplicities and the Hom dimensions from the summands
+are two bases of the same rational space of functions on modules.
+
 Evidence:
 
+- [Coincidence of the two global orders](notes/2026-12-31-202626-gorsky-williams-summand-and-hn-orders-coincide.md) (constructing subagent coxeter, no independent audit or owner check)
 - [`2026-08-12-043127-gorsky-williams-counterexample.md`](notes/2026-08-12-043127-gorsky-williams-counterexample.md)
 - [`2026-08-12-100846-gorsky-williams-counterexample-audit.md`](notes/2026-08-12-100846-gorsky-williams-counterexample-audit.md) (`Fac`-membership audit over `GF(2)` and `GF(3)`)
 - [`2026-08-12-103141-additional-field-and-gap-verification.md`](notes/2026-08-12-103141-additional-field-and-gap-verification.md)
@@ -142,7 +159,7 @@ Evidence:
 - [`standalone GAP/QPA verifier`](../../experiments/paper-conjecture-resolutions/verify-gorsky-williams-counterexample-gap.g)
 - [`membership audit`](../../experiments/paper-conjecture-resolutions/audit-gorsky-williams-fac-membership.py)
 
-Dependencies: none
+Dependencies: the torsion-class, brick-label and filtration results in arXiv:2301.08681v3 as located in the proof.
 
 ### 7. Left-serial delooping gaps are at most one
 
@@ -835,22 +852,29 @@ Evidence:
 
 Dependencies: none
 
-### 36. Finite-dimensional complexified-gentle real algebras have the listed forms
+<a id="36-finite-dimensional-complexified-gentle-real-algebras-have-the-listed-forms"></a>
 
-Status: `proved/agent`.
+### 36. Algebraic real descent for locally gentle algebras
 
-Statement: Let A be a connected finite-dimensional real algebra such that
-A tensor_R C is Morita equivalent to a gentle complex algebra. Then A is
-locally complexified-gentle of uniform type over R or H, or of special
-type, in the sense of Li--Zhang, arXiv:2512.08194v2, Definition 3.11
-(source TeX lines 677--685). Here connected means that A has no nontrivial
-central idempotent, and H is the Hamilton quaternion division algebra.
-This is the finite-dimensional restriction of their Conjecture 3.16;
-no infinite-dimensional assertion is included.
+Status: proved/agent
+
+Statement: If the complexification of a unital real algebra A is Morita
+equivalent over ℂ to a locally gentle algebra on a finite quiver, every connected component of A is locally complexified-gentle
+of uniform type over ℝ or ℍ, or of special type, in the sense of
+Li–Zhang, arXiv:2512.08194v2, Definition 3.11. There are finitely
+many components. No finite-dimensionality hypothesis is needed.
+This proves the necessity in Conjecture 3.16 with connectedness
+meaning absence of a nontrivial central idempotent. The converse
+is the source’s Theorem A. If connectedness instead only requires
+some connected quiver presentation with arbitrary ideal, as a
+literal reading of source line 366 permits, the assertion for a
+single type fails for a disconnected product, even in finite
+dimension.
 
 Evidence:
 
-- [Real descent proof and infinite-dimensional gap](notes/2026-09-13-095117-li-zhang-finite-dimensional-descent.md).
+- [Algebraic descent and the two connectedness conventions](notes/2026-12-31-201734-algebraic-real-descent-for-locally-gentle-algebras.md). Constructing subagent coxeter, no independent audit or owner check.
+- [Original finite-dimensional descent](notes/2026-09-13-095117-li-zhang-finite-dimensional-descent.md).
 
 Dependencies: none from the claim catalog.
 
@@ -1517,17 +1541,22 @@ Theorems4.19/4.21, arXiv:1902.07878v3, supply the primary complexes.
 
 ### 71. Silting generation lifts across square-zero quotients
 
-Status: proved/agent (/root/fresh_candidates); not independently audited or owner-checked
+Status: proved/agent (/root/fresh_candidates for the lifting theorem, /root/coxeter for the full Conjecture 3). Neither independently audited nor owner-checked.
 
 Statement: Let A be an Artin algebra, I a two-sided ideal with I²=0, and
 R a bounded complex of finitely generated projective left A-modules. If
 R is presilting, (A/I)⊗_A R is silting, and reduction induces a surjection
 of their homotopy-category endomorphism rings, then R is silting. No
-splitting A/I→A is required. In particular Martínez–Mendoza Conjecture3,
-arXiv:2206.11755v2, holds for square-zero annihilators and all n≥m≥1;
-the unrestricted conjecture remains open.
+splitting A/I→A is required.
+
+For n≥m≥1, a sincere finite left module M, τₙ-rigid in the sense of
+Martínez–Mendoza and m-tilting over A/ann_A M, is τₙ-tilting.
+This proves their Conjecture 3 (arXiv:2206.11755v2) for every Artin
+algebra. Given τₙ-rigidity, it suffices that some quotient by a
+nilpotent ideal have an add M coresolution of length ≤n.
 
 Evidence:
+- [Conjecture 3 by orthogonal projection](notes/2026-12-31-201951-martinez-mendoza-conjecture-three-over-every-artin-algebra.md)
 - [Theorem, exact scope and provenance](../homological-implications/notes/2026-09-28-103814-nonsplit-square-zero-silting-lifting.md)
 - [Complete unchanged constructing proof](../../results/homological-implications/mm3-square-zero/README.md)
 
@@ -1622,3 +1651,104 @@ Statement: In the category of reduced polynomial functors of degree ≤4 from fi
 Evidence: [Endomorphism order and locally principal module](../brick-conjectures/notes/2026-12-06-173257-six-negative-results-proof-audit.md#v-drozds-quartic-expectation).
 
 Dependencies: none within this catalog.
+
+### 80. A crown-free poset without a meet of quasi-hereditary structures
+
+Status: refuted by a proved/agent counterexample
+
+Statement: For the transitive closure of 0<1<2<5, 2<6, 0<3<5 and
+0<4<6, the comparability graph is chordal and the poset has no
+induced crown. Over every field two quasi-hereditary structures on
+its incidence algebra have no meet. This refutes the sufficiency
+direction of Flores–Kimura–Rognerud, arXiv:2004.04726v3, TeX
+3157–3159.
+
+Evidence: [Four standard filtrations and the forced weight cycle](notes/2026-12-31-203953-a-crown-free-poset-without-a-meet-of-quasi-hereditary-structures.md) (constructing subagent coxeter, no independent audit or owner check).
+
+Dependencies: none.
+
+### 81. Unbounded discrepancy for TF equivalence and canonical decompositions
+
+Status: refuted in the literature for Asai–Iyama Conjectures 1.2 and 5.5. The extensions below are proved/agent.
+
+Statement: Yan–Zhu refute both conjectures on four simples. For each
+t≥2 over every algebraically closed field there are connected algebras
+with 2t simples of global dimension two with a TF class equal to a
+t-dimensional positive orthant. At each integral weight there, every
+positive multiple has a generically indecomposable presentation.
+The semistable span has dimension t, versus the predicted 2t−1.
+For the three-arrow Kronecker algebra tensored with a basic algebra B
+the indicated weights have one canonical summand per component of B.
+
+Evidence: [Literature and the unbounded families](notes/2026-12-31-204917-tf-equivalence-and-indecomposable-presentations-in-arbitrary-rank.md) (constructing subagent coxeter, no independent audit or owner check). Yan–Zhu arXiv:2610.14814v2 Theorem A and arXiv:2612.19547v1 lines 2019–2091.
+
+Dependencies: none in this catalog. The two questions are at arXiv:2112.14908v3 lines 317–322 and 2019–2024.
+
+### 82. Exact Frobenius periods of indecomposable representations
+
+Status: proved/literature
+
+Statement: For a finite acyclic quiver with admissible automorphism σ,
+each positive root of σ-period s admits an indecomposable with that
+dimension and exact twisted Frobenius period s over the algebraic
+closure of every finite field. For imaginary roots every positive
+multiple of s occurs. This settles Deng–Du's final conjecture,
+published as Conjecture 10.5.
+
+Evidence: [Fei's Theorem E and matching conventions](notes/2026-12-31-205313-deng-du-exact-frobenius-periods.md),
+arXiv:2611.07549v2. Source comparison by subagent coxeter.
+
+Dependencies: none.
+
+### 83. Regular sink and source maps in every higher dimension
+
+Status: refuted
+
+Statement: Herschend–Iyama–Oppermann Conjecture 4.29
+(arXiv:1205.1272v1) fails for each n≥2 over every characteristic-zero
+field. The regular category of an n-representation-infinite algebra
+has a direct factor equivalent to finite-dimensional modules over a
+radical-square-zero two-cycle in even dimensions or k[t] in odd
+dimensions. Its ordinary almost split sequences give sink and source
+maps in C⁰. Nine simples suffice at n=2.
+
+Evidence: [Filtered graded algebras and the regular direct factor](notes/2026-12-31-205822-regular-sink-and-source-maps-in-every-higher-dimension.md).
+Constructing subagent coxeter, no independent audit or owner check.
+
+Dependencies: HIO Definition 4.13, Observation 4.14 and Theorem 4.17.
+
+### 84. A rigid brick outside both real Schur constructions
+
+Status: refuted
+
+Statement: Fei Conjecture 7.10 (arXiv:1911.10513v6) fails over every
+algebraically closed field of characteristic zero. A five-vertex
+finite-dimensional Jacobian algebra with rigid nondegenerate potential
+has a real Schur representation of primitive dimension (1,2,2,1,1)
+outside the constructions of both Lemma 7.2 and Lemma 7.4. A proper
+submodule and a nonzero quotient have the same dimension vector.
+
+Evidence: [Explicit potential, rigidity and obstruction](notes/2026-12-31-210552-a-rigid-brick-outside-both-real-schur-constructions.md).
+Constructing subagent coxeter, without independent audit or owner check.
+
+Dependencies: none for the refutation. Nondegeneracy also uses
+Derksen–Weyman–Zelevinsky arXiv:0704.0649v4.
+
+### 85. Mixed weakly simple-minded systems generate by extensions
+
+Status: proved/agent
+
+Statement: Over every finite-dimensional selfinjective algebra and
+every field, a finite weakly simple-minded system of the form
+D ∪ Ω⁻¹U generates and has the nonprojective simple count if D and U
+are ordinary semibricks and Hom(D,U)=0. In particular this holds in
+T(B) for every finite-dimensional B when each member is inflated or
+the first cosyzygy of an inflated module. Stable division endomorphism
+algebras are allowed.
+
+Evidence: [Bicompactness and the tilted heart](notes/2026-12-31-211541-mixed-weakly-simple-minded-systems-and-bicompactness.md).
+Constructing subagent coxeter, no independent audit or owner check.
+
+Dependencies: asai-bicompact:1, Chen–Xing–Zhang arXiv:2612.34085v1
+lines 345–385, Koenig–Yang arXiv:1203.5657v4 lines 1076–1126 and
+1368–1392, Buchweitz equivalence for selfinjectives.

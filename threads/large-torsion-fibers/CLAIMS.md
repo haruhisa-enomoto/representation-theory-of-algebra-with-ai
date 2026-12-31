@@ -243,3 +243,51 @@ Evidence:
 - `notes/2026-12-31-184726-geometric-finite-tests-and-specialization-over-arbitrary-fields.md`
 
 Dependencies: `large-torsion-fibers:1`, `large-torsion-fibers:9`
+
+### 20. Finite Hom tests detecting zero
+
+Status: proved/agent
+
+Statement: For finite modules B,F over any finite-dimensional algebra, Hom(B,−) and Hom(−,F) jointly detect zero on all modules iff for some fixed m,n the m-fold iteration of intersection of kernels into F lies in the nth stage of the B-trace filtration on every module. In that case dimₖ M ≤ c (dimₖ Hom(B,M)+dimₖ Hom(M,F)) for a constant c and every finite M.
+
+Evidence:
+
+- `notes/2026-12-31-210020-maximal-incoming-tests-and-negative-labels.md`
+
+Dependencies: none
+
+### 21. Maximal incoming tests at a countable fiber
+
+Status: proved/agent
+
+Statement: Suppose D(t)≠0. Choose s⊇t maximal with D=s^⊥∩V(t) nonzero. Such s exist. The nonzero finite N∈s^⊥ with every proper quotient in s have unbounded dimension. If each such E embeds in such an N killing restrictions into any prescribed finite F∈f, countability of Fib(t) forces a generic brick in D and the fiber cannot have size two. If this embedding property fails, some fixed W∈s∩f satisfies dimₖ Hom(N,W) ≥ c dimₖ N for c>0 and every sufficiently large such N.
+
+Evidence:
+
+- `notes/2026-12-31-210020-maximal-incoming-tests-and-negative-labels.md`
+
+Dependencies: `large-torsion-fibers:1`, `large-torsion-fibers:18`, `large-torsion-fibers:19`, `large-torsion-fibers:20`, `brick-semibrick-bicompact:102`, `brick-semibrick-bicompact:105`, `brick-semibrick-bicompact:106`
+
+### 22. Algebraicity forced by sublinear Hom growth
+
+Status: proved/agent
+
+Statement: With s,D,N as in Claim 21 assume dimₖ Hom(N,W)=o(dimₖ N) for each W∈s∩f. This holds if s=t. If Fib(t) is countable then D contains a generic brick whose endomorphism ring Δ is an infinite-dimensional finitely generated algebraic division k-algebra with degrees bounded on each finite-dimensional k-subspace. For s=t the same degree condition holds in every matrix ring over Δ. Thus under the growth hypothesis Fib(t) is uncountable over algebraically closed fields, real closed fields and algebraic extensions of finite fields.
+
+Evidence:
+
+- `notes/2026-12-31-210020-maximal-incoming-tests-and-negative-labels.md`
+
+Dependencies: `large-torsion-fibers:19`, `large-torsion-fibers:21`
+
+### 23. Finite submodules at a brickless core
+
+Status: proved/agent
+
+Statement: Suppose D(t) is nonzero and brickless. No nonzero X∈D(t) has X/E∈Gen t for a finite E. Among nonzero N∈f embedding in some core object and having all proper quotients in t, every N embeds into a maximal one. For this set Σ of maximal types every core embedding of a member has core cokernel. There is a nonzero core object in Σ^⊥. At a two-element fiber every nonzero core object admits a nonzero core quotient in Σ^⊥ with kernel transfinitely filtered by Σ.
+
+Evidence:
+
+- `notes/2026-12-31-210206-finite-submodules-at-a-brickless-core.md`
+
+Dependencies: `large-torsion-fibers:1`, `large-torsion-fibers:2`, `large-torsion-fibers:18`, `brick-semibrick-bicompact:102`, `brick-semibrick-bicompact:105`

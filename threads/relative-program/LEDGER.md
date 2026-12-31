@@ -2,8 +2,8 @@
 
 Status: finite type and the finite-size AR question in arbitrary cardinality resolved (`proved/agent`); conceptual simplification directed investigation through 2026-12-31 (Claims 149–200, 230–240, `proved/agent`); mutation, orders and recognition of closed ends recorded (201–229, `proved/agent`); Dec 16 general theory program paused.
 Active mode: directed investigation ([questions on the hereditary graph](QUESTIONS.md), 2026-12-30); [Finite-size AR campaign](CAMPAIGN.md) resolved.
-Companion Lean formalization: `extriangulated-equidistribution-formalization` (active).
-Last updated: 2026-12-31T19:30:31+09:00 by Codex /root
+Companion Lean formalization: `extriangulated-equidistribution-formalization` (four targets verified, see scope).
+Last updated: 2026-12-31T21:52:28+09:00 by Codex /root
 Claim catalog: CLAIMS.md
 Active state: none
 
@@ -95,83 +95,37 @@ isoclasses. Memo numbers are forked; cite filenames.
 
 ## Current theory map
 
-**[One cyclic shift](notes/2026-12-31-193031-one-cyclic-shift-for-ranks-and-splitting.md)**
-suffices both for optimal ranks and for splitting in arbitrary
-multiplicities (234–235). Both statements work over infinite
-fields at sizes divisible by the characteristic as well. The
-rank part also has a proof by a single variation over the ground
-field.
+**[From a missing projective generator to the opposite families](notes/2026-12-31-195036-the-missing-projective-generator-and-a-category-of-maps-between-projectives.md)**
+gives a single proof for arbitrary finite-dimensional algebras
+over algebraically closed fields (149, 238–239). It uses
+[optimal ranks](notes/2026-12-31-181816-the-torsion-pair-obtained-by-taking-traces-of-cokernels.md)
+and a pullback argument for the uniform estimate. It retains
+convexity in the multiplicities of the projectives. The rank
+tests are numerically equivalent to stability inequalities.
+[One cyclic shift](notes/2026-12-31-193031-one-cyclic-shift-for-ranks-and-splitting.md)
+gives splitting in arbitrary multiplicities with two scalar
+parameters (234–235). No hereditary hypothesis enters.
 
-**[Reflection into J(h) by one pushout](notes/2026-12-31-192925-reflecting-a-module-into-the-modules-that-invert-a-rigid-map.md)**
-gives the boundary estimate in (239) from ordinary modules.
-The change in length is controlled by the kernel and cokernel
-of the evaluation on h (240).
+**[The category of projective maps inverted by S](notes/2026-12-31-184449-enough-projectives-among-the-maps-inverted-by-a-semibrick.md)**
+has enough projectives and enough injectives precisely according
+to functorial finiteness of Filt Sub S and Filt Fac S respectively,
+when the summands of S are simple in one inversion category.
+[Both closures](notes/2026-12-31-185635-the-two-closures-of-a-category-defined-by-inverting-maps.md)
+are computed by injection and surjection (236–237).
+Prescribing a second module of class m[S] gives a
+[finite poset or a descending chain](notes/2026-12-31-191903-finitely-many-categories-of-inverted-maps-or-a-descending-chain.md)
+of such categories (239). Failure of an end gives one
+[of rank one without rigid objects](notes/2026-12-31-191457-rigidity-and-simultaneous-inversion-when-the-indices-span-a-line.md)
+(238). [Reflection into the modules inverting a rigid map](notes/2026-12-31-192925-reflecting-a-module-into-the-modules-that-invert-a-rigid-map.md)
+is one pushout followed by a trace quotient, with a bound on
+the change in length (240).
 
-**[A finite poset or a descending chain](notes/2026-12-31-191903-finitely-many-categories-of-inverted-maps-or-a-descending-chain.md).**
-For sincere S, the categories of maps inverted by S and by
-a module of class m[S] form a finite collection exactly when
-the categories obtained by taking simple factors of S for
-individual maps all have enough projectives, equivalently
-enough injectives (239). Failure gives the second case of
-(238). This proof of the missing end uses no pencil. It retains
-the convexity of attainable ranks and tilted hearts.
-
-**[When the indices span a line](notes/2026-12-31-191457-rigidity-and-simultaneous-inversion-when-the-indices-span-a-line.md)**
-the maps inverted by H either form the additive closure of
-one rigid object or have no nonzero rigid object (238).
-In the latter case minimizing Hom between pairs of complexes
-distinguishes the blocks in the missing-end proof, with no
-need for a pencil of extensions.
-
-**[The two closures of D(S)](notes/2026-12-31-185635-the-two-closures-of-a-category-defined-by-inverting-maps.md)**
-are given by injection and surjection on S when S is a sum
-of simples for one inversion test. Every module in the left
-Hom-perpendicular to S is a quotient of a single cokernel
-from D(S), without a finiteness assumption on the torsion class.
-
-**[The category of projective maps inverted by S](notes/2026-12-31-184449-enough-projectives-among-the-maps-inverted-by-a-semibrick.md).**
-Its two ends test functorial finiteness of Filt Sub S and
-Filt Fac S when the summands of S are simple for one such
-map (236). This characterization uses ordinary approximations
-and separation of simple objects.
-
-**[The missing end by evaluating maps between projectives](notes/2026-12-31-182128-finding-the-missing-end-by-evaluating-maps-between-projectives.md).**
-For arbitrary finite algebras over algebraically closed fields
-the [trace of a cokernel](notes/2026-12-31-181816-the-torsion-pair-obtained-by-taking-traces-of-cokernels.md) (235) replaces the tests of
-numerical inequalities on submodules. The proof still uses
-convexity in the multiplicities of the projectives and sizes on
-tilted hearts. The resulting torsion pairs agree with those of
-numerical stability.
-
-**[Simultaneous inversion of maps between projectives](notes/2026-12-31-180027-when-one-map-between-projectives-suffices-for-infinitely-many-modules.md).**
-For arbitrary algebras the obstruction is witnessed by a
-collection of modules of one class for which every finite
-part inverts some nonisomorphism, while no nonisomorphism
-works for all of them (158).
-
-**[Moving several blocks together](notes/2026-12-31-181035-moving-several-blocks-together-and-splitting-all-their-quotients.md).**
-Two scalar parameters and one tensor functor detecting
-isomorphisms suffice for all multiplicities (234). This avoids
-both the matrix of independent indeterminates and the
-[irreducibility argument](notes/2026-12-31-174917-two-scalar-parameters-suffice-to-make-all-powers-split.md) (233).
-
-**[A perpendicular category for the missing end](notes/2026-12-31-123619-a-perpendicular-category-in-which-admissible-submodules-split.md).**
-When the finite algebra of T/[Q(0)] is hereditary, an equality
-of composition vectors forces all admissible submodules to stay
-in a wide subcategory. Its simples give the required families.
-The proof uses the Euler inequalities and a maximal-rank
-argument. It extends to certain hereditary quotients, including
-radical-square-zero inputs (232).
-
-**[Why the missing end forces infinitely many choices](notes/2026-12-31-121313-how-one-simple-object-supplies-the-closed-families-in-a-one-sided-hull.md).**
-Over an algebraically closed field the parameter comes from
-one simple in a Serre quotient with an infinite-dimensional
-endomorphism division ring. For two arrows this ring is k(t).
-A [Hom-perpendicular in a tilted heart](notes/2026-12-31-121313-a-hom-perpendicular-in-the-tilted-heart-controls-the-boundary.md)
-controls the boundary of the weight cone. [One representable
-functor](notes/2026-12-31-121313-one-universal-quotient-suffices-for-every-multiplicity.md)
-handles arbitrary repetitions in the specialization step
-(230–231). General presentations are still used.
+Related proofs treat the [endomorphisms of the unique simple in
+a quotient heart](notes/2026-12-31-121313-how-one-simple-object-supplies-the-closed-families-in-a-one-sided-hull.md)
+and [lifting relations by Yoneda](notes/2026-12-31-121313-one-universal-quotient-suffices-for-every-multiplicity.md)
+(230–231), the [hereditary special case](notes/2026-12-31-123619-a-perpendicular-category-in-which-admissible-submodules-split.md)
+(232) and [irreducibility in two parameters](notes/2026-12-31-174917-two-scalar-parameters-suffice-to-make-all-powers-split.md)
+(233).
 
 **[A self-dual poset in finite type](notes/2026-12-31-002858-a-self-dual-poset-of-families-in-finite-type.md).**
 One condition on rigid presentations at A, equivalently an

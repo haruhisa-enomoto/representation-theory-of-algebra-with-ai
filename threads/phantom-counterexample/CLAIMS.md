@@ -734,15 +734,17 @@ Dependencies: none
 
 ### 42. Minimal phantom objects and same-class pairs
 
-Status: proved/agent; class-zero minimal existence open
+Status: proved/agent
 
-Statement: No phantom object is fully rigid: its total self-Hom dimension is
-at least 2, with equality exactly for a minimal phantom object,
-`RHom(X,X)=C+C[-1]`. A single mutation `L_E U` with `chi(E,U)=0` and
+Statement: Every nonzero phantom object has total self-Hom dimension at
+least two, with equality precisely for one line in degree zero and one
+in an odd degree. The specialization to degree −1 is an extra condition.
+A single mutation `L_E U` with `chi(E,U)=0` and
 `RHom(E,U)!=0` never gives a same-class pair. Same-class pairs `(U,V,f)`
 with `End(U+V)` the radical-square-zero two-cycle correspond exactly to
 minimal objects `X=fib(f)` with an adapted exceptional partner
-(`RHom(X,U)=0`, `RHom(U,X)=C+C[-1]` balanced). Class zero excludes every
+(`RHom(X,U)=0`, `RHom(U,X)` one line each in degrees zero and one,
+with the connecting product an isomorphism). Class zero excludes every
 geometric pencil realization of the minimal self-Hom pattern, and
 `thick(X)` is never admissible in a phantom.
 
@@ -750,6 +752,7 @@ Evidence:
 
 - [Phantom extension note](notes/2026-08-05-144458-phantom-extensions-and-the-minimal-phantom-object.md)
 - [Minimal-object equivalence note](notes/2026-08-05-145818-minimal-object-equivalence-and-the-class-zero-forcing.md)
+- [Degree correction and the product condition](notes/2026-12-31-192912-class-zero-minimal-objects-in-both-signs.md)
 
 Dependencies: 37
 
@@ -767,39 +770,44 @@ Evidence:
 
 Dependencies: 42
 
-### 44. Three-term minimal patterns: hereditary exclusion and repetition dichotomy
+### 44. Three-term minimal objects exist exactly in degree +1
 
-Status: hereditary exclusion proved/agent; multiplicity-one dichotomy
-argued by hand in the engine note; engine strata verified-computationally
+Status: existence and negative-sign exclusion proved/agent;
+multiplicity-one dichotomy refuted; engine strata verified-computationally
 
 Statement: Over a hereditary algebra no class-zero indecomposable object of
-`D^b` exists. At width three, admissible minimal-pattern shapes are exactly
-outer-disjoint with middle term `P^0+P^{-2}`, and at multiplicity one every
-class-zero complex either splits or carries a nonzero relative-nilpotent
-endomorphism, so `End=1` is unreachable there. The remaining case is
-middle-term multiplicity at least two.
+Dᵇ exists. A three-term class-zero minimal object in minimal projective
+form must have disjoint outer terms and middle term isomorphic to their
+sum. The degree −1 pattern is impossible with any multiplicities.
+For every field and every m≥1 the degree +1 pattern occurs over a
+split basic algebra of dimension 4(m+1) on m+1 vertices, with outer
+terms R₁⊕⋯⊕R_m and Q^m for distinct projective types R_i and Q.
+Already m=1 refutes the claimed splitting or extra-endomorphism
+dichotomy.
 
 Evidence:
 
-- [Engine note](notes/2026-08-05-151110-three-term-minimal-pattern-engine-and-first-strata.md)
+- [Positive sign and multiplicity-one counterexample](notes/2026-12-31-195405-three-term-minimal-objects-in-positive-degree.md)
+- [Engine note, hereditary and finite cases](notes/2026-08-05-151110-three-term-minimal-pattern-engine-and-first-strata.md)
 - [Verification manifest](../../results/phantom-counterexample/three-term-minimal-patterns.json)
+- [Three-term exclusion for degree −1](notes/2026-12-31-192912-class-zero-minimal-objects-in-both-signs.md)
 
-Dependencies: 42
+Dependencies: 42, self-orthogonal-pathologies:60.
 
 ### 45. Class-zero presilting and the silting bridge
 
-Status: identification proved/agent; named-question status corrected by
-literature
+Status: proved/agent
 
-Statement: The width-three minimal object is exactly a class-zero
-presilting complex or its dual; any such object is automatically not
-partial silting. Silting-discrete algebras carry none. A hit would be a new
-specialized example but not the first negative answer to presilting
-completability, which Liu--Zhou and Kalck already give.
+Statement: A class-zero minimal object with nonidentity self-map in
+degree −1 is presilting and cannot be a summand of a silting object.
+Examples over every field occur in Claim 58. The degree +1 pattern
+is never presilting, including after passing to an opposite category
+or applying a triangulated duality.
 
 Evidence:
 
-- [Silting-bridge note](notes/2026-08-05-160216-class-zero-presilting-and-the-silting-bridge.md)
+- [Sign correction](notes/2026-12-31-192912-class-zero-minimal-objects-in-both-signs.md)
+- [Silting-bridge note, Case A only](notes/2026-08-05-160216-class-zero-presilting-and-the-silting-bridge.md)
 - [Status correction](notes/2026-08-06-011503-presilting-completion-status-correction.md)
 
 Dependencies: 42, 44
@@ -1009,3 +1017,36 @@ Evidence:
 - [Finite certificate](../../results/phantom-counterexample/fatpoint-projection.md)
 
 Dependencies: none
+
+### 58. Class-zero minimal objects in both degrees over every field
+
+Status: proved/agent
+
+Statement: For each field k and d in {−1,1} some split algebra with
+seven simple types and global dimension at most four has a class-zero
+perfect complex with precisely one self-Hom line in each of degrees
+zero and d. It is the fibre of a nonzero map V→U between two
+exceptional modules of equal class. For d=−1 the partner U satisfies
+Claim 42 including its nonzero product condition. No membership in
+a specified phantom is asserted.
+
+Evidence: [Trace construction and ordinary realization](notes/2026-12-31-192912-class-zero-minimal-objects-in-both-signs.md)
+
+Dependencies: 42, self-orthogonal-pathologies:1, self-orthogonal-pathologies:144.
+
+### 59. Ordinary realizations of the fat-point model require exponential bridge Tor
+
+Status: proved/agent
+
+Statement: If an ordinary finite-dimensional algebra A has idempotent
+derived quotient D as in Claim 57 at p=1−f, set B=A/AfA. In every
+degree i≥1 the group Tor_i over fAf of pAf and fAp is free on either
+side over B of rank (n^(i+2)+(−1)^(i+1))/(n+1), and contains a free
+B-bimodule summand. Tor₃ over A of B with itself is the free bimodule
+of rank one. No element z mapping to a nonzero radical element of B
+satisfies za=σ(a)z for all a with an algebra endomorphism σ fixing f.
+Ordinary-simple realization in general remains open.
+
+Evidence: [Exact ranks, derived intersection and twisted lifts](notes/2026-12-31-194924-ordinary-realization-tests-for-the-fat-point-model.md)
+
+Dependencies: 57, extension-conjecture-proof:1, extension-conjecture-proof:26, extension-conjecture-proof:27.

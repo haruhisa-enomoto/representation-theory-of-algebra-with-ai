@@ -574,7 +574,7 @@ Its projectives are add P, its injectives are add I, Hom(I,P)=0,
 End(P)=End(I)=F_p[ε]/(ε²), and End(M)=Z/p². It admits no realization
 in the homotopy category of any stable ∞-category. In particular it
 is nontopological and nonalgebraic as an extriangulated category.
-Realization in an arbitrary triangulated category is not excluded.
+Claim 29 gives triangulated realizations.
 
 Evidence:
 
@@ -584,21 +584,24 @@ Evidence:
 
 Dependencies: none.
 
-### 29. A Puppe pretriangulated hull of the mixed-characteristic example
+### 29. Triangulated realizations without stable enhancements and with a tilting object
 
 Status: proved/agent
 
-Statement: For each prime p, C_p of Claim 28 has a full extension-closed
-realization, preserving its specified E and conflations, in the small
-idempotent-complete additive category T_p with suspension and distinguished
-triangles constructed in the evidence. All Hom groups of T_p are finite
-abelian groups. The structure satisfies (TR1)–(TR3), including cones for
-all morphisms, rotation, and morphisms of triangles. The octahedral axiom
-for T_p is not established; no triangulated realization is asserted.
+Statement: For every prime p the category C_p of Claim 28 embeds fully
+and extension-closedly, preserving its specified E and conflations, into
+a small idempotent-complete triangulated category with finite Hom groups.
+In Kᵇ(proj R) for R = 𝔽_p[ε]/ε² one may replace the endomorphism rings
+of all shifted intervals of any selected lengths ≥2 by ℤ/p² as in the
+construction. The resulting categories satisfy (TR4), are pairwise
+triangle inequivalent, have a tilting object with endomorphism ring R,
+and admit no stable enhancement for nonempty selections. Every selection
+containing 2 gives such a realization of C_p.
 
 Evidence:
 
-- [Mixed-characteristic pretriangulated hull](notes/2026-09-16-073424-mixed-characteristic-pretriangulated-hull.md).
+- [Puppe hull and the specified subcategory](notes/2026-09-16-073424-mixed-characteristic-pretriangulated-hull.md).
+- [Simultaneous bases for octahedra, lifting and tilting](notes/2026-12-31-210344-simultaneous-bases-for-octahedra-and-mixed-characteristic-realization.md).
 
 Dependencies: 28.
 
@@ -627,18 +630,24 @@ Evidence:
 
 Dependencies: none.
 
-### 32. Square-zero extensions of algebraic categories
+### 32. Split square-zero extensions and failure of nonsplit lifting
 
-Status: proved/agent
+Status: proved/agent for the split theorem. The unrestricted nonsplit assertion is refuted.
 
-Statement: Over any field k, every (split or non-split) full identity-on-objects k-linear extriangulated quotient C→B onto an essentially small k-algebraic extriangulated category B that induces natural isomorphisms on E and has pointwise finite-dimensional square-zero kernel M right exact on conflations of B in each variable is k-algebraic with its specified extensions and conflations. Over a Quillen exact base B, separate right exactness of M holds automatically.
+Statement: Over a field k, a split k-linear square-zero extension of an
+essentially small k-algebraic extriangulated category by a pointwise
+finite-dimensional separately right-exact bimodule is k-algebraic for
+the section-induced conflations and unchanged extensions. For an
+unchanged-extension extriangulated quotient onto an exact base,
+separate right exactness is automatic. Even over such a base a nonsplit
+extension can have no triangulated realization, as in Claim 42.
 
 Evidence:
 
 - [Split square-zero bimodule construction and triangulated realization](notes/2026-11-21-084736-split-square-zero-realization.md).
-- [Non-split square-zero realization via quasi-free dg lifting](notes/2026-11-22-004731-nonsplit-square-zero-realization.md).
+- [Exact base, counterexample and correction of the negative cohomology step](notes/2026-12-31-211018-correction-to-the-nonsplit-square-zero-lifting-claim.md).
 
-Dependencies: 2.
+Dependencies: 2, 42.
 
 ### 33. Algebraicity from a full embedding or from algebraic stages
 
@@ -747,5 +756,23 @@ Statement: Let π:C→B be a full, identity-on-objects extriangulated quotient i
 Evidence:
 
 - [Automatic right-surjectivity and corollaries, Section 1](notes/2026-11-22-063139-square-zero-surjectivity-and-exotic-cover-frontier.md).
+
+Dependencies: none.
+
+### 42. A Hom-finite four-object counterexample
+
+Status: refuted by a proved/agent construction
+
+Statement: For every prime p let k = 𝔽_p(xᵖ,yᵖ). There is a small
+idempotent-complete k-linear extriangulated category with finite-dimensional
+Hom and extension spaces, four indecomposables up to isomorphism, enough
+projectives and injectives, and all projective and injective dimensions at
+most one, such that no fully faithful additive functor to any triangulated
+category takes its elementary nonsplit conflation to a triangle. This
+refutes the unrestricted Hom-finite field-linear realization assertion.
+
+Evidence: [The multiplication table, axiom checks and commutator contradiction](notes/2026-12-31-210811-a-hom-finite-extriangulated-category-with-no-triangulated-embedding.md).
+The equivalent form of (ET4) used there is Kong–Lin–Wang, arXiv:2112.06445v1,
+Theorem labelled thm3, (a) ⇔ (c).
 
 Dependencies: none.

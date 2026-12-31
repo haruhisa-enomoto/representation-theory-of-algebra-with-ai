@@ -68,3 +68,27 @@ Evidence:
   over Q(ζ_ℓ). [Comparison](notes/2026-11-14-225730-current-literature-status.md#the-october-november-2026-results).
 
 Dependencies: none
+
+### 5. Derived categories separate quantum and shifted Weyl rings
+
+Status: proved/agent
+
+Statement: Let T be the division ring of Ren’s quantum chain on the parameter q≠0,1 over any field and H any division subring. For F⊆E both finitely generated as division rings over a common central subfield, the triangular rings R(H,T) and R(F,E) with upper-right bimodules T and E have inequivalent bounded derived categories of finitely generated right modules, perfect categories and unbounded derived categories of all right modules. This separates Ren’s rings from both shifted Weyl constructions of Generalov–Tursunbaev.
+
+Evidence:
+
+- [The simple projective and finite generation over its center](notes/2026-12-31-211503-derived-categories-of-quantum-and-shifted-weyl-rings.md)
+
+Dependencies: none
+
+### 6. Derived classification for infinite-order quantum parameters
+
+Status: proved/agent
+
+Statement: For Ren’s triangular rings R(k,q) and R(k′,q′) at infinite-order parameters the three kinds of derived equivalence in Claim 5, Morita equivalence and ring isomorphism are each equivalent to existence of a field isomorphism k→k′ taking q to q′ or its inverse. At any orders at least two this condition still suffices, and a derived equivalence identifies the cyclic parameter subgroups under the induced center isomorphism.
+
+Evidence:
+
+- [The parameter subgroup and the isomorphism for inversion](notes/2026-12-31-211558-derived-classification-of-infinite-order-quantum-parameters.md)
+
+Dependencies: Claim 5

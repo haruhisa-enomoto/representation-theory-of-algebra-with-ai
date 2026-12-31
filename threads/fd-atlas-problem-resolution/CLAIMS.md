@@ -1003,11 +1003,11 @@ Dependencies: Claim 74.
 
 Status: proved/agent, partial for FDA23-041, independent audit pending.
 
-Statement: For every finite quiver over any field there are only finitely many monomial admissible ideals of global dimension at most 3, with a computable dimension bound independent of relation lengths and field. For arbitrary finite-global-dimension quotients a uniform lower bound on the simple Euler entries is equivalent to a uniform dimension bound. A finite list of projective Euler rows for summands in the second syzygies suffices. At global dimension at most 3 one sufficient nonmonomial condition is bounded vertex-deletion dimensions and bounded top length for each indecomposable second-syzygy summand. The unrestricted implication remains open.
+Statement: For arbitrary finite-global-dimension quotients a uniform lower bound on the simple Euler entries is equivalent to a uniform dimension bound. A finite list of projective Euler rows for summands in the second syzygies suffices. At global dimension at most 3 one sufficient nonmonomial condition is bounded vertex-deletion dimensions and bounded top length for each indecomposable second-syzygy summand. The unrestricted implication remains open.
 
 Evidence: [Order comparison, vertex induction, effective bound and scope](notes/2026-11-21-074639-fixed-quiver-monomial-global-dimension-three.md).
 
-Dependencies: The monomial global-dimension bound and the projective-resolution comparison in the evidence.
+Dependencies: The projective-resolution comparison in the evidence. The monomial bound is subsumed by Claim 102.
 
 ### 78. Tensor products of representation-infinite factors obstruct cluster tilting
 
@@ -1238,3 +1238,51 @@ Statement: Over any field the tables in the matrix list with the two deletions i
 Evidence: [Matrix list and geometric parameters](notes/2026-12-23-165339-matrix-and-geometric-lists-of-nagase-minimal-wild-algebras.md).
 
 Dependencies: Claim 99 and [Ringel survey Claim 22](../ringel-combinatorial-survey/notes/2026-12-23-164733-counting-families-by-nilpotent-endomorphisms.md).
+
+### 101. Prescribed global dimension by directed trails and component weights
+
+Status: proved/agent
+
+Statement: Let Q be a loopless finite quiver over any field and d≥2.
+A quadratic monomial realization of global dimension d exists iff Q has
+a directed trail of length d. For arbitrary ideals there is an exact
+criterion through d=4, and in all degrees when the nonsingleton
+strongly connected components are ordinary directed cycles or
+two-vertex cycles with just one return arrow. In the latter class
+every d from two through a weighted longest path in the condensation
+occurs and no larger value occurs.
+
+Evidence: [Trails, components and attachment](notes/2026-12-31-212545-prescribed-global-dimension-by-trails-and-component-weights.md)
+
+Dependencies: Claim 19 for trace vanishing over arbitrary fields.
+
+### 102. Uniform monomial dimension bounds on every quiver
+
+Status: proved/agent
+
+Statement: For every finite quiver Q and every d, monomial admissible
+quotients with global dimension at most d have a computable common
+dimension bound over all fields. Only finitely many normal path lists
+occur. Thus the finite global dimensions among Tang's unbounded
+monomial family on a three-vertex quiver are unbounded as well.
+
+Evidence: [Repetition inside normal paths](notes/2026-12-31-212750-repetition-in-normal-paths-forces-long-projective-resolutions.md)
+
+Dependencies: Claim 19 for trace vanishing, Claim 18 for the path
+syzygy argument, Tang's family only for the final application.
+
+### 103. Bounded lengths with finitely many branching orbits
+
+Status: proved/agent
+
+Statement: In a stable component in Liu's sense over an algebraically
+closed field, if only finitely many τ-orbits have at least three
+stable predecessors counting multiplicities, then infinitely many
+modules of one length force shape ℤA∞. Outside this shape, on each
+sufficiently far unbranched tail of a nonperiodic component in the
+stated class at most 2^(3d−1) modules have length at most d.
+
+Evidence: [Degree argument and antichains](notes/2026-12-31-213511-bounded-lengths-with-finitely-many-branching-orbits.md)
+
+Dependencies: Liu's same-orbit theorem for finite orbit graph,
+as located in the source note for Claim 7.

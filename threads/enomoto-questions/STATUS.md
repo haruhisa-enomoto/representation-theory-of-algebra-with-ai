@@ -1,9 +1,9 @@
 # Current answers to Enomoto’s questions
 
-Date: 2026-12-27T16:07:03+09:00
-Agent: Codex (wide and IE models), OpenAI Codex (ENO-021), Codex /root (ENO-050–051 and algebraically closed case of ENO-047), Claude Fable 5.2 (ENO-004, symmetric case of ENO-047) and the agents named in earlier evidence
+Date: 2026-12-31T22:00:31+09:00
+Agent: Codex /root/magnitude (ENO-019, ENO-029, ENO-035–036, ENO-048), Codex (wide and IE models), OpenAI Codex (ENO-021), Codex /root (ENO-050–051 and algebraically closed case of ENO-047), Claude Fable 5.2 (ENO-004, symmetric case of ENO-047) and the agents named in earlier evidence
 
-All 57 items are mapped. At the owner's intended scopes, **48 have complete answers and 9 have no complete answer in this record**, with 18 negative and 30 affirmative or constructive. ENO-004 is counted as negative; its functorially finite subquestion is affirmative. This counts source items, including related questions sharing a proof and existing literature, not new theorems.
+All 57 items are mapped. At the owner's intended scopes, **53 have complete answers and 4 have no complete answer in this record**, with 18 negative and 35 affirmative or constructive. ENO-004 is counted as negative; its functorially finite subquestion is affirmative. This counts source items, including related questions sharing a proof and existing literature, not new theorems.
 
 The [finite-AR proof audit](../op-invariance/notes/2026-09-12-224139-finite-ar-reconstruction-and-enomoto-question-audit.md) corrects the earlier 21/36 remapping: ENO-016–017 were already answered by the OP factor-ladder theorem for representation-finite Artin algebras, and ENO-012–015 follow from its normalized Hom data and the mesh matrix. The [ENO-018 proof](notes/2026-09-14-075808-eno018-minimal-approximation-reconstruction.md) now computes minimal approximation kernels and sources by reverse ladders and functor socles, at proved/agent in full Artin scope. The [ENO-011 proof](notes/2026-09-14-083527-eno011-extension-closure-mesh-weights.md) characterizes extension-closed supports by rational mesh weights, also at proved/agent in full Artin scope. The email's representation-infinite counterexamples concern the unrestricted variants and do not refute these affirmative finite-type results. “Open” means no complete answer matched here, not a literature-wide openness verdict.
 
@@ -27,7 +27,7 @@ The [finite-AR proof audit](../op-invariance/notes/2026-09-12-224139-finite-ar-r
 | [ENO-016](QUESTIONS.md#eno-016) | Factor modules | Affirmative; proved/agent | [Proof](../op-invariance/notes/2026-09-12-224139-finite-ar-reconstruction-and-enomoto-question-audit.md) |
 | [ENO-017](QUESTIONS.md#eno-017) | Submodules | Affirmative; proved/agent | [Proof](../op-invariance/notes/2026-09-12-224139-finite-ar-reconstruction-and-enomoto-question-audit.md) |
 | [ENO-018](QUESTIONS.md#eno-018) | Approximation kernels | Affirmative; proved/agent, full Artin scope | [Proof](notes/2026-09-14-075808-eno018-minimal-approximation-reconstruction.md) |
-| [ENO-019](QUESTIONS.md#eno-019) | Realizing finite lattices | Open | [Evidence](notes/2026-09-12-213900-correspondence-migration-audit.md) |
+| [ENO-019](QUESTIONS.md#eno-019) | Realizing finite lattices | Arithmetic criterion for Artin realization, decision algorithms for split realization and forests of pentagons, proved/agent | [Claim 70](notes/2026-12-31-220031-recovering-a-split-monomial-algebra-from-a-forest-of-pentagons.md) · [Claim 63](notes/2026-12-31-213950-uniform-size-bounds-from-a-finite-torsion-lattice.md) · [Claim 64](notes/2026-12-31-213950-a-finite-certificate-for-realizing-a-torsion-lattice.md) |
 | [ENO-020](QUESTIONS.md#eno-020) | Two proposed necessary conditions | Negative; proved/agent | [Evidence](notes/2026-09-12-213900-correspondence-migration-audit.md) |
 | [ENO-021](QUESTIONS.md#eno-021) | Join-irreducibles and infinite bricks | Affirmative with one opposite-side brick up to finite Hom tests | [Criterion](notes/2026-12-23-135035-one-opposite-side-brick-for-an-ordinary-join-irreducible.md) · [Construction](notes/2026-12-23-135035-assembling-one-brick-while-keeping-every-finite-test.md) |
 | [ENO-022](QUESTIONS.md#eno-022) | Exact categories | Affirmative for classes with generators, with an inverse-system version for all classes | [Split projectives](notes/2026-12-23-132428-torsion-classes-in-exact-categories-from-split-projectives.md) · [General construction](notes/2026-12-23-132428-a-projective-lifting-test-for-every-torsion-class.md) |
@@ -37,14 +37,14 @@ The [finite-AR proof audit](../op-invariance/notes/2026-09-12-224139-finite-ar-r
 | [ENO-026](QUESTIONS.md#eno-026) | The tilting complex | Negative; proved/agent | [Audit](notes/2026-09-12-213900-correspondence-migration-audit.md) |
 | [ENO-027](QUESTIONS.md#eno-027) | Hearts of intervals | Affirmative or constructive; proved/agent | [Evidence](notes/2026-09-12-213900-hearts-ice-and-grothendieck-monoids.md#eno-027) |
 | [ENO-028](QUESTIONS.md#eno-028) | Regularity in length categories | Affirmative; proved/literature | [Evidence](../brick-conjectures/notes/2026-09-11-132410-existing-answers-to-projective-and-hasse-questions.md) |
-| [ENO-029](QUESTIONS.md#eno-029) | Beyond module categories | Open-ended. General results and a boundary for functorial finiteness | [Fiber decomposition and obstruction](notes/2026-12-23-120723-finite-length-torsion-classes-over-arbitrary-rings.md) |
+| [ENO-029](QUESTIONS.md#eno-029) | Beyond module categories | Newton face criterion in arbitrary length categories, smooth polytope for finite torsion lattices and universal transfer in the Hom-finite case, proved/agent | [Claim 65](notes/2026-12-31-215128-which-torsion-intervals-are-recovered-from-subobject-polytopes.md) · [Claim 66](notes/2026-12-31-215128-a-smooth-newton-polytope-for-a-finite-torsion-lattice.md) · [Claim 67](notes/2026-12-31-215128-transferring-universal-laws-of-torsion-lattices-from-artin-algebras.md) |
 | [ENO-030](QUESTIONS.md#eno-030) | Finite length over non-artinian rings | Affirmative, structural description at proved/agent | [Central fibers and approximations](notes/2026-12-23-120723-finite-length-torsion-classes-over-arbitrary-rings.md) |
 | [ENO-031](QUESTIONS.md#eno-031) | Infinitely many projectives | Affirmative or constructive; proved/agent | [Evidence](../brick-conjectures/CLAIMS.md#9-wide-and-torsion-subcategories-generated-by-the-infinite-rigid-semibrick) |
 | [ENO-032](QUESTIONS.md#eno-032) | A bound on semibricks | Open | [Evidence](../brick-semibrick-bicompact/LEDGER.md) |
 | [ENO-033](QUESTIONS.md#eno-033) | The strong Sperner property | Open; partial results | [Primary record](../wide-sperner/CLAIMS.md); [mapping](notes/2026-09-12-222509-sibling-remap-and-representation-finite-ar-scope.md) |
 | [ENO-034](QUESTIONS.md#eno-034) | Symmetric Boolean decompositions | Open; partial results | [Primary record](../wide-sperner/CLAIMS.md); [mapping](notes/2026-09-12-222509-sibling-remap-and-representation-finite-ar-scope.md) |
-| [ENO-035](QUESTIONS.md#eno-035) | Other lattice properties | Open-ended. Compactness, atomisticity and length projections established | [Claim 41](notes/2026-12-23-120251-neighborhoods-of-bricks-and-inclusion-of-wide-and-ie-classes.md) |
-| [ENO-036](QUESTIONS.md#eno-036) | Left finite wide subcategories | Open | [Evidence](../brick-conjectures/STATUS.md) |
+| [ENO-035](QUESTIONS.md#eno-035) | Other lattice properties | Serre complements, sphere retracts, all congruences and an exact modularity classification, proved/agent | [Claim 61](notes/2026-12-31-213049-serre-complements-and-all-lattice-congruences-of-wide-subcategories.md) · [Claim 62](notes/2026-12-31-213049-exactly-when-the-wide-lattice-is-semimodular.md) |
+| [ENO-036](QUESTIONS.md#eno-036) | Left finite wide subcategories | Countable of exact height and every finite bounded principal interval realizable, proved/agent | [Claim 59](notes/2026-12-31-212616-height-and-countability-of-the-left-finite-wide-poset.md) · [Claim 60](notes/2026-12-31-212616-every-finite-bounded-poset-below-a-left-finite-wide-subcategory.md) |
 | [ENO-037](QUESTIONS.md#eno-037) | Realizing the dual lattice | Negative; proved/agent | [Evidence](notes/2026-09-12-213900-wide-poset-and-relative-finiteness-boundaries.md#eno-037) |
 | [ENO-038](QUESTIONS.md#eno-038) | Gentle algebras | Affirmative, proved/agent for all string algebras | [Walk and color model](notes/2026-12-23-120251-the-wide-lattice-of-a-string-algebra-from-walks-and-colors.md) |
 | [ENO-039](QUESTIONS.md#eno-039) | The number of outgoing arrows | Affirmative or constructive; proved/agent | [General answer](notes/2026-09-12-213900-hearts-ice-and-grothendieck-monoids.md#eno-039); additional results |
@@ -56,7 +56,7 @@ The [finite-AR proof audit](../op-invariance/notes/2026-09-12-224139-finite-ar-r
 | [ENO-045](QUESTIONS.md#eno-045) | Finiteness of Ext-projectives | Negative over every field; proved/agent | [Tubular counterexample](../auslander-questions/notes/2026-11-26-050423-infinite-functorially-finite-rigid-tubular-product-family.md) · [All fields](../self-orthogonal-pathologies/CLAIMS.md#115-an-infinite-functorially-finite-rigid-subcategory-over-every-field) |
 | [ENO-046](QUESTIONS.md#eno-046) | Finiteness of Ext-injectives | Negative over every field; proved/agent | [Tubular counterexample](../auslander-questions/notes/2026-11-26-050423-infinite-functorially-finite-rigid-tubular-product-family.md) · [All fields](../self-orthogonal-pathologies/CLAIMS.md#115-an-infinite-functorially-finite-rigid-subcategory-over-every-field) |
 | [ENO-047](QUESTIONS.md#eno-047) | Equality of the two numbers | Open in general. Affirmative for split pairs and over algebraically closed fields in all characteristics (audited, Lean-submitted `hun1emyo1gtm`), and in the symmetric resolving case (`proved/agent`) | [Counting theorem](../resolving-pic/notes/2026-12-27-160559-when-relative-projectives-have-a-generator.md) · [Split/alg-closed](../resolving-pic/CLAIMS.md) · [Symmetric case](notes/2026-12-03-123909-contravariantly-finite-resolving-subcategories-over-symmetric-algebras.md) |
-| [ENO-048](QUESTIONS.md#eno-048) | Further classifications | Open-ended; classifications recorded | [Primary record](../image-closed/CLAIMS.md); [mapping](notes/2026-09-12-222509-sibling-remap-and-representation-finite-ar-scope.md) |
+| [ENO-048](QUESTIONS.md#eno-048) | Further classifications | Classification of all full exact abelian subcategories and covers over Artin algebras, proved/agent | [Claim 68](notes/2026-12-31-215659-generating-full-exact-abelian-subcategories-over-an-artin-algebra.md) · [Claim 69](notes/2026-12-31-215659-full-exact-abelian-subcategories-from-semibricks-and-compatible-ideals.md) |
 | [ENO-049](QUESTIONS.md#eno-049) | Images and extensions | Affirmative, proved/agent by indecomposable and brick incidence | [General classification](notes/2026-12-23-120251-neighborhoods-of-bricks-and-inclusion-of-wide-and-ie-classes.md) · [string case](notes/2026-12-23-120251-the-wide-lattice-of-a-string-algebra-from-walks-and-colors.md) |
 | [ENO-050](QUESTIONS.md#eno-050) | Classifying higher exact structures | Affirmative with corrected n=1 classification, proved/agent | [Evidence](#eno-050) |
 | [ENO-051](QUESTIONS.md#eno-051) | A maximum exact structure | Negative for n=1, proved/agent | [Counterexample](../exact-structures/notes/2026-12-16-104247-rump-and-two-incompatible-kronecker-exact-structures.md) |
@@ -324,10 +324,22 @@ Affirmative for minimal right add M-approximations over every representation-fin
 
 ## ENO-019
 
-No complete answer is asserted in the attachment or established by this migration. Existing related work retains its current scope and owner direction.
+Constructive answer (proved/agent). The finite lattices are exactly
+those whose directly indecomposable factors admit the stated integer
+cone, permutation and invariant prime certificates. The search is
+effective, with one unbounded positive integer per factor. No
+unrestricted decision bound follows. Split realization over some
+field is decidable and equivalent to split realization over a finite
+field. The criterion uses uniform bounds on brick lengths and on
+projective lengths after quotienting by the common brick annihilator.
+[Sharper estimate](notes/2026-12-31-215128-a-smooth-newton-polytope-for-a-finite-torsion-lattice.md#uniform-size) · [Size bounds](notes/2026-12-31-213950-uniform-size-bounds-from-a-finite-torsion-lattice.md) · [Criterion](notes/2026-12-31-213950-a-finite-certificate-for-realizing-a-torsion-lattice.md)
 
-[Evidence or related record](notes/2026-09-12-213900-correspondence-migration-audit.md). [Migration audit](notes/2026-09-12-213900-correspondence-migration-audit.md).
-
+[Claim 70](notes/2026-12-31-220031-recovering-a-split-monomial-algebra-from-a-forest-of-pentagons.md) removes the unbounded parameter for
+lattices where each interval below a join of two distinct atoms
+is a square or pentagon and the pentagon edges form a forest.
+It recovers the directed trees and zero paths from the lattice,
+giving an Artin decision algorithm without assuming split
+residues or loopless presentations in a possible realization.
 
 <a id="eno-020"></a>
 
@@ -414,11 +426,26 @@ Exact literature match to Sentieri 2607.15991v1: degree equals the finite number
 
 ## ENO-029
 
+Structural answer (proved/agent). In any essentially small abelian
+length category a single [composition-class obstruction](notes/2026-12-31-215128-which-torsion-intervals-are-recovered-from-subobject-polytopes.md)
+decides which torsion intervals can be read off from subobject
+polytopes. All wide intervals occur exactly when equal nonzero
+composition classes force nonzero Hom. With finitely many torsion
+classes the [smooth Newton polytope](notes/2026-12-31-215128-a-smooth-newton-polytope-for-a-finite-torsion-lattice.md) always realizes
+every wide interval, the Hasse diagram and its primitive edge labels.
+This also sharpens the size bounds for ENO-019.
+
+The [inverse limit and transfer theorem](notes/2026-12-31-215128-transferring-universal-laws-of-torsion-lattices-from-artin-algebras.md) applies
+to arbitrary length categories. If every subquotient stage is an
+Artin module category, in particular in the Hom-finite case over
+a commutative Artin ring, all universal laws for lattice terms,
+order, covers and wide intervals transfer from Artin algebras.
+The note gives a two-simple failure of a law about endomorphism
+actions on brick labels outside these hypotheses.
+
 [Claims 43–44](notes/2026-12-23-120723-finite-length-torsion-classes-over-arbitrary-rings.md) give product decompositions and show that ENO-023 does not extend to arbitrary length categories. After adjoining a nilpotent operator the torsion lattice is unchanged, but only Serre classes are functorially finite.
 
 [Claim 41](notes/2026-12-23-120251-neighborhoods-of-bricks-and-inclusion-of-wide-and-ie-classes.md) gives brick witnesses with a length bound and proves equivalence of both chain conditions together on the torsion lattice with brick-finiteness in arbitrary essentially small abelian length categories.
-
-A broad question; the known length-category results in ENO-027–028 and the ICE sources are partial coverage, not a complete generalization theorem.
 
 The migrated relative-program gives finite-exact extensions and ce-ke-t-structures gives abelian-category CE/KE descriptions. These supply substantive partial coverage. [Migrated mapping](notes/2026-09-12-222509-sibling-remap-and-representation-finite-ar-scope.md).
 
@@ -476,6 +503,15 @@ wide-sperner:4–5,9–10 adds its own scoped Boolean certificates, core fibers 
 
 ## ENO-035
 
+Constructive answer (proved/agent). Every principal lower interval
+has Serre complements in its top and, for n ≥ 2 internal simple
+types there, an (n−2)-sphere retract of the proper part. For Artin
+algebras all congruences correspond to sets of blocks. Modularity
+and either semimodular law are equivalent to brick-finiteness with
+at most two simple types per block. Thus both laws fail throughout
+τ-tilting infinite type.
+[Complements and congruences](notes/2026-12-31-213049-serre-complements-and-all-lattice-congruences-of-wide-subcategories.md) · [Modularity](notes/2026-12-31-213049-exactly-when-the-wide-lattice-is-semimodular.md)
+
 The [general order results](notes/2026-12-23-120251-neighborhoods-of-bricks-and-inclusion-of-wide-and-ie-classes.md) cover τ-tilting infinite algebras. The wide lattice is algebraic and atomistic, with compact elements precisely the wides having finitely many simples. Bounding their ambient lengths gives complete lattices with meet-preserving projections and recovers the entire order by inverse limit. For finite-scope results see [wide-sperner](../wide-sperner/LEDGER.md).
 
 
@@ -483,12 +519,16 @@ The [general order results](notes/2026-12-23-120251-neighborhoods-of-bricks-and-
 
 ## ENO-036
 
-No complete answer is asserted in the attachment or established by this migration. Existing related work retains its current scope and owner direction.
+Constructive answer (proved/agent). Over an Artin algebra with n simple
+types the poset is countable of height n. Every proper inclusion
+increases the number of internal simples.
+[Height and internal passage](notes/2026-12-31-212616-height-and-countability-of-the-left-finite-wide-poset.md)
 
-See wide-sperner for related finite-scope order structure. Neither its finite theory nor image-closed compactness is a general theorem about left-finite wide subcategories. [Migrated mapping](notes/2026-09-12-222509-sibling-remap-and-representation-finite-ar-scope.md).
-
-[Evidence or related record](../brick-conjectures/STATUS.md). [Migration audit](notes/2026-09-12-213900-correspondence-migration-audit.md).
-
+The finite principal intervals are exactly all finite bounded posets.
+Every family of subsets containing the empty and full sets occurs
+under a semisimple top with the prescribed simple indexing, over
+every field. Thus the poset need not be graded or a lattice.
+[Construction](notes/2026-12-31-212616-every-finite-bounded-poset-below-a-left-finite-wide-subcategory.md)
 
 <a id="eno-037"></a>
 
@@ -620,9 +660,16 @@ AUS-037 is the finite-count subquestion. Over a fixed field its universal assert
 
 ## ENO-048
 
-Open-ended classification request; substantive migrated classifications are recorded below.
+Constructive answer (proved/agent). Take full additive subcategories
+closed under kernels and cokernels. Over any Artin algebra
+[Claim 68](notes/2026-12-31-215659-generating-full-exact-abelian-subcategories-over-an-artin-algebra.md) computes the closure of one module
+and identifies the compact members. [Claim 69](notes/2026-12-31-215659-full-exact-abelian-subcategories-from-semibricks-and-compatible-ideals.md)
+classifies all members by the semibrick of internal simples and
+compatible radical ideals at finite support and depth. This gives
+inclusion, all covers, and an example of a noncompact lower cover
+of the whole module category.
 
-Substantial existing answers: image-closed:60–63 classifies compact image-closed subcategories by extremal modules or compatible normal/conormal pairs, hence all image-closed categories in finite type. ce-ke-t-structures:2,27,7 supplies CE/KE relative-torsion and finite-module classifications. This open-ended request is addressed but not exhausted. [Migrated mapping](notes/2026-09-12-222509-sibling-remap-and-representation-finite-ar-scope.md).
+Substantial existing answers: image-closed:60–63 classifies compact image-closed subcategories by extremal modules or compatible normal/conormal pairs, hence all image-closed categories in finite type. ce-ke-t-structures:2,27,7 supplies CE/KE relative-torsion and finite-module classifications. [Migrated mapping](notes/2026-09-12-222509-sibling-remap-and-representation-finite-ar-scope.md).
 
 [Evidence or related record](notes/2026-09-12-213900-correspondence-migration-audit.md). [Migration audit](notes/2026-09-12-213900-correspondence-migration-audit.md).
 

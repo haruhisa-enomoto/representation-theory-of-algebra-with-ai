@@ -2571,6 +2571,7 @@ n closed both ways when Q(0)=0.
 
 Evidence:
 - [One finite count without ambient AR–Serre duality](notes/2026-12-29-093306-one-finite-count-without-ambient-ar-serre-duality.md)
+- [The missing end via projective maps and a pullback, for general algebras over an algebraically closed field](notes/2026-12-31-195036-the-missing-projective-generator-and-a-category-of-maps-between-projectives.md)
 - [The missing end by traces of cokernels and simultaneous changes of basis over an algebraically closed field](notes/2026-12-31-182128-finding-the-missing-end-by-evaluating-maps-between-projectives.md)
 - [Direct induction at the given size using the finite count in the quotient](notes/2026-12-29-111506-passing-a-finite-count-to-the-costable-quotient.md)
 - [One test of the same composition vector as a sum of submodules of W](notes/2026-12-29-100121-one-tensor-test-by-equality-of-composition-vectors.md)
@@ -4304,6 +4305,7 @@ One f can be used on any prescribed finite list of modules.
 
 Evidence:
 - [A size bound and a separate ground-field proof of eventual attainment](notes/2026-12-31-193031-one-cyclic-shift-for-ranks-and-splitting.md)
+- [Uniform perturbation for unbounded lengths by a pullback](notes/2026-12-31-195036-the-missing-projective-generator-and-a-category-of-maps-between-projectives.md#2-two-facts-about-ranks)
 - [The trace construction, optimal ranks and two torsion pairs](notes/2026-12-31-181816-the-torsion-pair-obtained-by-taking-traces-of-cokernels.md)
 
 Dependencies: none.
@@ -4386,6 +4388,7 @@ meeting the second alternative of claim 238.
 
 Evidence:
 - [Finite lists, restrictions and the two perpendiculars](notes/2026-12-31-191903-finitely-many-categories-of-inverted-maps-or-a-descending-chain.md)
+- [The implication from rank one by ordinary ranks and reflection](notes/2026-12-31-195036-the-missing-projective-generator-and-a-category-of-maps-between-projectives.md#4-a-finite-list-of-maps)
 
 Dependencies: relative-program:235, relative-program:236, relative-program:237, relative-program:238, asai-bicompact:1.
 

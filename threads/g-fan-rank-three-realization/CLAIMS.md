@@ -131,17 +131,149 @@ Evidence: [Construction and calculation, §2](notes/2026-12-31-182332-coordinate
 
 Dependencies: Two-term completion and corner restriction.
 
-### 8. Decisions on nonconvex edge subdivisions
+### 8. Multiplication tests on opposite mixed orthants
+
+Status: proved/agent
+
+Statement: In a complete rank-three g-fan suppose the ik and kj mixed
+quadrants have extreme rays G=a e_i−e_k next to e_i and F=e_k−b e_j
+next to −e_j, with a,b positive. Adjacency is in the full fan.
+
+* If the ij mixed quadrant has only A=e_i−e_j off the axes, adjacency
+  of G to −e_j implies a≤b, adjacency of F to e_i implies b≤a, and
+  for a=b the two adjacencies are equivalent.
+* Suppose instead its only mixed rays are A and e_i−2e_j, with a=b=2.
+  If H=e_i−e_j−e_k and U=2e_i−2e_j−e_k are rays and H is adjacent to
+  both −e_j and −e_k, then A is adjacent to F iff U is adjacent to −e_j.
+
+Evidence: [One-ray proof, §1](notes/2026-12-31-200809-opposite-pairings-and-short-path-realizations.md)
+and [two-ray proof](notes/2026-12-31-201555-two-ray-corner-pairing.md).
+
+Dependencies: Two-term homotopy and corner restriction over arbitrary fields.
+
+### 9. Gluing chains at matching extremes
+
+Status: proved/agent
+
+Statement: Let ik and kj carry arbitrary complete nonsingular rank-two
+sign-coherent fans subdivided only in their (+,−) quadrants, with extreme
+rays a e_i−e_k at e_i and e_k−a e_j at −e_j for a common a∈{1,2}.
+Over every field there is an elementary rank-three realization with only
+one additional noncoordinate ray A=e_i−e_j. For i alone positive, cone
+the ik chain to −e_j, then subdivide the edge e_i,−e_j at A. Use the
+opposite rule at j alone negative, leaving the single-chain and coordinate
+pieces in the other orthants unchanged.
+
+Evidence: [Construction and proof, §2](notes/2026-12-31-201555-two-orthant-paths-and-dual-number-gluing.md).
+
+Dependencies: AHIKM II rank-two realization and sign decomposition.
+
+### 10. Decisions on all September edge subdivisions
 
 Status: verified-computationally (exact finite incidence) with proved/agent deductions
 
-Statement: Among the 351 September nonconvex subdivisions passing the
-basic tests, 115 are impossible over any field and 58 admit realizations
-over every field. This counts operations and leaves 178 undecided by
-these tests.
+Statement: Of the 1,710 labelled subdivisions of nonprojective edges
+of the 61 specified AHIKM III rank-three representatives, 296 are
+realizable and 1,414 impossible. Among the 351 nonconvex operations
+passing the positivity and wall-normal tests, 220 admit elementary
+realizations over every field and 131 are impossible over any field.
+The distinguished projective cone pair is preserved throughout.
 
-Evidence: [Certificate manifest](../../results/g-fan-rank-three-realization/coordinate-walls.md)
-and [algebraic deductions](notes/2026-12-31-182332-coordinate-parallel-walls-and-gluing-two-active-branches.md).
+Evidence: [Original list](../../results/g-fan-rank-three-realization/subdivision-probe.md),
+[coordinate-wall decisions](../../results/g-fan-rank-three-realization/coordinate-walls.md),
+[remaining certificates and construction proofs](../../results/g-fan-rank-three-realization/path-profiles.md).
 
-Dependencies: Claims 4 and 6, AHIKM II rank-two realization and AHIKM III
-elementary seeds.
+Dependencies: Claims 4, 6, 7, 8 and 9, AHIKM I necessary conditions,
+AHIKM II rank-two realization and AHIKM III convex representatives.
+
+### 11. The complementary half and successive syzygies
+
+Status: proved/agent
+
+Statement: In arbitrary rank at least two, at a primitive e=e_i write
+f=1−e, R=eAe, S=fAf, X=eAf, Y=fAe. Let L(A), D(A) denote the stalk
+left and right silting mutation endomorphism algebras at i. The negative
+i-half of L(A) is unchanged if X and both pairings are set to zero
+before mutation. Its incoming module is Ω_S Y and the right action is
+given by all lifts of the R-action to the projective cover. This rule
+iterates over the same S. If Y is projective the negative half is the
+cone from −e_i on Σ(S).
+
+Evidence: [Projective-cover formula, §1](notes/2026-12-31-203233-complementary-half-and-double-mutation.md).
+
+Dependencies: AHIKM I sign decomposition and annihilator quotient criterion.
+
+### 12. Mutating back at the same vertex
+
+Status: proved/agent
+
+Statement: With Claim 11 notation put Y₀={y∈Y : yX=0}, X₀={x∈X : Yx=0}.
+Restarting at the stalk complex of each new algebra gives labelled
+isomorphisms L(D(A))≅A/(Y₀+XY₀) and D(L(A))≅A/(X₀+X₀Y). The first
+quotient preserves the positive i-half, the second the negative i-half.
+The image of L consists exactly of algebras with Y₀=0, and that of D
+exactly of algebras with X₀=0.
+
+Evidence: [Proof, §§2–3](notes/2026-12-31-203233-complementary-half-and-double-mutation.md).
+
+Dependencies: Claim 11 and the sign quotient criterion.
+
+### 13. Gluing halves with specified mutation algebras
+
+Status: proved/agent
+
+Statement: In the notation of Claims 11–12 let
+C(A)=A/(Y₀+XY₀+X₀+X₀Y). There is a basic algebra G over the common
+field with D(G)≅D(A), L(G)≅L(B) iff C(A)≅C(B), preserving labelled
+idempotents. One may take the fiber product of L(D(A)) and D(L(B))
+over that quotient. Every such G has the positive i-half of A and
+negative i-half of B.
+
+Evidence: [Gluing criterion](notes/2026-12-31-203328-gluing-by-a-common-quotient.md).
+
+Dependencies: Claim 12.
+
+### 14. Gluing along a coordinate section
+
+Status: proved/agent
+
+Statement: In arbitrary rank, if e_j Y X e_k=0 for distinct j,k≠i,
+dropping Y preserves the positive i-half and dropping X preserves
+the negative i-half. Two algebras satisfying this condition with the
+same labelled S and isomorphic residue division rings at i admit
+gluing of their respective positive and negative halves. Any two
+elementary halves over the same field sharing an unsubdivided coordinate
+section admit such gluing even when their corner rings differ.
+
+Evidence: [Sign regions and triangular parts](notes/2026-12-31-203328-gluing-by-a-common-quotient.md).
+
+Dependencies: Claim 4, sign decomposition and the annihilator quotient criterion.
+
+### 15. Arbitrary complementary halves from a fixed fork fan
+
+Status: proved/agent
+
+Statement: In rank three let F⁺,F⁻ be the positive and negative i-halves
+of the outgoing and incoming forks at i respectively. For any elementary
+halves H⁺,H⁻ over the same field with unsubdivided common coordinate
+plane, there is a connected elementary A with halves (H⁺,F⁻) and L(A)
+with halves (F⁺,H⁻). Thus even completeness after mutation is not
+determined by the complete marked fan and mutation vertex.
+
+Evidence: [Construction, §1](notes/2026-12-31-203448-fork-mutations-and-failure-of-gluing.md).
+
+Dependencies: Claims 5, 11 and 14.
+
+### 16. Agreement of the coordinate section and projected links is insufficient
+
+Status: proved/agent
+
+Statement: Over every field there exist two opposite rank-three halves
+obtained by left and right mutation respectively from algebras with
+complete fans, with the same once-subdivided common coordinate plane
+and identical projected links of the opposite coordinate stalks, whose
+union cannot be a g-fan over any field.
+
+Evidence: [Construction and exclusion, §2](notes/2026-12-31-203448-fork-mutations-and-failure-of-gluing.md).
+
+Dependencies: Claims 8, 9 and 12 and the AHIKM half-fan correspondence.

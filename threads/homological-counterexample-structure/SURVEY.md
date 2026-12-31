@@ -22,7 +22,8 @@ There are three different conclusions to keep apart:
 | Universal equivalence | Failure guarantees some witness to another phenomenon, without identifying it with the original algebra |
 
 The [annotated bibliography](SOURCES.md) supplies primary sources and reading
-locators. The first collection centers on the following six connections.
+locators. The December update includes the all-field examples and their explicit
+approximation and transport properties.
 
 ## Nakayama counterexamples and failed approximations
 
@@ -58,6 +59,48 @@ T-coresolutions. The distinction between this category and an Ext
 perpendicular is essential. For injective W, `^perp W = mod Γ`, while
 `X_W` can be much smaller. [Enomoto](SOURCES.md#enomoto-2016)
 
+### Which finite modules lack right approximations
+
+Let R be the sum of simples whose injective envelopes are nonprojective.
+The terms of the minimal injective resolution of X are eventually
+projective exactly when Extⁿ(R,X) vanishes for all large n. By
+Martínez-Villa's individual criterion this is precisely the test for X
+to have a right approximation by Dom_∞. For a Nakayama counterexample
+the semisimple top of the regular module and all its syzygies fail
+the test.
+
+The [stable functor version](notes/2026-12-31-193038-stable-functor-torsion-and-explicit-failures-of-approximation.md)
+detects this on the representable functor of maps to X modulo
+projectives. The trace from Dom_∞ then fails to be finitely generated,
+and this representable has no torsion decomposition in the category of
+finitely presented functors. The torsion theory of Martínez-Villa 1994
+uses mutual Hom-perpendiculars, so the failure is compatible with his
+definition.
+
+In the right-module conventions of [hexagon:2612.03817v1](https://hexagonmath.org/2612.03817v1),
+put B=Γ_k and let e project onto the symmetric summand. Then R is
+the one-dimensional simple B/BeB. It has Yoneda algebra k[u] with
+u in degree two, so R itself fails the test. For P=(1−e)B the almost
+split sequence ending in I(P)/rad P lifts all maps to this term from
+Dom_∞, although its kernel has infinite injective dimension.
+
+### The Auslander condition
+
+Under the Auslander condition on an Artin algebra, the intersection
+of the finite syzygy categories equals the module Auslander category
+and the intersection of the n-torsionfree categories. For a
+non-Iwanaga–Gorenstein algebra on this stratum these categories
+fail contravariant finiteness on both sides and the additive syzygy
+categories never stabilize. The first conclusion is Huang's criterion,
+the second uses the composition in
+[homological-implications:60–61](../homological-implications/notes/2026-07-21-040114-expanded-map-and-source-audit.md#42-approximation-and-syzygy-stability-reformulations-of-agc).
+
+At infinite dominant dimension the n-th syzygies are exactly the
+modules of dominant dimension at least n. Their intersection is
+Dom_∞. Here every member admits a single infinite projective
+coresolution, supplied by its injective resolution. No such
+identification outside this setting is needed.
+
 ## Wakamatsu counterexamples and infinite complements
 
 Let T be Wakamatsu tilting over an Artin algebra A, with finite projective
@@ -85,6 +128,25 @@ This applies to the projective-injective W over Γ: the regular module Γ
 is already a tilting completion. It therefore gives an actual infinite
 family of complements. General Wakamatsu counterexamples need not have
 a completion, so that hypothesis must remain visible.
+
+### Completeness changes in all modules
+
+For the projective-injective W over a Nakayama counterexample, the
+[finite and unrestricted cotorsion pairs](notes/2026-12-31-193318-wakamatsu-cotorsion-pairs-and-the-size-of-dominant-dimension-approximations.md)
+give a concrete distinction. Among finite modules the pairs are
+(finite pd, infinite codominant dimension) and (infinite dominant
+dimension, finite id). Neither is complete. In all modules the
+associated Mantese–Reiten pairs are complete. The minimal right
+approximation by modules of infinite dominant dimension has finite
+domain at a finite target X precisely when the preceding Ext test
+holds. For the quotient simple R over Γ_k the domain and kernel are
+infinite-dimensional pure-injectives of dimension at most |k|^ℵ₀.
+The kernel has infinite injective dimension.
+
+The bimodule eΓ_k has infinite relative dominant dimension on
+both sides in Huang's sense. Its projective and injective dimensions
+are both zero on the Γ_k side and both infinite on the symmetric side.
+[Calculation](notes/2026-12-31-193318-wakamatsu-cotorsion-pairs-and-the-size-of-dominant-dimension-approximations.md#the-wakamatsu-bimodule-of-the-same-example)
 
 ## Symmetric Tachikawa witnesses and large modules
 
@@ -155,6 +217,13 @@ object above exists for this same algebra. The witness has `proved/agent`
 evidence; Rickard's input retains its matched `proved/literature` scope.
 This application gives no opposite-side finitistic-dimension value.
 
+Over every field k the integral construction of
+[hexagon:2612.03817v1, Corollary B](https://hexagonmath.org/2612.03817v1)
+provides finite **left** Δ_k-modules of every positive projective
+dimension. Thus the same derived obstruction applies to left modules
+over Δ_k. The augmentation line violating ARC there is a **right**
+module.
+
 The proof constructs Z from a family of modules of increasing finite
 projective dimensions: shift their minimal resolutions, compare their
 direct sum with their direct product, and use the resulting noncontractible
@@ -188,9 +257,11 @@ The source's mirror-reflective construction connects this to families of
 symmetric and gendo-symmetric algebras. The consequence asserts existence
 of a transformed algebra; it does not place a stratifying ideal in the
 original Tachikawa algebra. The unbounded derived formulation is also
-essential. The explicit construction is a natural next reading project;
-the present survey matches the theorem and its hypotheses without claiming
-an independent verification of that construction.
+essential. The [explicit E₄₁₀ calculation](../auslander-reiten-counterexample/notes/2026-12-06-165936-d2-trivial-extension-resolution-and-symmetric-stratifying-recollements.md)
+identifies a stratifying ideal with quotient k and corner E₃₆₀,
+and the compact object corresponding to the augmentation stalk in
+the specified derived model. This separate application has
+`proved/agent` status.
 
 ## ARC witnesses and transport between algebras
 
@@ -208,26 +279,46 @@ every abstract equivalence of singularity categories. This distinction
 matters when trying to turn one counterexample into simpler or structurally
 different examples.
 
+### Tracking particular modules under canonical tilting
+
+For the right modules of the symmetric all-field example write
+M_i=Ω^(−i)M for the shifts of the nonprojective self-orthogonal
+augmentation line M. Set V_i=Σ⊕M_i and B_i=End_Σ(V_i), so B_0=Γ_k.
+The [canonical tilting calculation](notes/2026-12-31-193520-following-the-injective-arc-witness-through-canonical-tilting.md) gives an explicit
+comparison. For p≤i the right B_i-modules D Hom_Σ(M_p,V_i) are
+indecomposable ARC witnesses with injective and dominant dimensions
+both i−p. They are syzygies of a single indecomposable injective.
+Thus each finite injective dimension occurs on one fixed algebra.
+
+For i≤j the derived equivalence given by Hom_Σ(V_i,V_j) carries
+this witness to D Hom_Σ(M_p,V_j) in degree zero. It sends the
+quotient simple attached to M_i to the corresponding simple with
+cohomology concentrated in degree j−i. This is a calculation for
+this specific family of tilting equivalences.
+
+### Obstruction to finite generation
+
+Let L=A/rad A. If Ext^*(L,L) is finitely generated over a commutative
+Noetherian graded Hochschild subalgebra, eventual vanishing of
+self-Ext for a finite module is equivalent to finite projective
+dimension and to finite injective dimension. The
+[argument via composition series](notes/2026-12-31-193318-wakamatsu-cotorsion-pairs-and-the-size-of-dominant-dimension-approximations.md#finite-generation-over-arbitrary-fields)
+works over every field. The simple ARC witnesses over Δ_k and Σ_k
+already obstruct finite generation over any graded Hochschild
+subalgebra, even without Noetherianity. This gives no conclusion
+about Noetherianity of the Hochschild ring alone.
+
 ## Where these results apply now
 
-The audited symmetric Tachikawa example over `F₂(q,H₁,H₂)` and its
-extensions supplies the generator G and endomorphism algebra Γ used
-above. It activates the approximation, relative Gorenstein, Wakamatsu,
-complement, and stratification consequences. The audited complex FDC
-example activates Rickard's derived obstruction and the asymmetric
-Cummings construction. The separate every-field FDC and broader ARC
-constructions retain their `proved/agent` evidence and have not been
-independently audited. [Current witness scopes](../openai-homological-counterexample-audit/LEDGER.md)
+The [integral construction and its field fibres](SOURCES.md#additional-sources-used-on-2026-12-31)
+supply the ordinary algebra Δ_k, the symmetric algebra Σ_k and its
+endomorphism algebra Γ_k over every field. The symmetric example
+and its endomorphism algebra activate the dominant-dimension,
+Wakamatsu, relative Gorenstein and complement results above. The
+finitistic-dimension and symmetric examples also activate the stated
+algebra-changing constructions in their respective field scopes.
 
-The literature theorems and their matched hypotheses have
-`proved/literature` evidence. No owner checking is claimed. Ordinary
-Gorenstein symmetry, finite-pd Boundedness, and structural PIC under an
-additional functorial-finiteness hypothesis are not settled by the
-exact-category example described here.
-
-The most informative next questions are which large relative modules can
-be described explicitly, how the non-approximable finite modules can be
-identified, and what the mirror-reflective algebras look like for a chosen
-witness. The [source inventory](SOURCES.md) also points to Wakamatsu
-bimodule invariants, Gorenstein-projective-injective modules, and dominant
-dimension under tilting for extending the survey.
+The matched source statements retain `proved/literature` evidence.
+The additional target, size, transport and finite-generation deductions
+are `proved/agent` without independent audit. See the
+[claim catalog](CLAIMS.md) for the exact statements.

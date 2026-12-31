@@ -1,9 +1,9 @@
 # Papers on the structure of homological counterexamples
 
-Initial collection: 2026-10-08. Fourteen papers are available locally.
+The initial collection on 2026-10-08 had fourteen papers.
 The eleven papers in the first nine entries have matched theorem statements
-used in the [survey](SURVEY.md); the final three are further reading with
-the narrower checks stated below. Source matching does not mean a fresh
+used in the [survey](SURVEY.md); three were initially listed for further reading.
+The December extension uses the additional sources and locators below. Source matching does not mean a fresh
 independent proof audit. Exact applications and convention checks are in
 the [source note](notes/2026-10-08-093847-initial-source-matches.md).
 
@@ -14,7 +14,7 @@ Communications in Algebra 20 (1992), 3515–3540.
 [DOI](https://doi.org/10.1080/00927879208824528) ·
 Local PDF
 
-Read Theorem 14 and its corollary, pp. 3536–3538. They connect right
+Read Propositions 12–13, Theorem 14 and its corollary, pp. 3533–3538. They connect right
 approximations by modules of infinite dominant dimension to eventual
 cosyzygies and force self-injectivity when this category is contravariantly
 finite. This is the starting paper for understanding the approximation
@@ -25,12 +25,11 @@ Communications in Algebra 22 (1994), 4519–4535.
 [DOI](https://doi.org/10.1080/00927879408825085) ·
 Local PDF
 
-Theorem 9, p. 4531, places that criterion in a six-part equivalence involving
-a torsion theory of functors and a lifting property of minimal exact
-sequences. Parts (v)–(vi) were visually matched. The remaining torsion
-conditions are a follow-up reading target, not additional claims already
-applied here. Both published PDFs were copied from the Benson archive into
-the reference workspace; originals are unchanged.
+Propositions 1–8 and Theorem 9, pp. 4521–4533, give
+[the stable functor torsion criteria](notes/2026-12-31-193038-stable-functor-torsion-and-explicit-failures-of-approximation.md).
+The definition on p. 4527 uses mutual Hom-perpendiculars. The trace
+on p. 4524 need not be finitely presented. The original published
+PDFs were copied from the Benson archive without alteration.
 
 ## Mantese Reiten 2004
 
@@ -42,7 +41,9 @@ Local PDF
 Read Propositions 4.1, 4.3–4.4, 5.3 and Corollary 5.4, pp. 545–550.
 These give the perpendicular finite-pd approximation obstruction, unbounded
 projective dimensions, and infinite complements when a completion exists.
-Sections 2–3 develop the subcategory and cotorsion-pair background.
+In the [finite and unrestricted comparison](notes/2026-12-31-193318-wakamatsu-cotorsion-pairs-and-the-size-of-dominant-dimension-approximations.md),
+Proposition 3.1, p. 541 and Theorem 3.8, pp. 543–544, are essential.
+The source uses X for resolutions and Y for coresolutions.
 The word “partial tilting” in Proposition 5.3 includes an actual tilting
 completion. Published PDF already local; the misextracted author/title
 metadata was corrected from its first page.
@@ -160,29 +161,55 @@ attributed to Jiaqun Wei's 2012 paper, is a special case. This is not a
 theorem about arbitrary singular equivalences. Local source reused;
 version checked online.
 
-## Further reading
+## Tilting and relative dominant dimension
 
 **Hongxing Chen and Changchang Xi, Dominant dimensions, derived equivalences and tilting modules.**
 [arXiv:1503.02385v2](https://arxiv.org/abs/1503.02385v2) ·
 Local TeX
 
-The source/PDF retrieval command reused an existing cached copy. Corollary
-`compare-Morita` and the canonical tilting-module discussion concern
-preservation of infinite dominant dimension under specified tilting
-procedures. Relevant for producing families of Nakayama witnesses; a
-complete application to the current witness is not yet recorded. Finite
-dominant dimension is not a general derived invariant.
+See Corollary `compare-Morita`, lines 1240–1250, and the canonical
+tilting modules, lines 1460–1475. The [explicit comparison](notes/2026-12-31-193520-following-the-injective-arc-witness-through-canonical-tilting.md)
+uses right modules and determines the images for this tilting family.
 
 **Zhaoyong Huang, Wakamatsu Tilting Modules, U-Dominant Dimension and k-Gorenstein Modules.**
 [arXiv:math/0409150v2](https://arxiv.org/abs/math/0409150v2) ·
 Local TeX
 
-Source and PDF newly downloaded. Definition 1.2, Theorem I and Corollary
-1.3 describe relative dominant dimension and its two-sided equality for a
-Wakamatsu bimodule over noetherian rings. The introduction was checked;
-specific consequences for the current rank-defective bimodule remain to
-be extracted. Its relative dominant-dimension definition differs from
-Kato's, as the paper explicitly warns.
+Definition 1.2, Theorem I and Proposition 2.2, lines 69–83, 121–146
+and 374–407, give the relative dimension and balanced bimodule facts.
+See the [calculation for eΓ](notes/2026-12-31-193318-wakamatsu-cotorsion-pairs-and-the-size-of-dominant-dimension-approximations.md#the-wakamatsu-bimodule-of-the-same-example).
+Use Huang's convention for U-dominant dimension.
+
+## Additional sources used on 2026-12-31
+
+**Zhaoyong Huang, On Auslander-Type Conditions of Modules.**
+[arXiv:1012.1703v2](https://arxiv.org/abs/1012.1703v2) ·
+Local TeX
+
+Lemma 5.7 and Theorem 5.8, lines 1511–1537 and 1560–1614, identify
+the syzygy intersection on the Auslander stratum and characterize its
+contravariant finiteness. The name Ω^∞ here denotes an intersection.
+
+**Karin Erdmann, Miles Holloway, Nicole Snashall, Øyvind Solberg and Rachel Taillefer, Support varieties for selfinjective algebras.**
+[arXiv:math/0311311v1](https://arxiv.org/abs/math/0311311v1) ·
+Local TeX
+
+Read lines 236–245 and 330–401 on Fg1 and Fg2. The original support
+variety result uses an algebraically closed field. Claim 9 uses the
+action on Ext directly.
+
+**Haruhisa Enomoto, An integral algebra refuting the Auslander–Reiten conjecture over every base ring.**
+[hexagon:2612.03817v1](https://hexagonmath.org/2612.03817v1) ·
+Local TeX
+
+Theorems A and C, Corollary B and Proposition `prop:gamma-fields`,
+lines 99–127 and 2369–2404, give the all-field inputs. The paper
+uses right modules, except for the left little finitistic-dimension
+family. The formalization record
+covers its specified assertions. The structural applications here
+are agent deductions. These sources were already in the local catalog.
+
+## Further reading
 
 **René Marczinzik, Gendo-symmetric algebras, dominant dimensions and Gorenstein homological algebra.**
 [arXiv:1608.04212v2](https://arxiv.org/abs/1608.04212v2) ·
@@ -197,7 +224,7 @@ module in the audited construction meets those additional hypotheses.
 ## Acquisition and evidence record
 
 The local catalog was searched before public discovery. New local holdings
-in this session are Huang's versioned source/PDF and the two Martínez-Villa
+in the October session were Huang's versioned source/PDF and the two Martínez-Villa
 published PDFs copied from Benson. The remaining sources were reused.
 Originals, hashes, and provenance are retained in their `item.json` files.
 PDF derivatives were made with the repository preparation/rendering tools.

@@ -161,13 +161,13 @@ Evidence: [Proof and sources](notes/2026-12-05-005133-self-orthogonal-bounds-wit
 
 Dependencies: self-orthogonal-pathologies:60 and 28.
 
-### 16. Three simples at level three and sharp directed minima
+### 16. Dimension and simple count minima at level three
 
 Status: proved/agent
 
-Statement: Over every field a split algebra of dimension 20 with three simples has gl.dim=c.gldim=3. Among split directed algebras with these dimensions the minimum vector-space dimension is 12 and the minimum number of simples is four, attained simultaneously.
+Statement: Over every field the minimum number of simple types for gl.dim=c.gldim=3 is two. A split basic two-simple quadratic algebra of dimension 38 attains this pair of dimensions. A split example of dimension 20 has three simples. The minimum vector-space dimension is 12, even allowing nonsplit algebras and oriented cycles. A split directed algebra attains it with four simples, the fewest in the split directed class.
 
-Evidence: [Proof and sources](notes/2026-12-05-010306-three-simple-and-minimal-directed-level-three-algebras.md)
+Evidence: [Unrestricted dimension minimum](notes/2026-12-31-201652-twelve-is-the-unrestricted-dimension-minimum-at-level-three.md) · [Two simples over every field](notes/2026-12-31-200110-two-simple-algebras-of-corner-and-global-dimension-three.md) (constructing agent fac, no independent audit or owner check) · [Three simples and directed minima](notes/2026-12-05-010306-three-simple-and-minimal-directed-level-three-algebras.md)
 
 Dependencies: 1, 4 and self-orthogonal-pathologies:32.
 
@@ -260,3 +260,96 @@ Statement: Over each algebraically closed field of characteristic zero a 34-dime
 Evidence: [Algebra and finite type](notes/2026-12-31-191444-eight-source-modules-with-finite-second-syzygy-type.md) · [Host restrictions](notes/2026-12-31-191444-a-six-dimensional-algebra-for-the-cubic-truncation.md) · [Length-four test](notes/2026-12-31-191444-the-length-four-test-for-the-cubic-truncation.md) · [Obstruction from the source maps](notes/2026-12-31-191444-finite-second-syzygy-type-does-not-suffice-for-a-level-two-corner.md)
 
 Dependencies: 10, 21 and 22.
+
+### 26. Resolving subcategories at level two
+
+Status: proved/agent
+
+Statement: For every finite-dimensional R of c.gldim≤2 over any field, every summand-closed resolving C in mod R has exact K₀ free of rank n(R). With enough relative injectives it is functorially finite, has exactly n(R) indecomposable relative injectives, and its second relative cosyzygies have finite type. The implication from enough injectives to contravariant finiteness holds over any Artin algebra if the m-th syzygies of C have finite type for some m.
+
+Evidence: [Group computation and approximation](notes/2026-12-31-194250-resolving-subcategories-of-level-two-corners.md)
+
+Dependencies: 1, resolving-pic:22, self-orthogonal-pathologies:28.
+
+### 27. Two-sided finite syzygy type in exact categories
+
+Status: proved/agent
+
+Statement: In a Hom-finite Krull–Schmidt exact category over a field with enough projectives and injectives, the dimensions of Ext in degree h+1 have uniformly bounded rational matrix rank iff there are finitely many nonprojective indecomposable summand types in h-th syzygies, equivalently finitely many noninjective types in h-th cosyzygies, for every fixed h≥0.
+
+Evidence: [Relative extension ranks](notes/2026-12-31-194250-resolving-subcategories-of-level-two-corners.md#relative-cosyzygies)
+
+Dependencies: 10.
+
+### 28. Thick subcategories, indecomposables and Hom-finiteness of singularities
+
+Status: proved/agent
+
+Statement: If R=eBe with gl.dim B≤2 and d=n(B)−n(R), D_sg(R) has at most 2ᵈ thick subcategories and d indecomposable isoclasses including shifts, both sharply. For the lifted syzygy graph on infinite-pd restricted projectives, Hom-finiteness is equivalent to having only one outgoing edge at each cycle vertex, counted with multiplicity. In general the category is a Verdier quotient of Dᵇ(mod B) by the thick closure of eB and the simples killed at e, and need not be a Verdier quotient of Dᵇ(mod B/BeB).
+
+Evidence: [Singular quotients and bounds](notes/2026-12-31-194848-what-the-singularity-category-detects-at-corner-dimension-two.md)
+
+Dependencies: 1, self-orthogonal-pathologies:48.
+
+### 29. Unbounded corner dimension with only projective Gorenstein-projectives
+
+Status: proved/agent
+
+Statement: For every finite-dimensional A the triangular algebra with diagonal A,k and upper-right bimodule A/rad A has only projective finite Gorenstein-projectives and singularity category equivalent to D_sg(A). For A exterior on m≥2 generators its corner dimension is m+1, forced by singular dimension m−1. Conversely even a fixed nonzero singularity category can occur both at levels two and three.
+
+Evidence: [Singular obstruction](notes/2026-12-31-194848-what-the-singularity-category-detects-at-corner-dimension-two.md#a-singularity-obstruction-even-when-all-gorenstein-projectives-are-projective)
+
+Dependencies: 1, 2, 16.
+
+### 30. Six simples with unbounded self-orthogonal excess at corner level three
+
+Status: proved/agent
+
+Statement: Over every field and for each r≥7 there is an algebra A
+with six simple types, gl.dim A=4 and c.gldim A=3 carrying r mutually
+self-orthogonal pairwise nonisomorphic bricks. The host of global
+dimension three has r+6 simple types and carries r mutually
+self-orthogonal bricks with a common dimension vector.
+
+Evidence: [The third syzygies of the weighted-trace construction](notes/2026-12-31-202501-the-six-simple-boundedness-examples-are-level-three-corners.md) (constructing subagent fac, no independent audit or owner check).
+
+Dependencies: self-orthogonal-pathologies:1, 28, 55, 57.
+
+### 31. Many loops in a brick-finite corner force exponential Loewy length upstairs
+
+Status: proved/agent
+
+Statement: Over an algebraically closed field, let A be a loopless
+finite-dimensional brick-finite algebra. If any idempotent corner has
+d≥3 loops at one vertex, then the Loewy length of A is at least 2^(d−2).
+For d≥4 the lower bound improves to 2^(d−1) and some omitted primitive
+vertex of the basic algebra has noncommutative local corner.
+This applies in particular when A is brick-finite of finite global
+dimension.
+
+Evidence: [Proof and the module through the omitted vertices](notes/2026-12-31-205000-exponential-cost-of-many-loops-in-brick-finite-corners.md) and [three repeated vertices](notes/2026-12-31-215636-three-repeated-vertices-in-a-brick-finite-corner.md) (constructing subagent fac, no independent audit or owner check).
+
+Dependencies: none.
+
+### 32. Derived embeddings of five weighted-trace generators
+
+Status: proved/agent
+
+Statement: For the six-simple weighted-trace construction with r≥4
+and any field supporting the chosen scalars there is a directed derived
+partner. The full corner Λ on the specified five projectives has
+d.gldim Λ=2 and c.gldim Λ=3. Thus no embedding into global dimension
+two takes all five to projectives up to a common shift, whereas a
+two-term replacement allows a full perfect embedding on the five.
+The original host excludes a completion even fixing only three images.
+No bounded complex completes the fixed five in any convex enlargement
+of that host of global dimension at most two.
+For r≥7 any level-two host retaining the auxiliary category Γ on
+projectives requires a projective representative of the missing A_s
+extending past degree one. The general six-generator case stays open.
+
+Evidence: [Directed partner and obstruction](notes/2026-12-31-210050-a-directed-derived-partner-still-has-a-level-three-corner.md) and
+[two-term replacement](notes/2026-12-31-210228-a-global-dimension-two-embedding-for-five-of-the-six-generators.md), [Euler obstruction](notes/2026-12-31-211054-obstructions-to-extending-the-five-object-embedding.md) and [arbitrary host obstruction](notes/2026-12-31-212654-no-projective-completion-of-the-auxiliary-corner.md), [convex enlargements](notes/2026-12-31-214002-no-completion-in-a-convex-enlargement-of-the-five-generator-host.md) (constructing subagent fac,
+no independent audit or owner check).
+
+Dependencies: 1, self-orthogonal-pathologies:1, 32, 55.

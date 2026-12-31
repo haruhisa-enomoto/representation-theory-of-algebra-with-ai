@@ -2,7 +2,7 @@
 
 Status: active
 Active mode: full-resolution campaign
-Last updated: 2026-12-23T00:12:29+09:00 by OpenAI Codex
+Last updated: 2026-12-31T21:58:33+09:00 by Codex
 Claim catalog: CLAIMS.md
 Active state: none
 
@@ -198,9 +198,15 @@ pseudoforests with all single-copy induced quivers unions of paths.
 It also gives compatible SBDs for all quotients of the gentle doubled
 line in Claim 52 preserving the full directed path in one direction.
 
+[Claim 57](notes/2026-12-31-215833-a-boolean-decomposition-preserving-every-path-in-one-direction.md) gives an SBD for every orientation
+of a hereditary path preserving all path uses in a chosen direction.
+It covers quotients killing paths in that direction and endpoint
+attachments with relations on the marked side. Exact use of both
+directions cannot always be preserved, already for a fork.
+
 ## Durable claims
 
-Exact statements, statuses, and evidence for 56 current claim IDs are in
+Exact statements, statuses, and evidence for 57 current claim IDs are in
 [`CLAIMS.md`](CLAIMS.md). Historical notes and ledger-row references retain
 the claim numbering of their own checkpoint.
 

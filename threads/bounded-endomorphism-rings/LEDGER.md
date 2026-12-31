@@ -2,7 +2,7 @@
 
 Status: resolved (ARS P10 literature & Artin Loewy-length criterion `proved/agent` 2026-12-16)
 Active mode: none
-Last updated: 2026-12-21T09:29:18+09:00 by Codex
+Last updated: 2026-12-31T21:44:21+09:00 by Codex
 Claim catalog: [`CLAIMS.md`](CLAIMS.md)
 Active state: none
 
@@ -77,13 +77,17 @@ length of this endomorphism ring are at least `n`. This independently proves
 the split case and strengthens the full theorem there by controlling
 nilpotency indices.
 
-**Loewy length.** The [Artin proof](../brauer-thrall-ii-simpler-proof/notes/2026-12-16-031309-brauer-thrall-for-artin-algebras.md) and [individual nilpotence argument](../brauer-thrall-ii-simpler-proof/notes/2026-12-16-012729-prescribed-individual-nilpotence.md) give every index on infinitely many classes in infinite type. Tang’s separate Loewy-length proof depends on the [deletion issue](../brauer-thrall-ii-simpler-proof/notes/2026-12-16-012548-deletion-and-the-first-family.md). The [Galois-descent proof](notes/2026-09-06-090457-endomorphism-loewy-lengths-under-galois-descent.md) is independent for separable semisimple quotients over fields.
+**Loewy length.** The [Artin proof](../brauer-thrall-ii-simpler-proof/notes/2026-12-16-031309-brauer-thrall-for-artin-algebras.md) and [individual nilpotence argument](../brauer-thrall-ii-simpler-proof/notes/2026-12-16-012729-prescribed-individual-nilpotence.md) give every index on infinitely many classes in infinite type. The [deletion issue](../brauer-thrall-ii-simpler-proof/notes/2026-12-16-012548-deletion-and-the-first-family.md)
+in Tang's separate proof is now [repaired for the constant connections
+used there](notes/2026-12-31-214421-the-first-family-after-deletion-in-rectangular-problems-and-connections.md), at proved/agent level. The same
+calculation gives central endolength progressions and generic existence
+over perfect fields for rectangular problems with the ordering in Claim 5. The [Galois-descent proof](notes/2026-09-06-090457-endomorphism-loewy-lengths-under-galois-descent.md) is independent for separable semisimple quotients over fields.
 
 For finite-dimensional algebras over any field, [BTII Claim 17](../brauer-thrall-ii-simpler-proof/CLAIMS.md#17-simultaneous-progressions-with-prescribed-jordan-blocks-over-fields) now supplies a [literature proof](../large-indecomposable-modules/notes/2026-12-21-092918-arbitrary-field-brauer-thrall-iii.md#finite-dimensional-consequences) of the conclusions of Claims 3–4 in that scope. All the Jordan blocks can have the prescribed size. The Artin-algebra scope remains proved/agent.
 
 ## Durable claims
 
-See [Claims 1–4](CLAIMS.md).
+See [Claims 1–5](CLAIMS.md).
 
 ## Current opportunities
 

@@ -2,7 +2,7 @@
 
 Status: active
 Active mode: directed investigation (missing implications across the map); no agent running
-Last updated: 2026-12-16T15:36:49+09:00 by Codex
+Last updated: 2026-12-31T21:32:10+09:00 by Codex
 Claim catalog: CLAIMS.md
 Active state: none
 
@@ -31,7 +31,7 @@ Over F₂, [fd-atlas-problem-resolution:86](../fd-atlas-problem-resolution/CLAIM
 
 The universal Extension Conjecture fails over every characteristic-zero field. All vertex simples of the witness have infinite projective dimension, so it separates strong no-loop and no-loop from Extension at a fixed algebra. [Implications 36 and 93](CLAIMS.md#93-strong-no-loop-does-not-imply-extension) · [extension-conjecture-proof:100](../extension-conjecture-proof/CLAIMS.md#100-a-loop-with-last-self-extension-in-degree-eight)
 
-Tang’s marked simple also violates numerical GARC, while all its syzygies have a nonzero first self-extension. Ordinary ARC for this algebra is undecided by these results. [Regular-target and syzygy proofs](../extension-conjecture-mechanism/notes/2026-11-30-215653-projective-dimension-and-the-auslander-reiten-conditions.md)
+Tang’s characteristic-zero algebra satisfies [ordinary ARC on both sides](../extension-conjecture-mechanism/notes/2026-12-31-184314-ordinary-arc-for-normal-parameters.md) and fails [numerical GARC for the marked right simple](../extension-conjecture-mechanism/notes/2026-11-30-215653-projective-dimension-and-the-auslander-reiten-conditions.md) (extension-conjecture-mechanism:14, proved/agent).
 
 ## Audited external resolution — 7 October 2026
 
@@ -125,7 +125,15 @@ are in the claim catalog.
 
 ## Fixed-field rank and dominant-dimension bounds
 
-Over each field, nine-simple connected algebras have unbounded finite dominant dimension and maximum simple grade (claim 94). On a fixed commutative four-dimensional local algebra, thick subcategories containing all perfect complexes have arbitrarily large finite free Grothendieck ranks (claim 95). [Root-of-unity construction](notes/2026-12-02-233529-nine-simple-yamagata-over-every-field.md) · [Periodic constructions](notes/2026-12-02-233812-thick-ranks-over-every-field.md).
+[YamDom Claim 8](../yamdom-counterexample/notes/2026-12-31-213210-every-finite-rigidity-length-over-split-local-symmetric-algebras.md)
+gives every finite dominant dimension ≥2 for each simple count ≥2
+over any field, with that same maximum simple grade and first positive
+regular dual Ext one degree earlier. The local symmetric cores have
+cyclic stable bricks of prescribed finite rigidity length. Claim 94
+and [the seven-simple construction](../yamdom-counterexample/notes/2026-12-31-211939-seven-simples-and-unbounded-finite-dominant-dimension.md)
+retain their separate methods.
+
+On a fixed commutative four-dimensional local algebra, thick subcategories containing all perfect complexes have arbitrarily large finite free Grothendieck ranks (claim 95). [Root-of-unity construction](notes/2026-12-02-233529-nine-simple-yamagata-over-every-field.md) · [Periodic constructions](notes/2026-12-02-233812-thick-ranks-over-every-field.md).
 
 ## Current theory map
 
@@ -314,15 +322,11 @@ transfers, fixed-algebra statements, or uniform fixed-field schemata outside
 that scope; they are not unresolved global truth values. This factual
 change does not alter the owner's standing research direction.
 
-For exact-category enlargement, compare both the Wakamatsu-object and
-generator/injective formulations, and retain the finite-generator
-hypotheses. Exact IGWTC is identified with Enomoto's Conjecture 4.11 (89).
-The reverse from ordinary IGWTC to this middle class, and its comparison
-with ordinary WTC, remain to investigate. The dimension-two restriction
-is not reduced to C by the low-degree results. The current proofs do
-not decide unrestricted FDC=>PIC/BC or WTC=>PIC. Dropping finite P
-entirely makes exact FDC false, as shown
-by the symbolic finite-support category in the bounded comparison note.
+[Fixed-category separations](notes/2026-12-31-194631-fixed-exact-separations-and-tilting-in-every-degree.md) (Claim 98, proved/agent). Over every field an exact category with finite P and I has ARC, BC and finite pd for each object, yet its findim is infinite and WTC and both forms of PIC fail. Its opposite has findim zero and WTC, with BC and both counts false. On a fixed ordinary algebra FDC and WTC together do not imply PIC or BC. Even in finite global dimension PIC does not imply BC.
+
+[Bounded reverse](notes/2026-12-31-194758-ordinary-gorenstein-hosts-and-pointwise-finite-pd.md) (Claim 99, proved/agent). The reverse from ordinary IGWTC holds if a finite chain of classical tilting modules returns from End(I) to End(P), with the bound including their projective dimensions. This includes Morita-equivalent endomorphism rings at no extra cost. In Claim 88 one may require all objects to have finite pd in the WTC and structural PIC comparisons with pd I bounded.
+
+The unrestricted constructive reverse from ordinary IGWTC to exact IGWTC (Enomoto's Conjecture 4.11) and its comparison with ordinary WTC remain open. The dimension-two restriction has no reduction to C here. The fixed examples do not give universal transfers. Without finite P even a Hom-finite abelian category can fail exact FDC by the symbolic finite-support example in Claim 88.
 
 The previous attack on C=>PIC restricted to finite projective
 dimension remains open. The [bounded-pd investigation](notes/2026-09-17-134846-finite-pd-pic-quasigenerator-rank-and-the-degree-two-gap.md)

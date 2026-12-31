@@ -76,3 +76,38 @@ Evidence:
 
 Dependencies: `yamdom-counterexample:3`; `homological-implications:65`.
 
+### 7. Seven simples and unbounded finite dominant dimension
+
+Status: proved/agent
+
+Statement: For every field k and r≥7 invertible in k there is a
+connected six-simple symmetric k-algebra with an indecomposable
+nonprojective U of first positive self-Ext degree r−6. Its seven-simple
+generator endomorphism algebra Γ has dominant dimension and maximum
+simple grade both r−5, and Extⁱ(DΓ,Γ) first nonzero in positive
+degree r−6. The symmetric algebra has dimension 1520 over an
+algebraically closed field. Over general fields the simples may be
+nonsplit. A 19-simple variant has first positive regular dual Ext
+in degree 2r+2.
+
+Evidence: [Independent choice of the two parameters, exact first returns and specialization](notes/2026-12-31-211939-seven-simples-and-unbounded-finite-dominant-dimension.md)
+
+Dependencies: homological-implications:65, 90, auslander-reiten-counterexample:5.
+
+### 8. Every finite rigidity length over a split local symmetric algebra
+
+Status: proved/agent
+
+Statement: Over every field, for any t≥1 and prime r>2t+1 different
+from the characteristic, a split local symmetric algebra has a cyclic
+stable brick with rank-one periodic resolution of least period r.
+For i>0 its self-Ext dimension is one in residues 0, t, −1, −1−t
+modulo r and zero otherwise. For every s≥2 a connected split basic
+s-simple algebra has dominant dimension t+1, simple grades zero once
+and t+1 otherwise, and first positive Ext from its regular dual to
+its regular module in degree t. At four simples a variant realizes
+the doubled degree 2t+2.
+
+Evidence: [Cyclic covers, the twisted multiplication and both halves of the calculation](notes/2026-12-31-213210-every-finite-rigidity-length-over-split-local-symmetric-algebras.md)
+
+Dependencies: homological-implications:65, 90 for the endomorphism and transfer consequences.

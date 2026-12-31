@@ -1,7 +1,7 @@
 # Conceptual multiplicative bases and mesh deformations
 
-Status: dormant (owner status audit 2026-12-30; last work 2026-11-28); finite-representation-type basis paper published as [`hexagon:2610.00505v1`](https://hexagonmath.org/2610.00505v1) (Palomar `PALOMAR-2026-10-23-000004`); intrinsic categorical recognition unresolved
-Last updated: 2026-11-26T01:01:33+09:00 by Codex
+Status: dormant (owner status audit 2026-12-30; last work 2026-12-31); finite-representation-type basis paper published as [`hexagon:2610.00505v1`](https://hexagonmath.org/2610.00505v1) (Palomar `PALOMAR-2026-10-23-000004`); intrinsic categorical recognition proved/agent by rank conditions
+Last updated: 2026-12-31T19:44:07+09:00 by Codex
 Claim catalog: [CLAIMS.md](CLAIMS.md)
 Program and completion conditions: [categorical recognition](CATEGORICAL-PROGRAM.md) and [campaign contract](CATEGORICAL-CAMPAIGN.md)
 Finite-type proof and no-gap program: [proof inputs and scope](PROGRAM.md)
@@ -32,13 +32,13 @@ Over a perfect field of characteristic different from two, every representation-
 
 ## Recognition in arbitrary representation type
 
-There is an exact equivalence using an auxiliary biexact symmetric product on the module category. Its induced multiplication on first extensions of simples detects the required coefficient decomposition. Constructing such a product intrinsically is the open step. The earlier assessment that tensor reconstruction completed the program was withdrawn. [Claim 17](CLAIMS.md#17-first-extension-and-homological-tensor-criteria-for-normed-bases) · [Assessment correction](notes/2026-11-01-092647-diagonal-coalgebras-and-reconstruction-assessment.md)
+For every finite-dimensional algebra over an algebraically closed field in any characteristic, two ranks computed from radical composition between indecomposable projectives recognize normed basis existence. The tensor powers and fixed subspaces in the test depend on the dimensions and can be very large. No compatible basis, pointed presentation or extra product on mod A is required as input. [Claim 28](CLAIMS.md#28-intrinsic-rank-criteria-layer-lifting-and-cubic-rigidity) · [Full criterion](notes/2026-12-31-193741-intrinsic-ranks-radical-extensions-and-cubic-ext.md) · [Program](CATEGORICAL-PROGRAM.md)
 
-Two results constrain a possible solution. First, a derived equivalence can change basis existence, and in characteristic zero even the ordinary Yoneda algebra together with arbitrary *uniformly bounded* module lengths and higher Ext arities can miss it. Second, every split-basic input reduces to a one-point extension of a hereditary algebra by a brick. At fixed corner dimensions the ordinary Yoneda algebra of the reduction is fixed, while the ternary multiplication in a minimal higher Ext model retains the input’s radical multiplication. Recognizing which such attachments admit a normed basis is already the full problem. [Claims 23–26](CLAIMS.md)
+The same test with marked kernel recognizes exactly which classes of radical extensions admit a lift of some quotient basis. For the one-brick reduction, the quadratic and cubic operations on first extensions of simples determine the original split basic algebra up to isomorphism even under changes of higher coordinates. This uses the reduction, whose size depends on the input. On the original simples in characteristic zero, the ordinary Yoneda algebra with uniformly bounded module lengths and higher Ext arities can miss the property, and derived equivalence can change it. [Claims 23–26](CLAIMS.md)
 
-## Current opportunities
+The earlier equivalent formulation using an auxiliary biexact symmetric product has separate content. Its assessment as an intrinsic solution was withdrawn. [Claim 17](CLAIMS.md#17-first-extension-and-homological-tensor-criteria-for-normed-bases) · [Assessment correction](notes/2026-11-01-092647-diagonal-coalgebras-and-reconstruction-assessment.md)
 
-Can the cubic operation in the one-brick reduction detect normedness independently of its chosen coordinates? For lifting through a radical layer, can one recognize the allowable extension classes intrinsically as the quotient generators vary? Exact answers are available for particular composition-line and uniserial-corner classes. The [categorical program](CATEGORICAL-PROGRAM.md) gives their hypotheses and the remaining obstacles.
+The rank criterion has status proved/agent without independent audit or owner check. No novelty or efficiency claim is made.
 
 ## Conventions
 

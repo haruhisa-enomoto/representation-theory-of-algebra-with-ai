@@ -2,12 +2,12 @@
 
 Status: dormant (owner status audit 2026-12-30; legacy result updated 2026-12-31)
 Active mode: none (dormant)
-Last updated: 2026-12-31T19:31:21+09:00 by Codex
+Last updated: 2026-12-31T21:16:09+09:00 by Codex
 Claim catalog: [`CLAIMS.md`](CLAIMS.md)
 Settled-conjecture index: [`SETTLED-CONJECTURES.md`](SETTLED-CONJECTURES.md)
 Open-resolution campaign record: [`OPEN-RESOLUTION-CAMPAIGN.md`](OPEN-RESOLUTION-CAMPAIGN.md)
 Brick-related status overview: [conjectures around bricks](../brick-conjectures/LEDGER.md)
-Active state: none. [Claim 38](CLAIMS.md#38-derived-closure-of-biserial-fractional-brauer-graph-algebras) proves the Xing derived-closure conjecture in full scope at proved/agent.
+Active state: none. The legacy updates include Xing derived closure ([38](CLAIMS.md#38-derived-closure-of-biserial-fractional-brauer-graph-algebras)) and Martínez–Mendoza Conjecture 3 for every Artin algebra ([71](CLAIMS.md#71-silting-generation-lifts-across-square-zero-quotients)), both proved/agent.
 
 History: the [former ledger](notes/2026-10-07-080127-ledger-history-before-compaction.md)
 (verbatim: dated owner-direction diary, per-target narratives, full exclusion
@@ -44,11 +44,10 @@ This umbrella keeps only their outcomes, in the settled index.
 
 On 2026-09-13 the owner authorized a fresh resolution campaign and then
 instructed it to move to the next conjecture. Target selection remains
-delegated under the standing eligibility rules. Li--Zhang is released with its
-finite-dimensional restriction proved/agent in
-[Claim 36](CLAIMS.md#36-finite-dimensional-complexified-gentle-real-algebras-have-the-listed-forms);
-its infinite-dimensional algebraic descent gap remains open in the
-[checkpoint](notes/2026-09-13-095117-li-zhang-finite-dimensional-descent.md).
+delegated under the standing eligibility rules. Li–Zhang was released with the
+[finite-dimensional case](notes/2026-09-13-095117-li-zhang-finite-dimensional-descent.md) proved in September.
+[Claim 36](CLAIMS.md#36-algebraic-real-descent-for-locally-gentle-algebras) now gives full algebraic descent on each central component, including infinite-dimensional real algebras, with a separate counterexample to the literal arbitrary-presentation reading of connectedness.
+
 The owner then released the symplectic target as too geometric and requested
 conjectures in representation theory proper. Its
 [correction](notes/2026-09-13-104404-symplectic-cell-orbit-obstruction.md)
@@ -209,7 +208,7 @@ restarting their earlier search.
   32); trust the link anchor and title, not the label.
 - A campaign *resolution* is an agent-produced proof at the full selected
   scope or an agent-produced certified refutation.
-- Agents supplied the original proofs for claims 38–39, 43 and 45--72. Independent audits of those proofs were deferred by standing research conventions. Claims 2 and 40--42 were independently audited. Claim 65 now includes the audited literature generalization.
+- Agents supplied the original proofs for claims 36, 38–39, 43, 45--72, 80, 81 (extensions) and 83–85. Independent audits of those proofs were deferred by standing research conventions. Claims 2 and 40--42 were independently audited. Claim 65 now includes the audited literature generalization.
 
 ## Resolution overview
 
@@ -219,13 +218,17 @@ threads, are indexed in [SETTLED-CONJECTURES.md](SETTLED-CONJECTURES.md).
 
 | Kind | Claims |
 |---|---|
-| Formal conjecture proved by an agent | 2, 4, 12, 17, 18, 19, 22, 26, 30, 31, 34, 35, 38, 43, 50, 57, 60, 69, 70 |
-| Formal conjecture refuted by an agent | 3, 6, 13, 14, 15, 16, 25, 27, 28, 29, 33, 39 (signed interpretation), 40, 41, 42, 45--49, 51--56, 58, 59, 61--68 |
-| Settled in literature | 20, 21, 23, 32, 44, 73–79 |
+| Formal conjecture proved by an agent | 2, 4, 12, 17, 18, 19, 22, 26, 30, 31, 34, 35, 36 (central components), 38, 43, 50, 57, 60, 69, 70, 71 |
+| Formal conjecture refuted by an agent | 3, 6, 13, 14, 15, 16, 25, 27, 28, 29, 33, 39 (signed interpretation), 40, 41, 42, 45--49, 51--56, 58, 59, 61--68, 80, 83–84 |
+| Settled in literature | 20, 21, 23, 32, 44, 73–79, 81–82 |
 | Paper Question or Problem answered | 1, 5, 7, 8, 9, 10, 24, 72, 77–78 |
-| Partial results, not conjecture resolutions | 11 (no-gap subfamily), 36 (Li--Zhang, finite-dimensional), 37 (symplectic cell/orbit correction), 71 (Martínez--Mendoza Conjecture 3, square-zero annihilators) |
+| Partial results, not conjecture resolutions | 11 (no-gap subfamily), 37 (symplectic cell/orbit correction), 85 (mixed weakly simple-minded systems) |
 
 Claims 73–75 record the Noetherian generic dichotomy counterexample, Ringel’s finite-type Prüfer ladders and Shaw’s one-sided preprojective comparison. [Proof audit](../fd-atlas-problem-resolution/notes/2026-12-06-105454-four-hexagon-preprints.md)
+
+Flores–Kimura–Rognerud’s incidence-algebra lattice conjecture is refuted over every field by [a seven-element crown-free poset](notes/2026-12-31-203953-a-crown-free-poset-without-a-meet-of-quasi-hereditary-structures.md) (Claim 80). The hereditary incidence theorem stands.
+
+The [summand and Harder–Narasimhan orders](notes/2026-12-31-202626-gorsky-williams-summand-and-hn-orders-coincide.md) coincide over every field (Claim 6, proved/agent). Deformation differs from both over the certified fields.
 
 Gorsky--Williams Conjecture 3.26 is proved for every Artin algebra in
 [global-jordan-holder:3](../global-jordan-holder/CLAIMS.md#3-artin-finiteness-and-maximal-green-sequences).
@@ -253,24 +256,14 @@ and does not rerun it.
   ([mask screens](notes/2026-08-13-090040-fixed-dynkin-reduction-mask-screens.md)).
 - **Herschend--Iyama--Oppermann Conjecture 6.9**: released open
   ([obstruction and resumption conditions](notes/2026-08-22-151204-hio-higher-regular-module-obstruction.md)).
-- **Klász--Marczinzik--Thomas v2 question** (arXiv:2501.09447v2, TeX 907--912;
-  `2`-Gorenstein acyclic): open; not settled by Claim 5. Begin from the
-  recorded 2026-08-12 small-rank search boundary.
-- **Gorsky--Williams summand versus HN order**: open pairwise question, not
-  the live target ([boundary](notes/2026-08-12-131436-gorsky-williams-deformation-hn-separation.md)).
 - **Gorsky--Williams Problem 8.4(i)**: open but ineligible unless explicitly
   authorized (8.4(ii) is Claim 24).
-- **Li--Zhang Conjecture 3.16**: infinite-dimensional descent gap open
-  (Claim 36 checkpoint).
-- **Martínez--Mendoza Conjecture 3**: general nilpotent annihilators open
-  ([Claim 71](CLAIMS.md#71-silting-generation-lifts-across-square-zero-quotients)).
 - **Open-resolution obstructions**: the
   [September 28 checkpoint](../homological-implications/notes/2026-09-28-104959-campaign-obstructions.md)
-  preserves HIO, FKR, weakly simple-minded, Deng--Du, Frobenius-descent,
-  twisted-periodicity and Asai--Iyama Conjecture 5.5 boundaries; none is
-  resolved. Earlier strand handoffs are linked from the campaign record.
+  preserves HIO 6.9, weakly simple-minded, Frobenius-descent,
+  and twisted-periodicity boundaries. [HIO Conjecture 4.29](CLAIMS.md#83-regular-sink-and-source-maps-in-every-higher-dimension) is refuted in every n≥2 over characteristic-zero fields by the regular direct factor construction. [Deng–Du Conjecture 10.5](CLAIMS.md#82-exact-frobenius-periods-of-indecomposable-representations) follows from Fei’s Theorem E (arXiv:2611.07549v2) for every finite field. [Asai–Iyama Conjectures 1.2 and 5.5](CLAIMS.md#81-unbounded-discrepancy-for-tf-equivalence-and-canonical-decompositions) were refuted by Yan–Zhu, with unbounded discrepancies in the new examples. A [primitive rigid brick](CLAIMS.md#84-a-rigid-brick-outside-both-real-schur-constructions) refutes Fei Conjecture 7.10. Earlier strand handoffs are linked from the campaign record.
 - **Zhen Zhang, Conjecture 5.18** (arXiv:2509.24184v2, TeX 2252–2254)
-  remains open in general. Chen–Xing–Zhang prove that finite weakly
+  holds for [mixed pairs of semibricks](CLAIMS.md#85-mixed-weakly-simple-minded-systems-generate-by-extensions), including inflated modules and their first cosyzygies over arbitrary trivial extensions. It remains open in general. Chen–Xing–Zhang prove that finite weakly
   simple-minded systems generate for split selfinjective biserial algebras
   over any field ([stable-simple-rank:95](../stable-simple-rank/CLAIMS.md#95-simple-counts-for-split-selfinjective-biserial-algebras)).
   Their [general tests](../stable-simple-rank/CLAIMS.md#94-generation-tests-for-orthogonal-systems)
@@ -303,10 +296,14 @@ scope shown. Full former tables with verification details are in the
 | Chen, dissertation, Appendix 2, Questions 3, 4 and 7 | Claim 77 answers 3 negatively. Claim 78 answers 4 affirmatively and the commutativity branch of 7 negatively. Chen previously settled the hereditary branch of 7. [Proofs and attribution](../brick-conjectures/notes/2026-12-06-173257-six-negative-results-proof-audit.md#iv-chens-questions-on-gr-factors) |
 | Drozd, quartic analogue after Corollary 6.3(1) | Claim 79 confirms the expected failure of integral local–global uniqueness. |
 | Defant et al., vertebral echelonmotion question (arXiv:2507.18230v1, TeX 743--748) | Claim 1, direct-mimic definition |
-| Klász--Marczinzik--Thomas v1 Bruhat converse (arXiv:2501.09447v1, TeX 775--819) | Claim 5; v2 open |
+| Klász--Marczinzik--Thomas v1 Bruhat converse (arXiv:2501.09447v1, TeX 775--819) | Claim 5, cyclic example |
+| Klász–Marczinzik–Thomas, 2-Gorenstein acyclic Bruhat converse (arXiv:2501.09447v2, TeX 907–912) | [Claim 5, counterexamples in unbounded dominant dimension](notes/2026-12-31-202442-acyclic-counterexamples-to-kmt-v2-in-unbounded-dominant-dimension.md). The separate poset question is unaffected. |
 | Guo, left-serial unbounded gaps (arXiv:2506.02307v2, TeX 621--623) | Claim 7 |
 | Cruz--Marczinzik, gendo-symmetric `idim_(A^e) A=2g` (arXiv:2508.18398v1, TeX 1034--1037) | Claim 8 |
 | Guo--Igusa Question 5.1(1) (arXiv:2311.00661v2, TeX 1144--1153) | Claim 9 (`k=1`); Claim 10 (general `k`, refuted) |
+| Klász–Marczinzik–Mellit–Rubey–Stump, finite-global-dimension cyclic Nakayama enumeration (arXiv:2503.18415v1, TeX 205–209) | [nakayama-algebras:5](../nakayama-algebras/CLAIMS.md#5-finite-global-dimension-on-a-cycle) |
+| Klász–Marczinzik–Marquardt, higher shod classification for linear Nakayama algebras (arXiv:2403.11359v1, TeX 653–659) | [nakayama-algebras:8](../nakayama-algebras/CLAIMS.md#8-higher-shod-classification-on-a-line) |
+| Fosse–Oppermann–Stai, piecewise heredity of linear Nakayama algebras with general relations (arXiv:2310.08346v1, TeX 221–231) | [nakayama-algebras:9](../nakayama-algebras/CLAIMS.md#9-piecewise-heredity-with-arbitrary-linear-relations) |
 | Brüstle--Dupont--Pérotin no-gap, Dynkin multiple-edge-free reductions through rank five | Claim 11; full conjecture open |
 | Gorsky--Williams Problem 8.4(ii) (arXiv:2506.08858v1, TeX 2337--2341) | Claim 24; 8.4(i) open |
 | Xin--Zhang Question 4.17 (arXiv:2608.14360v1, TeX 3146--3148) | Claim 72 |

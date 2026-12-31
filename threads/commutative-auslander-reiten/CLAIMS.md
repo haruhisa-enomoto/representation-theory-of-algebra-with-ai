@@ -544,7 +544,7 @@ Dependencies: 51.
 
 Status: proved/agent
 
-Statement: For B=B₂ over Q, every finite nonfree N with Ext_B^{>0}(N,B)=0 has β_i=u for i≥1 and radical layers (t,4t−u,3(t−u)), where t=β₀ and u=β₁. If N is projective-free, it is gradable with H_N(z)=u(1+3z)+d z⁻¹H_B(z), d=t−u, and every B-endomorphism preserves its descending degree filtration. Such N are exactly the cokernels of minimal left add(B)-approximations of torsionless regular-orthogonal K with normalized layers (u,3u); their gap is d=dim_Q((K*)₂/m_B(K*)₁), with top K in degree zero. The zero-defect class contains the positive JS and linear exact-pair seeds and is closed under normalized degree-zero extensions, ordinary surjection kernels and summands. The specified invertible linear matrix chart with central z coefficient also cannot produce an isolated first dual defect, in any matrix size. Claim 62 realizes a positive gap after transcendental field extension; no rational specialization is certified.
+Statement: For B=B₂ over Q, every finite nonfree N with Ext_B^{>0}(N,B)=0 has β_i=u for i≥1 and radical layers (t,4t−u,3(t−u)), where t=β₀ and u=β₁. If N is projective-free, it is gradable with H_N(z)=u(1+3z)+d z⁻¹H_B(z), d=t−u, and every B-endomorphism preserves its descending degree filtration. Such N are exactly the cokernels of minimal left add(B)-approximations of torsionless regular-orthogonal K with normalized layers (u,3u); their gap is d=dim_Q((K*)₂/m_B(K*)₁), with top K in degree zero. The zero-defect class contains the positive JS and linear exact-pair seeds and is closed under normalized degree-zero extensions, ordinary surjection kernels and summands. The specified invertible linear matrix chart with central z coefficient also cannot produce an isolated first dual defect, in any matrix size. Claim 62 realizes a positive gap over Q and after transcendental field extension.
 
 Evidence: [Layer count and precise Ringel–Zhang input](notes/2026-10-27-185816-exact-zero-divisors-and-coefficient-coupling.md); [approximation equivalence, gradability and closure](notes/2026-10-27-193343-initial-betti-gap-and-quadratic-dual-generators.md); [exact chart hypotheses, two-sided recurrence and endomorphism grading](notes/2026-10-27-200203-central-coefficient-matrix-charts.md). Constructed by /root/structural_route and /root; not independently audited or owner-checked. Normalized means a two-layer grading, not the fixed L three-arrow condition.
 
@@ -980,3 +980,53 @@ Statement: Let R→S be module-finite with R commutative Noetherian local and S 
 Evidence: [Derived diagonal action, residue decomposition and application to curves](notes/2026-12-06-010308-derived-tensor-over-a-birational-extension.md), constructed by /root. Independent audit and owner check deferred.
 
 Dependencies: none.
+
+### 99. ARC for the nonsplit Jørgensen–Şega deformations and their canonical covers
+
+Status: proved/agent
+
+Statement: The rank-twelve family (1) of the evidence, with α∈B and a,b,c,d in the maximal ideal of B, satisfies ARC if B is commutative Artinian local with radical cube zero, complete Noetherian normal local, or a split finite-dimensional commutative local k-algebra satisfying ARC over every field extension of k. For split cube-zero B its canonical idealization also satisfies ARC. This includes the original nonsplit 96-dimensional ring, the varying two-direction family at every scalar parameter, and their 192-dimensional canonical idealizations.
+
+Evidence: [Two parameters, splitting and Frobenius base change](notes/2026-12-31-194434-two-deformations-for-the-nonsplit-96-dimensional-rings.md), constructed by /root/magnitude. Independent audit and owner check deferred.
+
+Dependencies: 2, 4, classical-conjecture-campaign:85.
+
+### 100. ARC for tensor-exchange invariants
+
+Status: proved/agent
+
+Statement: Over any field k, the swap-invariant subring of A⊗_k A satisfies ARC if A is a split local Artinian complete intersection or the twelve-dimensional Jørgensen–Şega algebra at any parameter. The latter invariant ring has dimension 78. Both assertions include characteristic two.
+
+Evidence: [Free invariant algebras and geometric fibers](notes/2026-12-31-194712-arc-for-the-tensor-exchange-invariant-ring.md), constructed by /root/magnitude. Independent audit and owner check deferred.
+
+Dependencies: 2, 4, 99.
+
+### 101. Intrinsic gradability in the mixed canonical family
+
+Status: proved/agent
+
+Statement: Fix the first pure quartic parameter F∘∂/∂x₁ in the 58-dimensional canonical family of the Böhmler–Marczinzik socle quotient over any field of characteristic two. For every cubic parameter η the mixed ring has a nontrivial integer grading if and only if it is isomorphic to the pure ring, equivalently the weight-one class of μ_η in HH² of the pure ring is zero. All nonzero classes in the recorded 286-dimensional image give ungradable rings, including every nonzero multiple of the coefficient functional of x₁²x₂.
+
+Evidence: [Intrinsic filtration, gauges and all possible degrees](notes/2026-12-31-195028-intrinsic-gradability-of-the-mixed-canonical-rings.md), constructed by /root/magnitude using the earlier finite certificates linked there. Independent audit and owner check deferred.
+
+Dependencies: 18.
+
+### 102. Homogeneous specialization and pure quartic canonical covers
+
+Status: proved/agent
+
+Statement: Let H be a commutative graded finite free k[T]-algebra over a field, with T homogeneous of positive degree and H/(T) connected nonnegatively graded and Gorenstein. ARC of H⊗_{k[T]} k(T) implies ARC of H/(T) for all finite modules. All rings of claim 18 satisfy ARC. This includes every 58-dimensional pure quartic cover of the recorded socle quotient in characteristic two. Its 174-dimensional proper semidualizing family with the fourteen quartic coefficients in k[p,q]/(p,q)² also satisfies ARC.
+
+Evidence: [Homogeneous evaluation, a second kernel and the generic splitting](notes/2026-12-31-195647-homogeneous-specialization-and-the-pure-quartic-covers.md), constructed by /root/magnitude. Independent audit and owner check deferred.
+
+Dependencies: 12, 18, 25, classical-conjecture-campaign:85.
+
+### 103. ARC for the explicit nongradable mixed cover
+
+Status: proved/agent
+
+Statement: In the family of claim 101 put V=span(x₁,…,x₁₄), W=span(x₂,…,x₁₄), and let F be the input cubic socle form. ARC holds if η restricted to triples from W equals F(a(y),z,w)+F(y,a(z),w)+F(y,z,a(w)) for some linear a:W→V. This covers every η vanishing on Sym³ W, including all scalar multiples of the coefficient functional of x₁²x₂.
+
+Evidence: [Two parameters and homogeneous lifts on the residual fiber](notes/2026-12-31-195647-arc-for-the-explicit-nongradable-canonical-cover.md), constructed by /root/magnitude. Independent audit and owner check deferred.
+
+Dependencies: 2, 4, 101, 102, classical-conjecture-campaign:85.

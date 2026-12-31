@@ -56,8 +56,26 @@ Statement: An Artin algebra A has finite representation type if and only if some
 
 Evidence:
 
-- Claim 3 supplies arbitrarily long nonzero radical powers in infinite type. Finite type gives a common bound by taking the maximum. The [deletion issue](../brauer-thrall-ii-simpler-proof/notes/2026-12-16-012548-deletion-and-the-first-family.md) still affects the argument in the following preprint.
+- Claim 3 supplies arbitrarily long nonzero radical powers in infinite type. Finite type gives a common bound by taking the maximum. The [deletion issue](../brauer-thrall-ii-simpler-proof/notes/2026-12-16-012548-deletion-and-the-first-family.md) in the following preprint has a replacement argument for its application in Claim 5.
 - [Tang, hexagon:2612.00224v1, theorem and proof audit](notes/2026-12-03-101712-tang-endomorphism-loewy-length.md)
 - [Independent Galois-descent proof for separable semisimple quotients](notes/2026-09-06-090457-endomorphism-loewy-lengths-under-galois-descent.md)
 
 Dependencies: 3
+
+### 5. The first family after deletion in rectangular problems and connections
+
+Status: proved/agent
+
+Statement: In the rectangular matrix problem of a finite bimodule
+over a perfect field, suppose that after geometric extension one
+coefficient category has an ordering with scalar endomorphisms modulo
+earlier objects. Infinite type is equivalent to unbounded central
+endolength, to infinitely many classes at every positive multiple of
+one central endolength, and to existence of a generic. Over algebraically
+closed fields the conclusion extends to the specified extra connection
+coordinates. This replaces the deletion inference for the constant
+category used in Tang's matched case.
+
+Evidence: [Retained categories, linear pencils and normalization](notes/2026-12-31-214421-the-first-family-after-deletion-in-rectangular-problems-and-connections.md)
+
+Dependencies: brauer-thrall-ii-simpler-proof:11, 13, 15.

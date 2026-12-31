@@ -1006,3 +1006,216 @@ a join-reducible class on each side.
 Evidence: [Kronecker examples, all-field boundary and prescribed orders](notes/2026-12-25-114347-the-limit-of-monobrick-reconstruction-and-arbitrary-orders.md)
 
 Dependencies: Claim 57 and brick-semibrick-bicompact:103.
+
+### 59. Height and countability of the left finite wide poset
+
+Status: proved/agent
+
+Statement: Over any Artin algebra with n simple types the left finite
+wide subcategories under inclusion form a countable bounded poset of
+height n. Every element is equivalent to a finite module category over
+an Artin algebra. Each proper inclusion in this poset strictly increases
+the number of internal simple types, and the smaller element is left
+finite inside the larger one.
+
+Evidence: [Generation, internal passage and positive functionals](notes/2026-12-31-212616-height-and-countability-of-the-left-finite-wide-poset.md)
+
+Dependencies: None.
+
+### 60. All finite bounded posets below left finite semisimple wide subcategories
+
+Status: proved/agent
+
+Statement: Given r ≥ 1 and any family F of subsets of an r-element
+set containing the empty and full sets, there is over every field a
+connected split basic finite-dimensional quadratic monomial algebra
+of global dimension at most two with a semisimple wide subcategory
+whose r scalar simples are indexed by that set. The subsets giving
+ambient left finite wide subcategories are exactly F. Hence every
+finite bounded poset occurs as a principal interval of left finite
+wide subcategories.
+
+Evidence: [Construction and the exact test for left finiteness](notes/2026-12-31-212616-every-finite-bounded-poset-below-a-left-finite-wide-subcategory.md)
+
+Dependencies: None.
+
+### 61. Complements, sphere retracts and congruences of wide lattices
+
+Status: proved/agent
+
+Statement: For any essentially small abelian length category every
+principal lower interval of the wide lattice has Serre complements
+inside its top. For a top with n ≥ 2 simple types, the proper part
+retracts onto the proper part of the Boolean lattice on these types, giving a
+sphere of dimension n−2 on order complexes. Complete congruences are
+exactly kernels of projections forgetting arbitrary components of the
+undirected Ext¹ graph on simples. With finitely many simple types,
+this holds for all congruences, giving a Boolean lattice on the blocks
+for Artin algebras.
+
+Evidence: [Serre complements, retractions and congruences](notes/2026-12-31-213049-serre-complements-and-all-lattice-congruences-of-wide-subcategories.md)
+
+Dependencies: Claims 41 and 43.
+
+### 62. Modularity and the two semimodular laws for wide lattices
+
+Status: proved/agent
+
+Statement: For any essentially small abelian length category the
+wide lattice is modular iff upper semimodular iff lower semimodular
+iff every pair of distinct atoms has join covering both. Equivalently
+each Ext¹ component has at most two simple types, with the ambient
+simples the only two-element semibrick in each two-type component.
+For Artin algebras this means exactly that each block is brick-finite
+with at most two simple types. Either semidistributive law is equivalent
+to being Boolean, equivalently all components have one simple type.
+
+Evidence: [Two- and three-type obstructions and the product description](notes/2026-12-31-213049-exactly-when-the-wide-lattice-is-semimodular.md)
+
+Dependencies: Claims 41, 43 and 61, brick-semibrick-bicompact:1 and 9.
+
+### 63. Uniform size bounds from a finite torsion lattice
+
+Status: proved/agent
+
+Statement: For an essentially small abelian length category with
+m < ∞ torsion classes and n ≥ 1 simple types, put R = (1+3mn)^m
+and D = m R². Every brick has composition multiplicities at most
+R and length at most nR. For basic finite-dimensional algebras
+over any field, chamber g-matrices and their inverse transposes
+have entries bounded in absolute value by R. The quotient by the
+common brick annihilator has the same torsion lattice, has corner
+dimensions at most D times the smaller of the two residue division
+algebra dimensions and has projectives of length at most nD per
+indecomposable on either side.
+
+Evidence: [Composition bounds and the stronger corner estimate](notes/2026-12-31-215128-a-smooth-newton-polytope-for-a-finite-torsion-lattice.md#uniform-size) · [Fan bounds, residue ratios and the common quotient](notes/2026-12-31-213950-uniform-size-bounds-from-a-finite-torsion-lattice.md)
+
+Dependencies: Claims 41, 43 and 66.
+
+### 64. Arithmetic characterization of finite torsion lattices
+
+Status: proved/agent
+
+Statement: A nontrivial finite lattice occurs for a τ-tilting finite
+Artin algebra iff its directly indecomposable factors admit the
+integer cone, permutation and invariant prime certificates of the
+evidence note. The certificate test is decidable for each value
+of one positive integer per factor and gives recursive enumerability
+in general. Split realization over some field is decidable and
+equivalent to split realization over a finite field. No general
+decision bound on the permutation degrees is claimed.
+
+Evidence: [Polynomial systems, reduction of residue rings and invariant primes](notes/2026-12-31-213950-a-finite-certificate-for-realizing-a-torsion-lattice.md)
+
+Dependencies: Claims 43 and 63.
+
+### 65. Exactly which torsion intervals are detected by Newton faces
+
+Status: proved/agent
+
+Statement: In any essentially small abelian length category, the
+inverse limit of nonempty face posets of finite sums of brick
+subobject polytopes is the containment poset of torsion intervals
+[t,u] such that for T ∈ t, F ∈ u^⊥, Wᵢ ∈ u ∩ t^⊥ the equality
+[T] + [W₁] = [F] + [W₂] forces T = F = 0. These intervals are
+wide. All wide intervals occur iff every singleton occurs iff
+equal nonzero composition classes force nonzero Hom iff every
+wide inclusion induces an injection on Grothendieck groups.
+
+Evidence: [Coherent faces, the criterion and its equivalent forms](notes/2026-12-31-215128-which-torsion-intervals-are-recovered-from-subobject-polytopes.md)
+
+Dependencies: Claim 41.
+
+### 66. Smooth polytope of a finite torsion lattice
+
+Status: proved/agent
+
+Statement: For any essentially small abelian length category with
+finitely many torsion classes the sum of the subobject polytopes
+of all bricks, one per type, is a full-dimensional smooth lattice
+polytope in the composition lattice. Its nonempty faces are exactly
+the wide torsion intervals ordered by containment. The dimension
+is the number of simple types of the interval heart. Increasing
+coordinate sum gives the inclusion Hasse diagram on the vertices,
+with primitive edge directions the classes of the brick labels.
+
+Evidence: [Exchange of signed bases, strict separation and the normal fan](notes/2026-12-31-215128-a-smooth-newton-polytope-for-a-finite-torsion-lattice.md)
+
+Dependencies: Claims 41 and 65.
+
+### 67. Universal laws of torsion lattices via subquotient categories
+
+Status: proved/agent
+
+Statement: For any essentially small abelian length category A the
+torsion lattice is the inverse limit via surjective complete lattice
+maps of those for subquotients of sums of single objects. Every finite
+Boolean combination of order, cover and wide interval tests on lattice
+terms stabilizes under restriction. Universal laws in this language
+transfer from Artin algebras if all these stages are Artin module
+categories, in particular for Hom-finite A over a commutative Artin
+ring. The same transfer including the endomorphism-action tests on
+labels in the note can fail for general A with finite torsion lattice.
+
+Evidence: [Transfer, the exact criterion for Artin stages and the labelled cycle](notes/2026-12-31-215128-transferring-universal-laws-of-torsion-lattices-from-artin-algebras.md)
+
+Dependencies: Claim 41 and asai-bicompact:52.
+
+### 68. Full exact abelian subcategories generated by one module
+
+Status: proved/agent
+
+Statement: For an Artin R-algebra A and finite left module M,
+iterate D ↦ {x ∈ D | x ⊗ 1 = 1 ⊗ x in D ⊗_A D} from End_R M.
+The stable algebra under A is the largest ring epimorphic
+image inside End_R M extending the A-action. Restriction gives
+the full additive closure of M under kernels and cokernels.
+In the lattice of all such closed subcategories, compactness,
+one-module generation, covariant finiteness, contravariant
+finiteness and being a finite ring epimorphism image are equivalent.
+The lattice is the ideal completion of finite ring epimorphisms
+under reverse factorization with joins computed by the iteration.
+
+Evidence: [Finite construction, unit test and order](notes/2026-12-31-215659-generating-full-exact-abelian-subcategories-over-an-artin-algebra.md)
+
+Dependencies: asai-bicompact:20.
+
+### 69. All full exact abelian subcategories and their covers
+
+Status: proved/agent
+
+Statement: Over any Artin algebra the full exact abelian
+subcategories correspond bijectively to semibricks S with a
+compatible family of radical ideals of the finite algebras
+for stages of Filt(S) of finite support and bounded Loewy
+length. Fixed S gives a complete modular interval ordered by
+reverse inclusion. Compactness is equivalent to finite S and
+bounded internal Loewy length. A cover C ⊊ D occurs exactly
+by a minimal nonzero compatible radical ideal inside D, or
+when C is maximal proper wide in D and C together with the
+D-simples generates D under finite sums and D-subquotients.
+A compact member can have a noncompact lower cover.
+
+Evidence: [Stage construction, reconstruction, order and covers](notes/2026-12-31-215659-full-exact-abelian-subcategories-from-semibricks-and-compatible-ideals.md)
+
+Dependencies: Claim 68 and brick-semibrick-bicompact:68.
+
+### 70. Artin realization from a forest of pentagons
+
+Status: proved/agent
+
+Statement: Suppose the intervals below joins of pairs of distinct
+atoms of a nontrivial finite lattice are squares or pentagons,
+and the pairs giving pentagons form a forest. Then Artin
+realizability as a torsion lattice is decidable. Direct each
+pentagon edge from the atom on the longer chain. For each tree
+the lattice prescribes a split monomial quotient, keeping precisely
+the paths whose vertex sets are minimal atom supports for some
+join-irreducible. A realization exists iff the component product
+test and the prescribed monomial quotient tests over finite fields
+in the note succeed, allowing different fields for distinct trees.
+
+Evidence: [The two-vertex argument, removal of diagonal radicals and path reconstruction](notes/2026-12-31-220031-recovering-a-split-monomial-algebra-from-a-forest-of-pentagons.md)
+
+Dependencies: Claims 41, 43, 64 and 66.

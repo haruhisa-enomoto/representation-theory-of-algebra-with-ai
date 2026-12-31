@@ -1296,7 +1296,7 @@ in dominant dimension. Nondecreasing bounds transform from UTC1 to
 UARC by a(s)=max(1,c(3s+1)-1), from UTC1 to YamDom by
 f(n)=c(3n-2), and from YamDom to UTC1 by c(s)=max(1,f(2s)-1).
 No reverse from ordinary C_k or connection to FDC is established.
-YamDom is refuted over every field by claim 94, including among algebras of finite dominant dimension. Its monomial bound is still
+YamDom is refuted over every field by claim 94, including among algebras of finite dominant dimension. [Two simples suffice](../yamdom-counterexample/notes/2026-12-31-213210-every-finite-rigidity-length-over-split-local-symmetric-algebras.md). Its monomial bound is still
 optimally 2n-2 for n>=2.
 
 Evidence:
@@ -1904,8 +1904,8 @@ equivalent to Enomoto's Conjecture 4.11 as defined in 20. For every d>=0,
 the restriction to pd_E I=id_E P<=d is equivalent to that conjecture restricted
 to pairs (T,U) with the already-tilting module U of pd<=d.
 The bounds d=0 and d=1 each have universal strength C.
-Thus WTC=>Conjecture 4.11<=>exact IGWTC=>ordinary IGWTC; neither reverse
-connecting the middle class to WTC or ordinary IGWTC is established.
+Thus WTC=>Conjecture 4.11<=>exact IGWTC=>ordinary IGWTC; neither unrestricted constructive reverse
+connecting the middle class to WTC or ordinary IGWTC is established. Claim 99 gives a bounded reverse with a tilting return.
 
 At each fixed Artin algebra A, Conjecture 4.11(A) is equivalent to IGWTC
 on X_U(mod-A) for every classical tilting right A-module U.
@@ -2032,7 +2032,7 @@ Dependencies: 36, extension-conjecture-proof:100.
 
 Status: proved/agent
 
-Statement: For each field k and integer s≥4 invertible in k there is a connected eight-simple symmetric algebra with an indecomposable nonprojective module whose first positive self-extension is in degree 3s−7. Its nine-simple generator endomorphism algebra has dominant dimension and maximum simple grade both 3s−6. A 25-simple nonselfinjective algebra has first positive Ext(DB,B) in degree 6s−12.
+Statement: For each field k and integer s≥4 invertible in k there is a connected eight-simple symmetric algebra with an indecomposable nonprojective module whose first positive self-extension is in degree 3s−7. Its nine-simple generator endomorphism algebra has dominant dimension and maximum simple grade both 3s−6. A 25-simple nonselfinjective algebra has first positive Ext(DB,B) in degree 6s−12. For the optimal simple count see [the split local construction](../yamdom-counterexample/notes/2026-12-31-213210-every-finite-rigidity-length-over-split-local-symmetric-algebras.md). For different methods and degrees see [seven-simple and 19-simple families](../yamdom-counterexample/notes/2026-12-31-211939-seven-simples-and-unbounded-finite-dominant-dimension.md).
 
 Evidence: [Nine simples and unbounded finite dominant dimension over every field](notes/2026-12-02-233529-nine-simple-yamagata-over-every-field.md).
 
@@ -2067,3 +2067,50 @@ Statement: Over finite-dimensional algebras over each fixed field, universal SNC
 Evidence: [Determinant and wedge transfer](../auslander-reiten-counterexample/notes/2026-12-16-153518-a-determinant-and-a-wedge-turn-any-strong-nakayama-witness-into-a-scalar-arc-witness.md), [ordinary wedge](../auslander-reiten-counterexample/notes/2026-12-16-153307-the-two-axes-are-a-wedge-of-arbitrary-derived-endomorphism-algebras.md).
 
 Dependencies: 4, 24, auslander-reiten-counterexample:18.
+
+### 98. Exact Boundedness and ARC can hold without either count
+
+Status: proved/agent
+
+Statement: Over every field there are opposite exact categories E and F
+as in claim 87, each with finite P,I. In F every object has finite pd
+but findim is infinite. BC and ARC hold, while a projective Wakamatsu
+object fails tilting and both structural and object PIC fail. Up to
+additive closure F has exactly one tilting object of each nonnegative
+pd. In E findim is zero and object WTC holds, yet BC and both counting
+assertions fail. The numbers of projective and injective types differ by
+one. In fixed ordinary module categories over each field, FDC and WTC
+together do not imply PIC or BC, and PIC does not imply BC, even at
+finite global dimension for the latter separation.
+
+Evidence:
+
+[Stable shifts, exact separations and tilting objects](notes/2026-12-31-194631-fixed-exact-separations-and-tilting-in-every-degree.md).
+Constructing subagent coxeter. No independent audit or owner check.
+
+Dependencies: 87, 88 (conventions), auslander-reiten-counterexample:1,
+boundedness-counterexample:84.
+
+### 99. Ordinary Gorenstein hosts and exact categories with pointwise finite pd
+
+Status: proved/agent
+
+Statement: In claim 89 assume End_E(I) returns to End_E(P) by a finite
+chain of tilting modules, each next algebra the preceding endomorphism
+algebra. Then E embeds fully faithfully and exactly into finite modules
+over an ordinary Iwanaga–Gorenstein algebra, preserving Ext and both
+dimensions. Wakamatsu objects transfer with unchanged pd, summand-count
+defect and tilting status. The common dimension bound includes the pd
+along the return. Thus through each bound ordinary IGWTC has exactly the
+strength of exact IGWTC with such a bounded return, or just with
+Morita-equivalent endomorphism algebras. Separately the WTC and structural
+PIC transfers in claim 88 for pd_E I≤d still hold with every object
+required to have finite pd, so finite global dimension there has the
+strength of ordinary WTC restricted to pd≤d.
+
+Evidence:
+
+[Induction over a cycle and intersection with finite pd](notes/2026-12-31-194758-ordinary-gorenstein-hosts-and-pointwise-finite-pd.md).
+Constructing subagent coxeter. No independent audit or owner check.
+
+Dependencies: 63, 87, 88, 89.

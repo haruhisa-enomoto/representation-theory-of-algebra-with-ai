@@ -1,8 +1,8 @@
 # Thread: Pure semisimplicity conjecture
 
-Status: complete (initial literature overview complete 2026-11-14)
+Status: complete (initial literature overview 2026-11-14, derived comparison 2026-12-31)
 Active mode: none
-Last updated: 2026-11-14T22:57:30+09:00 by Codex
+Last updated: 2026-12-31T21:20:31+09:00 by Codex
 Claim catalog: [CLAIMS.md](CLAIMS.md)
 Active state: none
 Question catalog: none
@@ -30,6 +30,16 @@ one-sided artinian rings form a much wider class.
 
 ## Current theory map
 
+- **Derived comparison (Claims 5–6, proved/agent).** [The quantum and
+  shifted Weyl rings](notes/2026-12-31-211503-derived-categories-of-quantum-and-shifted-weyl-rings.md)
+  have inequivalent right derived categories, both bounded on finite
+  modules and unbounded on all modules. For [infinite-order quantum
+  parameters](notes/2026-12-31-211558-derived-classification-of-infinite-order-quantum-parameters.md)
+  derived equivalence is equivalent to ring isomorphism. The coefficient
+  fields must be isomorphic with parameters matching up to inversion.
+  These arguments use only the explicit rings, independently of the
+  reported pure-semisimplicity and Coxeter-type conclusions.
+
 - **Current external status:** counterexamples are reported by Ren
   (arXiv:2610.39883v2, revised 2026-11-12) and Generalov–Tursunbaev
   (arXiv:2611.09749v1, 2026-11-06). The unrestricted conjecture must no longer
@@ -53,14 +63,14 @@ one-sided artinian rings form a much wider class.
 ## Durable claims
 
 [CLAIMS.md](CLAIMS.md) separates checked classical literature statements and
-the compactness implication from the recent reported constructions.
+the compactness implication from the reported constructions and the
+agent proofs of the derived comparisons.
 The [status note](notes/2026-11-14-225730-current-literature-status.md) contains
 the bibliography, exact source locators, dates, and verification limits.
 
 ## Current opportunities
 
-If further work is requested, the most useful continuation is to understand
-and compare the quantum-chain and Weyl-chain constructions. A proof audit or
-Lean rebuild is a separate task under the standing audit direction.
+A proof audit or Lean rebuild is a separate task under the standing
+audit direction.
 Do not infer that Šaroch's stronger adjunction Conjecture A is settled merely
 because its proposed consequence has been obtained by another construction.

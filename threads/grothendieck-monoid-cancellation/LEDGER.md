@@ -1,8 +1,8 @@
 # Thread: grothendieck-monoid-cancellation
 
-Status: resolved (campaign target proved/agent, audited 2026-11-21; field monoid equivalences published in [`hexagon:2611.01059v1`](https://hexagonmath.org/2611.01059v1) & Lean-verified as `PALOMAR-2026-11-26-000013`; dormant for normality follow-ups, last work 2026-11-25)
+Status: resolved (campaign target proved/agent, audited 2026-11-21; field monoid equivalences published in [`hexagon:2611.01059v1`](https://hexagonmath.org/2611.01059v1) & Lean-verified as `PALOMAR-2026-11-26-000013`; dormant, finite-type normality proved/agent 2026-12-31)
 Active mode: none (dormant)
-Last updated: 2026-12-30 (publication & Palomar sync; last math work 2026-11-25)
+Last updated: 2026-12-31T20:58:10+09:00 by Codex
 Claim catalog: CLAIMS.md
 Active state: none (campaign resolved; historical handoff in [`ACTIVE.md`](ACTIVE.md))
 
@@ -196,6 +196,16 @@ class of a representation-finite hereditary algebra (claim 26,
 census are normal (claim 27).
 ([note](notes/2026-11-25-132752-normality-of-dimension-monoids-counterexample-and-positive-cases.md))
 
+**Finite-type normality resolved (Claims 28–29, proved/agent).** In the
+representation-finite Artin and arbitrary-field τ-tilting finite cases,
+every lattice point of every submodule polytope is realized and mixed
+integer decomposition holds. Integer midpoints follow by shrinking a
+subquotient with a square-zero map. The simple factors on a maximizing
+face span its full direction lattice, which removes odd denominators.
+The argument works inside wide subcategories, giving normality for
+torsion, torsion-free, ICE and IKE classes.
+[Proof](notes/2026-12-31-205810-saturation-of-submodule-dimensions-by-integer-midpoints.md)
+
 ## Durable claims
 
 Exact statements, statuses, and evidence are in [`CLAIMS.md`](CLAIMS.md).
@@ -210,7 +220,7 @@ Exact statements, statuses, and evidence are in [`CLAIMS.md`](CLAIMS.md).
 | O4 | Geometric connectedness of `E(d)` | Proved in full `tau`-tilting finite generality (`proved/agent`, claim 17(2)): every nonempty `E(d) <= Rep_A(d)` (for torsion, torsion-free, `ICE`, or `IKE` classes) is `A^1`-chain-connected over algebraically closed `k`. | Preserve as a geometric corollary. |
 | O5 | Does Property (H) imply brick-finiteness? | Over every field, Claims 21–22 identify (H), E-finiteness, DimMon and abstract cancellation for all torsion classes. The equivalences have passed independent audit. [Independent audit of the monoid equivalences](../brick-semibrick-bicompact/notes/2026-11-22-135751-audit-of-e-finiteness-characterizations.md). | The implication to brick-finiteness remains open in rank at least three. |
 | O6 | Exact monoids of intersections of torsion and torsion-free classes | Claim 22 gives an eight-dimensional representation-finite radical-square-zero example with noncancellative monoid. | Resolved negatively. |
-| O7 | Normality of `dim F` over representation-finite or tau-tilting finite algebras | Claim 26 proves it when the brick labels have projective dimension at most one; claim 27 finds no failure in 8,587 classes; claim 25 shows it fails for a representation-infinite gentle algebra. The g-vector inequalities of the support tau-tilting module alone do not describe `dim F` (commutative square). | Prove normality for all tau-tilting finite algebras, or find a representation-finite counterexample. The missing step is a replacement for the Euler form `chi(B, -)` when `pd B >= 2`. |
+| O7 | Normality of `dim F` in finite type | Claims 28–29 give saturation in the entire ambient lattice for all representation-finite Artin and all τ-tilting finite field algebras. Claim 26 retains explicit inequalities in its scope. | Resolved positively (`proved/agent`). Claim 25 rules out arbitrary functorially finite classes. |
 
 ## Corrections and durable obstructions
 

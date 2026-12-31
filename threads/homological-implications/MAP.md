@@ -85,6 +85,8 @@ rederived the package without withdrawing an implication. The basic
 Morita comparisons are formal corollaries; exact GSC/WTC and the
 structural PIC interpretation have explicit literature antecedents.
 
+Tang’s characteristic-zero algebra satisfies [ordinary ARC on both sides](../extension-conjecture-mechanism/notes/2026-12-31-184314-ordinary-arc-for-normal-parameters.md) and fails [numerical GARC for the marked right simple](../extension-conjecture-mechanism/notes/2026-11-30-215653-projective-dimension-and-the-auslander-reiten-conditions.md) (extension-conjecture-mechanism:14, proved/agent).
+
 Inside one exact category, writing f(E)=findim(E) and g(E)=findim(E^op),
 
 ```text
@@ -120,9 +122,12 @@ WTC => Conjecture 4.11 <=> exact IGWTC => ordinary IGWTC.
 
 The bound pd_E I=id_E P<=d corresponds exactly to bounding the
 already-tilting input U in Conjecture 4.11 by pd U<=d. Bounds zero and one
-each have strength C. No reverse from ordinary IGWTC to this middle
-class is established. No unrestricted WTC=>PIC or FDC=>BC is supplied
-by these tests.
+each have strength C. The unrestricted constructive reverse from ordinary IGWTC remains open.
+
+[Bounded reverse](notes/2026-12-31-194758-ordinary-gorenstein-hosts-and-pointwise-finite-pd.md) (Claim 99, proved/agent). The reverse from ordinary IGWTC holds if a finite chain of classical tilting modules returns from End(I) to End(P), with the bound including their projective dimensions. This includes Morita-equivalent endomorphism rings at no extra cost. In Claim 88 one may require all objects to have finite pd in the WTC and structural PIC comparisons with pd I bounded.
+
+[Fixed-category separations](notes/2026-12-31-194631-fixed-exact-separations-and-tilting-in-every-degree.md) (Claim 98, proved/agent). Over every field an exact category with finite P and I has ARC, BC and finite pd for each object, yet its findim is infinite and WTC and both forms of PIC fail. Its opposite has findim zero and WTC, with BC and both counts false. On a fixed ordinary algebra FDC and WTC together do not imply PIC or BC. Even in finite global dimension PIC does not imply BC.
+
 Without a finite projective generator, exact FDC is already false for
 a Hom-finite abelian category; the comparison note gives a symbolic example.
 

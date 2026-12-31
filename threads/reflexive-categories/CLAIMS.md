@@ -1222,15 +1222,16 @@ compatible representatives and are not Morita equivalent even as abstract
 rings. Their generic fibers can be the same hereditary algebra, and
 their common class has no least representative.
 Over every complete regular local ring R of dimension at least two,
-there are two R-free orders with center R and equivalent R-linear
-reflexive categories which are distinct non-Morita-equivalent minimal
-representatives. They have split central simple generic fibers and
-hereditary height-one localizations; their class has no least member.
-In dimension two both can be isolated singularities in Auslander's sense,
-with intrinsic reflexive modules exactly their R-free modules.
+a single R-linear reflexive-equivalence class has infinitely many
+pairwise non-Morita-equivalent minimal local R-free orders with
+center R, split central simple generic fibers and isolated singularities
+in Auslander's sense. Minimality holds among unrestricted compatible
+representatives. Their class has no least member. In dimension two
+the intrinsic reflexive modules are exactly the R-free modules.
 
 Evidence:
 
+- [Cube presentations, free endomorphism orders and isolated singularities](notes/2026-12-31-200905-absolutely-minimal-isolated-split-orders-in-dimension-at-least-two.md). Constructing subagent coxeter, no independent audit or owner check.
 - [Explicit matrix orders, tensor common order and coordinate conditions](notes/2026-09-24-081502-free-orders-height-one-corners-and-minima.md).
 - [Isolated singularities in dimension two, explicit nonprojective lattices and Auslander's theorem](notes/2026-09-24-083012-isolated-order-singularities-and-nonunique-minima.md).
 - [Explicit algebras, common matrix algebra, socle proof and intrinsic torsion-length invariant](notes/2026-09-23-225720-module-finite-dvr-algebras-and-minima.md).
@@ -1403,24 +1404,28 @@ Evidence:
 
 Dependencies: none.
 
-### 62. Simple-Ext graph and support test for general third-torsionfree corners
+### 62. The least algebra in every third-torsionfree class
 
 Status: proved/agent
 
-Statement: Let Γ be basic finite-dimensional, T a vertex subset,
-e=Σ_{j∈T}e_j, and K(Γ) its two-sided simple Hom/Ext¹ support.
-Restriction gives TF₃(Γ)≃TF₃(eΓe) exactly when T contains K(Γ),
-is closed under j→i whenever Ext²_{Γᵒᵖ}(L_i,Γe_j)≠0, and meets
-supp Ext¹_{Γᵒᵖ}(U,Γ) for every U∈ref(Γᵒᵖ) with that Ext group
-nonzero. For T⊇K(Γ), graph closure alone characterizes restriction
-sending TF₃(Γ) into TF₃(eΓe). The intersection of all passing sets
-is passing exactly when it meets every such nonempty Ext¹ support.
+Statement: Let Γ be basic finite-dimensional over any field, K its
+two-sided simple Hom/Ext¹ support, and H the vertices outside K whose
+right simple is isomorphic to Ext¹_{Γᵒᵖ}(U,Γ) for some reflexive left
+module U. Use the graph j→i when Ext²_{Γᵒᵖ}(L_i,Γe_j)≠0. Restriction
+gives TF₃(Γ)≃TF₃(e_T Γe_T) exactly when T contains K∪H and is
+graph-closed. For T⊇K, graph closure alone means restriction sends
+TF₃(Γ) into TF₃(e_T Γe_T). The corner on the graph closure of K∪H
+is the least basic algebra in the entire TF₃-equivalence class,
+unique up to isomorphism. This includes infinite additive type.
 
 Evidence:
 
-- [General corner criterion, proof and forced-vertex formula](notes/2026-09-14-092626-general-higher-enlargements-and-third-torsionfree-corners.md).
+- [General corner criterion and common enlargement](notes/2026-09-14-092626-general-higher-enlargements-and-third-torsionfree-corners.md).
+- [Realization of simple quotients and unpointed leastness](notes/2026-12-31-195240-least-algebras-for-third-torsionfree-categories.md).
 
-Dependencies: reflexive-categories:7, reflexive-categories:1.
+Constructing subagent coxeter, not independently audited or owner-checked.
+
+Dependencies: reflexive-categories:7, reflexive-categories:1, reflexive-categories:32.
 
 ### 63. Bimodule reflexivity, independent corners and canonical minima
 
@@ -1945,3 +1950,19 @@ Evidence:
 - [Separation, uncrossing, uniformity and presentations over the quotient](notes/2026-12-30-231746-two-flags-and-a-hom-dimension-inequality.md)
 
 Dependencies: reflexive-categories:85.
+
+### 87. Functorial finiteness in the reflexive category does not suffice
+
+Status: proved/agent
+
+Statement: Over every field some finite-dimensional A admits an intermediate
+proj A⊆U⊆ref A, obtained by deleting one indecomposable from ref A,
+which is functorially finite in ref A but fails to represent it by
+restriction. For the omitted Y the functor Hom_A(−,Y)|U is finitely
+generated and not finitely presented.
+
+Evidence:
+
+- [One deletion and a Kronecker obstruction](notes/2026-12-31-195554-one-deletion-defeats-simultaneous-approximation.md). Constructing subagent coxeter, not independently audited or owner-checked.
+
+Dependencies: reflexive-categories:5, reflexive-categories:45, reflexive-categories:80.

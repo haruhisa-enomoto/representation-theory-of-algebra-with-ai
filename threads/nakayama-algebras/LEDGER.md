@@ -1,8 +1,8 @@
 # Thread: Nakayama algebras
 
-Status: complete (initial literature overview complete 2026-11-11)
+Status: complete (initial overview 2026-11-11, legacy results updated 2026-12-31)
 Active mode: none
-Last updated: 2026-11-11T23:09:37+09:00 by Codex /root (stable Auslander paper audit)
+Last updated: 2026-12-31T20:43:31+09:00 by Codex
 Claim catalog: [CLAIMS.md](CLAIMS.md)
 Active state: none
 
@@ -41,17 +41,19 @@ structural classification, and enumeration.
   Auslander conditions impose additional dominant-dimension requirements.
 - Recent work connects global dimension and small homological dimensions to
   Dyck-path statistics and pattern avoidance.
-- General relations still motivate work on piecewise heredity and derived
-  categories. Extended module categories and higher cluster tilting give
-  further representation-theoretic directions.
+- [Piecewise heredity for general linear relations](notes/2026-12-31-203404-an-integer-mutation-criterion-for-piecewise-hereditary-linear-nakayama-algebras.md) is independent of the field. Integer mutations from oriented trees and three-arm canonical algebras give a classification. A search for paths between a shifted projective and itself over the binary field supplies the negative branch of a terminating decision algorithm (Claim 9, proved/agent).
 - Stable Auslander algebras now have audited Gorenstein-symmetry and
   dimension formulas, with a forest finiteness criterion and simple-module
   attainers ([claims 2–4](CLAIMS.md), [v1 audit](notes/2026-11-11-230937-stable-auslander-gorenstein-paper-audit.md)).
 
+The [cyclic count](notes/2026-12-31-201247-counting-cyclic-nakayama-algebras-of-finite-global-dimension.md) for finite global dimension is 4ⁿ/2−binom(2n,n) on the numbered n-cycle over every field in the split scope. The proof includes the nonsincere cases, a refinement by the number of simples of projective dimension one, an explicit Auslander-regular recurrence and the conversion to rotation classes (Claims 5–6, proved/agent).
+
+The [higher shod classification](notes/2026-12-31-202356-a-forbidden-configuration-for-every-higher-shod-pair.md) uses two rooted trees on the Kupisch series for every (n,m), also in the strong version. Ordinary pattern avoidance in the specified permutation model fails for every positive pair beyond (1,1) (Claim 8, proved/agent).
+
 ## Durable claims
 
 [CLAIMS.md](CLAIMS.md) records the checked global-dimension equidistribution
-theorem and the stable Auslander dimension package. The latter is stated for
+theorem, cyclic counts and the stable Auslander dimension package. The latter is stated for
 split connected nonsemisimple Nakayama algebras over arbitrary fields and
 uses right modules. Existing results retain their primary ownership:
 
@@ -60,22 +62,15 @@ uses right modules. Existing results retain their primary ownership:
 - [odd-ext-nakayama:1](../odd-ext-nakayama/CLAIMS.md): the split-case odd-Ext
   multiplicity bound, `proved/literature`.
 
-## Current opportunities
+## Extended module categories
 
-- Classify `(n,m)`-shod linear Nakayama algebras beyond the classical case;
-  the exact published question and initial citation screen are in the map.
-- Develop explicit cyclic enumeration, distinguishing all finite-global-
-  dimension algebras from the Auslander-regular subclass and distinguishing
-  labelled series from rotation classes.
-- Understand piecewise heredity for general relations, using known positive
-  cases and obstruction patterns as the starting point.
-- Compare homological dimensions, syzygy filtration, and finite type of
-  extended module categories; first determine which statements are already
-  covered by the recent classifications.
+For arbitrary split Nakayama relations a [finite-type test](notes/2026-12-31-203903-deciding-finite-type-of-windows-for-arbitrary-nakayama-relations.md) computes the entire initial interval of finite cohomology windows over every field. The interval has no end precisely in the Dynkin cases on the line and the quadratic cases on the cycle. The general bound is large. Rundsveen's homogeneous table and Hiramae's self-injective criterion give more direct answers in their scopes.
 
-These are options, not owner-assigned priorities. Current openness of the
-cyclic-enumeration and piecewise-heredity questions needs a completed follow-up
-literature check: citation providers failed during the initial screen.
+The proof also gives a fixed-window Brauer–Thrall theorem over algebraically closed fields. For representation-finite A an infinite window has infinitely many indecomposables even with all cohomology modules fixed (Claims 10–11, proved/agent).
+
+## Joint enumeration
+
+[Claim 12](notes/2026-12-31-204331-joint-counts-by-rank-defect-and-global-dimension.md) gives both linear and cyclic counts by rank, defect, exact global dimension and the Auslander condition. The recurrence uses a marker for cuts surviving expansion. This completes the six items in the original literature map at proved/agent level, with a decision algorithm for the derived-category questions.
 
 ## Corrections and durable obstructions
 
@@ -90,5 +85,4 @@ injective dimension among its nonzero projective right modules.
 The formula `fG(B)=3 findim A` or `3 findim A+1` assumes
 `gldim A=infinity`; fG(B) is not id(B_B) unless the forest finiteness
 criterion also holds. The [v1 audit](notes/2026-11-11-230937-stable-auslander-gorenstein-paper-audit.md#corrections-and-completions-in-v1)
-records local corrections and omitted boundary cases. Its separate
-QPA-only assertion `findim B=5` remains unverified here.
+records local corrections and omitted boundary cases. The [ordinary little finitistic dimension](notes/2026-12-31-201709-little-finitistic-dimension-of-stable-auslander-algebras.md) of B is the same on both sides and exceeds fG(B) by at most one. It is five for the coKupisch series [4,4,4,3], settling the numerical assertion previously withheld in the source audit (Claim 7, proved/agent).

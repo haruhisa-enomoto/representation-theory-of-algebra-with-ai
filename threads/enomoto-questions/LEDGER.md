@@ -3,11 +3,77 @@
 Status: active overview of the owner's 57-question collection
 Publication: [`hexagon:2612.00431v2`](https://hexagonmath.org/2612.00431v2) (*A finite-dimensional counterexample to the telescope conjecture*, 2026-12-04)
 Active mode: directed investigation of the infinite self-orthogonal semibrick and other representation-theoretic pathologies
-Last updated: 2026-12-27T16:07:03+09:00 by Codex /root
+Last updated: 2026-12-31T22:00:31+09:00 by Codex /root
 Claim catalog: [CLAIMS.md](CLAIMS.md)
 Question catalog: [QUESTIONS.md](QUESTIONS.md), ENO-001–ENO-057
 Current answers: [STATUS.md](STATUS.md)
 Source guide: [SOURCES.md](SOURCES.md)
+
+## Full exact abelian subcategories
+
+ENO-048 has a further classification at proved/agent level.
+[Claim 68](notes/2026-12-31-215659-generating-full-exact-abelian-subcategories-over-an-artin-algebra.md) computes closure under kernels and
+cokernels over any Artin algebra by a finite iteration and
+identifies the compact members. [Claim 69](notes/2026-12-31-215659-full-exact-abelian-subcategories-from-semibricks-and-compatible-ideals.md)
+classifies all such subcategories and covers by semibricks,
+compatible ideals and maximal wide subcategories. A lower
+cover of the whole module category can require infinitely
+many generators. The total is 53 complete answers and 4
+without a complete answer.
+
+## Extending results to length categories
+
+ENO-029 has a structural answer at proved/agent level.
+[Claim 65](notes/2026-12-31-215128-which-torsion-intervals-are-recovered-from-subobject-polytopes.md) tests exactly which torsion intervals
+subobject polytopes detect in arbitrary length categories.
+[Claim 66](notes/2026-12-31-215128-a-smooth-newton-polytope-for-a-finite-torsion-lattice.md) gives a smooth lattice polytope
+recovering all wide intervals whenever the torsion lattice is finite,
+with no linearity hypothesis. This also sharpens [Claim 63](CLAIMS.md#63-uniform-size-bounds-from-a-finite-torsion-lattice).
+[Claim 67](notes/2026-12-31-215128-transferring-universal-laws-of-torsion-lattices-from-artin-algebras.md) gives an inverse limit formula and
+transfers all universal laws of order, covers and wide intervals
+from Artin algebras to Hom-finite length categories over commutative
+Artin rings. Endomorphism actions on labels need extra hypotheses.
+At that checkpoint there were 52 complete answers and 5 without a complete answer.
+
+## Realizing finite torsion lattices
+
+[Claim 70](notes/2026-12-31-220031-recovering-a-split-monomial-algebra-from-a-forest-of-pentagons.md) gives an unrestricted Artin decision
+test for ENO-019 when every interval below the join of two
+distinct atoms is a square or pentagon and the pentagon edges
+form a forest. The lattice recovers a split monomial bound
+quiver on each tree.
+
+[Claim 63](notes/2026-12-31-213950-uniform-size-bounds-from-a-finite-torsion-lattice.md) bounds brick lengths and gives a small
+quotient with unchanged torsion lattice. [Claim 64](notes/2026-12-31-213950-a-finite-certificate-for-realizing-a-torsion-lattice.md)
+answers ENO-019 by finite arithmetic certificates at proved/agent
+level. Split realization over some field is decidable and is always
+possible over a finite field when possible at all. For arbitrary
+Artin realization the permutation degrees involve one unbounded
+integer per directly indecomposable factor. The resulting criterion
+is a positive search, with no general decision bound. At that checkpoint there were
+51 complete answers and 6 without a complete answer.
+
+## The full wide lattice
+
+[Claim 61](notes/2026-12-31-213049-serre-complements-and-all-lattice-congruences-of-wide-subcategories.md) gives Serre complements in every principal
+lower interval and a sphere retract when the top has finitely many, at least two,
+simple types. For Artin algebras all congruences form a Boolean lattice
+on the blocks. [Claim 62](notes/2026-12-31-213049-exactly-when-the-wide-lattice-is-semimodular.md) characterizes modularity and
+both semimodular laws by brick-finiteness and at most two simples per
+block. These results answer ENO-035 at proved/agent level, including
+the τ-tilting infinite case. At that checkpoint there were 50 complete answers and 7
+without a complete answer.
+
+## Left finite wide subcategories
+
+ENO-036 has an order-theoretic answer at proved/agent level.
+[Claim 59](notes/2026-12-31-212616-height-and-countability-of-the-left-finite-wide-poset.md) gives countability, exact height and strict
+increase of simple counts over Artin algebras.
+[Claim 60](notes/2026-12-31-212616-every-finite-bounded-poset-below-a-left-finite-wide-subcategory.md) realizes every finite bounded poset as a
+principal interval, even with a semisimple top over a connected
+algebra of global dimension at most two. The poset can lack both
+meets and joins, and covers can skip arbitrarily many simple counts.
+At that checkpoint there were 49 complete answers and 8 without a complete answer.
 
 ## Monobricks in all modules
 
@@ -54,7 +120,7 @@ exactly in E-finite type. There the new arrows change one infinite
 brick at a time. In E-infinite type [free ultrafilters on a semibrick](notes/2026-12-25-010611-covers-of-the-ideal-completion-and-ultrafilters-on-bricks.md)
 give arrows without least labels. These results are proved/agent.
 
-[Claim 51](notes/2026-12-23-135035-one-opposite-side-brick-for-an-ordinary-join-irreducible.md) answers ENO-021 by one opposite-side brick per ordinary join-irreducible over every Artin algebra, up to equality on finite Hom tests. This includes uncountable fields via [the extension construction](notes/2026-12-23-135035-assembling-one-brick-while-keeping-every-finite-test.md). Pure-injectivity and the general same-side finite-quotient version are separate. The total is 48 complete answers and 9 without a complete answer.
+[Claim 51](notes/2026-12-23-135035-one-opposite-side-brick-for-an-ordinary-join-irreducible.md) answers ENO-021 by one opposite-side brick per ordinary join-irreducible over every Artin algebra, up to equality on finite Hom tests. This includes uncountable fields via [the extension construction](notes/2026-12-23-135035-assembling-one-brick-while-keeping-every-finite-test.md). Pure-injectivity and the general same-side finite-quotient version are separate. At that checkpoint there were 48 complete answers and 9 without a complete answer.
 
 ## Projectives and torsion classes in exact categories
 
@@ -74,7 +140,7 @@ The [central fiber and factor formulas](notes/2026-12-23-120723-finite-length-to
 
 ## Wide and IE subcategories
 
-[The walk and color model](notes/2026-12-23-120251-the-wide-lattice-of-a-string-algebra-from-walks-and-colors.md) answers ENO-038 for all string algebras, including infinite sets of band parameters. [The two sets of brick neighbors](notes/2026-12-23-120251-neighborhoods-of-bricks-and-inclusion-of-wide-and-ie-classes.md) give the order, length bounds and a classification for ENO-049 using indecomposable rows. Finite generators suffice for every IE class exactly in brick-finite type. The compactness and length results also address ENO-029 and ENO-035, which remain open-ended. At that checkpoint the catalog counted 40 complete answers and 17 items without a complete answer.
+[The walk and color model](notes/2026-12-23-120251-the-wide-lattice-of-a-string-algebra-from-walks-and-colors.md) answers ENO-038 for all string algebras, including infinite sets of band parameters. [The two sets of brick neighbors](notes/2026-12-23-120251-neighborhoods-of-bricks-and-inclusion-of-wide-and-ie-classes.md) give the order, length bounds and a classification for ENO-049 using indecomposable rows. Finite generators suffice for every IE class exactly in brick-finite type. The compactness and length results also address ENO-029 and ENO-035. At that stage ENO-029 was still open-ended. At that checkpoint the catalog counted 40 complete answers and 17 items without a complete answer.
 
 ## Exact structures
 
@@ -412,7 +478,7 @@ wide-poset conjectures remain open.
 
 The migrated subcat records now provide primary coverage as follows:
 
-- [wide-sperner](../wide-sperner/LEDGER.md): ENO-033–036, with its existing
+- [wide-sperner](../wide-sperner/LEDGER.md): ENO-033–034 and the representation-finite background for ENO-035–036, with its existing
   representation-finite campaign scope and unresolved Hall inequality.
 - [grothendieck-monoid-cancellation](../grothendieck-monoid-cancellation/LEDGER.md):
   ENO-052–054; its all-field hereditary theorem subsumes the mail's Dynkin result.

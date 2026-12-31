@@ -2,7 +2,7 @@
 
 Status: dormant (owner status audit 2026-12-30; last work 2026-12-31)
 Active mode: none (dormant)
-Last updated: 2026-12-31T19:25:17+09:00 by Codex
+Last updated: 2026-12-31T21:59:13+09:00 by Codex
 Claim catalog: [CLAIMS.md](CLAIMS.md)
 Active state: [ACTIVE.md](ACTIVE.md)
 Strand mandate: [CAMPAIGN.md](CAMPAIGN.md)
@@ -47,11 +47,23 @@ Auslander regular algebra has `C = Pi U` (arXiv:2604.02146v1, TeX lines
 1319--1369). The converse holds in order dimension at most two. The general converse
 remains open.
 
-The paper's preceding, more general 1-Gorenstein converse is now refuted by
-the cyclic Nakayama algebra in
-[`paper-conjecture-resolutions:5`](../paper-conjecture-resolutions/CLAIMS.md).
-That witness is cyclic and not an incidence algebra, so it closes the general
-route without deciding the bounded-poset target.
+For candidate pivots p put F_x={p(a) : 0<a≤x}. Test each
+F_x∩↑z with z outside ↑x and F_x. [Claim 6](notes/2026-12-31-214643-testing-coxeter-pivots-on-filters-of-matched-labels.md)
+identifies the Coxeter condition with Euler characteristic one
+on each test, and Auslander regularity with acyclicity on the
+same tests. Actual triangular support already forces the terminal
+terms. [Claim 7](notes/2026-12-31-214832-gluing-along-two-monotone-maps.md)
+preserves and reflects both tests under gluing by equality of
+monotone binary maps whose values reverse under the pivots.
+[Claim 8](notes/2026-12-31-215642-minimal-missing-subsets-and-the-boolean-converse-through-rank-seven.md) proves the converse when the
+MacNeille completion is Boolean and there are no three pairwise
+disjoint minimal missing subsets. In particular the Boolean
+conclusion reaches rank seven over every field.
+
+The more general Coxeter questions in both versions are refuted
+by [PCR Claim 5](../paper-conjecture-resolutions/CLAIMS.md).
+The acyclic v2 examples have unbounded dominant dimension. They
+do not decide the incidence algebra case.
 
 Claim 1 extracts a strictly weaker hypothesis from the proof of
 arXiv:2608.03856v1: an algebra is Auslander--Gorenstein exactly when its

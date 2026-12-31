@@ -641,3 +641,29 @@ Evidence:
 [Applications and arithmetic specialization](notes/2026-11-04-235602-applications-of-normed-bases-and-arithmetic-specialization.md), integral models and homological comparison sections; constructing-agent proof, not independently audited or owner-checked; no novelty claim.
 
 Dependencies: none.
+
+### 28. Intrinsic rank criteria, layer lifting and cubic rigidity
+
+Status: proved/agent
+
+Statement: For every finite-dimensional algebra A over an algebraically
+closed field, let μ be radical composition between indecomposable projective
+representatives of mod A. With C_d, U_r, N, u from §§1–3 of the evidence,
+A admits a normed multiplicative basis exactly when
+u_{dN}(μ) belongs to U_r for r=rank C_d(μ). The test uses only
+dimension-dependent tensor powers and fixed linear maps. With marked
+kernel it gives the rank-stratified locus (5) in Hom_{S-S}(Tor₂^Q(S,S),I)
+where some normed quotient basis lifts, for every extension of claim 19.
+For the reduction C(A) of claim 25, the same rank test applies to a
+quotient tensor extracted from quadratic and cubic Ext operations alone,
+invariant under full higher coordinate changes. Over any field these
+operations up to coordinates determine the split basic input up to
+isomorphism.
+
+Evidence:
+
+[Intrinsic rank tests and the cubic quotient](notes/2026-12-31-193741-intrinsic-ranks-radical-extensions-and-cubic-ext.md),
+§§1–6. Constructing subagent coxeter, not independently audited or owner-checked.
+No efficiency or novelty claim.
+
+Dependencies: 19, 25.

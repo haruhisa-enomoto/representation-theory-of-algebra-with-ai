@@ -1,7 +1,22 @@
 # Active state: bounded-poset Coxeter converse (dormant handoff)
 
 Status: dormant (last work 2026-12-31; parent `terminal-ideas-campaign` completed; see [`LEDGER.md`](LEDGER.md)).
-Last updated: 2026-12-31T19:25:17+09:00 by Codex
+Last updated: 2026-12-31T21:59:13+09:00 by Codex
+
+## Comparison on matched filters
+
+For candidate pivots p put F_x={p(a) : 0<a≤x}. Test each
+F_x∩↑z with z outside ↑x and F_x. [Claim 6](notes/2026-12-31-214643-testing-coxeter-pivots-on-filters-of-matched-labels.md)
+identifies the Coxeter condition with Euler characteristic one
+on each test, and Auslander regularity with acyclicity on the
+same tests. Actual triangular support already forces the terminal
+terms. [Claim 7](notes/2026-12-31-214832-gluing-along-two-monotone-maps.md)
+preserves and reflects both tests under gluing by equality of
+monotone binary maps whose values reverse under the pivots.
+[Claim 8](notes/2026-12-31-215642-minimal-missing-subsets-and-the-boolean-converse-through-rank-seven.md) proves the converse when the
+MacNeille completion is Boolean and there are no three pairwise
+disjoint minimal missing subsets. In particular the Boolean
+conclusion reaches rank seven over every field.
 
 ## Exact live subtarget
 

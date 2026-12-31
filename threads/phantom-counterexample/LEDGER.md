@@ -1,8 +1,8 @@
 # Thread: phantom-based counterexamples
 
-Status: dormant (owner status audit 2026-12-30; last work 2026-10-07)
+Status: dormant (owner status audit 2026-12-30, legacy construction update 2026-12-31)
 Active mode: none (dormant)
-Last updated: 2026-11-30T21:40:34+09:00 by Codex (Extension Conjecture audit)
+Last updated: 2026-12-31T19:54:59+09:00 by Codex
 Claim catalog: [CLAIMS.md](CLAIMS.md)
 Active state: none
 Campaign contract: [CAMPAIGN.md](CAMPAIGN.md)
@@ -38,7 +38,7 @@ return conditions are in [CAMPAIGN.md](CAMPAIGN.md).
   `U=C[t,t^{-1}]` with `|t|=1`.
 - The audited KLS realization is `D_sg(A) ~=_Morita Perf(P tensor U)` for an
   ordinary finite-dimensional complex algebra `A`.
-- A minimal object is an object with `RHom(X,X)=k+k[d]`, `d=+-1`
+- A minimal object is a class-zero object with `RHom(X,X)=k+k[d]`, `d=+-1`
   (CLAIMS 42 and 48).
 - KLS- and Krah-derived claims keep their exact local scope. They are a
   library of constructions and obstructions, not an eligibility filter and
@@ -49,24 +49,32 @@ return conditions are in [CAMPAIGN.md](CAMPAIGN.md).
 
 ## Current theory map
 
-**Current frontier: simultaneous design.** For every `n>=2` an explicit
+**Constructional results.** In ordinary derived categories, class-zero
+minimal objects exist over every field in both degrees. The degree −1
+examples have an adapted exceptional partner (Claim 58). No such
+degree −1 object fits into three consecutive projective terms, even
+with multiplicities. The degree +1 pattern occurs in that window at
+every multiplicity m≥1 over every field. The eight-dimensional example
+at m=1 refutes the inherited dichotomy (Claim 44). The constructions
+make no assertion of membership in any specified phantom.
+
+For every `n>=2` an explicit
 three-simple algebra `A_n` of dimension `2n+7` and global dimension two
 contains a class-zero brick `X_n` with self-Homs `(1,1,1,1)` in degrees
 `0,...,3` and deformation dg model `k<<t,u,v>>`, `du=t^n`, `dv=0`
 (Claim 57). Unrestricted Extension is refuted by [extension-conjecture-proof:100](../extension-conjecture-proof/CLAIMS.md#100-a-loop-with-last-self-extension-in-degree-eight). The separate realization question asks for an ordinary simple with this particular
-dg model; its degree-zero hull alone restores an infinite self-Ext tail.
+dg model. Its degree-zero hull alone restores an infinite self-Ext tail.
+Any realization has exponentially growing bridge Tor and excludes
+central lifts of nonzero radical powers, even with an endomorphism
+twist fixing the complementary idempotent (Claim 59).
 For Boundedness, internal regrading must start from negative odd
 weight-zero self-Hom (Claim 56). In the 25-dimensional Liu--Shen model, the
 thin module `H` gives an explicit nonzero projected brick, but its hull
 surjects onto `k[[s,t,u,v]]`; single cones of projected projectives and
 regradings of the displayed objects stay non-presilting (Claims 53--55).
-Mixed shifts and iterated cones remain open. No named conjecture is
-settled.
+Mixed shifts and iterated cones remain open in that model.
 
-**Method.** Work target-first and construction-second: isolate a finite,
-checkable failure certificate and its known positive boundary, then
-synthesize the smallest promising algebra with the full toolkit. The KLS
-compiler pattern is
+**Historical method.** The KLS compiler pattern is
 
 ```text
 nonzero categorical component P with E(P)=0
@@ -85,7 +93,8 @@ not follow from additive invisibility.
 additive Morita invariant (Claims 1--3). It satisfies FDC, GSC, Nakayama,
 ARC, GPC, TC1, injective generation, big finitistic dimension, lFAC, rFAC,
 and DDLC (Claims 4--6); Keller's singular-Hochschild conjecture holds at the
-graded-algebra level and reduces to one bracket test (Claim 7). Its
+graded-algebra level by Claim 7 and was subsequently settled in the
+split basic case, as recorded below. Its
 one-periodic category is not a selfinjective stable category (Claim 8).
 These positive results do not transfer automatically to a marked
 enlargement (Claim 9).
@@ -110,7 +119,7 @@ periodicity compilers fail (Claim 26). Yamagata returns are bounded for all
 nonzero-rank complexes, the exceptional block, reflected rank-zero
 mutations, and cyclic-cover descents (Claims 31--35).
 
-**Boundedness and presilting.** The current sufficient target is any
+**Boundedness and presilting.** One earlier sufficient target was a
 nonzero presilting object in the total orthogonal of a full-rank presilting
 exceptional collection; the
 [oversized-presilting transfer](../boundedness-counterexample/notes/2026-08-24-124452-oversized-presilting-transfer.md)
@@ -125,7 +134,10 @@ hereditary, gentle, or bipartite radical-square-zero algebras, or in the
 closed skew-gentle cover families (Claims 43--52). Phantoms admit no
 silting object (Claim 47).
 
-**Closed or ineligible targets.** Xi--Zhang, arXiv:2608.29044v1, refute
+**Closed or ineligible targets.** Tang's marked simple refutes
+[numerical GARC](../extension-conjecture-mechanism/notes/2026-11-30-215653-projective-dimension-and-the-auslander-reiten-conditions.md)
+and [Auslander's Condition](../extension-conjecture-mechanism/notes/2026-11-30-225618-moving-the-last-extension.md)
+already with a fixed simple source. Xi--Zhang, arXiv:2608.29044v1, refute
 the Singular Presilting Conjecture
 ([`homological-implications:68`](../homological-implications/CLAIMS.md#68-the-singular-presilting-conjecture-is-false-in-positive-characteristic)),
 so SPC is not a target; Claim 36 remains a valid constructional
@@ -149,31 +161,31 @@ to current entries.
 
 ## Current opportunities
 
-*(Note: Boundedness, Extension, Yamagata, Periodicity, and split-basic Keller singular-Hochschild have all since been resolved in other threads; only the isolated constructional questions below remain open if this dormant thread is ever resumed.)*
+Only the isolated constructional questions below remain in view. The campaign stays dormant.
 
 - Specific dg realization: realize Claim 57's dg model `du=t^n`, `dv=0` at an ordinary
   simple of a finite-dimensional algebra, keeping the negative cells. This
-  differs from the Pagoda model's `dv=[t,u]`.
+  differs from the Pagoda model's `dv=[t,u]`. The necessary conditions of
+  Claim 59 apply.
 - Liu--Shen model: seek a nonzero presilting object through mixed shifts or
   iterated cones of the projected simples (Claim 53).
-- Numerical GARC and Auslander's Condition stay live outside Claim 28.
-  Audit any candidate against Liu--Schulz, Double Nakayama, and tensor or
-  moving-support variants (Claim 30).
-- Yamagata stays live outside Claims 31--35; a new cover needs several
-  rationally permuted arrow colours or a non-cover return mechanism.
-- Minimal objects: the open shapes are middle-term multiplicity at least
-  two (Claim 44), skew-gentle covers with an inner boundary
-  (Claims 51--52), and non-surface-model hosts. A drift-letter witness
-  still needs a field where `-q` has infinite order and an all-degree
-  cross-vanishing proof.
+- Minimal objects exist in ordinary derived categories (Claim 58).
+  The ordinary three-term question is settled in both signs (Claim 44).
+  The specified phantom and remaining skew-gentle cases are separate
+  (Claims 51–52).
 - Marked KLS enlargement: reopen only for a different perpendicular object
   or a proof that the localized relative dualizing module fails to generate
   (Claim 9).
-- Keller's singular-Hochschild conjecture: the bracket test of Claim 7 has
-  lower expected value until a brace-level mismatch is visible.
 
 ## Corrections and durable obstructions
 
+- The Euler bound for total self-Hom dimension two gives an odd second
+  degree. Neither shifting the object nor passing to the triangulated
+  opposite changes that degree. Claims 42, 45 and 58 supersede the
+  earlier sign shortcuts.
+- At multiplicity one the relative loop endomorphisms need not extend
+  to the full three-term complex. Claim 44 corrects the old dichotomy
+  without changing the recorded finite computations.
 - `K_0(D_sg(A))=0` makes the KLS Cartan matrix unimodular at infinite global
   dimension. This refutes an unnamed converse, not the Cartan determinant
   conjecture.

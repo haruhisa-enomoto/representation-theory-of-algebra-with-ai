@@ -73,29 +73,25 @@ Consequently, it cannot change the truth of the finite-field version of
 Auslander–Reiten. The same conclusion holds for finitistic dimension,
 Gorenstein symmetry, and Cartan determinant over a fixed finite field.
 
-The accompanying argument goes further for Auslander–Reiten, little
-finitistic dimension, and Gorenstein symmetry: their universal
-finite-dimensional versions over arbitrary fields, over algebraically
-closed fields, and over C are also invariant under forcing. The reason is
-that failures can be described over countable fields with sufficiently
-simple logical conditions. The algebraic reduction is recorded as
-**proved/agent**, using a standard absoluteness theorem from logic; it has
-not received an independent audit. See the [claim catalog](CLAIMS.md) for
-the exact scope and proof links.
+This conclusion now extends to all Artin algebras, including
+those with mixed-characteristic coefficients. The strongest restriction
+applies to Cartan determinant. Any failure, even over a huge field,
+would give a failure with a finite description that could be checked
+by integer arithmetic. So if the conjecture were independent, it
+would be true in the ordinary natural numbers. See the
+[finite-certificate argument](notes/2026-12-31-211030-arithmetic-forms-over-all-artin-algebras.md).
+
+There is also a result for arbitrary modules over a fixed left
+Artinian ring. Its big finitistic dimension is the supremum of all
+finite projective dimensions of these modules. Forcing can add
+modules, but [cannot change this supremum](notes/2026-12-31-210917-finite-certificates-for-big-finitistic-bounds.md).
+These are agent proofs without independent audits or owner checks.
 
 **Invariance under forcing does not imply provability in ZFC.** Even a
 statement purely about integers may be unprovable. The distinction is
 between changing which infinite sets are available and the limitations of
 a system of proof. An independence proof for an arithmetic statement cannot
 simply consist of forcing its truth to change.
-
-My present assessment is that independence is a legitimate possibility,
-but there is no positive evidence for it in this initial investigation of
-Auslander–Reiten, little finitistic dimension, Gorenstein symmetry, and
-Cartan determinant. The checked sources and targeted searches yielded no
-independence theorem for those conjectures. I would continue the algebraic
-attacks. A useful role for logic is to clarify precisely what would count
-as a counterexample and which methods could establish unprovability.
 
 The [thread ledger](LEDGER.md) links the technical arguments and source
 checks. **Update (December 2026):** three of the four conjectures above —

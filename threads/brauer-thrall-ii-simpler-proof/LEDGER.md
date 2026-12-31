@@ -2,7 +2,7 @@
 
 Status: resolved (Artin BTII proved/agent without BGRS in Claim 12 & Claim 19; arbitrary-field case proved/literature via `hexagon:2612.04906v1` in Claim 17)
 Active mode: none (target achieved; optional simplification/audit open)
-Last updated: 2026-12-23T14:32:31+09:00 by Codex
+Last updated: 2026-12-31T21:44:21+09:00 by Codex
 Claim catalog: [CLAIMS.md](CLAIMS.md)
 Active state: none
 
@@ -95,7 +95,10 @@ For the stronger assertions about representatives defined over constants on the 
   earlier theorem that a representation-infinite algebra over a perfect field
   is not endolength-discrete, so it does not by itself replace the classical
   fixed-endolength starting step.
-- The [idempotent deletion step](notes/2026-12-16-012548-deletion-and-the-first-family.md) cited by Tang lacks a reverse implication in the published proof. [Discrete subspace problems are finite](notes/2026-12-16-030842-discrete-subspace-problems-are-finite.md) now proves exactly the algebraically closed input of Tang's endolength paper without that transfer. It uses the [small rectangles and pair bounds](notes/2026-12-16-030717-local-rows-and-pair-bounds.md), a minimal-row count giving separation, and a root argument. Status proved/agent. The unrestricted ditalgebra statement remains disputed.
+- The [idempotent deletion step](notes/2026-12-16-012548-deletion-and-the-first-family.md) cited by Tang lacks a reverse implication in the published proof. [Discrete subspace problems are finite](notes/2026-12-16-030842-discrete-subspace-problems-are-finite.md) now proves exactly the algebraically closed input of Tang's endolength paper without that transfer. It uses the [small rectangles and pair bounds](notes/2026-12-16-030717-local-rows-and-pair-bounds.md), a minimal-row count giving separation, and a root argument. Status proved/agent. [The rectangular theorem and normalization](../bounded-endomorphism-rings/notes/2026-12-31-214421-the-first-family-after-deletion-in-rectangular-problems-and-connections.md)
+also repair the inference for the constant connection category used
+in Tang's Loewy-length argument (proved/agent). The unrestricted
+ditalgebra statement remains disputed.
 - The separate tree approach starting with [two rows](notes/2026-12-16-014644-the-subspace-problem-with-at-most-two-rows.md) includes [trees of triangles](notes/2026-12-16-024841-trees-of-triangles.md) and [forests of positions](notes/2026-12-16-025423-cycles-of-objects-and-forests-of-positions.md). It is no longer necessary to settle the remaining cycle cases by that method.
 - The published multiplicative-basis paper ([`hexagon:2610.00505v1`](https://hexagonmath.org/2610.00505v1), `PALOMAR-2026-10-23-000004`) is restricted to
   representation-finite algebras.  An actual BTII proof would require

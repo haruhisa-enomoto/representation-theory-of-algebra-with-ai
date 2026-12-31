@@ -1,7 +1,6 @@
 # Full-resolution target: categorical recognition of normed bases
 
-Status: unresolved; tensor-reconstruction equivalence proved/agent,
-but its earlier assessment as completion is retracted
+Status: full rank criterion proved/agent on 2026-12-31, without independent audit or owner check
 Date: 2026-11-01
 
 ## Owner direction
@@ -55,6 +54,10 @@ If a handoff becomes necessary, state the strongest result and precise missing
 step and leave the general target unresolved. No time or token limit was set
 by the owner.
 
+## Resolution on 2026-12-31
+
+[Claim 28](CLAIMS.md#28-intrinsic-rank-criteria-layer-lifting-and-cubic-rigidity) supplies a [category-invariant rank criterion](notes/2026-12-31-193741-intrinsic-ranks-radical-extensions-and-cubic-ext.md) in the full stated scope. It uses composition in the given radical on indecomposable projectives and fixed subspaces of dimension-dependent tensor powers. Both directions are proved by the constructing subagent coxeter. The proof includes the marked radical extension and cubic Ext versions. The earlier withdrawal concerning Claim 17 remains in force. No efficiency or novelty claim is made.
+
 ## Initial attack
 
 Test a categorical reconstruction route using exact symmetric associative
@@ -89,16 +92,15 @@ the basis decomposition in dual form. [Claim 17](CLAIMS.md#17-first-extension-an
 tensor-reconstruction reformulation, not a demonstrated substantially
 independent intrinsic recognition principle. Its mathematical statement and
 proved/agent status remain; no exact prior source for the whole package is
-claimed. The stronger target in familiar categorical or homological data
-remains unresolved. The reconstruction and its counterexamples were not independently audited, and no
+claimed. At that point the stronger target in familiar categorical or homological data
+remained unresolved. The reconstruction and its counterexamples were not independently audited, and no
 manuscript revision or novelty claim is authorized by this checkpoint.
 
 The subsequent [bounded-data obstruction](notes/2026-11-01-093446-bounded-homological-data-do-not-detect-multiplicative-bases.md)
 rules out recognition from uniformly bounded module lengths and higher-Ext
 arities, even together with the full ordinary Yoneda algebra of the simples.
 This is a proved/agent limitation on possible routes, not completion or a
-claim that the general categorical target is impossible. The next positive
-route must admit algebra-dependent depth or genuinely global categorical data.
+claim that the general categorical target is impossible. Claim 28 uses dimension-dependent tensor powers of global categorical data.
 
 The [internal-action theorem](notes/2026-11-01-130029-internal-actions-and-injective-reflection.md)
 now supplies a full-scope homological formulation of the auxiliary-product
@@ -111,5 +113,4 @@ and homological properties, and separability would be too strong. The
 criterion removes the explicit reducedness axiom from the statement but
 detects the same coefficient obstruction in its proof. Its assessment
 therefore does not automatically upgrade the stronger target beyond
-reconstruction to complete; existence of the auxiliary product has not
-received an independent intrinsic recognition test.
+reconstruction to complete; Claim 28 gives a separate intrinsic test.

@@ -2,7 +2,7 @@
 
 Status: active
 Active mode: pivoting resolution campaign on FDA23-061. FDA23-068 was released unresolved. FDA23-042 has since been refuted.
-Last updated: 2026-12-23T16:53:39+09:00 by Codex
+Last updated: 2026-12-31T21:36:01+09:00 by Codex
 Claim catalog: [`CLAIMS.md`](CLAIMS.md)
 Question catalog: `QUESTIONS.md` (`FDA23-001`--`FDA23-070`)
 Status audit: [`STATUS.md`](STATUS.md) (53 of 70 resolved)
@@ -68,9 +68,23 @@ The Artin argument yields [individual nilpotence](../brauer-thrall-ii-simpler-pr
 
 ## Fixed quiver and bounded global dimension
 
+[Claim 101](notes/2026-12-31-212545-prescribed-global-dimension-by-trails-and-component-weights.md) gives a criterion for
+[FDA23-040](status/FDA23-040.md) through degree four for every quiver over
+every field. For quadratic monomial quotients use directed trails in
+every degree d≥2. For arbitrary ideals and components which are singletons,
+directed cycles or two-vertex cycles with one return arrow, a weighted
+longest path in the condensation gives the maximum. Every intermediate
+dimension at least two occurs. General prescribed dimension remains open.
+
 On the fixed loopless three-vertex quiver with five arrows in every ordered direction between distinct vertices, admissible monomial quotients of finite global dimension have unbounded dimension over every field. This refutes [FDA23-042](status/FDA23-042.md). The conditional FDA23-041 remains open. [Proof audit](notes/2026-12-05-144830-tang-endo-wildness-and-fixed-quiver.md)
 
-[Claim 77](notes/2026-11-21-074639-fixed-quiver-monomial-global-dimension-three.md) bounds the dimension of all monomial quotients of global dimension at most three for every fixed finite quiver. It gives a Cartan order criterion for arbitrary relations and a general necessary obstruction. For monomial global dimension four bound the multiplicities of projective-dimension-one path ideals in an individual annihilator; for arbitrary relations test the vertex-deletion and second-syzygy top obstruction. The derived-class question FDA23-045 is resolved below.
+[Claim 102](notes/2026-12-31-212750-repetition-in-normal-paths-forces-long-projective-resolutions.md) settles [FDA23-041](status/FDA23-041.md)
+for all monomial quotients. A fixed quiver and a common global dimension
+bound give a computable dimension bound, independent of the field.
+Hence on Tang's three-vertex quiver both suprema are infinite.
+For arbitrary relations [Claim 77](notes/2026-11-21-074639-fixed-quiver-monomial-global-dimension-three.md)
+gives a Cartan order criterion and a vertex-deletion and second-syzygy
+top test in degree three.
 
 ## Unbounded global dimension in one derived class
 
@@ -426,7 +440,11 @@ fields: a stable component containing infinitely many modules of one
 composition length should have shape Z A∞. The
 [allocation and source audit](notes/2026-09-10-114925-liu-allocation-and-a-branching-mesh-obstruction.md)
 checks Liu's original Problem 2 and the stronger single-orbit theorem.
-The original stable-part convention is retained. The target is unresolved.
+The original stable-part convention is retained.
+[Claim 103](notes/2026-12-31-213511-bounded-lengths-with-finitely-many-branching-orbits.md) now gives Liu's conclusion
+whenever only finitely many τ-orbits have at least three incoming
+stable arrows counting multiplicities. This includes cases with
+outside middle summands. Infinite branching remains open.
 
 [Claim 7](CLAIMS.md#7-numerical-mesh-conditions-do-not-force-lius-component-conclusion)
 gives an exact branching translation quiver with a positive integral

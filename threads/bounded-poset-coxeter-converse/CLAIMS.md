@@ -98,3 +98,52 @@ Statement: Over any field the Coxeter pivot condition implies Auslander regulari
 Evidence: [Boolean completions, perfection and the small ranks](notes/2026-12-31-191828-boolean-completions-and-the-coxeter-converse.md)
 
 Dependencies: Claims 1–3.
+
+### 6. Actual triangular support and the filter criterion
+
+Status: proved/agent
+
+Statement: For a split basic acyclic algebra, actual occurrence of I_t
+in the coresolution of P_x only when p⁻¹(t)≤x, for a permutation p
+and reachability order, is equivalent to the reverse actual support
+on projective resolutions of injectives and to Auslander regularity
+with these pivots. For bounded posets with p(0)=1 and x≰p(x) for x≠0 put F_x={p(a):0<a≤x}. On
+the filters F_x∩↑z with z outside ↑x and F_x, Euler characteristic
+one is exactly the Coxeter condition with pivots p, while acyclicity
+over the field is exactly Auslander regularity with those pivots.
+
+Evidence: [Matched filters and triangular support](notes/2026-12-31-214643-testing-coxeter-pivots-on-filters-of-matched-labels.md)
+
+Dependencies: Claims 1–3 and arXiv:2604.02146v1 lines 1321–1352.
+
+### 7. Gluing along a binary chain
+
+Status: proved/agent
+
+Statement: On bounded posets with specified permutations p_i and
+monotone binary maps f_i such that f_i(p_i(x))=1−f_i(x), the
+induced subposet where both colors agree, with the componentwise
+permutation, preserves and reflects both the Coxeter pivot test and
+Auslander regularity with those pivots. For Boolean completions the
+two tests reduce respectively to Euler characteristic one and
+acyclicity on the same nonempty intersections of two label sets,
+restricted to nonempty members of the poset.
+
+Evidence: [Gluing and reflection](notes/2026-12-31-214832-gluing-along-two-monotone-maps.md)
+
+Dependencies: Claims 5 and 6.
+
+### 8. Disjoint minimal missing subsets and rank seven
+
+Status: proved/agent
+
+Statement: For a finite bounded poset with Boolean MacNeille completion
+in any rank, if no three inclusion-minimal missing subsets are pairwise
+disjoint, the Coxeter condition forces the whole Boolean lattice or
+exactly the two-block construction of Claim 5. Hence the converse
+holds in this class over every field. In rank seven the disjointness
+hypothesis is automatic under the Coxeter condition.
+
+Evidence: [Boolean polynomial and pair counts](notes/2026-12-31-215642-minimal-missing-subsets-and-the-boolean-converse-through-rank-seven.md)
+
+Dependencies: Claim 5.

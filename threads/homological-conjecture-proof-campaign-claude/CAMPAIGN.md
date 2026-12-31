@@ -2,7 +2,7 @@
 
 Status: dormant / legacy proof umbrella (unrestricted & unrestricted Ω-finite Extension refuted; `GBC_all` refuted over every field; elementary Ω-finite Extension open)
 Date: 2026-08-07T21:01:42+09:00
-Last updated: 2026-11-30T21:58:50+09:00 by Codex
+Last updated: 2026-12-31T20:01:29+09:00 by Codex
 Agent: claude
 
 ## Objective
@@ -29,12 +29,7 @@ The owner's latest task is its Ω-finite case, where the syzygies of S
 involve only finitely many isomorphism classes of indecomposable summands.
 The [audited counterexample](../extension-conjecture-proof/notes/2026-11-30-213851-tang-extension-counterexample-audit.md) refutes the full conjecture. The [syzygy proof](../extension-conjecture-mechanism/notes/2026-11-30-215653-projective-dimension-and-the-auslander-reiten-conditions.md#why-passing-to-syzygies-cannot-produce-an-arc-witness-here) excludes the Ω-finite hypothesis for its marked simple. The restricted problem and the proof-only umbrella remain open.
 
-The [ledger](LEDGER.md#current-result) owns the current state. Through
-round 56 it records loop-power and bridge-cycle criteria and a
-coordinate-minimality criterion at `proved/agent` status. The unresolved
-step is to obtain the required direct-summand splittings in general.
-See the [round 56 note](notes/2026-09-02-135044-cycle-theorems-and-coordinate-minimal-loop-powers.md).
-Current work is proof only, as directed by the owner on September 2.
+The [ledger](LEDGER.md#current-result) owns the current state. The December legacy update proves [Extension for level-two corners and approximation classes](notes/2026-12-31-200129-approximation-and-a-finite-projective-dimension-test-for-extension.md) and [reduces the elementary Ω-finite case to finite fields](notes/2026-12-31-200129-the-finite-syzygy-diagram-descends-to-finite-fields.md) at proved/agent status. The latter note corrects the round 54 graph and cap statements. The [round 56 criteria](notes/2026-09-02-135044-cycle-theorems-and-coordinate-minimal-loop-powers.md) remain valid under their splitting hypotheses. The unrestricted elementary Ω-finite assertion remains unresolved. This dormant record retains the September 2 proof-only direction.
 
 ## Historical opening route: Gorenstein bimodule conjecture
 

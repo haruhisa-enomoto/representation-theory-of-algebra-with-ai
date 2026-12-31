@@ -68,3 +68,20 @@ Evidence:
 - [Truncated Koszul algebras and the bilinear-form obstruction](notes/2026-11-04-222431-fixed-algebra-obstruction-without-differential-conditions.md).
 
 Dependencies: none; explicit constructions and proofs in the evidence.
+
+### 4. A decomposable differential still allows multiplication obstructions
+
+Status: proved/agent
+
+Statement: Over every field a fourteen-dimensional local dg algebra in
+chain degrees −2,−1,0 with ∂J⊆J² is quasi-isomorphic to k[x]/(x²)
+and has d(d+3)/2 indecomposable types in C_d for every d≥1. It has
+no homogeneous basis with each product zero or a scalar multiple of
+one basis element, even without requiring the unit. The same obstruction
+for bases respecting primitive corners occurs on a five-vertex directed
+dg algebra with every window finite, and on a dg algebra concentrated
+in degrees −1,0 with C₂ finite. Both also satisfy ∂J⊆J².
+
+Evidence: [Three-line and four-line obstructions](notes/2026-12-31-204638-no-multiplicative-basis-even-without-linear-differential-terms.md) (constructing agent, no independent audit or owner check).
+
+Dependencies: none. The needed truncation argument is included.

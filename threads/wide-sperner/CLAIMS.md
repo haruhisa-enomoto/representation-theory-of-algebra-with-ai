@@ -638,3 +638,20 @@ Evidence:
 - [Quotients of a doubled line and successive sign choices](notes/2026-12-23-001229-quotients-of-a-doubled-line-and-successive-sign-choices.md).
 
 Dependencies: 52, 55, brick-semibrick-bicompact:142, 143.
+
+### 57. A Boolean decomposition preserving paths in one direction
+
+Status: proved/agent
+
+Statement: Over every field, for every orientation of a path and
+one chosen direction, wide has a symmetric Boolean decomposition
+preserving exactly which paths in that direction act nontrivially
+on some simple object of the wide. It restricts to all quotients
+killing paths in that direction and differences of nested such
+lists. The endpoint attachment of Claim 54 also works with a path
+quotient on the marked side when its path relations point the way
+of the incident arrow.
+
+Evidence: [Noncrossing recursion with interval tests](notes/2026-12-31-215833-a-boolean-decomposition-preserving-every-path-in-one-direction.md)
+
+Dependencies: Claim 54 for the interval model and attachment.

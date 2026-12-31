@@ -1,8 +1,8 @@
 # Thread: Multiplicative bases of dg algebras
 
-Status: resolved (unrestricted fixed-algebra basis assertion refuted 2026-11-04)
+Status: resolved (fixed-algebra assertion refuted 2026-11-04, also with ∂J⊆J² on 2026-12-31)
 Active mode: none
-Last updated: 2026-11-04T22:24:31+09:00 by /root (Codex)
+Last updated: 2026-12-31T20:46:38+09:00 by Codex
 Claim catalog: [CLAIMS.md](CLAIMS.md)
 Active state: none
 Question catalog: none
@@ -48,6 +48,7 @@ remains a separate formulation, not this thread's selected definition.
 
 ## Current theory map
 
+- [Claim 4](notes/2026-12-31-204638-no-multiplicative-basis-even-without-linear-differential-terms.md): even under ∂J⊆J², multiplication can fail over every field, allowing arbitrary scalar products. The local example is quasi-isomorphic to the dual numbers. Directed examples include one in the literal two-layer chain range.
 - [Claim 3](CLAIMS.md#3-finite-windows-do-not-force-a-basis-of-the-given-dg-algebra):
   connected local dg algebras quasi-isomorphic to k need not have homogeneous
   unsigned multiplicative bases, even with no differential compatibility;
@@ -69,14 +70,7 @@ the algebra by a finite-dimensional quasi-isomorphic dg model.
 
 ## Current opportunities
 
-The owner selected the fixed-algebra question. Its unrestricted version is
-now refuted, even without conditions on the differential, so any positive
-theorem needs further hypotheses on the given presentation or a weaker basis
-property. The new examples have linear differentials on J/J²; they do not
-settle unsigned basis existence when ∂J⊆J². That is a possible next
-restriction, not a proved sufficiency criterion or a new owner mandate.
-Questions allowing finite quasi-isomorphic replacements remain separate and
-are not substituted for the owner's selected target.
+The selected fixed-algebra assertion fails even with ∂J⊆J² and in the literal chain range for every d≥2. Every new counterexample has a finite quasi-isomorphic model with a path basis. The replacement question remains separate from the owner's selected target.
 
 The extended-module thread owns the
 dg-standardness and finite-window results. The

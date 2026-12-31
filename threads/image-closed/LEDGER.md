@@ -2,11 +2,11 @@
 
 Status: dormant (owner status audit 2026-12-30; legacy results updated 2026-12-31)
 Active mode: none (dormant)
-Last updated: 2026-12-31T19:24:45+09:00 by Codex
+Last updated: 2026-12-31T21:59:00+09:00 by Codex
 Claim catalog: CLAIMS.md
 Active state: none
 
-Question concordance: [ENO-048–049](../enomoto-questions/notes/2026-09-12-222509-sibling-remap-and-representation-finite-ar-scope.md).
+Question concordance: [ENO-048–049](../enomoto-questions/notes/2026-09-12-222509-sibling-remap-and-representation-finite-ar-scope.md). [ENO-048](../enomoto-questions/STATUS.md#eno-048) now also has a classification of full exact abelian subcategories and their covers over Artin algebras (proved/agent).
 
 ## Owner direction
 

@@ -615,7 +615,7 @@ Dependencies: none
 
 Status: verified-computationally: all 8,587 nonzero torsion-free classes of the 65 algebra sides stored in the `GF(2)` Markov-fiber census of claim 7.
 
-Statement: For each of these classes, the dimension vectors of its indecomposables generate the full coordinate lattice of their support, and the monoid they generate is normal. No non-normal dimension monoid of a torsion-free class over a representation-finite algebra is known.
+Statement: For each of these classes, the dimension vectors of its indecomposables generate the full coordinate lattice of their support, and the monoid they generate is normal.
 
 Evidence:
 
@@ -623,3 +623,36 @@ Evidence:
 - [Context](notes/2026-11-25-132752-normality-of-dimension-monoids-counterexample-and-positive-cases.md)
 
 Dependencies: 7
+
+### 28. Saturation and integer decomposition of submodule dimensions
+
+Status: proved/agent
+
+Statement: For an Artin algebra suppose the classes of each finite semibrick
+extend to a basis of the ambient composition lattice L. This holds for every
+representation-finite Artin algebra and every τ-tilting finite algebra
+over any field. In any wide subcategory W let D(X) be the ambient classes
+of W-subobjects of X and P(X) their convex hull. For any finite list of
+objects of W, the lattice points in the sum of their polytopes are precisely
+the sums of one element of each D(X). In particular D(X) = P(X) ∩ L.
+Every X of class m z with z integral and m > 0 has a W-filtration with m
+successive quotients of class z.
+
+Evidence: [Integral midpoints and the lattice of a maximizing face](notes/2026-12-31-205810-saturation-of-submodule-dimensions-by-integer-midpoints.md)
+
+Dependencies: 13, 16
+
+### 29. Normality of dimension monoids in finite type
+
+Status: proved/agent
+
+Statement: Under Claim 28, any additive subcategory C of W closed under
+W-subobjects or W-quotients has d(C) = cone(d(C)) ∩ L in the ambient
+composition lattice. For a representation-finite Artin algebra or
+τ-tilting finite algebra over any field, all torsion, torsion-free,
+ICE-closed and IKE-closed subcategories have normal affine dimension
+monoids and normal exact Grothendieck monoids.
+
+Evidence: [Filtration and cone formula](notes/2026-12-31-205810-saturation-of-submodule-dimensions-by-integer-midpoints.md#consequences)
+
+Dependencies: 16, 17, 28

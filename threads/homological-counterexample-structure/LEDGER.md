@@ -1,8 +1,8 @@
 # Thread: Structure and consequences of homological counterexamples
 
-Status: dormant (owner status audit 2026-12-30; last note 2026-10-08; resolving counting moved to `resolving-pic`)
+Status: dormant (owner status audit 2026-12-30; last note 2026-12-31; resolving counting moved to `resolving-pic`)
 Active mode: none (dormant)
-Last updated: 2026-12-27T11:04:34+09:00 by Codex /root
+Last updated: 2026-12-31T19:39:39+09:00 by Codex
 Claim catalog: [CLAIMS.md](CLAIMS.md)
 Active state: none
 
@@ -54,7 +54,7 @@ subcategories of mod A (Krause–Solberg). A finite injective cogenerator is
 automatic as well, by the recorded agent construction using Auslander–Reiten's
 filtration theorem and enough relative injectives. Equality of its number of
 indecomposable summand types with |A| holds for every **split pair** and over **every algebraically closed field in every characteristic** by [resolving-pic:148, 154](../resolving-pic/CLAIMS.md)
-(`proved/agent`, independently audited in [2026-12-27-154850](../resolving-pic/notes/2026-12-27-154850-independent-audit-of-resolving-pic-over-every-characteristic.md); Lean 4 formalization submitted to Palomar as `hun1emyo1gtm` in `resolving-pic-formalization`). Its equivalent good Wakamatsu formulation holds there.
+(`proved/agent`, independently audited in [2026-12-27-154850](../resolving-pic/notes/2026-12-27-154850-independent-audit-of-split-and-algebraically-closed-resolving-pic.md); Lean 4 formalization submitted to Palomar as `hun1emyo1gtm` in `resolving-pic-formalization`). Its equivalent good Wakamatsu formulation holds there.
 The general nonsplit field and Artin cases remain open. Gproj A always has
 injective cogenerator A, and is functorially finite for virtually Gorenstein
 algebras or when Gproj A has finite representation type.
@@ -100,18 +100,28 @@ The implication map retains ownership of transfer theorems and its existing
 claims. This survey supplies a reading path and additional structural
 prerequisites, not a second refutation registry.
 
-## Current opportunities
+## Structural consequences over every field
 
-- Extract the full torsion-theoretic consequences in Martínez-Villa's 1994
-  paper, beyond the approximation criterion already matched.
-- Develop the Wakamatsu bimodule and cotorsion-pair side, distinguishing
-  completeness in all modules from approximations by finite modules.
-- Compare the original ARC witness, its derived-equivalent algebras, and
-  its endomorphism transfers; retain the adjoint and perfectness hypotheses
-  for singular-equivalence results.
-- Extend the survey to Auslander-condition counterexamples and the
-  failure of syzygy-intersection approximation using the existing map's
-  claims 60–61, and to the exact scope of finite-generation obstructions.
+The [Martínez-Villa source matches and module criterion](notes/2026-12-31-193038-stable-functor-torsion-and-explicit-failures-of-approximation.md)
+identify torsion-theoretic failures in the stable functor category.
+Over Γ_k of [hexagon:2612.03817v1](https://hexagonmath.org/2612.03817v1),
+the quotient simple has no right approximation by the finite syzygy
+intersection. An explicit almost split sequence witnesses the lifting
+obstruction (Claims 5–7). The [Wakamatsu pair comparison](notes/2026-12-31-193318-wakamatsu-cotorsion-pairs-and-the-size-of-dominant-dimension-approximations.md)
+shows that both associated cotorsion pairs fail completeness in finite
+modules but are complete in all modules. At that simple the minimal right
+approximation in all modules has infinite-dimensional pure-injective
+domain and infinite-id kernel. The same note gives the bimodule
+calculation and the arbitrary-field obstruction to finite generation
+over Hochschild subalgebras (Claims 8–9).
+
+The [canonical tilting comparison](notes/2026-12-31-193520-following-the-injective-arc-witness-through-canonical-tilting.md)
+tracks the actual derived images of an injective ARC witness and the
+quotient simple. Already on Γ_k there are indecomposable ARC witnesses
+of every finite injective dimension (Claim 10). The new deductions are
+`proved/agent`, without independent audit. The [survey](SURVEY.md)
+also records the broader Auslander-condition implications using
+[homological-implications:60–61](../homological-implications/CLAIMS.md#60-agc-as-contravariant-finiteness-of-the-syzygy-intersection).
 
 ## Boundaries
 
@@ -121,7 +131,7 @@ counterexample, the Chen–Xi 2025 criterion additionally needs the stated
 regular Ext vanishing; the strongly Morita case is a separate corollary.
 The resolving category X_W is not automatically the whole perpendicular
 category. Neither structural PIC with functorial finiteness nor ordinary
-Gorenstein symmetry is refuted by the exact-category example alone (subsequently, ordinary GSC is refuted over every field in `hexagon:2612.01488v1` / `PALOMAR-2026-12-23-000024`, finite-pd Boundedness is refuted over every field in `boundedness-counterexample:84`, all-ring ARC & symmetric TC2 are proved in `hexagon:2612.03817v1` / `PALOMAR-2026-12-24-000158`, and functorially finite resolving PIC is proved for split pairs and over every algebraically closed field in `resolving-pic:148`).
+Gorenstein symmetry is refuted by the exact-category example alone (subsequently, ordinary GSC is refuted over every field in `hexagon:2612.01488v1` / `PALOMAR-2026-12-23-000024`, finite-pd Boundedness is refuted over every field in `boundedness-counterexample:84`, counterexamples to all-ring ARC and symmetric TC2 are given in `hexagon:2612.03817v1` / `PALOMAR-2026-12-24-000158`, and functorially finite resolving PIC is proved for split pairs and over every algebraically closed field in `resolving-pic:148`).
 
 The initial collection is selective and does not claim exhaustive coverage
 or priority for the consequences. Historical assertions of openness in the

@@ -509,3 +509,27 @@ Evidence:
 - [Projective presentation calculation over k[x,y]/(x,y)²](notes/2026-11-21-195137-reduced-power-splitting-and-local-whitehead.md#2-whitehead-splitting-independence-over-kxyxy²).
 
 Dependencies: zfc-independence:5.
+
+### 40. One epimorphism to a simple over every brick-infinite algebra
+
+Status: proved/agent
+
+Statement: For every brick-infinite finite-dimensional algebra A over any field k there are a simple S and one epimorphism f:U→S with ℵ₀ ≤ dim_k U ≤ |k|^ℵ₀ such that, in the absence of uncountable measurable cardinals, the maps from C(f)={X ∈ Mod A | Hom_A(X,f) is bijective} to S have no weakly terminal set. Under weak Vopěnka's principle C(f) is coreflective. For the ordinary Kronecker algebra S is the source simple, and over F₂ existence of a right C(f)-approximation of S for one fixed f is independent of ZFC relative to consistency of ZFC with weak Vopěnka's principle.
+
+Evidence:
+
+- [Transfer of the single test and control of arbitrary factorizations](notes/2026-12-31-192515-a-single-kronecker-test-and-coreflections-over-finite-dimensional-algebras.md#the-single-test).
+
+Dependencies: lpac-implications:1, brick-semibrick-bicompact:103.
+
+### 41. Coreflections of all colimit-closed full subcategories
+
+Status: proved/agent
+
+Statement: Over any ring a full replete colimit-closed subcategory of all modules is coreflective if its torsion closure is Gen(G) for one module. Over any finite-dimensional algebra A over any field, coreflectivity of every such subcategory is equivalent to τ-tilting finiteness of A or full Vopěnka's principle. It suffices to require right approximations of all simples by the semisimple abelian such subcategories closed under ambient kernels. In the absence of uncountable measurable cardinals, τ-tilting finiteness is equivalent to existence of a right C(f)-approximation of S for every simple S and every epimorphism f:U→S.
+
+Evidence:
+
+- [Maximal quotients and semisimple subcategories](notes/2026-12-31-192515-a-single-kronecker-test-and-coreflections-over-finite-dimensional-algebras.md#all-colimit-closed-subcategories).
+
+Dependencies: lpac-implications:6, lpac-implications:32, lpac-implications:40, brick-semibrick-bicompact:103.

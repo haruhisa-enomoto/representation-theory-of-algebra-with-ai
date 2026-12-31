@@ -2,7 +2,7 @@
 
 Status: dormant (owner status audit 2026-12-30; last work 2026-12-31)
 Active mode: none (dormant)
-Last updated: 2026-12-31T18:23:32+09:00 by Codex
+Last updated: 2026-12-31T20:39:28+09:00 by Codex
 Claim catalog: [CLAIMS.md](CLAIMS.md)
 Active state: none
 
@@ -56,12 +56,24 @@ checks all 64 labelled representatives and 192 insertions. Using these
 transitions reaches 44 of the 61 convex classes. This is not a general
 subdivision realization theorem.
 
-AHIKM already prove an arbitrary-rank half-fan correspondence under
-silting mutation. It supplies a rigorous rank-three rotation of one
-half-space, but not control of the complementary half or a general
-complete-fan rotation rule. The same diagnostic gives a source-entry-14
-counterexample to arbitrary changes of the distinguished projective
-cone pair, even when sign-coherence and wall-normal tests pass.
+AHIKM identify the negative half of the starting fan with the positive
+half after left silting mutation. For the [complementary half](notes/2026-12-31-203233-complementary-half-and-double-mutation.md),
+the incoming module over the remaining corner and its action suffice.
+Successive mutations at that vertex track successive syzygies. Mutating
+back after restarting at the new stalk algebra gives an explicit quotient.
+This yields an exact [gluing criterion](notes/2026-12-31-203328-gluing-by-a-common-quotient.md)
+when prescribing both mutation algebras. Any elementary halves over the
+same field with an unsubdivided common coordinate section can be glued.
+
+The [rank-three constructions](notes/2026-12-31-203448-fork-mutations-and-failure-of-gluing.md)
+show why the full marked starting fan alone cannot determine its mutation.
+From a fixed incoming fork fan, the actual complementary half after left
+mutation can be any elementary half with that coordinate section, even
+an incomplete one. In contrast, operation 255 combines two realizable
+halves agreeing on a once-subdivided plane and on the projected stalk
+links, yet violates a necessary pairing condition. The earlier diagnostic
+also gives a source-entry-14 counterexample to arbitrary changes of the
+distinguished projective cone pair.
 
 The [initial investigation](notes/2026-09-09-204546-subdivision-obstructions.md)
 supplies the exact edge-subdivision positivity criterion and the
@@ -77,20 +89,26 @@ New arguments are `proved/agent`, not owner-checked.
 The [initial finite diagnostic](../../results/g-fan-rank-three-realization/subdivision-probe.md)
 checks 1,710 edge subdivisions. Within the convex classified fans, only
 15 classes are reachable from the coordinate fan by these moves.
+All 1,710 labelled operations are now decided. Of these, 296 are
+realizable and 1,414 impossible. Among the 351 nonconvex cases passing
+the basic tests there are 220 elementary realizations over every field
+and 131 exclusions over every field. The [first certificates](../../results/g-fan-rank-three-realization/coordinate-walls.md)
+and [remaining certificates](../../results/g-fan-rank-three-realization/path-profiles.md)
+check incidence exactly. The algebraic deductions are `proved/agent`.
+
 [Coordinate-parallel walls and gluing](notes/2026-12-31-182332-coordinate-parallel-walls-and-gluing-two-active-branches.md)
-give an intrinsic exclusion of the ten-ray example and settle 173 of
-the 351 nonconvex operations passing the basic tests. Projected links
-and interior walls exclude 115, and disjoint gluing realizes 58 over every
-field. These are [operation counts](../../results/g-fan-rank-three-realization/coordinate-walls.md).
-The same note constructs a fork with two nonzero radical actions at the
-shared vertex and a rectangular grid in the mixed orthant.
+also give an intrinsic exclusion of the ten-ray example and a fork with
+two nonzero radical actions at the shared vertex and a rectangular grid.
+[One-ray](notes/2026-12-31-200809-opposite-pairings-and-short-path-realizations.md)
+and [two-ray](notes/2026-12-31-201555-two-ray-corner-pairing.md)
+multiplication tests relate edges in opposite mixed orthants, including
+for nonsplit algebras. [Gluing along a shared vertex](notes/2026-12-31-201555-two-orthant-paths-and-dual-number-gluing.md)
+realizes arbitrary mixed chains with matching extreme coefficients
+one or two. Short paths, [column and row modules](notes/2026-12-31-201919-columns-and-rows-of-a-two-vertex-algebra.md)
+and [linked subdivisions](notes/2026-12-31-202148-two-linked-changes-of-the-corner-chain.md)
+supply the other constructions.
 
 ## Current opportunities
-
-- Control the complementary half of a mutated fan, or identify hypotheses
-  that permit gluing it to a known half-fan.
-- The September finite list has 178 nonconvex cases undecided by the
-  current obstructions and gluing tests.
 
 The unrestricted complete rank-three realization problem remains open in
 this thread. The short investigation refutes a proposed generation method;

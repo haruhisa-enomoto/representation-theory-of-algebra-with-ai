@@ -26,75 +26,29 @@ Assume enough projectives and injectives. If a component has
 a deflation-closed T and no inflation-closed end, the hull of T
 lacks enough projectives. That hull already contains arbitrarily
 many inflation-closed families at every finite size above the
-minimum. Over an algebraically closed field the
-[categorical proof](notes/2026-12-31-121313-how-one-simple-object-supplies-the-closed-families-in-a-one-sided-hull.md)
-explains the parameter by the endomorphism ring of a simple
-object in a quotient of a tilted heart. The two-arrow example
-gives the field k(t). Deduction from the arrows of the graph alone
-remains open.
+minimum. Deduction from the arrows of the graph alone remains open.
 
-For a hereditary algebra of T/[Q(0)] or a quotient as in
-[§6 of the perpendicular argument](notes/2026-12-31-123619-a-perpendicular-category-in-which-admissible-submodules-split.md#6-hereditary-quotients-and-the-counting-application),
-there is a proof using neither generic matrices nor stability
-theory. It retains numerical inequalities on submodules.
-The hypothesis concerns the finite family inside the ambient
-category, which may have infinite type.
+Over an algebraically closed field [the argument with the
+projective generator](notes/2026-12-31-195036-the-missing-projective-generator-and-a-category-of-maps-between-projectives.md) applies with arbitrary relations,
+including infinite global dimension. In the category of maps
+between projectives inverted by a module, [enough projectives
+and enough injectives](notes/2026-12-31-184449-enough-projectives-among-the-maps-inverted-by-a-semibrick.md)
+can be tested by ordinary torsion pairs. Imposing further
+inversions with the same composition vector up to a multiple
+gives a [finite poset or a strictly descending chain](notes/2026-12-31-191903-finitely-many-categories-of-inverted-maps-or-a-descending-chain.md).
+The second case supplies a category where every nonzero map has
+a self-extension and the differences of its terms span a line.
+This gives one simple object in a quotient heart. Tensoring by
+a representative detects isomorphisms on the selected modules.
 
-For general algebras [two scalar parameters](notes/2026-12-31-174917-two-scalar-parameters-suffice-to-make-all-powers-split.md)
-replace the matrix of independent indeterminates. The
-[simultaneous inversion criterion](notes/2026-12-31-180027-when-one-map-between-projectives-suffices-for-infinitely-many-modules.md)
-produces the initial tests using modules and maps between
-projectives. The proof still uses the numerical inequalities
-on submodules, the HRS tilt and specialization over k(s,t).
-For splitting it now suffices to [move all the blocks together](notes/2026-12-31-181035-moving-several-blocks-together-and-splitting-all-their-quotients.md).
-This only requires one tensor functor detecting isomorphisms.
-The determinant along the pencil distinguishes the resulting
-modules.
-
-The [proof by traces of cokernels](notes/2026-12-31-182128-finding-the-missing-end-by-evaluating-maps-between-projectives.md)
-also replaces testing inequalities on all submodules. It constructs
-the same torsion pairs from [optimal ranks](notes/2026-12-31-181816-the-torsion-pair-obtained-by-taking-traces-of-cokernels.md) and uses
-the convexity of the possible multiplicities of projectives.
-It applies to arbitrary finite algebras with relations over an
-algebraically closed field.
-
-For the semibrick S selected there one can [recognize the two
-ends on a single category of maps](notes/2026-12-31-184449-enough-projectives-among-the-maps-inverted-by-a-semibrick.md).
-Its objects are two-term projective complexes inverted by S.
-It has enough projectives exactly when Filt Sub S is functorially
-finite, and enough injectives exactly when Filt Fac S is.
-This part needs no numerical argument.
-
-A [direct completion](notes/2026-12-31-185635-the-two-closures-of-a-category-defined-by-inverting-maps.md)
-now gives both closures of that category in the ambient two-term
-category. Every map evaluating injectively on S is a deflation
-target, and dually for surjectivity and inflation sources. In
-particular all of the left perpendicular to S is obtained by
-taking quotients of cokernels, even in the case of a missing end.
-
-For a [category of maps whose indices span a line](notes/2026-12-31-191457-rigidity-and-simultaneous-inversion-when-the-indices-span-a-line.md),
-rigidity is equivalent to simultaneous inversion by every
-module that inverts some nonzero object. If no nonzero map is
-rigid, the blocks can be distinguished by minimizing the space
-of chain maps between two of them. This step and the tensor
-functor no longer require the pencil.
-
-The [poset of categories defined by two inversion tests](notes/2026-12-31-191903-finitely-many-categories-of-inverted-maps-or-a-descending-chain.md)
-has a dichotomy. For sincere S, add a second module whose
-composition vector is that of a sum of copies of S. Either the
-resulting categories are precisely a finite list from filtrations
-of S, or they contain a strictly descending chain. A missing end
-forces the second case. This gives the rank one obstruction
-without passing pencils between different categories.
-
-The step of transporting a perpendicular out of the smaller
-category in this proof now has a [direct construction by
-pushout](notes/2026-12-31-192925-reflecting-a-module-into-the-modules-that-invert-a-rigid-map.md) followed by dividing out a trace.
-
+A pullback and induction in §2 give the uniform rank estimate.
+The argument uses finite-dimensional convexity, with rank
+conditions equivalent to numerical stability inequalities.
 [One cyclic shift](notes/2026-12-31-193031-one-cyclic-shift-for-ranks-and-splitting.md)
-now suffices for simultaneous splitting. The ground-field proof
-of the rank step in §5 uses the coefficient of degree one in a
-linear system.
+and two scalar parameters give splitting even for mixed sums
+with unbounded repetitions. No generic matrix is used.
+For the interpretation via the endomorphisms of the unique
+simple see the [two-arrow example](notes/2026-12-31-121313-how-one-simple-object-supplies-the-closed-families-in-a-one-sided-hull.md).
 
 ## A self-dual poset in finite type
 
