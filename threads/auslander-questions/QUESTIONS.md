@@ -417,7 +417,7 @@ If there is no irreducible map from a preprojective indecomposable to an indecom
 
 Source: [AUS-F066](CORPUS.md#aus-f066), Preprojective modules over Artin algebras, PDF pp. 60–61, converse question after Theorem 10.8.
 
-[Status dossier](status/AUS-051.md): Converse refuted over ℂ (proved/agent). Classification remains open.
+[Status dossier](status/AUS-051.md): Converse refuted over ℂ. Classification by irreducible paths acting on tops over all Artin algebras (proved/agent).
 
 ## AUS-052: Equal lengths of preprojective and preinjective partitions
 
@@ -465,7 +465,7 @@ Characterize rings Γ for which Z(Γ)={X | Hom_Γ(X,I⁰Γ⊕I¹Γ)=0} equals {X
 
 Source: [AUS-F094](CORPUS.md#aus-f094), Representation theory of Artin algebras I, PDF pp. 36–37, questions following the definition of Z(Γ).
 
-[Status dossier](status/AUS-057.md): Open-ended; universal existence refuted in source.
+[Status dossier](status/AUS-057.md): Canonical ideal criterion for all rings, with depth and order specializations (proved/agent).
 
 ## AUS-058: Abstract characterization of radical-layer endomorphism algebras
 
@@ -529,7 +529,7 @@ Over every regular local ring R, is each finite torsion-free module M Tor-rigid:
 
 Source: [AUS-F084](CORPUS.md#aus-f084), Modules over unramified regular local rings IJM, PDF p. 6, remark after Corollary 2.2.
 
-[Status dossier](status/AUS-065.md): Historical question; current ramified status not certified.
+[Status dossier](status/AUS-065.md): All finite modules by Lichtenbaum (proved/literature).
 
 ## AUS-066: Classifying Tor-rigid modules
 
@@ -537,7 +537,7 @@ For arbitrary commutative Noetherian local rings, or at least regular local ring
 
 Source: [AUS-F084](CORPUS.md#aus-f084), Modules over unramified regular local rings IJM, PDF p. 6, same remark.
 
-[Status dossier](status/AUS-066.md): Open-ended; current classification not certified.
+[Status dossier](status/AUS-066.md): First-extension criterion (proved/agent) and all regular-local modules (proved/literature).
 
 ## AUS-067: Finite semisimple quotient from finite algebra dimension
 

@@ -2,7 +2,7 @@
 
 Status: active
 Active mode: full-resolution campaign
-Last updated: 2026-12-31T21:58:33+09:00 by Codex
+Last updated: 2026-12-31T22:14:02+09:00 by Codex
 Claim catalog: CLAIMS.md
 Active state: none
 
@@ -204,9 +204,22 @@ It covers quotients killing paths in that direction and endpoint
 attachments with relations on the marked side. Exact use of both
 directions cannot always be preserved, already for a fork.
 
+[Claim 58](notes/2026-12-31-220633-one-marked-vertex-for-every-hereditary-algebra-of-type-d.md) extends the marked decomposition
+and both transfers of Claim 54 to type D. The oriented forest
+case includes radical-square-zero algebras whose groups of arrows
+under sharing a head or a tail all have type A or D.
+
+[Claim 59](notes/2026-12-31-221402-symmetric-chains-at-a-marked-dynkin-vertex-and-on-pseudoforests.md) gives symmetric chains at every
+hereditary Dynkin source or sink, using [19 finite exceptional
+cases](../../results/wide-sperner/marked_exceptional_chains.md).
+Thus for strong Sperner and symmetric chains the pseudoforest
+result needs no separated path condition. It suffices that the
+algebra be representation-finite and kill all length-two paths
+with distinct endpoints.
+
 ## Durable claims
 
-Exact statements, statuses, and evidence for 57 current claim IDs are in
+Exact statements, statuses, and evidence for 59 current claim IDs are in
 [`CLAIMS.md`](CLAIMS.md). Historical notes and ledger-row references retain
 the claim numbering of their own checkpoint.
 

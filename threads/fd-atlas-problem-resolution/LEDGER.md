@@ -1,13 +1,13 @@
 # Thread: FD Atlas problems and conjectures
 
 Status: active
-Active mode: pivoting resolution campaign on FDA23-061. FDA23-068 was released unresolved. FDA23-042 has since been refuted.
-Last updated: 2026-12-31T21:36:01+09:00 by Codex
+Active mode: Atlas research. The pivoting resolution campaign completed FDA23-050 (proved/agent). FDA23-061 and FDA23-068 remain unresolved.
+Last updated: 2027-01-01T09:14:31+09:00 by Codex
 Claim catalog: [`CLAIMS.md`](CLAIMS.md)
 Question catalog: `QUESTIONS.md` (`FDA23-001`--`FDA23-070`)
-Status audit: [`STATUS.md`](STATUS.md) (53 of 70 resolved)
+Status audit: [`STATUS.md`](STATUS.md) (54 of 70 resolved)
 Related implication thread: [`homological-implications`](../homological-implications/LEDGER.md)
-Active state: [campaign with three-turn pivot reviews](PIVOT-CAMPAIGN.md); [released fixed-quiver attack](FIXED-QUIVER-CAMPAIGN.md); [completed reconstruction campaign](GLOBAL-DIMENSION-CAMPAIGN.md); [completed Hom-order campaign](RESOLUTION-CAMPAIGN.md); [separate shared union campaign](../auslander-reiten-smalo-book-problems/UNION-CAMPAIGN.md)
+Active state: [completed pivot campaign](PIVOT-CAMPAIGN.md); [released fixed-quiver attack](FIXED-QUIVER-CAMPAIGN.md); [completed reconstruction campaign](GLOBAL-DIMENSION-CAMPAIGN.md); [completed Hom-order campaign](RESOLUTION-CAMPAIGN.md); [separate shared union campaign](../auslander-reiten-smalo-book-problems/UNION-CAMPAIGN.md)
 
 ## Nagase minimality
 
@@ -35,11 +35,161 @@ Active state: [campaign with three-turn pivot reviews](PIVOT-CAMPAIGN.md); [rele
 
 [Gorenstein symmetry, claim 255](../gorenstein-symmetry-counterexample/CLAIMS.md#255-gorenstein-symmetry-fails-over-every-field) refutes [FDA23-018](status/FDA23-018.md) over each field. The opposite algebra refutes [FDA23-057](status/FDA23-057.md) by duality. These are two entries for one counterexample.
 
-## Iyama's finite-type question
+## Iyama's two questions
 
-Over ℂ and over the algebraic numbers, the 512-dimensional symmetric trivial extension of the tubular tensor square has an infinite 2-precluster tilting subcategory. Its two first perpendiculars agree, and an enlargement detects all products of ordinary points. Any 2-cluster tilting completion still requires infinitely many additional indecomposables. Over ℂ an explicit 36-dimensional module excludes every 2-cluster tilting subcategory on both the original square and its trivial extension. Over any characteristic-zero field, any 2-cluster tilting subcategory on either algebra would require approximations of unbounded dimension even for a family of 36-dimensional modules with rational matrices. Thus existence alone over the algebraic numbers would give a negative answer to Iyama's question. Existence over that field remains open. [Construction and reduction](notes/2026-11-26-090416-infinite-tubular-precluster-tilting-and-completions.md) · [Tensor-product obstruction](notes/2026-11-26-090208-deformation-classes-obstruct-cluster-tilting-in-tensor-products.md)
+[Claim 105](notes/2027-01-01-005746-infinite-maximal-ext-orthogonal-families-over-every-field.md) answers **FDA23-050** over every field.
+The symmetric trivial extension of the tubular tensor square has an
+infinite family of indecomposables with rigid direct sum whose two
+first Ext-perpendiculars on finite modules equal its additive closure.
+Use the 𝔽₄ algebra with scalars restricted for 𝔽₂. This completes
+the pivoting mandate. The proof is by the constructing subagent iyama,
+without independent audit or owner check.
 
-For the weaker Atlas question FDA23-050, a single module from the three- or four-vertex sl₂ family already conflicts with its forced higher translate. For the question with approximations, the 21-, 56- and 3249-dimensional realizations cannot retain infinitely many sl₂ labels in any rigid enlargement with even one approximation property. The general problems remain open. [Higher translate](notes/2026-11-26-090302-higher-translation-excludes-the-sl2-semibrick.md) · [Weight-line obstruction](notes/2026-11-26-090902-weight-lines-obstruct-approximations-of-sl2-families.md)
+[The higher construction](notes/2027-01-01-030542-infinite-families-equal-to-both-higher-perpendiculars-over-every-field.md) gives exactly
+continuum many subcategories equal to both higher perpendiculars on
+one symmetric algebra for each n≥2 over every field. Every such
+subcategory there has countably infinitely many indecomposables.
+The approximation question remains separate (subagent iyama).
+
+**[Claim 107](notes/2027-01-01-015909-an-infinite-two-cluster-tilting-subcategory-in-a-finite-module-category.md) refutes Iyama's additive generator assertion
+with both approximations** at n=2 over the algebraic closure of 𝔽₇.
+Use the two-fold trivial extension of the fifth tensor power of the
+standard canonical algebra of type (2,2,2,2). Its category of finite
+right modules has a 2-cluster tilting subcategory and every such
+subcategory is infinite. This is a separate construction by the same
+agent, also proved/agent without independent audit or owner check.
+[The extension to every algebraic extension of every finite field](notes/2027-01-01-020651-infinite-two-cluster-tilting-over-every-algebraic-extension-of-a-finite-field.md)
+also covers the prime fields. One algebra over each prime field works
+throughout its algebraic extensions. Characteristic two uses the
+weights (3,3,3) and a three-fold trivial extension.
+[The construction over ℚ](notes/2027-01-01-021652-infinite-two-cluster-tilting-over-every-algebraic-extension-of-the-rationals.md)
+works over every algebraic extension of ℚ (subagent iyama).
+[The curve obstruction](notes/2027-01-01-021710-a-curve-of-positive-genus-obstructs-rigid-presentations-after-adjoining-one-parameter.md)
+by /root shows that over **every** transcendental extension of the
+prime field the corresponding algebra admits no 2-cluster tilting
+subcategory. [The ordinary symmetric trivial extensions](notes/2027-01-01-023742-symmetric-algebras-with-infinite-two-cluster-tilting-over-precisely-the-algebraic-extensions.md)
+have this same exact field range (subagent iyama). These are agent proofs pending review. This does not
+change the number of resolved frozen Atlas entries.
+
+[Claim 109](notes/2027-01-01-024349-infinite-two-cluster-tilting-over-rational-function-fields.md)
+extends the negative answer to **all fields of characteristic zero
+and finite transcendence degree** and, with 107, **every finitely
+generated field**. The algebra uses the chosen transcendence basis
+as marks. It works [exactly over the separable algebraic extensions](notes/2027-01-01-053023-the-exact-separability-condition-for-marked-examples-of-infinite-cluster-tilting.md)
+of that rational function field. Thus even passage from the separable
+closure to the algebraic closure can destroy 2-cluster tilting.
+[Claim 116](notes/2027-01-01-055415-cluster-tilting-coherence-and-arbitrary-field-extensions.md) treats arbitrary scalar extensions for all
+n≥2. The two approximation properties rise and fall together.
+For separable extensions they suffice. For algebraic extensions
+there is an exact test by rigidity after restriction. Failure in
+that test rules out every n-cluster tilting subcategory even
+after further extension (proved/agent by /root, pending review).
+
+[Claim 117](notes/2027-01-01-054055-independent-changes-on-infinitely-many-higher-auslander-reiten-orbits.md)
+gives continuum many genuine 2-cluster tilting subcategories
+for each example in Claims 107 and 109 in its field range, even
+up to k-linear equivalence and finite changes. Arbitrarily many
+well-separated translation cycles can be changed independently
+(proved/agent by /root, pending review).
+
+[Claim 118](notes/2027-01-01-060326-perpendicular-equalities-persisting-over-every-scalar-extension.md)
+allows one choice in Claim 107 retaining both perpendicular
+equalities over every extension even though both approximation
+properties fail over every transcendental extension (proved/agent
+by /root, pending review).
+
+[Claim 119](notes/2027-01-01-061708-a-composition-test-for-infinite-three-cluster-tilting.md)
+gives an individual composition test sufficient for genuine
+3-cluster tilting (proved/agent, subagent iyama). For the sixfold
+construction it remains open on objects missing one cohomology
+residue.
+
+[Claim 110](notes/2027-01-01-024515-higher-rigidity-and-finite-type-in-bounded-extension-layers.md)
+shows that when n-cluster tilting exists, finite type of any one such
+subcategory, finite type of all, representation dimension at most
+n+1 and extension dimension at most n−1 are equivalent (proved/agent
+by subagent iyama). One-sided approximations suffice for the
+underlying finiteness theorem on n extension layers.
+
+For n-representation infinite algebras [one-sided graded coherence](notes/2027-01-01-025245-representation-dimension-from-one-sided-graded-coherence.md)
+gives the representation dimension lower bound n+2 and derived
+dimension n. [Higher representation tame algebras](notes/2027-01-01-025245-higher-representation-tame-algebras-exclude-the-two-perpendicular-equalities.md)
+admit no subcategory equal to both higher perpendiculars, even
+without approximations, over any field (Claims 111–112 by
+subagent iyama, proved/agent).
+
+For n-representation tame algebras [Odim is n](notes/2027-01-01-030542-polynomial-lattices-of-dimension-n-on-the-higher-regular-modules.md)
+over every field, with injectivity on all Ext between finite-length
+parameters on a dense open (subagent iyama, proved/agent).
+
+[Every fixed regular simple top or socle](notes/2027-01-01-031759-every-regular-support-block-in-higher-representation-tame-type.md)
+already attains dimension n in the derived category. HIO Conjecture
+4.29 holds in this tame case (subagent iyama, proved/agent). In
+general it is refuted in paper-conjecture-resolutions:83.
+
+[Claim 113](notes/2027-01-01-032554-a-transcendental-parameter-excludes-cluster-tilting-for-semiprime-goldie-higher-preprojective-algebras.md) excludes n-cluster
+tilting in n-representation infinite type with semiprime left and
+right Goldie higher preprojective algebra over algebraically closed
+fields of infinite transcendence degree, and over every field in
+the Auslander-regular case. [Two-sided noetherianity of Π suffices
+for the semiprime Goldie hypothesis](notes/2027-01-01-033857-prime-decomposition-and-the-cluster-tilting-obstruction-for-noetherian-higher-preprojective-algebras.md)
+by Liu’s decomposition theorem applied to higher preprojectives.
+For two-sided noetherian Π [there is
+no n-cluster tilting subcategory over any field, for every n≥2](notes/2027-01-01-041906-no-cluster-tilting-in-higher-representation-infinite-type-with-noetherian-preprojective-algebra.md).
+[Polynomial growth of Π suffices without noetherianity over every field](notes/2027-01-01-044753-polynomial-growth-excludes-cluster-tilting-over-every-field.md)
+(subagent iyama, proved/agent).
+
+[One factor of polynomial growth](notes/2027-01-01-050319-a-polynomial-factor-excludes-cluster-tilting-in-tensor-products.md) suffices for tensor products, even if total growth is exponential. [The regular dimension assertion](notes/2027-01-01-050319-derivations-and-the-dimension-of-regular-modules-in-tensor-products.md) holds for products of representation-infinite path algebras and higher representation tame factors under the global dimension condition in Claim 115. The same proof excludes cluster tilting in degrees 2 through n for products of n multiple-arrow Kronecker algebras over every field. Two representation-infinite connected path algebra factors with at least one wild give [graded coherence on both sides](notes/2027-01-01-051419-graded-coherence-for-tensor-products-with-a-wild-hereditary-factor.md) of the higher preprojective algebra (subagent iyama). [Periodic regular modules](notes/2027-01-01-052329-periodic-regular-modules-exclude-cluster-tilting-for-products-of-two-wild-trees.md) exclude 2-cluster tilting even for certain products of two wild trees over every field. This includes the [square of every wild star over every field](notes/2027-01-01-073831-the-square-of-every-wild-star-over-every-field.md), as well as [pairs of branched trees](notes/2027-01-01-055518-periodic-modules-for-products-of-branched-trees.md). [One noetherian preprojective factor](notes/2027-01-01-054055-graded-coherence-after-tensoring-a-noetherian-case-with-a-hereditary-algebra.md) also gives graded coherence in the product with a representation-infinite path algebra. [Classical preprojective algebras](notes/2027-01-01-055808-graded-coherence-with-noetherian-coefficients-and-segre-products.md) in that range remain graded coherent with arbitrary noetherian coefficients.
+
+[Changing the projective slice](notes/2027-01-01-063942-transport-by-changing-the-projective-slice-in-higher-representation-infinite-type.md)
+transports all higher cluster tilting subcategories under the
+eventual module condition in Claim 122. In particular every
+tree orientation works in the preceding nonexistence examples
+(proved/agent, subagent iyama).
+
+[A rigid module restricting to a regular module over
+a generalized Kronecker factor is zero](notes/2027-01-01-071918-rigidity-excludes-regular-restriction-to-a-generalized-kronecker-factor.md).
+[Rigid complexes](notes/2027-01-01-072628-a-rigid-complex-has-transjective-restriction-to-a-generalized-kronecker-factor.md)
+have only preprojective and preinjective summands on restriction
+of each cohomology. Thus any r-representation infinite algebra times such a
+factor admits no (r+1)-cluster tilting, over every field
+(Claim 124, subagent iyama).
+
+[Every bounded sheaf vanishes](notes/2027-01-01-091417-bounded-sheaves-cannot-occur-in-two-representation-infinite-type-with-two-cluster-tilting.md)
+under 2-cluster tilting in 2-representation infinite type over
+algebraically closed fields. [Distant maps](notes/2027-01-01-081822-distant-maps-between-regular-modules-come-from-bounded-sheaves.md)
+between regular modules therefore vanish. Over perfect fields
+there is a [criterion by separate orbit rigidity](notes/2027-01-01-091417-separate-rigidity-and-two-cluster-tilting-in-two-representation-infinite-type.md)
+with completion of each finite compatible collection of regular
+orbits (Claims 125 and 127, proved/agent by iyama).
+[Distinct](notes/2027-01-01-074756-commensurable-but-distinct-growth-rates-in-products-of-wild-hereditary-algebras.md) or [equal](notes/2027-01-01-075258-equal-integral-squared-radii-exclude-cluster-tilting-for-hereditary-products.md) growth rates with a common positive power
+exclude 2-cluster tilting for wild bipartite products with
+integral squared adjacency radii, in the orientations in
+Claim 123. This includes the stars with 5 and 9 leaves.
+[Growth on the Grothendieck group](notes/2027-01-01-070200-different-rates-of-growth-and-asymptotic-ext-vanishing-in-a-hereditary-product.md)
+gives exclusions on adding a faster wild bipartite factor
+to an algebra with a periodic regular. These include all-wild
+examples in each dimension ≥3 (Claim 123, subagent iyama).
+
+[The bounded subcategory of the higher preprojective heart](notes/2027-01-01-063235-the-bounded-part-of-a-hypothetical-two-cluster-tilting-subcategory.md)
+would have only periodic simples, very few extensions on each
+orbit and its own 2-cluster tilting subcategory. For hereditary
+products there is also a [dichotomy on indecomposable pairs](notes/2027-01-01-063234-a-dichotomy-for-indecomposable-pairs-in-a-hereditary-product.md).
+[Vertex evaluation](notes/2027-01-01-062138-vertex-evaluation-and-tilting-on-bipartite-hereditary-factors.md)
+for a bipartite second path algebra would yield whole tilting
+families on the supports of individual multiplicities in
+any 2-cluster tilting subcategory (proved/agent, subagent iyama).
+
+[Claim 108](notes/2027-01-01-023236-rigid-generation-and-the-number-of-independent-parameters.md)
+forces unbounded indecomposable approximation terms on a fixed input
+dimension over infinite fields in Claim 107, and exponential growth of
+the total dimension of distinct terms up to input size over finite
+fields. Over fields of infinite transcendence degree n-cluster tilting
+requires Oppermann dimension at most n−1.
+
+The 512-dimensional symmetric trivial extension of the tubular tensor square has an [infinite 2-precluster tilting subcategory](notes/2026-11-26-090416-infinite-tubular-precluster-tilting-and-completions.md) over ℂ and the algebraic numbers. Its two first perpendiculars agree, and an enlargement detects all products of ordinary points. [Claim 104](notes/2027-01-01-004731-rigid-presentations-and-points-on-kummer-surfaces.md) excludes **every** 2-cluster tilting subcategory on the tensor product of two canonical algebras of type (2,2,2,2) with rational marks and on its trivial extension in characteristic zero, including over the algebraic numbers (proved/agent). The [odd-characteristic argument](notes/2027-01-01-012151-rigid-presentations-and-the-sixteen-point-blowup-in-odd-characteristic.md) extends this to positive transcendence degree and to standard marks ∞,0,1,−1 over any field of characteristic three. The [deformation obstruction](notes/2026-11-26-090208-deformation-classes-obstruct-cluster-tilting-in-tensor-products.md) treats more general products under a field hypothesis.
+
+For the weaker Atlas question FDA23-050, a single module from the three- or four-vertex sl₂ family already conflicts with its forced higher translate. For the question with approximations, the 21-, 56- and 3249-dimensional realizations cannot retain infinitely many sl₂ labels in any rigid enlargement with even one approximation property. The latter obstruction concerns approximations. [Higher translate](notes/2026-11-26-090302-higher-translation-excludes-the-sl2-semibrick.md) · [Weight-line obstruction](notes/2026-11-26-090902-weight-lines-obstruct-approximations-of-sl2-families.md)
 
 ## Brauer–Thrall and generic existence
 
@@ -58,7 +208,7 @@ The Artin argument yields [individual nilpotence](../brauer-thrall-ii-simpler-pr
 
 ## Finite-pd summand bound
 
-[FDA23-049](status/FDA23-049.md) is refuted over ℂ with exact excess d for each d≥1 and a faithful projective summand. The finite-interval proof gives counterexamples over every field.
+[FDA23-049](status/FDA23-049.md) is refuted over ℂ with exact excess d for each d≥1 and a faithful projective summand. Over every field, [the doubled interval](../boundedness-counterexample/notes/2027-01-01-080843-unbounded-excess-on-a-fixed-quasi-hereditary-cellular-algebra-over-every-field.md) gives all positive excesses with the same faithful projective summand on one connected quasi-hereditary cellular algebra (proved/agent).
 
 ## No-loop, strong no-loop and Extension
 
@@ -82,6 +232,17 @@ On the fixed loopless three-vertex quiver with five arrows in every ordered dire
 for all monomial quotients. A fixed quiver and a common global dimension
 bound give a computable dimension bound, independent of the field.
 Hence on Tang's three-vertex quiver both suprema are infinite.
+[Claim 126](notes/2027-01-01-083213-global-dimension-on-a-fixed-planar-quiver-of-maximum-degree-three.md) gives at least doubly exponential
+growth of the dimension bound with the global dimension even on
+a fixed planar bipartite quiver of maximum degree three. The
+reduction preserves both Cartan determinant and finiteness of
+global dimension for arbitrary split basic loopless inputs with
+a prescribed vertex count (proved/agent by /root).
+[A universal corner](../representation-at-infinity/notes/2027-01-01-090515-a-universal-fixed-quiver-for-corners-resolutions-and-singularity-categories.md)
+also handles inputs with loops. It implies [undecidability of finite
+global dimension on a single such quiver](../representation-at-infinity/notes/2027-01-01-091000-undecidability-within-homogeneous-relations-on-one-sparse-quiver.md)
+even with homogeneous relations and a supplied Gröbner basis
+(representation-at-infinity Claims 108–109, proved/agent by /root).
 For arbitrary relations [Claim 77](notes/2026-11-21-074639-fixed-quiver-monomial-global-dimension-three.md)
 gives a Cartan order criterion and a vertex-deletion and second-syzygy
 top test in degree three.
@@ -113,7 +274,7 @@ These are agent results with independent audit pending.
 
 ## Components of one-domestic algebras
 
-[Claim 28](CLAIMS.md#28-one-domestic-one-point-extensions-of-the-four-subspace-algebra) covers every one-domestic one-point extension of the four-subspace algebra, including an example with exactly four exceptional components. [Claim 29](notes/2026-11-20-225146-two-step-tits-forms.md) exhausts the ten two-step extensions in that construction. [Claim 30](notes/2026-11-20-225350-one-domestic-local-algebras.md) characterizes all one-domestic local algebras and proves FDA23-062 for them. For a radical-cube-zero two-simple algebra with a separated square, the projective-quotient test excludes a two-dimensional quadratic corner or four nonzero corners. The explicit three-corner test is complete by [Claim 31](notes/2026-11-20-231233-three-quadratic-corners.md); it is one-domestic and has finitely many exceptional components. The arbitrary-algebra question remains open; FDA23-061 is a separate allocation.
+[Claim 28](CLAIMS.md#28-one-domestic-one-point-extensions-of-the-four-subspace-algebra) covers every one-domestic one-point extension of the four-subspace algebra, including an example with exactly four exceptional components. [Claim 29](notes/2026-11-20-225146-two-step-tits-forms.md) exhausts the ten two-step extensions in that construction. [Claim 30](notes/2026-11-20-225350-one-domestic-local-algebras.md) characterizes all one-domestic local algebras and proves FDA23-062 for them. For a radical-cube-zero two-simple algebra with a separated square, the projective-quotient test excludes a two-dimensional quadratic corner or four nonzero corners. The explicit three-corner test is complete by [Claim 31](notes/2026-11-20-231233-three-quadratic-corners.md); it is one-domestic and has finitely many exceptional components. The arbitrary-algebra question remains open; FDA23-061 asks about growth along a single orbit.
 
 [Claim 35](notes/2026-11-21-002800-one-domestic-quotient-and-singular-triangle.md) isolates the minimal representation-infinite quotient of any one-domestic algebra. Its tube-lifting lemma preserves all quasi-lengths once a quotient mouth lies in a homogeneous tube upstairs. The singular triangle is reduced to ten active block types; six short types still need to be combined with the classified flagged matrix pencils.
 
@@ -149,12 +310,12 @@ with an integral companion. The [source and scope check](notes/2026-10-12-172655
 matches its theorem to the Atlas assertion but does not audit the proof.
 Record this as a claimed resolution, unverified here; it does not inherit the
 October 7 homological audits. At that checkpoint the certified count stayed 30/70, and the
-FDA23-061 allocation is unchanged. The earlier catch-up's treatment of Donovan
+FDA23-061 allocation was unchanged then. The earlier catch-up's treatment of Donovan
 as an ordinary remaining open target is superseded.
 
 ## Audited external resolution — 7 October 2026
 
-The [audit and field scope](../openai-homological-counterexample-audit/notes/2026-10-07-085615-consequences-and-repository-impact.md) changes sixteen frozen questions to refuted in their universal scope: 019–020, 029–035, 048, 051–053, 055–056 and 058. STATUS.md and the individual dossiers contain exact witnesses and provenance. This brought the October 7 count to 30 resolved statements of 70. FDA23-061 remains this thread’s separate allocation.
+The [audit and field scope](../openai-homological-counterexample-audit/notes/2026-10-07-085615-consequences-and-repository-impact.md) changes sixteen frozen questions to refuted in their universal scope: 019–020, 029–035, 048, 051–053, 055–056 and 058. STATUS.md and the individual dossiers contain exact witnesses and provenance. This brought the October 7 count to 30 resolved statements of 70. FDA23-061 remained separate then.
 
 ## Paper attribution — 1 October 2026
 
@@ -172,17 +333,12 @@ The witness is a ten-dimensional hereditary F₂-algebra with central F₄.
 Its non-wildness uses the Atlas's stated F₂-linear exact-functor definition;
 it has infinitely many generic modules of endolength two. Independent
 audits and owner checking are deferred. This factual update does not change
-this thread's separate FDA23-061 allocation.
+the then separate FDA23-061 allocation.
 
 The owner directed an immediate pivot away from FDA23-042 and a revised
 resolution goal allowing pivots after several turns. The
-[current mandate](PIVOT-CAMPAIGN.md) now selects FDA23-061, exponential
-AR-orbit growth forcing wildness, after the third-turn review released FDA23-068.
-Review each target
-after at most three substantive turns; partial results do not reset that
-count. The first turn on FDA23-061 separates exponential syzygy growth
-from the actual linear AR-orbit growth in the two-loop test algebra.
-Prior exclusions and full-resolution requirements persist.
+[mandate](PIVOT-CAMPAIGN.md) concluded with Claim 105 on FDA23-050
+after the third-turn review released FDA23-061.
 
 Earlier, after discussing the FDA23-013 literature, the owner authorized another
 agent-selected resolution campaign, excluding open-ended questions. The
@@ -223,13 +379,12 @@ authorized transfer of the theorem and publication assessment to
 The subsequent continuation selected FDA23-069. The owner then added
 conjectures around bricks as a fourth source. The fifteenth freely selected
 target is FDA23-050, Iyama's infinite maximal Ext-orthogonal family problem.
-Its first closed stratum gives Claims 2 and 3; the general problem remains
-open. At that checkpoint, selection continued across all four sources, with the recorded
+Its first closed stratum gave Claims 2 and 3. At that checkpoint, selection continued across all four sources, with the recorded
 preprojective-brick and tau-Hochschild-special-case exclusions.
 The union has subsequently selected Sentieri's infinite-rank question
 from the brick pool as allocation sixteen; see the
 [shared campaign](../auslander-reiten-smalo-book-problems/UNION-CAMPAIGN.md#sixteenth-target-sentieris-infinite-rank-wide-generation-question).
-FDA23-050 remains open at the boundary recorded here.
+The separate Atlas campaign subsequently solved FDA23-050 in Claim 105.
 
 The owner's latest continuation prefers homological conjectures. Allocation
 eighteen selects FDA23-044, Kalck's interpolation question, and
@@ -277,7 +432,7 @@ duplicating mutable mathematical state across the two threads.
 
 For [FDA23-012](status/FDA23-012.md), [Claim 23](CLAIMS.md#23-a-geometric-finite-field-model-untwists-serre-powers) proves untwisting in positive characteristic when the algebra has a finite-field model after extension to an algebraic closure. [Claim 24](CLAIMS.md#24-cyclic-covers-obstruct-twisted-serre-periodicity-of-incidence-algebras) gives a covering obstruction and settles the implication for incidence algebras on at most eight vertices, including nonzero scalar deformations, over every field. The general conjecture remains open.
 
-## Current AR-orbit growth attack
+## AR-orbit growth
 
 FDA23-061 asks whether exponential length growth along one τ-orbit
 forces wildness over an algebraically closed field. The
@@ -287,9 +442,13 @@ length(τ^(±n)S)=4n+1 for its simple S. This excludes a syzygy-based
 counterexample. The [second-turn obstruction](notes/2026-09-13-215724-mesh-additivity-does-not-bound-orbit-growth.md)
 shows that mesh additivity, bounded neighboring ratios and finite
 bounded-length sets on Z A∞∞ permit exponential numerical orbits.
-Actual module-theoretic constraints remain necessary. Two of three
-turns have been used; the next turn must perform the pivot review.
-No full resolution is established.
+[Counting kernels](../representation-at-infinity/notes/2027-01-01-005426-kernel-bounds-and-linear-resolutions-over-tame-self-injective-algebras.md) proves linear growth in both directions for
+tame self-injective algebras (proved/agent). In general a growing
+eigenprofile would require quadratic-dimensional endomorphism actions
+on all positive stable tests. [Claim 68](../representation-at-infinity/notes/2027-01-01-011515-measuring-all-translate-growth-on-the-injectives.md) shows that any
+tame counterexample would force exponential growth with an actual
+limit on the injective cogenerator or, in reverse, the projective
+generator. The general case remains unresolved.
 
 ## Released bounded-domesticity attack
 
@@ -378,6 +537,12 @@ Evidence is proved/agent, with a QPA certificate for the local resolution.
 The standalone goal is complete and the Atlas total is 13 of 70.
 
 ## Global dimension and algebra dimension
+
+[Finite global dimension is undecidable](../representation-at-infinity/notes/2027-01-01-083505-finite-ordinary-global-dimension-is-undecidable-even-with-hochschild-homology-concentrated-in-degree-zero.md)
+on integral tables interpreted over every field, even with Loewy
+length eight. In every sufficiently large exact dimension the
+maximum finite value exceeds any given computable bound
+(representation-at-infinity Claim 106, proved/agent by singularity).
 
 Tang refutes [FDA23-043](status/FDA23-043.md) with a 96-dimensional complex algebra of global dimension 97. Over every infinite field the ratio is unbounded, already with radical fourth power zero and one-dimensional vertex corners. [Proof audit](notes/2026-12-04-235711-tang-eight-counterexamples.md#vii-finite-global-dimension-greater-than-algebra-dimension)
 
@@ -516,8 +681,7 @@ subcategory equal to both of its Ext^1-perpendiculars. Their nonzero
 regular modules all have self-extensions. The
 [proof](notes/2026-09-06-193653-maximal-orthogonality-and-regular-surface-modules.md) also corrects the earlier dossier:
 the infinite direct-sum Ext condition follows automatically from
-pairwise orthogonality. The two maximality clauses remain unresolved
-in general; this checkpoint does not increase the resolved count.
+pairwise orthogonality. Claim 105 later achieved both maximality clauses.
 
 The source ecosystem, source-faithful inventory, and first complete present-day
 status audit are complete.  `QUESTIONS.md` freezes 70 records: 65 explicitly
@@ -611,14 +775,16 @@ corollary.
 
 ## Current opportunities
 
-- For FDA23-050, Claim 2 isolates the regular-category problem within
-  2-representation-infinite algebras. Claim 3 rules out the smooth
-  anticanonically polarized surface construction, including P^2 and
-  P^1 times P^1. For the stronger question with approximations, Claim 80
-  leaves an explicit Iyama–Solberg reduction over the algebraic numbers in
-  which a completion would have to be of infinite type.
-
-- Choose a further resolution target from the 17 nonclosed dossiers.
+- Whether Iyama's finiteness assertion holds over uncountable fields or for higher n remains of interest. Claim 107 settles the exact field range of those examples.
+  Claim 104 excludes the algebras in Claim 105 in characteristic zero
+  and in the indicated odd-characteristic cases.
+  [Claim 106](notes/2027-01-01-010703-individual-rigid-presentations-and-cluster-tilting.md) reduces existence in the symmetric
+  case over [every field](notes/2027-01-01-055738-individual-rigid-presentations-over-arbitrary-fields-and-simultaneous-completions.md) with finite [−3]-orbits to detecting one nonzero self-extension
+  for each nonrigid [−3]-invariant object, including decomposable ones.
+  [Separate rigidity](notes/2027-01-01-013441-separately-rigid-summands-and-finite-cluster-tilting-by-socles.md) suffices in presentations when
+  all stable periods divide six. A finite list of presenting summands
+  characterizes the finite case.
+- Choose a further research target from the 16 nonclosed dossiers.
   The implication map highlights the homological core.
 - Expand a dossier when a new result or a deeper subclass bibliography is
   material; preserve separate rows for incomparable partial results.

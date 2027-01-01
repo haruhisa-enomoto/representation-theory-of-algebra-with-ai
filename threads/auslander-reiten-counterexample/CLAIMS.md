@@ -19,6 +19,7 @@ records universal comparisons with the Nakayama and Tachikawa conjectures.
 - [Diagrams and extensions](#diagrams-and-extensions) (82–88)
 - [Fields and families](#fields-and-families) (89–94)
 - [Exact functors on periodic complexes](#exact-functors-on-periodic-complexes) (95–104)
+- [Cellular embeddings](#cellular-embeddings) (105–106)
 
 Algebras are finite-dimensional over k and modules finite left modules unless
 specified otherwise. Tensor formulas use the indicated sides. Write D for
@@ -772,11 +773,50 @@ Dependencies: none.
 
 Status: proved/agent
 
-Statement: For a Type II ARC brick M with End(M)=k, the cover End_A(A⊕M)ᵒᵖ admits no simple-fixing anti-automorphism.
+Statement: Over every field containing a unit of infinite
+multiplicative order, ARC fails for a split basic Graham–Lehrer
+cellular algebra with 32 simples, even with semisimple cell
+modules. The doubled-arrow construction before the cellular
+extension has the same simple count, a nonsingular Cartan
+matrix and a simple-fixing k-linear anti-involution.
+Over the same fields there is also a symmetric split basic
+example with 16 simples, a simple-fixing anti-involution
+preserving the symmetrizing trace, and a nonprojective
+self-orthogonal module. Its Cartan matrix has rank eight.
+One can impose symmetry and Graham–Lehrer cellularity
+together, with 2048 simples, semisimple cell modules and
+an invariant symmetrizing trace.
 
-Evidence: [Duality and the separable radical-cube-zero bound](notes/2026-12-10-141212-simple-fixing-anti-involutions-cellular-thresholds-and-nonsplit-radical-cube-zero-bounds.md).
+Every characteristic-zero field also admits a
+187489-dimensional split basic algebra with thirteen simples
+and a simple-fixing k-linear anti-involution where ARC fails.
+A witness is the second syzygy of an eight-dimensional
+exceptional module. More generally the ordinary one-vertex
+cubic removal respects split basic simple-fixing involutions
+and gives ARC failure in characteristic zero whenever the
+original mark has regular Ext bounded by two, scalar self-Ext
+in degrees zero and three only and the cubic is a characteristic
+value. In characteristic different from two, existence of
+a cellular counterexample is equivalent to existence of a
+split basic simple-fixing example with nonsingular Cartan
+matrix. Equivalently one can require that the modules
+orthogonal in positive Ext from the witness both before
+and after duality span the rational Grothendieck group.
+Such a spanning class closed under sums and containing
+projectives and injectives allows a cellular square-zero
+extension using outer squares from the class and having
+semisimple cell modules.
 
-Dependencies: 9.
+For a Type II ARC brick M with End(M)=k, the cover End_A(A⊕M)ᵒᵖ admits no simple-fixing anti-automorphism.
+
+Evidence: [Symmetric and cellular together](notes/2027-01-01-074706-a-symmetric-cellular-algebra-violating-tachikawa-ii.md),
+[the symmetric split basic construction](notes/2027-01-01-073024-a-symmetric-split-basic-auslander-reiten-counterexample-with-a-simple-fixing-anti-involution.md),
+[the cellular counterexample](notes/2027-01-01-065324-the-auslander-reiten-conjecture-fails-for-cellular-algebras.md),
+[cellular square-zero extensions](notes/2027-01-01-063901-when-a-square-zero-extension-can-be-made-cellular.md) and [the split basic construction and transfer](notes/2027-01-01-063144-a-split-basic-auslander-reiten-counterexample-with-a-simple-fixing-anti-involution.md) (Codex /root, no independent audit or owner check). [Duality and the separable radical-cube-zero bound](notes/2026-12-10-141212-simple-fixing-anti-involutions-cellular-thresholds-and-nonsplit-radical-cube-zero-bounds.md).
+
+Dependencies: 9 for the cover obstruction. The thirteen-simple proof uses the punctured square and
+one-vertex bar construction. The cellular counterexample uses
+7, the finite-support formula and the one-arrow method.
 
 ### 76. Finite monodromy on a circle already gives a point
 
@@ -1525,3 +1565,43 @@ is the dual numbers.
 Evidence: [Exact functor criterion, relative orientation and the example with reflection](notes/2026-12-26-174333-relative-cohomology-of-sphere-families-and-embeddings-of-whole-module-categories.md) · [Products and the two actions](notes/2026-12-26-175829-how-much-of-the-singular-category-is-seen-by-the-periodic-regular-module.md#3-products-for-the-relative-orientation-construction)
 
 Dependencies: 83, 97, 103.
+
+## Cellular embeddings
+
+### 105. The symmetric Euler criterion for a full exceptional collection
+
+Status: proved/agent
+
+Statement: For a proper pretriangulated idempotent complete dg
+category with a finite full exceptional collection, symmetry
+of the Euler pairing is equivalent to full embeddability into
+perfect complexes of a split basic algebra with simple-fixing
+anti-involution. One can choose a finite-dimensional split
+basic quasi-hereditary cellular host, an admissible enhanced
+embedding, and a shift of a module for each member of the
+collection.
+
+Evidence: [The embedding criterion](notes/2027-01-01-075951-a-cellular-embedding-criterion-for-categories-with-a-full-exceptional-collection.md)
+(Codex /root, no independent audit or owner check).
+
+Dependencies: paired complex and doubled-arrow calculations of
+75, cancellation argument of 88.
+
+### 106. Cellular embeddings with polynomial coefficients
+
+Status: proved/agent
+
+Statement: Let D be a finite directed dg algebra over a
+field and R a polynomial algebra on one degree-zero or
+two degree-two variables. The derived category of D⊗R
+with finite total cohomology embeds fully faithfully
+with enhancement into the bounded derived category of
+a split basic quasi-hereditary cellular algebra. All
+classes become zero. Common bounds on cohomology give
+common bounds on projective representatives.
+
+Evidence: [Polynomial coefficients and correction of the Euler pairing](notes/2027-01-01-080458-full-embeddings-with-polynomial-coefficients-into-quasi-hereditary-cellular-algebras.md)
+(Codex /root, no independent audit or owner check).
+
+Dependencies: 105 and the directed localization and
+polynomial resolution arguments linked in the note.

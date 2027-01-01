@@ -1,7 +1,7 @@
 # Status of the Auslander question catalog
 
-Date: 2026-12-30T20:06:29+09:00
-Agent: /root
+Date: 2026-12-31T22:20:15+09:00
+Agent: Codex /root/magnitude (AUS-051, AUS-057, AUS-065–066), /root (earlier record)
 
 [Review of all 78 entries](notes/2026-12-30-200629-field-scope-and-approximation-criteria-in-the-auslander-catalog.md) against the repository on 2026-12-30. The [October comparison](notes/2026-10-12-164854-three-catalog-status-and-remaining-questions.md) records the earlier evidence.
 
@@ -38,7 +38,7 @@ The current catalog contains **78 entries**, some grouping explicitly linked sub
 | [AUS-021: Gorenstein symmetry](status/AUS-021.md) | [Refuted over every field](../gorenstein-symmetry-counterexample/CLAIMS.md#255-gorenstein-symmetry-fails-over-every-field) (proved/literature) |
 | [AUS-022: Little finitistic dimension](status/AUS-022.md) | Refuted over every field (proved/literature) |
 | [AUS-023: Nakayama conjecture](status/AUS-023.md) | Refuted over every field (proved/agent) |
-| [AUS-024: Auslander’s bounded Ext-vanishing conjecture](status/AUS-024.md) | Refuted over every field (proved/agent). Commutative counterexamples over fields not algebraic over a finite field (proved/literature) |
+| [AUS-024: Auslander’s bounded Ext-vanishing conjecture](status/AUS-024.md) | Refuted over every field even for commutative local rings of length nine (proved/agent). Commutative self-injective counterexamples over fields not algebraic over a finite field (proved/literature) |
 | [AUS-025: Rank bound for self-orthogonal modules](status/AUS-025.md) | Refuted even with finite injective dimension over every field (proved/agent), also over ℂ by literature |
 | [AUS-026: Rank of general cotilting modules](status/AUS-026.md) | Affirmative for split pairs, in particular over every algebraically closed field (proved/agent). Open for general Artin algebras |
 | [AUS-027: Perpendiculars of summands of general cotilting modules](status/AUS-027.md) | Resolved: refuted/literature |
@@ -65,13 +65,13 @@ The current catalog contains **78 entries**, some grouping explicitly linked sub
 | [AUS-048: Stable equivalence and the number of nonprojective simples](status/AUS-048.md) | Open in general. Positive under grading or Loewy length hypotheses for k-linear equivalences over algebraically closed fields (proved/agent) |
 | [AUS-049: Irreducible paths from projectives](status/AUS-049.md) | Affirmative for all Artin algebras, proved/agent |
 | [AUS-050: Preprojective or preinjective exhausts the indecomposables](status/AUS-050.md) | Resolved: proved/literature |
-| [AUS-051: Irreducible maps and strongly preprojective modules](status/AUS-051.md) | Converse refuted over ℂ (proved/agent). Classification remains open |
+| [AUS-051: Irreducible maps and strongly preprojective modules](status/AUS-051.md) | Converse refuted over ℂ. Classification by irreducible paths acting on tops over all Artin algebras (proved/agent) |
 | [AUS-052: Equal lengths of preprojective and preinjective partitions](status/AUS-052.md) | Answered by the two minimum heights on a valued AR graph, proved/agent |
 | [AUS-053: Triangular matrices when all indecomposables are projective, injective or simple](status/AUS-053.md) | Resolved: refuted/literature |
 | [AUS-054: Stable invariance of finite type for triangular matrices](status/AUS-054.md) | Resolved: refuted/literature |
 | [AUS-055: Semisimplicity of Ext with a simple second argument](status/AUS-055.md) | Answered by finite type and exclusion of a triple on the valued AR graph, proved/agent |
 | [AUS-056: Localizing subcategories described by a finite module](status/AUS-056.md) | Resolved by a literature-based corollary |
-| [AUS-057: Minimal Wedderburn projectives](status/AUS-057.md) | Open-ended; universal existence refuted in source |
+| [AUS-057: Minimal Wedderburn projectives](status/AUS-057.md) | Canonical ideal criterion for all rings, with depth and order specializations (proved/agent) |
 | [AUS-058: Abstract characterization of radical-layer endomorphism algebras](status/AUS-058.md) | Answered by an intrinsic finite criterion: proved/agent |
 | [AUS-059: Almost split relations and finite lattice type](status/AUS-059.md) | Partial, positive in dimensions ≤2 and for commutative orders over perfect residue fields (proved/agent) |
 | [AUS-060: Classification of finite Cohen–Macaulay type](status/AUS-060.md) | Classified by necessary and sufficient criteria (proved/literature) |
@@ -79,8 +79,8 @@ The current catalog contains **78 entries**, some grouping explicitly linked sub
 | [AUS-062: Removing the dimension restriction in Brauer purity](status/AUS-062.md) | Resolved: proved/literature |
 | [AUS-063: Projective maximal orders over regular local rings](status/AUS-063.md) | Historical question; current local status not certified |
 | [AUS-064: The highest-Tor depth formula without extra hypotheses](status/AUS-064.md) | Resolved: refuted/literature |
-| [AUS-065: Tor rigidity of torsion-free modules over ramified regular local rings](status/AUS-065.md) | Historical question; current ramified status not certified |
-| [AUS-066: Classifying Tor-rigid modules](status/AUS-066.md) | Open-ended; current classification not certified |
+| [AUS-065: Tor rigidity of torsion-free modules over ramified regular local rings](status/AUS-065.md) | All finite modules by Lichtenbaum (proved/literature) |
+| [AUS-066: Classifying Tor-rigid modules](status/AUS-066.md) | First-extension criterion (proved/agent) and all regular-local modules (proved/literature) |
 | [AUS-067: Finite semisimple quotient from finite algebra dimension](status/AUS-067.md) | Resolved: refuted/literature |
 | [AUS-068: Separability without a finite-dimensional algebra hypothesis](status/AUS-068.md) | Historical question; current status not certified |
 | [AUS-069: Two middle summands without representation-finiteness](status/AUS-069.md) | Resolved: refuted by agent corollary |

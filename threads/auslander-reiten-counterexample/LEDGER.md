@@ -221,13 +221,58 @@ arcs, avoiding both general existence theorems.
   [mixed maps between ARC bricks](CLAIMS.md#72-all-bounded-dimensional-cochains-over-one-symmetric-algebra) can carry the cochains of every
   finite simplicial complex of a prescribed dimension bound.
 
+**[Tachikawa II fails even for symmetric cellular algebras](notes/2027-01-01-074706-a-symmetric-cellular-algebra-violating-tachikawa-ii.md)**
+over every field with a unit of infinite multiplicative order.
+This includes characteristic two subject to the field
+condition. One can require a split basic algebra, semisimple
+cell modules and invariant symmetrizing trace (Claim 75,
+proved/agent by /root). A complex of two projective modules
+can be tested from an exceptional simple with the reverse
+tensor vanishing.
+
+**[ARC fails for Graham–Lehrer cellular algebras](notes/2027-01-01-065324-the-auslander-reiten-conjecture-fails-for-cellular-algebras.md)**
+over every field with a unit of infinite multiplicative order,
+including in characteristic two. The example is split basic,
+has 32 simples and allows semisimple cell modules (Claim 75,
+proved/agent by /root, pending review). A high bimodule syzygy
+moves the two contributions from opposite arrows in opposite
+directions in degree.
+
+[Symmetric split basic algebras with a simple-fixing
+anti-involution](notes/2027-01-01-073024-a-symmetric-split-basic-auslander-reiten-counterexample-with-a-simple-fixing-anti-involution.md) can fail Tachikawa
+II over every field with a unit of infinite order. This
+sixteen-simple example uses two different involutions to
+remove the reverse contribution in all degrees. Its Cartan
+matrix has rank eight (Claim 75, proved/agent by /root).
+
+[Split basic algebras with a simple-fixing anti-involution](notes/2027-01-01-063144-a-split-basic-auslander-reiten-counterexample-with-a-simple-fixing-anti-involution.md)
+can also fail ARC over every characteristic-zero field (Claim 75,
+proved/agent, pending review). Two opposite arrows and one extra
+projective make the graded Jordan point the restriction of an
+exceptional module. In the resulting thirteen-simple example
+the second syzygy of an eight-dimensional module is a witness.
+[Cellular failure](notes/2027-01-01-063901-when-a-square-zero-extension-can-be-made-cellular.md) in characteristic
+different from two is equivalent to failure in the split basic
+simple-fixing class with nonsingular Cartan matrix. The
+thirteen-simple example has rank one.
+
+[A category with a full exceptional collection](notes/2027-01-01-075951-a-cellular-embedding-criterion-for-categories-with-a-full-exceptional-collection.md)
+admits an enhanced embedding into the bounded derived category
+of a split basic quasi-hereditary cellular algebra iff its
+Euler pairing is symmetric, with the properness and completion
+hypotheses of Claim 105 (proved/agent by /root).
+With [polynomial coefficients](notes/2027-01-01-080458-full-embeddings-with-polynomial-coefficients-into-quasi-hereditary-cellular-algebras.md)
+as in Claim 106, every finite directed dg algebra gives
+such an embedding on finite-cohomology objects with
+all classes zero (proved/agent by /root).
+
 ## Current opportunities
 
 Here pure-boundary means RHom_A(X,A)⊗ᴸ_A X=0. The [status by question](STATUS.md) distinguishes direct constructions from
 applications of existing witnesses. Open problems include a small uniform
 integral presentation (Q08), a small direct shifted Serre orbit (Q06),
 finite covers for arbitrary pure-boundary cubics over ℚ (Q03), and the
-commutative local and split basic symmetry cases (Q11). The minimum rational
+commutative local case (Q11). The minimum rational
 dimension and numerical evaluation of the [integral extraction](notes/2026-12-08-173624-a-terminating-integral-construction-of-the-unstabilized-single-sphere-successor-and-the-final-multiplication-table.md)
 also remain open.
 

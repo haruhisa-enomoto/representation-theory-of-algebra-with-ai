@@ -2,7 +2,7 @@
 
 Status: active
 Active mode: Auslander + ARS + brick-related campaign; renewed goal active
-Last updated: 2026-12-23T12:52:03+09:00 by Codex
+Last updated: 2027-01-01T00:58:12+09:00 by Codex
 Claim catalog: [`CLAIMS.md`](CLAIMS.md)
 Question catalog: [`QUESTIONS.md`](QUESTIONS.md)
 Status audit: [`STATUS.md`](STATUS.md)
@@ -459,10 +459,10 @@ stays twelve.
 After the owner's renewed permission to pivot freely, the fifteenth
 allocation is FDA23-050, Iyama's infinite maximal Ext-orthogonal family
 problem. [Atlas Claims 2 and 3](../fd-atlas-problem-resolution/CLAIMS.md)
-give a regular-category reduction and exclude a smooth-surface class;
-the general existence problem remains open. The campaign still has
-twelve resolutions, and ordinary rigid-brick finiteness remains open
-after the change of target.
+gave a regular-category reduction and excluded a smooth-surface class.
+The union campaign then had twelve resolutions. The separate Atlas
+campaign subsequently answered the existence question over every
+field ([Claim 105](../fd-atlas-problem-resolution/notes/2027-01-01-005746-infinite-maximal-ext-orthogonal-families-over-every-field.md), proved/agent).
 
 The sixteenth allocation is Sentieri's infinite-rank question about
 wide generation and local brick-finiteness. [Brick Claims 10–14](../brick-conjectures/CLAIMS.md#10-wide-generation-is-equivalent-to-termination-of-brick-chains)

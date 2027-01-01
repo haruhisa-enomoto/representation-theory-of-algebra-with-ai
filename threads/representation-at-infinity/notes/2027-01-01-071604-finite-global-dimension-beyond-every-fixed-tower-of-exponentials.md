@@ -1,0 +1,410 @@
+# Finite global dimension beyond every fixed tower of exponentials
+
+Date: 2027-01-01T07:16:04+09:00
+Agent: Codex /root
+Status: proved/agent. No independent audit or owner check.
+
+Put E₀(n)=n and E_{h+1}(n)=2^{E_h(n)}. There is an absolute
+constant C with the following property. For all n,h≥1 there
+is a finite free integral multiplication table giving over
+**every field at once** a connected split basic algebra A such that
+
+    dim A ≤ n C^h,            Loewy length ≤ C h,
+    E_h(n) ≤ gl.dim A < ∞.
+
+The quiver has neither loops nor parallel arrows. In particular
+there is no elementary upper bound on finite global dimension
+in terms of dimension, even over a single fixed field. For each
+fixed tower height the Loewy length can be bounded independently
+of n. The conclusion of course applies to the four finitistic
+dimensions on these algebras as well.
+
+For the existence of a bound see Schofield, *Bounding the global
+dimension in terms of the dimension* (1985), as stated in
+[Happel–Zacharia](https://arxiv.org/abs/1209.2093v1), TeX lines
+803–814 for algebraically closed fields. This concerns the
+growth question surrounding [FDA23-043](../../fd-atlas-problem-resolution/status/FDA23-043.md).
+Tang's [hexagon:2612.00441v1, Part VII](https://hexagonmath.org/pdf/2612.00441v1#page=74)
+uses square-zero extensions and the Kronecker matching test.
+For the historical comparison and the earlier lower bounds see
+[the line calculations](2027-01-01-070056-quadratic-global-dimension-when-the-radical-cube-vanishes.md)
+and [repeating a Tor group](2027-01-01-070913-no-polynomial-bound-on-finite-global-dimension-in-terms-of-algebra-dimension.md)
+by /root/singularity.
+
+The new principle is that **ordinary bimodules can test
+arbitrarily long paths of projective points**. A product of
+bimodules in the derived category tests existence of a sequence
+of compatible points. This lets us use loops counting roots
+of unity, with the length of one loop supplying the exponent
+for the next. I arrived at the iterated power construction
+while considering kernels on products of projective lines.
+Concurrently /root/singularity found a single exponential
+construction using powers and proposed the sixth-root
+test and separate powers of two and three for uniformity
+over the fields. We use those tests below. The bounded
+iteration with an arbitrary stopping time, checking both
+the multiplier and the current value in the same iteration,
+is useful here. The proof does not require a prior upper bound
+on the lengths or a theorem about equivalences of derived
+categories.
+
+## 1. A path rule for square-zero extensions
+
+Throughout use left modules, tensor the right module first,
+and use homological degrees for Tor. Take a finite directed
+graph with nodes i. At each node put a split basic k-algebra
+Bᵢ of global dimension at most b, and at each edge i→j a
+nonzero finite Bⱼ–Bᵢ bimodule U. Form
+
+    B = ∏ᵢ Bᵢ,           I = ⨁_{edges} U,            A=B⋉I
+
+with I²=0. For a path of length l take the product of its l
+bimodules in reverse written order, using the derived tensor
+over each shared node. Let m be the supremum of the lengths
+giving a nonzero complex, including zero. Then
+
+    m ≤ gl.dim A ≤ m+(m+1)b.                                         (1)
+
+Indeed the l-th derived tensor power of I over B is the
+direct sum of the path complexes. Use the recurrence of
+[the graph calculation, §2](2027-01-01-070056-quadratic-global-dimension-when-the-radical-cube-vanishes.md#2-a-sharp-bound-for-the-construction).
+
+For clarity, let p be the highest degree after derived tensor
+on the left with the right semisimple quotient of A, with
+the usual infinite conventions. For a bounded B-complex X
+inflated to A one has
+
+    p(X)=max{p_B(X), 1+p(I⊗ᴸ_B X)}.
+
+To see it use a bounded projective B-resolution, with the
+termwise exact kernel sequence of induction onto inflation.
+The map from the kernel becomes zero after derived tensor
+with the semisimple quotient, since the inclusion lands in
+I times the induced projective complex. This proves the
+recurrence. For X=B each nonzero l-th term has nonnegative
+p_B since it has nonzero homology in nonnegative degrees.
+Indeed a minimal finite projective complex has highest
+nonzero term detected both by semisimple tensor and in
+homology, by Nakayama. This gives the lower bound. For the
+upper bound start with each simple. The l-th term has
+homology in degrees 0 through lb by successively resolving
+over the node algebras, so p_B≤(l+1)b. The recurrence gives
+(1) because the simples detect global dimension.
+
+## 2. Edges given by closed correspondences
+
+Fix r registers, each taking values in a projective line, and
+put X=(ℙ¹)^r. Each edge is to carry a closed subscheme
+Z⊆X_in×X_out, defined over k. We first require only that
+for every twist O(a,c) in which all 2r entries are 0 or 1,
+
+    H^{>0}(Z,O_Z(a,c))=0,        O_Z(a,c) is generated by sections.   (2)
+
+The generation follows already from the ambient line bundles.
+We will use nonempty edges. We claim that there is a choice
+of Bᵢ and U above such that
+
+    a path has nonzero derived product
+      iff it admits a sequence of points of X over an algebraic
+          closure satisfying all successive edge relations.        (3)
+
+Use H the path algebra of the diamond
+
+    0 → u → 1,             0 → v → 1
+
+with independent paths and no relations. Put K=H^{⊗r} at every
+node. Thus b=r works by tensoring simple resolutions, dim K=10^r,
+and (rad K)^{2r+1}=0. Here and in computing the quiver one uses
+the tensor radical formula, since the sum of the radicals in
+the factors is nilpotent with split semisimple quotient.
+
+Define δ(1)=1 and δ(0)=δ(u)=δ(v)=0. For vertices i,j of K
+apply δ componentwise. At input i and output j use the space
+
+    eⱼ U_Z eᵢ=H⁰(Z,O_Z(1−δ(i),δ(j))).
+
+Use left action at the output and right at the input.
+In each diamond the first two arrows out of 0 act by the
+identity and the last arrows, from u and v, by multiplication
+by the two homogeneous coordinates of the relevant line.
+The left arrows go forward and right arrows backward on the
+spaces. These give bimodules since multiplications commute.
+The test would also work with the Kronecker quiver, using
+the two coordinates directly. The diamond avoids parallel
+arrows.
+
+### Proof of (3)
+
+At each intermediate node insert the tensor product of r
+copies of the standard two-term path algebra resolution of H
+as a bimodule,
+
+    ⨁_{a:i→j} H eⱼ ⊗ eᵢ H  →  ⨁ᵢ H eᵢ ⊗ eᵢ H.
+
+The boundary moves the arrow to either side with opposite
+signs. Exactness with augmentation by multiplication follows
+path by path, since the cuts of a path form an interval and
+the arrows mark adjacent cuts. These insertions compute
+the derived product. One may start at the last factor on
+the right and proceed to the left, since a diagonal resolution
+tensored on its right with any complex here gives a bounded
+left-projective replacement.
+
+Extend scalars to an algebraic closure, which detects
+nonvanishing. For fixed outer vertices the resulting complex
+is the complex of sections on the product of the successive Z's.
+Indeed use the indicated external products of line bundles for
+the terms, and the identity and coordinate multiplications
+for the boundary. Künneth for sections gives the formula, and
+there is no higher cohomology of any term by (2). Consequently
+an exact complex of these sheaves gives an exact complex on
+sections, by boundedness.
+
+The sheaf complex, up to the outside line twists, is a tensor
+product over all joins and registers. For one join and one
+register, trivialize the line bundles locally. If the first
+edge has output point z and the next input point w, the
+four columns in rows 0,u,v,1, up to choice of signs, are
+
+    e₀−eᵤ,    e₀−eᵥ,    w₀ eᵤ−z₀ e₁,    w₁ eᵥ−z₁ e₁.
+
+Here subscripts on z,w denote homogeneous coordinates. This
+matrix is invertible off z=w, and on z=w has a nonzero
+cokernel. At any point with one mismatch the full complex
+is therefore contractible locally. If no path is possible this
+holds everywhere, proving vanishing.
+
+At a compatible tuple the degree-zero cokernel on the fibre
+is nonzero by tensoring the separate cokernels. The whole
+degree-zero term is generated by global sections by (2), so
+some section has nonzero image in this fibre cokernel. Such
+a section is not a boundary. This proves (3). In particular
+one need not assume transversality or rule out cancellation
+by a calculation of an Euler characteristic.
+
+## 3. Instructions realized by small integral tables
+
+We use the following edge relations. All registers stay fixed
+unless changed in that instruction.
+
+* Copy a coordinate to one or more other positions, ignoring
+  the old values there. Allow erasing a value with arbitrary
+  replacement. Permute registers or do nothing.
+* Multiply two distinct coordinates, forgetting their old
+  values. In coordinates [x₀:x₁] with affine value x₁/x₀,
+  the relation between the two inputs x,y and the output z is
+
+      z₁ x₀ y₀ − z₀ x₁ y₁ = 0.
+
+  The unused output can be arbitrary. First copying operands
+  allows either to be retained. Indeterminacy is allowed as
+  given by the equation. In particular a positive power is
+  unambiguous everywhere on ℙ¹ when computed by repeated
+  multiplication of copies of one coordinate.
+* Test equality between two registers, or test
+  Φ₆(x)=x²−x+1=0. Equality can be tested while discarding
+  both entries, since values may first be copied. For Φ₆
+  first copy x and then test the bilinear equation
+
+      x₁ y₁ − x₀ y₁ + x₀ y₀ = 0
+
+  on the two copies in an edge discarding them. We use only
+  finite roots of this test since infinity is not a root.
+
+Use separate elementary steps, with extra registers for
+temporary copies. This uses only a constant number of extra
+places for the fixed expressions of degrees at most six here.
+Each edge is a product, on disjoint groups of input and
+output coordinates, of free lines, diagonals of several
+copies of a line, and at most one of the indicated nonzero
+multilinear hypersurfaces.
+
+On a diagonal the relevant sections are all binary forms of
+the sum degree. On a multilinear hypersurface the restriction
+sequence on its ambient product of lines has kernel line
+bundle with all entries ≥−1. Since O(t) on a line for t≥−1
+has no higher cohomology, (2) follows on the hypersurface by
+Künneth, and all sections are restrictions. These statements
+also hold on the diagonals by multiplication of binary forms.
+They apply over ℤ with sections finite free and commuting with
+base change to every field. In the hypersurface case one can
+also see freeness directly in these degrees. When a kernel
+of sections occurs, it is the line of the defining polynomial
+with one coefficient a unit. These calculations give integral
+bases for all the edge spaces with integral actions.
+
+In particular every U_Z used is generated by the constant 1
+at the entry with input (1,…,1), output (0,…,0). Indeed paths
+in the individual diamonds give all the ambient monomials.
+All other entries are obtained using at least one arrow.
+Thus each edge contributes precisely one arrow to the quiver
+of A, by taking the quotient of I by (rad B)I+I(rad B).
+One can always subdivide every control edge with a distinct
+new intermediate node, using identity for the second edge.
+Then there are no loops or parallel arrows in the resulting
+algebra, since the nodes themselves have this property.
+
+For s nodes and edges together, the dimension bound is
+
+    dim A ≤ s · 64^r.
+
+Indeed each U_Z has ≤16^r entries of dimension ≤4^r by
+surjectivity. The radical of A is rad B⊕I. Any product of
+its elements with at least two I factors vanishes, and one I
+factor can have at most 2r radical factors on either side.
+Thus the Loewy length is at most 4r+2. Connectedness follows
+from weak connectedness of the graph of control nodes.
+
+## 4. A loop that counts a bounded number of times
+
+Over an algebraic closure let q be 6 with its characteristic
+part removed, so q=6,3,2 according as the characteristic is
+outside {2,3}, is two, or is three. The roots of Φ₆ are
+precisely the primitive q-th roots, ignoring multiplicities.
+Thus for a≥0
+
+    Φ₆(θ^{6^a})=0     iff     θ has order q^{a+1}.                  (4)
+
+For q=6 this follows by considering the two prime exponents
+separately. In the other cases a root of unity has no order
+divisible by the characteristic.
+
+Suppose we have a routine able to perform a specified update
+some number of times, with a choice to exit. Every successful
+return uses at most B updates, and each number from 0 to L
+is possible, where 0≤L≤B. We call it only with updates that
+leave its own registers untouched. We will obtain a routine
+with bounds
+
+    B′=6^{B+1},                        L′=2^{L+1}−1.
+
+Keep two private registers θ,x. Choose their values freely
+on entry. At a header allow exit or the following passage
+around a loop.
+
+1. Start from copies of θ,x. Run the old routine updating
+   both copies at once by raising to the sixth power. At
+   return, test Φ₆ on the first copy and require the sixth
+   power of the second copy to be 1. For the latter test
+   one may use a fixed 1, or the linear equation x₁=x₀
+   on the register being tested and then discard its value.
+   Such a point condition has the section properties of §3.
+2. Start from a fresh copy of x. Run the old routine on it
+   with update squaring, then another copy with update cubing.
+   Test Φ₆ on the result.
+3. Set x to θx, perform the requested update on the outside
+   registers once and return to the header.
+
+The first check means that for some a≤B, θ has order
+q^{a+1} and x lies in the cyclic group it generates. It
+is essential that the two sixth powers are iterated the
+**same number** of times. In particular θ and x are finite
+and nonzero, so the update has no indeterminacy. The second
+check means that
+
+    Φ₆(x^{2^b 3^c})=0                   for some b,c≤B.
+
+Thus x=1 fails. With θ fixed all complete passages increment
+the exponent of x in its cyclic group by one. There are at
+most q^{a+1}−1 passages, giving the upper bound even for
+arbitrary values upon first reaching the header.
+
+For the lower bound choose θ of order q^{L+1} and start at
+x=θ. Every x=θ^i with 1≤i<2^{L+1} passes both tests. Use
+a=L at the first. At the second, each prime dividing q still
+occurs in the order of x since i is less than its (L+1)-st
+power. Lower each of these exponents to one using b,c≤L,
+taking zero for an absent prime. This proves the assertion,
+including the choice to stop after any number up to L′.
+
+## 5. Nesting and termination from arbitrary positions
+
+Start with an acyclic chain able to perform 0 through n
+updates, using O(n) nodes and edges including its exits.
+Apply §4 h times, using a separate copy of the preceding
+control graph at each of the three calls. The outermost
+requested update is the identity. The updates supplied to
+inner copies come from the fixed list in §4. The entry of
+each invocation resets its private values independently of
+their old contents. Unused registers need no initial condition.
+At most a constant number of registers is needed per level
+since the three calls are consecutive. Each fixed update uses
+its own temporary places or freshly overwritten ones.
+
+We give the boundedness check also for paths not starting at
+an entry. Inductively the preceding control graph, considered
+in isolation, has a uniform bound on **all** path lengths,
+even from an interior node with arbitrary register contents.
+Inside a new copy, between visits to its header there are a
+bounded number of elementary instructions and of passages
+through the preceding graphs. The same is true before the
+first visit and after the last visit. Each passage from the
+header back to itself passes exactly the two tests, with
+the earlier graphs entered at their proper entries. The
+cyclic group argument bounds how many such passages are
+possible, independently of how the header was first reached.
+This proves the inductive assertion, covering interrupted
+tests and all projective boundary values. Subdividing edges
+preserves boundedness and the existence of the stated long
+paths.
+
+Thus r=O(h) and s=O(n·3^h), with absolute constants. Indeed
+the new control graph has three copies of the old one and
+a bounded number of additional instructions, and subdivisions
+can be done once at the end. Its underlying graph is connected.
+It has a path of length at least E_h(n) since L′≥2^L, and a
+uniform finite upper bound on all compatible paths in each
+characteristic. Equations (1) and (3) and §3 prove the theorem.
+
+One may compare the much smaller Loewy lengths for the
+[single exponential case](2027-01-01-071407-exponential-finite-global-dimension-with-radical-fourth-power-zero.md)
+(/root/singularity, proved/agent), in particular radical
+fourth power zero over infinite fields. The present argument
+emphasizes the possibility of repeated exponentiation.
+
+## 6. Comparison with finite strings of difference equations
+
+There is also a consequence for the length of the tests in
+(3), independently of algebras. Compare Ovchinnikov, Pogudin
+and Scanlon,
+[Effective difference elimination and Nullstellensatz](https://arxiv.org/abs/1712.01412v3),
+TeX lines 535–581. Their consistency bound for difference
+equations over ℂ uses B(d,D) with recurrence
+
+    B(d,D)=B(d−1,D)+D^{B(d−1,D)}             for d>1,
+
+where d,D are dimension and degree of the variety for one
+step. The tower height has to be allowed to grow even for
+the affine versions of the paths just used.
+
+Indeed take n=2 and replace every register by its affine
+part. Long paths still exist, choosing all unspecified
+coordinates finite. A bound on all paths still holds since
+every affine path gives a projective path. Encode the
+control by bits for the current edge, using O(h) bits since
+the edge count is exponential. Constrain each bit b by
+b²=b. A word in the bits has an indicator polynomial, the
+product of b or 1−b over the positions. Set indicators of
+unused words to zero. Set the products of current and next
+indicators of noncomposable pairs to zero, and multiply
+each edge equation between current and next registers by
+its current indicator. Use the bit constraints on both
+ends. Thus there are O(h) scalar unknowns, only first
+shifts, degree O(h), and at most exponentially many equations.
+
+Consequently the first E_h(2)−1 consecutive transforms,
+starting with shift zero, have a common solution (allow
+one edge for the last code). The system has no solution
+in sequences. The one-step dimension is O(h) and its
+degree at most exp(O(h log(h+1))) by the elementary Bézout
+bound, intersecting in an ambient space of dimension O(h)
+with equations of degree O(h). For instance, in bounding
+the sum of component degrees one can keep a component
+when it is contained in the next hypersurface, and otherwise
+charge the factor of the degree of the hypersurface to
+the drop in dimension. This gives a linear order of
+magnitude in h for the required tower height, even though
+the one-step parameters besides the dimension are bounded
+by elementary functions of h. This is a lower bound for
+the consistency length, with no claim of equality in the
+cited recurrence.

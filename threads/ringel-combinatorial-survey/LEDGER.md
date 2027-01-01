@@ -2,7 +2,7 @@
 
 Status: active; Problem 12 campaign, with Problem 8 already refuted
 Active mode: full-resolution campaign
-Last updated: 2026-12-23T16:53:39+09:00 by Codex
+Last updated: 2027-01-01T10:15:13+09:00 by Codex
 Claim catalog: [CLAIMS.md](CLAIMS.md)
 Active state: none
 Question catalog: [QUESTIONS.md](QUESTIONS.md) (ordinary source-based catalog)
@@ -95,6 +95,21 @@ Schiffmann's generic Hall realization supplies a precise positive-part answer
 to the elliptic-quantization outlook. The
 [literature note](notes/2026-11-06-101943-literature-status.md) records scope matches and search limits.
 The survey's forward-citation lookup failed; Weist's succeeded.
+
+[Problem 10](QUESTIONS.md#problem-10--controlled-wildness) has a positive
+answer over every algebraically closed field at constructing-agent status.
+[Claims 24–25](CLAIMS.md#24-finite-control-for-every-wild-algebra)
+give one finite control module, allow arbitrary prescribed finite lists
+and give undecidable relative projective dimension over every wild
+algebra. The [proof](notes/2027-01-01-093905-every-wild-algebra-over-an-algebraically-closed-field-is-finitely-controlled-wild.md) is due to the
+wildness subagent and awaits independent audit and owner checking.
+The [wild block version](notes/2027-01-01-094027-wild-block-families-of-full-vertex-with-simultaneous-constant-restrictions.md) has full vertex and constant
+restriction at every subgroup avoiding the defect group up to conjugacy.
+
+[Claims 27–28](CLAIMS.md#27-one-five-dimensional-symmetric-test-for-wildness)
+give the converse in the endomorphism quotient question with split
+maps and exclude even nonsplit realizations in special biserial type.
+The converse for arbitrary quotients in general remains open.
 
 [Problem 16](../fd-atlas-problem-resolution/status/FDA23-070.md) now has a finite path rank characterization. The proof belongs to the Atlas catalog, Claims 92–93. It distinguishes orbit closure from varying relations in a fixed finite algebra.
 

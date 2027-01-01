@@ -2,7 +2,7 @@
 
 Status: dormant (owner status audit 2026-12-30; last work 2026-12-31)
 Active mode: none (dormant)
-Last updated: 2026-12-31T21:59:13+09:00 by Codex
+Last updated: 2026-12-31T22:19:34+09:00 by Codex
 Claim catalog: [CLAIMS.md](CLAIMS.md)
 Active state: [ACTIVE.md](ACTIVE.md)
 Strand mandate: [CAMPAIGN.md](CAMPAIGN.md)
@@ -55,10 +55,18 @@ same tests. Actual triangular support already forces the terminal
 terms. [Claim 7](notes/2026-12-31-214832-gluing-along-two-monotone-maps.md)
 preserves and reflects both tests under gluing by equality of
 monotone binary maps whose values reverse under the pivots.
+[Claim 10](notes/2026-12-31-221659-the-bounded-poset-coxeter-converse-through-height-four.md) proves the converse in all
+order dimensions up to height four (strict steps) over every field.
+
 [Claim 8](notes/2026-12-31-215642-minimal-missing-subsets-and-the-boolean-converse-through-rank-seven.md) proves the converse when the
 MacNeille completion is Boolean and there are no three pairwise
-disjoint minimal missing subsets. In particular the Boolean
-conclusion reaches rank seven over every field.
+disjoint minimal missing subsets.
+[Claim 9](notes/2026-12-31-220801-the-boolean-coxeter-converse-on-eight-atoms.md) proves the Boolean case through
+rank eight over every field. If there are no four pairwise disjoint
+minimal missing subsets, the proper Boolean case under the Coxeter
+condition has a [deleted join description](notes/2026-12-31-220617-deleted-joins-in-the-boolean-coxeter-converse.md).
+The Coxeter criterion uses signed coface sums, and Auslander
+regularity uses homology of the links and of the whole join.
 
 The more general Coxeter questions in both versions are refuted
 by [PCR Claim 5](../paper-conjecture-resolutions/CLAIMS.md).

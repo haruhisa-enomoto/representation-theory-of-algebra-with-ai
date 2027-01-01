@@ -129,6 +129,8 @@ not a verified full resolution. Later sources and scope checks are in
 Does every wild algebra admit a controlled exact embedding
 `mod K(3) → mod A`? Locator: §3, definition p. 11, question p. 12.
 
+Status: **proved/agent** over algebraically closed fields by [Claim 24](CLAIMS.md#24-finite-control-for-every-wild-algebra).
+
 ## Problem 11 — Controlled embeddings into tame module categories
 
 For a given tame algebra `A`, characterize the algebras `B` for which

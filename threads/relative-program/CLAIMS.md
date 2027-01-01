@@ -437,7 +437,17 @@ More generally, quotienting by a successor-closed set of AR vertices
 with this relative construction realizes the deflation-closed interval
 of subcategories containing that set, and dually for predecessors.
 
+The matching reverses under opposites. In this same generality
+it is computed by the hereditary arrows of claim 191. Starting
+at a deflation-closed T, any sequence of nonidentity arrows
+continued until no move is possible terminates at its partner,
+even if only the single exchanges of claim 201 are allowed.
+The projectives of the hereditary category of left approximation
+copresentations give a move reaching the partner in at most |T|
+iterations, as do the lifting tests of claim 185.
+
 Evidence:
+- [Finite-type mutation, termination, symmetry and direct comparison](notes/2027-01-01-020357-a-diamond-for-mutations-and-the-last-almost-split-row.md)
 - [Categorical recursion, faithful strata and terminal parts](notes/2026-12-16-105839-a-categorical-proof-by-passing-to-the-costable-category.md)
 - [Extriangulated proof](notes/2026-12-15-234006-equidistribution-in-finite-extriangulated-categories.md)
 - [Exact case and common closure calculations](notes/2026-12-15-233015-equidistribution-in-finite-exact-categories.md)
@@ -2296,6 +2306,7 @@ in the relative interior. The full cone applies whenever the left
 Hom-perpendicular to W is noncompact.
 
 Evidence:
+- [Shortest failed quotients and a dual cone over an algebraically closed field](notes/2027-01-01-031716-a-shortest-quotient-exposes-the-missing-weight.md)
 - [The two endpoint weights and the full cone by the local Asai lemma](notes/2026-12-29-094803-two-endpoint-weights-on-a-common-stability-cone.md)
 - [A single induction on cone dimension](notes/2026-12-29-080151-a-single-induction-on-the-common-stability-cone.md)
 - [The full cone using tilted hearts](notes/2026-12-29-090404-choosing-the-weight-using-finite-length-tilts.md)
@@ -2321,6 +2332,8 @@ with S(0) is inflation-closed. This applies whenever the hull is not
 functorially finite. The dual holds.
 
 Evidence:
+- [Over algebraically closed fields, |k| labels for any fixed bound on the number used at once](notes/2027-01-01-025906-two-simple-objects-for-the-missing-end.md)
+- [Arbitrarily long finite lists by flags over an algebraically closed field](notes/2027-01-01-023103-splitting-all-powers-by-triangular-elimination.md#application-to-the-missing-end)
 - [The local test without ambient AR duality](notes/2026-12-29-093306-one-finite-count-without-ambient-ar-serre-duality.md)
 - [One simple object and arbitrarily long compatible lists over an algebraically closed field](notes/2026-12-31-121313-how-one-simple-object-supplies-the-closed-families-in-a-one-sided-hull.md)
 - [Splitting families in each one-sided hull and the cardinal comparison](notes/2026-12-29-045954-finite-size-equidistribution-up-to-the-cardinal-bound-of-the-residue-field.md)
@@ -2442,7 +2455,8 @@ Dependencies: relative-program:117, relative-program:119, relative-program:131.
 
 Status: proved/agent. No independent audit or owner check.
 
-Statement: Under claim 114 let U be finite inflation-closed with
+Statement: Assume the category hypotheses in claim 145. Let U be
+finite inflation-closed with
 B=Q(U) finite, K indecomposable outside B. Suppose for every
 inflation into K^s ⊕ U₁ with U₁ in U one can retain some subset
 of the K components and all U₁ components, and append a map into
@@ -2452,15 +2466,18 @@ families retaining B exist in H(B,K) at every finite size from
 when T₀ and T₀+K are deflation-closed. The dual holds.
 
 Evidence:
+- [The graph rule in the relative structure and a minimal universal arrow](notes/2027-01-01-031716-retaining-a-covered-ray-by-comparing-image-modules.md#3-from-deletion-to-a-single-relative-generator)
+- [Testing relative deflations without a translate](notes/2027-01-01-023103-arbitrary-cardinal-counts-without-ambient-ar-duality.md)
 - [Relative deflations and a maximal extension over the old hull](notes/2026-12-29-065827-enlarging-a-finite-hull-by-deleting-components-of-inflations.md)
 
-Dependencies: relative-program:114, relative-program:121, relative-program:140.
+Dependencies: relative-program:121, relative-program:140.
 
 ### 144. Detecting a specified new indecomposable at every size
 
 Status: proved/agent. No independent audit or owner check.
 
-Statement: Under claim 114 over a local base take finite
+Statement: Assume the category hypotheses in claim 145 over a local
+base. Take finite
 deflation-closed T₀ and T=T₀+a differing by one type. For each
 finite m with |Q(0)|<m≤|H(T)| there is an inflation-closed family
 of size m in H(T) containing X in a conflation X → a^s ⊕ b → c
@@ -2471,6 +2488,9 @@ in the original category can be retained at each of these sizes.
 The dual holds.
 
 Evidence:
+- [Return by image modules and the combined test](notes/2027-01-01-031716-retaining-a-covered-ray-by-comparing-image-modules.md)
+- [Marked singleton and the nonlength case over algebraically closed fields](notes/2027-01-01-025906-two-simple-objects-for-the-missing-end.md#5-counting-and-detecting-a-marked-object)
+- [Detection without ambient AR duality](notes/2027-01-01-023103-arbitrary-cardinal-counts-without-ambient-ar-duality.md)
 - [Restriction, extension lifting and the chain over a local base](notes/2026-12-29-065827-a-chain-after-restriction-at-a-covered-extreme-ray-over-a-local-base.md)
 - [Returning to actual inflations and their cones](notes/2026-12-29-065827-keeping-a-covered-extreme-ray-after-returning-to-the-original-category.md)
 - [Choice of the extreme ray, §2](notes/2026-12-29-065827-finite-size-equidistribution-under-ar-serre-duality-in-arbitrary-cardinality.md#2-detecting-the-last-object-added)
@@ -2483,17 +2503,18 @@ Status: proved/agent. No independent audit or owner check.
 
 Statement: In every essentially small idempotent-complete
 extriangulated category Hom-finite over a commutative Artinian
-ring with bilinear extensions, enough projectives and injectives
-and AR–Serre duality, the total numbers of deflation-closed and
+ring with bilinear extensions, enough projectives and injectives,
+the total numbers of deflation-closed and
 inflation-closed full replete additive subcategories are equal at
 each finite number of present indecomposable isoclasses. Include
 the closures of zero. The counts may be infinite, and no finite
 generation or cardinality bound is required.
 
 Evidence:
+- [Full cardinal comparison with only the boundary hypotheses](notes/2027-01-01-023103-arbitrary-cardinal-counts-without-ambient-ar-duality.md)
 - [The comparison of the supports and the two cardinalities](notes/2026-12-29-065827-finite-size-equidistribution-under-ar-serre-duality-in-arbitrary-cardinality.md)
 
-Dependencies: relative-program:114, relative-program:116, relative-program:117, relative-program:121, relative-program:136, relative-program:143, relative-program:144.
+Dependencies: relative-program:241, relative-program:116, relative-program:117, relative-program:121, relative-program:136, relative-program:143, relative-program:144.
 
 ### 146. Arbitrarily large counts with one projective-injective generator
 
@@ -2570,6 +2591,8 @@ with generators of size n on both sides, or of the families of size
 n closed both ways when Q(0)=0.
 
 Evidence:
+- [Selecting the weight by separation over an algebraically closed field](notes/2027-01-01-031716-a-shortest-quotient-exposes-the-missing-weight.md)
+- [Two simple objects over an algebraically closed field](notes/2027-01-01-025906-two-simple-objects-for-the-missing-end.md)
 - [One finite count without ambient AR–Serre duality](notes/2026-12-29-093306-one-finite-count-without-ambient-ar-serre-duality.md)
 - [The missing end via projective maps and a pullback, for general algebras over an algebraically closed field](notes/2026-12-31-195036-the-missing-projective-generator-and-a-category-of-maps-between-projectives.md)
 - [The missing end by traces of cokernels and simultaneous changes of basis over an algebraically closed field](notes/2026-12-31-182128-finding-the-missing-end-by-evaluating-maps-between-projectives.md)
@@ -2617,6 +2640,7 @@ equivalent condition uses arbitrarily large finite-dimensional
 subspaces with x[V] fixed and positive, allowing V and U to vary.
 
 Evidence:
+- [Shortest representatives of a quotient simple with infinite endomorphism ring](notes/2027-01-01-031716-translation-finite-separation-and-pencils-before-rank-one.md)
 - [The criterion by semistable extensions](notes/2026-12-29-095710-infinite-length-and-pencils-of-semistable-extensions.md)
 - [Chains and the torsion part of the injective cogenerator](notes/2026-12-29-090404-the-length-criterion-and-perturbation-from-one-cogenerator.md)
 
@@ -2638,6 +2662,7 @@ without shared indecomposable summands satisfying this simultaneously
 on all mixed sums.
 
 Evidence:
+- [Open mixed splitting for each fixed number of distinct inputs](notes/2027-01-01-025906-two-simple-objects-for-the-missing-end.md)
 - [The determinant and projection lifting](notes/2026-12-29-091509-splitting-all-quotients-of-generic-powers-by-lifting-projections.md)
 
 Dependencies: relative-program:135, relative-program:151, asai-bicompact:1.
@@ -4280,11 +4305,12 @@ on them, allowing infinite sums of finite projectives.
 Here H,U are fixed finite right modules. For positive r,q
 suppose that on a nonempty open of maps Pʳ → Qʳ
 between finite projectives, d gives an allowed cokernel N with
-dim(U ⊗ N)=r. For a dense set of q-tuples of these maps, every
+dim(U ⊗ N)=r. On a nonempty open of q-tuples of these maps, every
 surjection from any finite sum of their cokernels to an allowed
 module splits.
 
 Evidence:
+- [The trace coordinate on the original arrays gives one open set](notes/2027-01-01-025906-a-trace-coordinate-and-an-open-set-for-all-multiplicities.md)
 - [One cyclic shift in all characteristics and one kernel vector for specialization](notes/2026-12-31-193031-one-cyclic-shift-for-ranks-and-splitting.md)
 - [Two simultaneous changes of basis and specialization by Fitting's lemma](notes/2026-12-31-181035-moving-several-blocks-together-and-splitting-all-their-quotients.md)
 
@@ -4408,3 +4434,420 @@ Evidence:
 - [The pushout, the trace quotient and transport of the internal perpendicular](notes/2026-12-31-192925-reflecting-a-module-into-the-modules-that-invert-a-rigid-map.md)
 
 Dependencies: none.
+
+### 241. The two lifts of maximal mutation in arbitrary type
+
+Status: proved/agent. No independent audit or owner check.
+
+Statement: Under the additive hypotheses of claim 116 with bilinear
+extensions let T be finite deflation-closed and B its biclosed hull
+with enough projectives. For any D⊆T the hull of T after making D
+projective by pullback tests has enough projectives. In B both
+boundaries are finite of equal size. With L costable projection
+and F stable projection followed by AR translation, maximal
+mutation s and its dual q satisfy sL⁻¹=F⁻¹, qF⁻¹=L⁻¹,
+sF⁻¹=F⁻¹s and qL⁻¹=L⁻¹q on finite families downstairs.
+At n=|T| the hereditary moves sⁿ and qⁿ give the mutually
+inverse costable matchings on two-sided hulls.
+
+Evidence:
+- [The pullback, representing form and two lifts](notes/2027-01-01-023103-two-lifts-of-a-mutation-path-in-an-infinite-hull.md)
+
+Dependencies: relative-program:207.
+
+### 242. A common flag by finite inversion tests
+
+Status: proved/agent. No independent audit or owner check.
+
+Statement: For a basic finite-dimensional algebra over an algebraically
+closed field let a be a primitive integral weight of both signs.
+Suppose the classes of the semistable modules J span a=0. There
+exists a module R of weight −1 nonpositive on all submodules.
+For any finite list of X one can specify finitely many members of
+J such that for every map f of finite projectives evaluating
+invertibly on them, the kernel and cokernel of Hom(f,X) have
+functorial flags with layers coker Hom(f,R). Their lengths are
+max a(L) and max −a(X/L) over L⊆X respectively.
+
+Evidence:
+- [Image lattices, transfer by ordinary homology and the strict-sign case](notes/2027-01-01-023103-from-the-snake-lemma-to-a-common-flag.md)
+
+Dependencies: none.
+
+### 243. Simultaneous splitting by block permutations
+
+Status: proved/agent. No independent audit or owner check.
+
+Statement: Over an algebraically closed field suppose the underlying
+vector space on an additive family of finite modules has a fixed
+positive length functorial flag with layers E. Take a rational
+family on an open of tuples of m-square matrices with dim E=m,
+equivariant under simultaneous conjugation. Require the flag data
+and action to be rational equivariant constructions on subquotients
+of copies of the standard space. For m,q prime to the characteristic
+(unrestricted in characteristic zero), every surjection from a
+mixed sum of a general q-tuple to the additive family splits,
+simultaneously for all multiplicities.
+
+Evidence:
+- [Triangular elimination and the application to a missing end](notes/2027-01-01-023103-splitting-all-powers-by-triangular-elimination.md)
+
+Dependencies: none.
+
+### 244. Lifting splitting families through an annihilator
+
+Status: proved/agent. No independent audit or owner check.
+
+Statement: For an Artin algebra A, a sincere right module W and
+an ideal I annihilating W, put B=A/I and X=(Filt Sub W)^{⊥₁}
+over each algebra. Taking I-annihilators maps X over A onto X
+over B up to isomorphism. Arbitrary lifts of indecomposables
+remain indecomposable and preserve the property that all
+X-submodules of mixed sums split. For I the torsion radical
+of A for V={}^⊥W, functorial finiteness of V is equivalent over
+A and B, and adjoining B to W over B leaves V and X unchanged.
+Even over a field with faithful W and V failing functorial
+finiteness, X can contain no nonzero brick.
+
+Evidence:
+- [Lifting, faithful reduction and the dual numbers example](notes/2027-01-01-025906-lifting-through-an-annihilator-and-a-missing-end-without-bricks.md)
+
+Dependencies: none.
+
+### 245. Finite generation modulo the semistable category
+
+Status: proved/agent. No independent audit or owner check.
+
+Statement: For any integral weight on an Artin algebra let T
+test nonnegativity on quotients, F nonpositivity on submodules
+and J=T∩F. There are finite lists U in T and V in F with
+T=Filt Fac(U∪J) and F=Filt Sub(V∪J). Every class in T is a sum
+of classes from J and vectors from a fixed finite list of
+strictly positive weight.
+
+Evidence:
+- [One pullback and simultaneous induction](notes/2027-01-01-025906-generation-modulo-the-semistable-category-by-one-pullback.md)
+
+Dependencies: none.
+
+### 246. An isolated maximal class from finite quotient tests
+
+Status: proved/agent. No independent audit or owner check.
+
+Statement: Let D be a nonzero pointed rational polyhedral cone
+of weights on an Artin algebra and V a quotient-closed class.
+For nonzero x in D put M(x)=V∩Tₓ, with Tₓ testing nonnegative
+weight on quotients. Suppose a finite list in V contains a
+module strictly positive on nonzero quotients at each nonzero
+relative boundary weight, and no listed module has this property
+at any weight with inclusion-maximal M. Then some rational
+relative-interior x has M(x)⊆M(y) only for positive multiples y
+of x in D.
+
+Evidence:
+- [Supporting functional from shortest quotients](notes/2027-01-01-031716-a-shortest-quotient-exposes-the-missing-weight.md#the-separation-lemma)
+
+Dependencies: none.
+
+### 247. Translation on the perpendicular after faithful reduction
+
+Status: proved/agent. No independent audit or owner check.
+
+Statement: For an Artin algebra B and sincere right W such that
+B belongs to F=Filt Sub W, the transpose dual induces an
+equivalence from the left Hom-perpendicular of W to F^{⊥₁}
+modulo injectives. Every member of F^{⊥₁} has injective
+dimension at most one.
+
+Evidence:
+- [Translation and the limitation for inclusions](notes/2027-01-01-031716-translation-finite-separation-and-pencils-before-rank-one.md#the-translation-suggested-by-the-owner)
+
+Dependencies: none.
+
+### 248. One approximation and weak kernels in arbitrary type
+
+Status: proved/agent. No independent audit or owner check.
+
+Statement: Under the additive hypotheses of claim 116 with bilinear
+extensions let T=add t be finite deflation-closed with hull B. If an
+ambient projective p deflates onto t, B is contravariantly finite.
+Existence of a left B-approximation of this one p is equivalent to
+covariant finiteness of B, enough projectives in B and existence of a
+finite inflation-closed input of hull B. Even without p, if every map
+admits an inflation as weak kernel then B is reflective with epic units.
+With both weak (co)kernel conditions, finite zero closures and a finite
+injective cogenerator, every inflation-closed family is reflective
+with epic units. All assertions dualize. The weak (co)kernel conditions
+hold in finite windows of t-structures with inherited triangles.
+
+Evidence:
+- [Approximations, the correction at zero and the test using the finite union](notes/2027-01-01-090321-one-approximation-decides-whether-a-closed-family-has-a-partner.md)
+
+Dependencies: relative-program:241.
+
+### 249. Two-sided hulls and the Gorenstein dimension
+
+Status: proved/agent. No independent audit or owner check.
+
+Statement: In the Hom-finite Artin-linear setting of claim 248 every
+finite closed input has a two-sided hull in abelian categories, in
+quasi-abelian categories with enough projectives and injectives, and
+in mod Λ with exactness tested by Hom from a quotient-closed family
+of injectives or dually. This holds in GP Λ for Artin algebras of
+self-injective dimension at most one on both sides. Over every field
+there is an algebra of self-injective dimension two on both sides
+whose Gorenstein-projectives have a one-sided hull from a finite input,
+even though the category is Frobenius, functorially finite resolving
+and additively equivalent to a module category.
+
+Evidence:
+- [Exact structures and the symmetric algebra construction](notes/2027-01-01-090321-admissible-kernels-and-a-gorenstein-example-in-dimension-two.md)
+
+Dependencies: relative-program:115, relative-program:248.
+
+### 250. A finite count rules out cycles after an exact functor
+
+Status: proved/agent. No independent audit or owner check.
+
+Statement: In claim 248 over a field with enough ambient projectives
+suppose bₙ is finite at some n>0. In B let D be the common zero locus
+of additive functors taking conflations to short exact sequences in
+length categories. Let F from B to a Hom-finite abelian k-category be
+k-linear exact, reflecting isomorphisms on D. Assume F(D) lies in a
+full abelian length subcategory with inherited exact sequences and
+contains representatives of all its simples. Only finitely many types
+in D map to simples. On one lift per simple the extensions killed by
+pushout to T but nonsplit after F form an acyclic directed graph.
+If T consists of B-injectives, the lifts are unique, filter D and F
+detects nonsplitting between them, D has a finite projective generator.
+
+Evidence:
+- [The finite list, minors and the free representations over the dual numbers](notes/2027-01-01-090321-a-finite-count-rules-out-cycles-after-an-exact-functor.md)
+
+Dependencies: none.
+
+### 251. A parallel-arrow dichotomy and transfer of generators
+
+Status: proved/agent. No independent audit or owner check.
+
+Statement: For m≥2 parallel arrows over any field and any finite W,
+the hull of the ordinary injectives in the Hom(W,−)-exact structure
+has a finite projective generator or has no nonzero projectives and
+an infinite list of indecomposable types every subset of which is
+biclosed. In the setting of claim 248 over a field with enough
+projectives put A=T/[Q(0)] and W=D Hom(p,−)|T. When A is the
+category of projectives of a parallel-arrow algebra,
+failure of enough projectives in B gives
+infinitely many types outside S(0) every subset of which together
+with S(0) is inflation-closed.
+
+Evidence:
+- [Arrays, reflections, finite fields and a triangular copresentation](notes/2027-01-01-090321-packing-copies-of-parallel-arrows-and-lifting-a-generator.md)
+
+Dependencies: relative-program:150.
+
+### 252. Finite generators through the annihilator reduction
+
+Status: proved/agent. No independent audit or owner check.
+
+Statement: In the field setting of claim 251, let I be the largest
+right ideal of A with Hom(I,W)=0 and B=A/I. For L=A,B write X_L
+for the finite right L-modules Y with Ext¹_L(N,Y)=0 for every N⊆W.
+Enough projectives in the hull is equivalent to existence of a
+finite generator of X_A by surjections with kernel in X_A, and to
+the same for X_B. The latter equivalence holds for any sincere W.
+Finite bₙ above the forced size rules out an infinite list of distinct
+indecomposables of X_B on whose mixed sums all X_B-submodules split.
+For a set E of minimal types this splitting holds exactly when for
+every minimal S the radical maps from S to members of E have
+nonzero common kernel.
+It need not imply a finite size-n inflation count in X_B, even
+for exact finite-type input with I=0 and n=|ind T|.
+
+Evidence:
+- [Transfer and the failure for counts in Dynkin D₄](notes/2027-01-01-091753-generators-pass-both-ways-but-the-count-can-grow.md)
+
+Dependencies: relative-program:150, relative-program:244, relative-program:251.
+
+### 253. Minimal objects and powers after faithful reduction
+
+Status: proved/agent. No independent audit or owner check.
+
+Statement: In claim 252 minimal means having no nonzero proper
+X_B-submodule. Over every infinite field there is a faithful test
+from an exact full hull with finite b₁ both there and in X_B but
+infinitely many minimal types of one length whose squares admit
+nonsplit X_B-subobjects. Over every field the unique shortest nonzero
+type can fail first on the third power with all counts finite. Tied
+shortest types can fail on squares. The failure on powers persists
+in examples where deleting the projectives gives a nonzero exact
+category without nonzero projectives, without the finite count
+assumption in this last assertion.
+
+Evidence:
+- [Four subspaces and infinitely many minima](notes/2027-01-01-091753-infinitely-many-minimal-objects-with-finite-singleton-count.md)
+- [Equal shortest lengths and a nonsplit square](notes/2027-01-01-091753-shortest-objects-can-fail-on-their-squares.md)
+- [The third power, relative quotient and projective-free variant](notes/2027-01-01-091753-the-unique-shortest-object-and-removing-projectives.md)
+
+Dependencies: none.
+
+### 254. Maximal minimal objects over a hereditary algebra
+
+Status: proved/agent. No independent audit or owner check.
+
+Statement: If B in claim 252 is hereditary, order the minimal
+types by ordinary surjection with the source larger. If finitely
+many maximal types dominate every minimal type, their extension
+graph is acyclic and X_B has a finite projective generator. Domination
+alone suffices given a finite ambient inflation count above the
+forced size, in particular when minimal lengths are bounded under
+that count assumption. On all minimal types there can be a loop
+or a two-cycle even with finitely many minima and all counts finite
+over a finite field. A two-cycle is possible with finite b₁ over
+every field.
+
+Evidence:
+- [Surjections between minima, the minor argument and examples](notes/2027-01-01-091753-maximal-minimal-objects-and-two-failures-of-acyclicity.md)
+- [Application with the ambient count](notes/2027-01-01-091753-generators-pass-both-ways-but-the-count-can-grow.md#4-what-a-finite-minimal-list-gives-directly)
+
+Dependencies: relative-program:252.
+
+### 255. Deleting projectives and the nonnegative hereditary case
+
+Status: proved/agent. No independent audit or owner check.
+
+Statement: For a finite-dimensional hereditary algebra over any field
+put X={Y | Ext¹(W,Y)=0} for finite W. For any nonzero projective P
+of X, intersecting X with the simultaneous Hom and Ext¹ right
+perpendicular of P gives another such test over a hereditary algebra
+with fewer simple types. A finite projective generator or an infinite
+list of different indecomposables with all X-subobjects of mixed sums
+split transfers from the smaller test. For a finite acyclic quiver
+with positive semidefinite Euler quadratic form one of these two
+outcomes always holds. Hence in this case the ambient finite count
+in claim 252 forces a generator and bounds the lengths of all minima.
+
+Evidence:
+- [Deleting any projective of a hereditary test category](notes/2027-01-01-094617-deleting-a-projective-of-a-hereditary-test-category.md)
+- [Sink reflection and nonnegative quadratic form](notes/2027-01-01-094617-sink-reflection-and-nonnegative-hereditary-forms.md)
+
+Dependencies: relative-program:252.
+
+### 256. Adjoining a sink to a hereditary test
+
+Status: proved/agent. No independent audit or owner check.
+
+Statement: For the path algebra of a finite acyclic quiver over any
+field use X as in claim 255. Delete a sink and suppose the restricted
+test has a finite projective generator. If the incoming map of W at
+the sink has kernel of dimension at most one, or the functor L of
+§1 is generated on one indecomposable projective type of the
+restricted test, there is a finite projective generator or a list
+as in claim 255. The alternative holds outright when every incoming
+kernel has dimension at most one. For general kernels a star test
+transfers generators, and transfers lists when the incoming spaces
+kill radical maps between active projectives. Transfer of lists
+for arbitrary choices of complements can fail.
+
+Evidence:
+- [Adjoining a sink, the star and a three-vertex obstruction](notes/2027-01-01-094617-adjoining-a-sink-and-removing-the-part-invisible-there.md)
+
+Dependencies: relative-program:251, relative-program:252.
+
+### 257. Adjoining a source and deleting a vertex in the socle
+
+Status: proved/agent. No independent audit or owner check.
+
+Statement: Write X_A(W)={M | injdim M≤1, Ext¹(W,M)=0} over a
+finite-dimensional algebra over a field. For a one-point extension
+by a right A-module R and test (W₀,U,w) as in the evidence, a list
+as in claim 255 for X_A(W₀⊕R) gives one for the new test if its
+dimensions are bounded over infinite fields and the cokernel
+of Hom(W₀,M)→Hom_k(U,Hom_A(R,M)) kills the radical on the list.
+Separately, if B is basic in Filt Sub W and the simple at j embeds
+in W, coinduction from eBe with e=1−e_j identifies X_{eBe}(We)
+with the subcategory of X_B(W) receiving no maps from that simple.
+It is closed under admissible subobjects and quotients.
+
+Evidence:
+- [Source addition and coinduction](notes/2027-01-01-094617-a-splitting-family-survives-adjoining-a-source.md)
+
+Dependencies: relative-program:251, relative-program:252.
+
+### 258. A split extension by a simple arrow
+
+Status: proved/agent. No independent audit or owner check.
+
+Statement: Let A∈Filt Sub W over a finite-dimensional algebra over
+a field, with basic projective generator P of X_A(W) as in claim 257.
+Inflate W to the split square-zero extension by DS⊗_k T for simples
+S,T with T∈Filt Sub W. If Hom(T,Q)=0 on the summands Q of P supporting
+the top of Ext¹(S,−) on add P, the new test has a finite projective
+generator. A violating Q with residue k gives an infinite list as in
+claim 255 if k is finite, if the top there has dimension ≥2, or if
+the maximum in §3 is attained on one copy.
+
+Evidence:
+- [Adding one arrow which kills all radical paths](notes/2027-01-01-094617-adding-one-arrow-which-kills-all-radical-paths.md)
+
+Dependencies: relative-program:251, relative-program:252.
+
+### 259. Removing all relative projectives over arbitrary algebras
+
+Status: proved/agent. No independent audit or owner check.
+
+Statement: In claim 252 let P sum the p indecomposable projectives
+of X_B, with B having n simple types. Then p≤n, with equality
+precisely for a finite projective generator. The simultaneous left
+Hom and Ext¹ perpendicular U of P is a module category with n−p
+simple types. After adjoining B to W, its largest submodule without
+maps to P is a sincere test in U. The smaller test after annihilator
+reduction has no nonzero projectives and preserves existence of a
+finite projective generator in both directions. A list splitting
+on all mixed sums there lifts to different indecomposables whose
+arbitrary subsets together with add P are closed under X_B-subobjects.
+
+Evidence:
+- [Deleting all projectives and counting the remaining types](notes/2027-01-01-100121-removing-all-relative-projectives-at-once.md)
+
+Dependencies: relative-program:252.
+
+### 260. The quotient in which deflations become epimorphisms
+
+Status: proved/agent. No independent audit or owner check.
+
+Statement: In the hull H of claim 248 let I be the projectively trivial
+maps and J the maps entering I after precomposition by some deflation.
+J is the least ideal containing I making deflations epic in the
+additive quotient. Its zero objects are exactly the objects receiving
+a projective deflation. Enough projectives is equivalent to every
+nonzero pointwise finite covariant linear functor sending deflations
+onto having a simple quotient. From any surviving object one obtains
+an infinite chain into it with surviving composites and each arrow
+entering I upon precomposition from any earlier source or any
+prescribed finite list.
+
+Evidence:
+- [The two ideals, finite tests and functors](notes/2027-01-01-100121-what-survives-every-deflation-in-a-hull.md)
+
+Dependencies: relative-program:248.
+
+### 261. A submodule detecting right approximations
+
+Status: proved/agent. No independent audit or owner check.
+
+Statement: For B,F,V,X as in the reduced problem of claim 252,
+write t for largest V-submodule. Intersect d(tE) over epimorphisms
+d:E→M with kernel in X. The result R is an idempotent subfunctor
+of the identity, takes those epimorphisms onto and vanishes at M
+exactly when M has a right F-approximation. On X it identifies with
+D(H/J)(−,DB) for H=X as in claim 260. Failure of finite generation
+in X yields an ordinary simple S and infinitely many different
+indecomposable R-fixed modules Uᵢ mapping onto S, with each map
+killing the images of all earlier Uⱼ in Uᵢ.
+
+Evidence:
+- [The submodule and a marked ordinary simple](notes/2027-01-01-100121-the-submodule-that-survives-all-deflations.md)
+- [Identification with the quotient functor](notes/2027-01-01-100121-what-survives-every-deflation-in-a-hull.md)
+
+Dependencies: relative-program:252, relative-program:260.

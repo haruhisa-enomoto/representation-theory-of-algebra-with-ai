@@ -2,7 +2,7 @@
 
 Status: active
 Active mode: AUS-036 mandate fulfilled. Both finiteness assertions fail over every field.
-Last updated: 2026-12-30T20:06:29+09:00 by Codex /root
+Last updated: 2027-01-01T09:46:59+09:00 by Codex
 Claim catalog: [CLAIMS.md](CLAIMS.md)
 Question catalog: [QUESTIONS.md](QUESTIONS.md), AUS-001–AUS-078
 Status audit: [STATUS.md](STATUS.md)
@@ -10,6 +10,25 @@ Corpus: [CORPUS.md](CORPUS.md), [CORPUS.json](CORPUS.json)
 Active state: [Auslander pool campaign](POOL-CAMPAIGN.md); [separate union campaign](../auslander-reiten-smalo-book-problems/UNION-CAMPAIGN.md)
 Shared conventions: PROJECT-FOUNDATIONS.md
 Enomoto question-list crosswalk: [Enomoto questions](../enomoto-questions/LEDGER.md)
+
+## Preprojectives and minimal Wedderburn projectives
+
+[Claim 93](notes/2026-12-31-220811-classifying-strong-preprojectivity-by-paths-acting-on-tops.md) answers the classification part of
+[AUS-051](status/AUS-051.md) by vanishing on module tops along
+paths at the successors of projectives. The criterion uses no
+preprojective partition as input. Its sequence of finite tests has
+no asserted uniform stopping bound. [Claim 94](notes/2026-12-31-220811-a-canonical-ideal-test-for-minimal-wedderburn-projectives.md) answers
+[AUS-057](status/AUS-057.md) for arbitrary rings by a canonical
+ideal, with a depth test in the commutative Noetherian case.
+[Claim 95](notes/2026-12-31-220811-minimal-wedderburn-projectives-in-orders-over-a-complete-local-base.md) gives the order criterion. All three
+are proved/agent.
+
+## Tor rigidity
+
+[Lichtenbaum's theorem](notes/2026-12-31-222002-lichtenbaum-on-regular-local-tor-rigidity.md) settles AUS-065 and the regular
+local part of AUS-066 for all finite modules. [Claim 97](notes/2026-12-31-222002-tor-rigidity-via-first-extensions-and-stable-hom.md)
+gives a first-extension test in the general Noetherian local case,
+without a uniform finite bound on the test modules.
 
 ## Catalog review
 
@@ -55,7 +74,9 @@ The [review of all 78 entries](notes/2026-12-30-200629-field-scope-and-approxima
 
 ## Homological counterexamples
 
-Over every field, [one algebra of infinite dominant dimension](notes/2026-12-30-200629-field-scope-and-approximation-criteria-in-the-auslander-catalog.md#one-algebra-of-infinite-dominant-dimension) refutes AUS-018, 019, 023, 033 and 035. The [integral augmentation](status/AUS-020.md) also gives a [fixed simple with unbounded last Ext degree](status/AUS-024.md). These are proved/agent. [AUS-022](status/AUS-022.md) now has proved/literature evidence over every field by taking the opposite of the Gorenstein symmetry example.
+Over every field, [one algebra of infinite dominant dimension](notes/2026-12-30-200629-field-scope-and-approximation-criteria-in-the-auslander-catalog.md#one-algebra-of-infinite-dominant-dimension) refutes AUS-018, 019, 023, 033 and 035. The [integral augmentation](status/AUS-020.md) also gives a [fixed simple with unbounded last Ext degree](status/AUS-024.md).
+[Representation-at-infinity Claim 137](../representation-at-infinity/CLAIMS.md#137-auslanders-vanishing-condition-on-a-fixed-ring-of-length-nine)
+now gives a commutative counterexample over every field on one ring of length nine. These are proved/agent. [AUS-022](status/AUS-022.md) now has proved/literature evidence over every field by taking the opposite of the Gorenstein symmetry example.
 
 The every-field agent examples for [AUS-025](status/AUS-025.md) and [AUS-029](status/AUS-029.md) have finite global dimension. Their separate literature witnesses over ℂ and the [October comparison](notes/2026-10-12-164854-three-catalog-status-and-remaining-questions.md) retain their original scope.
 
@@ -75,12 +96,10 @@ Interpretation (agent): directed investigation of the word-reversal embedding in
 
 The [November 26 mandate](AUS-036-CAMPAIGN.md#november-26-mandate) renews the fixed target in its rigid-subcategory form. A proof for all finite-dimensional algebras over one field or a counterexample with both approximation properties resolves it.
 
-The November 8 [Tang-method campaign](TANG-METHOD-CAMPAIGN.md) records the
-owner's separate mandates to settle existing repository problems using
-Tang's construction or idea. The first was completed by the agent refutation
-of AUS-006 below. The owner then requested another resolution; that renewed
-campaign is active, initially attacking substantive AUS-014 and excluding
-already settled questions. Other owner-directed allocations retain their scope.
+The November 8 [Tang-method campaign](TANG-METHOD-CAMPAIGN.md) records
+the first mandate completed by the refutation of AUS-006 and
+the owner's pause of the renewed mandate on November 8. Its
+substantive AUS-014 target remains paused.
 
 On October 12 the owner explicitly requested a positive attack on AUS-036.
 This was the directed target within the existing pool; no new
@@ -191,7 +210,7 @@ On 2026-09-07 the owner requested all Maurice-Auslander-authored and coauthored 
 
 **[AUS-036](status/AUS-036.md) is refuted over every field.** The [original construction](notes/2026-11-26-050423-infinite-functorially-finite-rigid-tubular-product-family.md) over ℂ and the algebraic numbers extends by [self-orthogonal-pathologies:115](../self-orthogonal-pathologies/notes/2026-12-05-013741-one-and-two-sided-rigid-approximations-over-arbitrary-fields.md) with t=2. The tubular tensor square has dimension 256 outside characteristic two and 625 in characteristic two. Both approximations hold and all internal extensions split, so both relative counts are infinite (proved/agent, no independent audit or owner check).
 
-For Iyama’s finite-type question, the same tensor square has no 2-cluster tilting subcategory over ℂ. Its symmetric trivial extension admits an infinite 2-precluster tilting subcategory over ℂ and the algebraic numbers. The existence of a completion over the latter field remains open. [fd-atlas-problem-resolution:78–80](../fd-atlas-problem-resolution/LEDGER.md#iyamas-finite-type-question)
+For Iyama’s finite-type question, the symmetric trivial extension of the tubular tensor square admits an infinite 2-precluster tilting subcategory over ℂ and the algebraic numbers. [Neither algebra admits a 2-cluster tilting subcategory in characteristic zero](../fd-atlas-problem-resolution/notes/2027-01-01-004731-rigid-presentations-and-points-on-kummer-surfaces.md) (fd-atlas-problem-resolution:104, proved/agent). For each prime field a different algebra has actual infinite 2-cluster tilting subcategories and none of finite type over every algebraic extension, including [the rationals](../fd-atlas-problem-resolution/notes/2027-01-01-021652-infinite-two-cluster-tilting-over-every-algebraic-extension-of-the-rationals.md) and [finite fields](../fd-atlas-problem-resolution/notes/2027-01-01-020651-infinite-two-cluster-tilting-over-every-algebraic-extension-of-a-finite-field.md). [No transcendental extension](../fd-atlas-problem-resolution/notes/2027-01-01-021710-a-curve-of-positive-genus-obstructs-rigid-presentations-after-adjoining-one-parameter.md) works for those examples (fd-atlas-problem-resolution:107, proved/agent). [Claim 108 there](../fd-atlas-problem-resolution/notes/2027-01-01-023236-rigid-generation-and-the-number-of-independent-parameters.md) relates approximation sizes to ordinary Oppermann dimension. [Claim 109 there](../fd-atlas-problem-resolution/notes/2027-01-01-024349-infinite-two-cluster-tilting-over-rational-function-fields.md) gives new examples using marked transcendence bases, covering all finitely generated fields together with 107.
 
 [Claim 69](CLAIMS.md#69-representation-dimension-can-exceed-global-dimension-plus-two)
 refutes AUS-006: representation dimension need not be at most global
@@ -213,11 +232,11 @@ For two ideals I,J with IJ=0, the finite-type question for a rigid approximation
 
 For quadratic bound quiver algebras, fixing the separated arrow representation determines every rigid module. A Dynkin separated quiver suffices for finiteness without approximations over every field. Euclidean components also suffice with both approximations over ℂ. With long relations, a chain of oriented squares with relations only from its source to its sink retains the full AUS-036 problem over each field. [Gluing theorem and complete-path construction](notes/2026-11-26-042219-quadratic-relations-and-separated-arrow-representations.md)
 
-[Claim 72](CLAIMS.md#72-two-approximations-control-rigid-summands-of-extensions) proves AUS-036 over every field when the extension dimension of mod A or the Rouquier dimension of Dᵇ(mod A) is at most one. In a three-layer counterexample from Claim 34 both dimensions must be exactly two. The two almost split maps at almost every rigid indecomposable would give a nonzero second extension factoring through the middle radical layer. [Proof](notes/2026-11-26-021337-rigid-summands-of-two-step-extensions.md)
+[Claim 72](CLAIMS.md#72-two-approximations-control-rigid-summands-of-extensions) proves AUS-036 over every field when the extension dimension of mod A or the Rouquier dimension of Dᵇ(mod A) is at most one. [Higher rigidity with just one approximation property](../fd-atlas-problem-resolution/notes/2027-01-01-024515-higher-rigidity-and-finite-type-in-bounded-extension-layers.md) gives finiteness over n extension layers for categories with internal Ext zero through degree n−1 (fd-atlas-problem-resolution:110). In a three-layer counterexample from Claim 34 both dimensions must be exactly two. The two almost split maps at almost every rigid indecomposable would give a nonzero second extension factoring through the middle radical layer. [Proof](notes/2026-11-26-021337-rigid-summands-of-two-step-extensions.md)
 
 A counterexample in any field descends, after algebraic extension, to the algebraic closure of a finitely generated field over the prime field. The question over ℂ is equivalent to the question over the countable algebraic closure of ℚ(t₁,t₂,…). [Field theorem](notes/2026-11-26-022134-fields-of-definition-for-rigid-approximation-categories.md)
 
-AUS-036 holds for the Beilinson algebra of the projective plane over every field and for its geometric Morita forms. For the split algebra, approximations at one rational point module and its first two syzygies and cosyzygies suffice. Its rigid families have unbounded finite counts already over ℂ. For higher representation-tame algebras, sparse preprojective and preinjective families face separate approximation obstructions. [Every-field Beilinson theorem](notes/2026-11-26-023047-beilinson-finiteness-over-every-field.md) · [Higher preprojectives](notes/2026-11-26-014330-approximation-obstructions-for-higher-preprojectives.md)
+AUS-036 holds for the Beilinson algebra of the projective plane over every field and for its geometric Morita forms. For the split algebra, approximations at one rational point module and its first two syzygies and cosyzygies suffice. Its rigid families have unbounded finite counts already over ℂ. For higher representation-tame algebras, sparse preprojective and preinjective families face separate approximation obstructions. [Every-field Beilinson theorem](notes/2026-11-26-023047-beilinson-finiteness-over-every-field.md) · [Higher preprojectives](notes/2026-11-26-014330-approximation-obstructions-for-higher-preprojectives.md) · [All fields for full families and the two perpendicular equalities](../fd-atlas-problem-resolution/notes/2027-01-01-025245-higher-representation-tame-algebras-exclude-the-two-perpendicular-equalities.md) (fd-atlas-problem-resolution:112)
 
 The [Tang proof audit](notes/2026-11-08-095246-tang-corner-audit-and-consequences.md) accepts the every-field family with
 repdim A_L=L+1 and repdim(eA_Le)=2L−1, refuting the projective and
@@ -229,12 +248,13 @@ consequence is proved/agent, not owner-checked.
 
 The preceding [AUS-010 attack](notes/2026-10-05-234129-corners-preserve-oppermann-lower-bounds.md)
 remains valid: [Claim 63](CLAIMS.md#63-oppermann-lower-bounds-ascend-from-idempotent-corners)
-transports ordinary Oppermann lower bounds, and
+now gives [Odim(eAe)≤Odim(A)](notes/2027-01-01-022852-detecting-oppermann-lattices-on-the-diagonal.md#rational-families-and-corners) itself, and
 [Claim 64](CLAIMS.md#64-torsionless-finiteness-descends-to-idempotent-corners)
 gives the torsionless-finite positive case. Combining the lattice
 bound with Tang's ordinary-Ext family gives Odim(B_L)=L−1, so the
 gap repdim(B_L)−Odim(B_L)−2=L−2 is unbounded
 ([Claim 67](CLAIMS.md#67-unbounded-gaps-in-the-ordinary-oppermann-lower-bound), proved/agent).
+[Claim 98](notes/2027-01-01-022852-detecting-oppermann-lattices-on-the-diagonal.md) tests ordinary Oppermann lattices by a finite module on the diagonal. The simple-only test for a fixed lattice fails even in characteristic zero. Odim is invariant under separable field extension.
 The stronger corner lower bound is detected over End(B_L⊕DB_L),
 not ordinary Ext over B_L. The same construction strengthens the
 already-refuted square-zero quotient question with unbounded gaps.
@@ -517,7 +537,7 @@ AUS-050 is [already solved by Skowroński–Smalø (1995)](notes/2026-09-07-2228
 
 [Claim 13](CLAIMS.md#13-uniserial-stable-representables-have-uniserial-first-syzygies) answers AUS-070 affirmatively for every Artin algebra: a uniserial stable representable Hom(−,C) forces the first minimal syzygy ΩC to be uniserial, including when ΩC is projective. The [proof](notes/2026-09-08-152242-uniserial-stable-representables-have-uniserial-syzygies.md) closes the exception in Auslander–Reiten's Proposition 1.3(a)(iii), using their simple-module criterion and ordinary representability of D Ext¹ in projective dimension one. It also gives the dual cosyzygy statement. This is allocation 37 and resolution 29, with 16 positive and 13 negative results. Evidence is proved/agent; publication novelty is uncertified.
 
-[Claim 15](CLAIMS.md#15-successor-closed-preprojectives-need-not-be-strongly-preprojective) refutes AUS-051's converse over C. A 15-dimensional one-point extension of the Kronecker algebra has no irreducible map from its partition-preprojectives to P_∞, but a 23-dimensional member of P_1 is not strongly preprojective. The [complete proof](notes/2026-09-09-223957-successor-closed-preprojectives-need-not-be-strong.md) controls all projective successor sets using a tilting equivalence and the finite-image-support criterion. A [QPA certificate](../../results/auslander-questions/preprojective-boundary-counterexample.md) checks the finite presentation and witness over Q and F_5. Evidence is proved/agent, with publication novelty uncertified. This is allocation 42 and resolution 31 and completed the preceding broad-pool campaign goal; the broader classification remains unresolved. [Claim 14](CLAIMS.md#14-strong-preprojectivity-is-detected-by-incoming-irreducible-maps) remains the general incoming-boundary criterion.
+[Claim 15](CLAIMS.md#15-successor-closed-preprojectives-need-not-be-strongly-preprojective) refutes AUS-051's converse over C. A 15-dimensional one-point extension of the Kronecker algebra has no irreducible map from its partition-preprojectives to P_∞, but a 23-dimensional member of P_1 is not strongly preprojective. The [complete proof](notes/2026-09-09-223957-successor-closed-preprojectives-need-not-be-strong.md) controls all projective successor sets using a tilting equivalence and the finite-image-support criterion. A [QPA certificate](../../results/auslander-questions/preprojective-boundary-counterexample.md) checks the finite presentation and witness over Q and F_5. Evidence is proved/agent, with publication novelty uncertified. This is allocation 42 and resolution 31 and completed the preceding broad-pool campaign goal; the classification part is now answered by Claim 93. [Claim 14](CLAIMS.md#14-strong-preprojectivity-is-detected-by-incoming-irreducible-maps) remains the general incoming-boundary criterion.
 
 [Claim 16](CLAIMS.md#16-the-two-middle-quotient-assertion-holds-for-self-injective-algebras) proves the substantive AUS-047 implication for every self-injective Artin algebra. The [new allocation](notes/2026-09-09-230210-two-middle-quotient-allocation-and-self-injective-case.md) asks for the full Artin result or a counterexample, requiring U to be a nonzero indecomposable summand of rad P. The earlier decomposable-summand wording defect does not settle this target. This is allocation 43 and remains unresolved. The renewed union goal was instead achieved by [classical-conjecture-campaign Claim 4](../classical-conjecture-campaign/CLAIMS.md#4-serial-delooping-gaps-are-at-most-one), the uniform serial-gap bound; union totals are now 43 allocations and 32 resolutions. The [next reduction and obstruction](notes/2026-09-09-232539-simple-quotient-reduction-and-local-extension-obstruction.md) use ARS XI to reduce the unresolved target to simple quotients and prove Claim 17: noncyclic attachments to split local nonsemisimple bases force at least three middle summands somewhere. Construction work now uses graded bases with several old vertices; finite boundary checks are not a global certificate.
 

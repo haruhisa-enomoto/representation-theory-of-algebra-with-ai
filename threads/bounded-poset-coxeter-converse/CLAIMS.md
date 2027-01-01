@@ -147,3 +147,37 @@ hypothesis is automatic under the Coxeter condition.
 Evidence: [Boolean polynomial and pair counts](notes/2026-12-31-215642-minimal-missing-subsets-and-the-boolean-converse-through-rank-seven.md)
 
 Dependencies: Claim 5.
+
+### 9. Deleted joins and the Boolean converse through eight atoms
+
+Status: proved/agent
+
+Statement: For a simplicial complex K with all singletons and no
+two faces covering the ground set, let P be the inclusion poset
+consisting of the faces and their complements. Its Coxeter condition
+is equivalent to a constant signed coface sum on every face of the
+deleted join of K with itself. It is also equivalent to the signed
+disjointness matrix of K cubing to a signed identity. Auslander
+regularity over a field is equivalent to that deleted join and
+every face link having the homology of spheres in their respective
+dimensions. With no restriction on the type of P, the bounded-poset
+Coxeter converse holds for Boolean MacNeille completions through
+eight atoms over every field.
+
+Evidence: [Deleted joins](notes/2026-12-31-220617-deleted-joins-in-the-boolean-coxeter-converse.md)
+and [eight atoms](notes/2026-12-31-220801-the-boolean-coxeter-converse-on-eight-atoms.md).
+
+Dependencies: Claims 5, 7 and 8.
+
+### 10. The bounded-poset Coxeter converse through height four
+
+Status: proved/agent
+
+Statement: Over every field the Coxeter condition implies Auslander
+regularity for the incidence algebra of any finite bounded poset of
+height at most four, counting strict steps. There is no restriction on
+order dimension or the MacNeille completion.
+
+Evidence: [Resolutions and connectedness of the graphs at height three](notes/2026-12-31-221659-the-bounded-poset-coxeter-converse-through-height-four.md)
+
+Dependencies: Claims 3 and 6.

@@ -1,11 +1,13 @@
 # Thread: counterexample to the boundedness conjecture
 
 Status: resolved (finite-pd Boundedness refuted over every field 2026-12-04)
-Last updated: 2026-12-06T19:06:28+09:00 by Antigravity (Gemini 4 Carbon)
+Last updated: 2027-01-01T08:08:55+09:00 by Codex
 Claim catalog: CLAIMS.md
 Campaign contract: [CAMPAIGN.md](CAMPAIGN.md)
 Active state: none. [`ACTIVE.md`](ACTIVE.md) is a historical handoff snapshot that uses pre-2026-10-07 claim numbers.
 Question-list overview (ENO-001): [Enomoto questions](../enomoto-questions/LEDGER.md)
+
+[Claim 114](notes/2027-01-01-080843-unbounded-excess-on-a-fixed-quasi-hereditary-cellular-algebra-over-every-field.md) gives an infinite self-orthogonal family with a faithful projective summand on one connected quasi-hereditary cellular algebra over every field. All positive excesses occur on that algebra (proved/agent by Codex /root, no independent audit or owner check).
 
 **Finite-pd Boundedness is refuted over every field (claim 84, proved/agent).** The [rational interval algebra](notes/2026-12-02-212456-finite-interval-counterexample.md) has 3392 simple right modules, global dimension at most 423 and a basic self-orthogonal module with at least 3393 summands. The [field-existence proof](notes/2026-12-02-213437-finite-intervals-in-positive-characteristic.md) includes finite ground fields. The new proof has not been independently audited or owner-checked.
 Over ℂ, [claim 113](CLAIMS.md#113-prescribed-excess-with-a-faithful-projective-summand-over-the-complex-numbers) gives exact excess d for every d≥1, with a faithful projective direct summand. [Graded symmetric construction in 00528](../fd-atlas-problem-resolution/notes/2026-12-06-105454-four-hexagon-preprints.md#00528-happels-finite-projective-dimension-summand-bound) · [Unconditional interval unfolding and characteristic-free `C₁₀^{⊗(2+j)}` Boundedness hierarchy (including `𝔽₂(t)` without explicit bar cochains), the singularity comparison](../auslander-reiten-counterexample/notes/2026-12-06-190450-characteristic-free-graded-arc-hierarchy-and-cochain-free-characteristic-two-proof.md)

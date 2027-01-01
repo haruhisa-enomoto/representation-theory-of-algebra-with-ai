@@ -3,7 +3,7 @@
 Status: active
 Publication (representation-finite case): [`arXiv:2608.23132v1`](https://arxiv.org/abs/2608.23132v1) (2026-08-24)
 Active mode: full-resolution campaign, proof or counterexample
-Last updated: 2026-12-29T14:16:41+09:00 by Codex
+Last updated: 2027-01-01T01:54:13+09:00 by Codex
 Claim catalog: [`CLAIMS.md`](CLAIMS.md)
 Active state: [`ACTIVE.md`](ACTIVE.md)
 Campaign contract: [`CAMPAIGN.md`](CAMPAIGN.md)
@@ -165,7 +165,11 @@ acting on a fixed number of letters gives a uniform positive lower bound
 in high degrees. The contraction in such a counterexample would also
 satisfy a
 [lower bound on correlations](CLAIMS.md#19-a-lower-bound-for-correlations-of-bar-contractions)
-at arbitrarily large separations. The resulting state of zero energy
+at arbitrarily large separations. [The strict bound](notes/2027-01-01-015413-a-scalar-square-in-a-state-of-zero-bar-energy-density.md)
+is ||m||² ||Z||>2 even for finite affine combinations Z of translates
+of h(1⊗h) using different prefix contractions h. In a suitable stationary
+state the averaged differential has nonzero scalar square as a pairing.
+The resulting state of zero energy
 density would have [no finite matrix product representation](CLAIMS.md#22-positive-bar-energy-density-for-finite-matrix-product-states).
 [Local contraction and necessary conditions](CLAIMS.md#18-local-contraction-of-the-bar-complex-and-a-constraint-on-bounded-energy)
 · [Sign formula and spectral tests](CLAIMS.md#17-the-cartan-sign-from-the-two-ends-of-the-bar-resolution)

@@ -1,6 +1,6 @@
 # Current status of the frozen FD Atlas questions
 
-Status updated: 2026-12-23T16:53:39+09:00 (024)<br>
+Status updated: 2027-01-01T01:15:15+09:00 (061)<br>
 Agent: /root<br>
 Frozen source: [`QUESTIONS.md`](QUESTIONS.md), `FDA23-001`--`FDA23-070`
 
@@ -68,7 +68,7 @@ cross-item implications are in [`RELATIONS.md`](RELATIONS.md).
 | [`FDA23-047`](status/FDA23-047.md) | **Resolved: proved/agent** | Base change to an algebraic closure gives finitely many rigid open orbits, and scalar extension is injective on module isomorphism classes over infinite fields; finite fields are immediate. |
 | [`FDA23-048`](status/FDA23-048.md) | **Resolved: refuted over every field** | Over every field `k`, `basic(S_k ⊕ M_k)` over the symmetric example (`hexagon:2612.03817v1` Thm C, `PALOMAR-2026-12-24-000158`) is self-orthogonal and has more summand types than `S_k`; earlier witness in [Oct 7 audit](../openai-homological-counterexample-audit/notes/2026-10-07-085615-consequences-and-repository-impact.md). |
 | [`FDA23-049`](status/FDA23-049.md) | **Resolved: refuted, literature counterexample** | Every positive excess occurs over ℂ on a finite-global-dimension algebra, with a faithful projective direct summand. The all-field interval construction has separate agent evidence. |
-| [`FDA23-050`](status/FDA23-050.md) | Partial | Claims 2–3 reduce maximality in 2-representation-infinite type to the regular category and exclude a smooth-surface class. Claim 79 excludes each localized sl₂ module on the three- and four-vertex algebras. The two maximality clauses remain open in general. |
+| [`FDA23-050`](status/FDA23-050.md) | **Resolved: proved/agent** | [Claim 105](notes/2027-01-01-005746-infinite-maximal-ext-orthogonal-families-over-every-field.md) gives an infinite family equal to both Ext¹-perpendiculars over every field. In characteristic zero the same algebra has no 2-cluster tilting subcategory. |
 | [`FDA23-051`](status/FDA23-051.md) | **Resolved: refuted over every field** | Over every field `k`, the symmetric algebra `S_k` (`hexagon:2612.03817v1` Thm C, `PALOMAR-2026-12-24-000158`) has a finite nonprojective self-orthogonal module `M_k`; earlier witness in [Oct 7 audit](../openai-homological-counterexample-audit/notes/2026-10-07-085615-consequences-and-repository-impact.md). |
 | [`FDA23-052`](status/FDA23-052.md) | **Resolved: refuted over every field** | Over every field `k`, `S_k ⊕ M_k` (`hexagon:2612.03817v1` Thm C, `PALOMAR-2026-12-24-000158`) is a nonprojective self-orthogonal generator-cogenerator; earlier witness in [Oct 7 audit](../openai-homological-counterexample-audit/notes/2026-10-07-085615-consequences-and-repository-impact.md). |
 | [`FDA23-053`](status/FDA23-053.md) | **Resolved: refuted over every field** | Over every field `k`, `S_k ⊕ M_k` (`hexagon:2612.03817v1` Thm C, `PALOMAR-2026-12-24-000158`) is a nonprojective self-orthogonal generator; earlier witness in [Oct 7 audit](../openai-homological-counterexample-audit/notes/2026-10-07-085615-consequences-and-repository-impact.md). |
@@ -79,7 +79,7 @@ cross-item implications are in [`RELATIONS.md`](RELATIONS.md).
 | [`FDA23-058`](status/FDA23-058.md) | **Resolved: refuted over every field** | Over every field `k`, the basic projective-injective sum `W` of `Γ_k` (`hexagon:2612.03817v1` Thm C, `PALOMAR-2026-12-24-000158`) is Wakamatsu tilting of projective dimension zero and is not tilting; earlier witness in [Oct 7 audit](../openai-homological-counterexample-audit/notes/2026-10-07-085615-consequences-and-repository-impact.md). |
 | [`FDA23-059`](status/FDA23-059.md) | **Resolved: proved/agent** | A single component forces finite type by FDA23-060. [ARS Claim 14](../auslander-reiten-smalo-book-problems/notes/2026-12-23-121533-endolengths-in-infinitely-many-ar-components.md) |
 | [`FDA23-060`](status/FDA23-060.md) | **Resolved: proved/agent** | In infinite type, infinitely many endolengths each occur in infinitely many components. [ARS Claim 14](../auslander-reiten-smalo-book-problems/notes/2026-12-23-121533-endolengths-in-infinitely-many-ar-components.md) |
-| [`FDA23-061`](status/FDA23-061.md) | No general resolution located; active campaign | The first test proves linear AR-orbit growth despite exponential syzygy growth for the simple of the tame two-loop radical-square-zero algebra. |
+| [`FDA23-061`](status/FDA23-061.md) | Partial | [Claims 66 and 68](status/FDA23-061.md) prove the self-injective case and detect maximal growth for tame algebras on the injective cogenerator or, in reverse, the projective generator. |
 | [`FDA23-062`](status/FDA23-062.md) | Partial | [Claim 34](notes/2026-11-20-235700-twisted-triangle-ar-components.md) proves exactly five exceptional components for both twisted three-corner families; [Claim 35](notes/2026-11-21-002800-one-domestic-quotient-and-singular-triangle.md) gives a unique minimal infinite quotient in general and a ten-block reduction for the singular triangle. |
 | [`FDA23-063`](status/FDA23-063.md) | No general resolution located | No classification of all non-tube regular components of tame algebras was located. |
 | [`FDA23-064`](status/FDA23-064.md) | Partial | Liu proves the same-τ-orbit case. Claim 103 proves the assertion with finitely many branching orbits. Claim 7 obstructs a purely numerical mesh proof. Infinite branching remains open. |
@@ -90,7 +90,7 @@ cross-item implications are in [`RELATIONS.md`](RELATIONS.md).
 | [`FDA23-069`](status/FDA23-069.md) | **Resolved: refuted, literature counterexample** | The m-arrow Kronecker algebra, m≥3, degenerates to a local radical-square-zero algebra over every algebraically closed field. The general fibre is strictly wild and the special fibre is controlled wild and fails strict wildness. |
 | [`FDA23-070`](status/FDA23-070.md) | **Resolved: characterization** | Claims 92–93 give finite path rank tests for both conventions. The three-leaf outward star separates the two classes. |
 
-There are **53 resolved statements out of 70**. The other 17 entries remain nonclosed.
+There are **54 resolved statements out of 70**. The other 16 entries remain nonclosed.
 The latter include FDA23-015's full-scope positive proof claim, discovered
 October 12 but not independently audited or promoted to certified closure here.
 Agent proofs are distinguished from owner-checked and literature evidence

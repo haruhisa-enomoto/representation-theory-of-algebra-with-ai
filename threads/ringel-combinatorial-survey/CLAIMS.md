@@ -506,3 +506,94 @@ Statement: Over an algebraically closed field the signed dimension lists of the 
 Evidence: [Tensor formula and additional rank strata](notes/2026-12-23-164733-representation-type-from-the-radical-multiplication-tensor.md).
 
 Dependencies: Claim 22.
+
+### 24. Finite control for every wild algebra
+
+Status: proved/agent
+
+Statement: Every wild finite-dimensional algebra over an algebraically
+closed field admits a faithful exact embedding of finite matrix pairs
+with the extra maps exactly the ideal through one finite control module,
+contained in the radical. The control module can include any prescribed
+finite list in its additive closure and its Hom tests in both directions
+are exact on the image. Under any prescribed finite collection of exact
+linear functors to tame or finite type targets the composites can be
+taken naturally constant on underlying spaces of a fixed dimension.
+
+Evidence: [Problem 10 and its strengthening, §§1–6](notes/2027-01-01-093905-every-wild-algebra-over-an-algebraically-closed-field-is-finitely-controlled-wild.md)
+by /root/corners, without independent audit or owner check.
+
+Dependencies: none.
+
+### 25. Relative projective dimension over every wild algebra
+
+Status: proved/agent
+
+Statement: For each A as in Claim 24, any finite list of labels and
+any finite-dimensional algebra B over the same field, a generator-
+cogenerator G containing those labels in add G realizes minimal
+syzygies, stable morphisms and positive extensions of B via the
+relative structure defined by Hom_A(G,−). There is a fully faithful
+triangle functor D_sg(B) → D_sg(End_A(G)). One G gives Σ⁰₁-complete
+finiteness of relative projective dimension on indecomposables with
+vanishing first relative self-extension over a fixed computable
+coefficient subfield. A single indecomposable can force arbitrarily
+large prescribed lower bounds on the global dimension of completions.
+
+Evidence: [Relative syzygies and singularity categories, §7](notes/2027-01-01-093905-every-wild-algebra-over-an-algebraically-closed-field-is-finitely-controlled-wild.md)
+by /root/corners, without independent audit or owner check.
+
+Dependencies: Claim 24, the counter and relative constructions in
+representation-at-infinity and the parameter-family bound in
+corner-global-dimension as indicated.
+
+### 26. Simultaneously constant restrictions in every wild block
+
+Status: proved/agent
+
+Statement: For a wild block of a finite group G over an algebraically
+closed field of characteristic p with defect group P, the embedding in
+Claim 24 may additionally have all indecomposable images of vertex P.
+Restriction to each Q≤G containing no conjugate of P factors naturally
+through underlying vector spaces by tensor with a fixed kQ-module,
+and all maps between images through relatively Q-projective modules
+lie in the control ideal. The same holds for the whole group algebra
+with wild Sylow p-subgroup P.
+
+Evidence: [Block construction](notes/2027-01-01-094027-wild-block-families-of-full-vertex-with-simultaneous-constant-restrictions.md)
+by /root/corners, without independent audit or owner check.
+
+Dependencies: Claim 24 and the group-theoretic inputs indicated there.
+
+### 27. One five-dimensional symmetric test for wildness
+
+Status: proved/agent
+
+Statement: Over an algebraically closed field, wildness of A
+is equivalent to every finite algebra being a split quotient of
+some End_A(M) by a nilpotent ideal. Equivalently the five-dimensional
+commutative symmetric algebra with diagonal nonsingular multiplication
+on three generators embeds unitally in some End_A(M) as a bimodule
+direct summand over itself.
+
+Evidence: [The five-dimensional test and the four-module version](notes/2027-01-01-095451-five-dimensional-symmetric-test-and-four-successive-modules-for-wildness.md)
+by /root/corners, without independent audit or owner check.
+
+Dependencies: Claim 24.
+
+### 28. Controlled endo wildness after stable equivalence
+
+Status: proved/agent
+
+Statement: In the same field scope controlled endo wildness using
+nilpotent-kernel quotients is unchanged under passage to the
+quotient category by maps through any finite additive generator
+and hence under k-linear additive stable equivalence. No special
+biserial algebra admits even an arbitrary endomorphism algebra
+quotient isomorphic to the free algebra on two letters truncated
+in degree eight.
+
+Evidence: [Graph maps and the transfer after killing a finite subcategory](notes/2027-01-01-101004-a-fixed-local-algebra-excluded-as-an-endomorphism-quotient-in-special-biserial-type.md)
+by /root/corners, without independent audit or owner check.
+
+Dependencies: the winding and morphism descriptions cited there.

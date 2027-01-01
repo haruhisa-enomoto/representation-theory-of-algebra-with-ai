@@ -59,7 +59,7 @@ C=C^perp1=perp1 C. This includes the Beilinson algebra of P^2 and the
 tensor product of two two-arrow Kronecker path algebras, over every
 algebraically closed field. For these algebras add(P union I) is an
 infinite maximal rigid subcategory that fails both perpendicular
-equalities. The existential FDA23-050 remains open.
+equalities. See 105 for an example outside this scope.
 
 Evidence:
 
@@ -1286,3 +1286,610 @@ Evidence: [Degree argument and antichains](notes/2026-12-31-213511-bounded-lengt
 
 Dependencies: Liu's same-orbit theorem for finite orbit graph,
 as located in the source note for Claim 7.
+
+### 104. Rigid presentations on tubular tensor products and their trivial extensions
+
+Status: proved/agent
+
+Statement: Take the tensor product Λ of two canonical algebras of type
+(2,2,2,2) at rational marked points and its trivial extension Γ. Assume
+characteristic zero, odd characteristic with positive transcendence
+degree, or characteristic three with both sets of marks projectively
+equivalent to ∞,0,1,−1. Neither admits a 2-cluster tilting subcategory
+of finite right modules. Some finite Λ-module has no presentation
+0→U₁→U₀→M→0 with both terms rigid, and its inflation has none over Γ
+with rigid direct sum of the terms. In characteristic zero over an
+algebraically closed field a dense set of pairs of ordinary points
+gives such modules of dimension 36. Over 𝔽₃ a tester has dimension 216.
+
+Evidence: [Rigid complexes and a point on a Kummer surface](notes/2027-01-01-004731-rigid-presentations-and-points-on-kummer-surfaces.md)
+and [the sixteen-point blowup](notes/2027-01-01-012151-rigid-presentations-and-the-sixteen-point-blowup-in-odd-characteristic.md) (constructing subagent iyama,
+no independent audit or owner check).
+
+Dependencies: K3 cone theorems and graded trivial extension equivalence,
+with sources in the proofs.
+
+### 105. Infinite maximal Ext-orthogonal families over every field
+
+Status: proved/agent
+
+Statement: Over every field k and for any n≥2 there is a symmetric
+algebra Γ with exactly continuum many subcategories of finite right
+modules equal to both their Ext-perpendiculars in degrees 1,…,n−1.
+Every such subcategory has countably infinitely many indecomposable
+classes. For |k|≥3 use the trivial extension of an n-fold tensor
+product of canonical algebras of type (2,2,2,2) with rational marks,
+of total dimension 2·16ⁿ. Over 𝔽₂ use the 𝔽₄ construction by
+restriction, of dimension 4·16ⁿ. For trdeg at least n over the chosen
+field of definition neither approximation property holds. The direct
+sum is rigid in the specified degrees, answering FDA23-050 for n=2.
+
+Evidence: [Simultaneous shifts after finite reductions](notes/2027-01-01-005746-infinite-maximal-ext-orthogonal-families-over-every-field.md)
+· [Higher perpendiculars and cardinalities](notes/2027-01-01-030542-infinite-families-equal-to-both-higher-perpendiculars-over-every-field.md)
+(constructing subagent iyama, no independent audit or owner check).
+
+Dependencies: graded trivial extension equivalence as located there,
+108, 110 and auslander-questions:63,98 for the additional restrictions.
+
+### 106. Individual rigid presentations suffice for simultaneous cluster tilting
+
+Status: proved/agent
+
+Statement: In a Hom-finite Krull–Schmidt triangulated k-category with
+D Ext¹(X,Y)≅Ext¹(Y,WX) for a triangle autoequivalence W and at most
+countably many indecomposables up to isomorphism, suppose every object
+is a cone of a map in some finite W-stable rigid additive subcategory
+depending on the object. Then each prescribed finite W-stable rigid
+subcategory lies in a 2-cluster tilting subcategory. If W has finite
+orbits on indecomposables, existence of a 2-cluster tilting subcategory
+implies the individual condition. With finite W-orbits it also suffices
+and is necessary that every nonrigid X≅WX admit one nonzero X→X[1]
+factoring through P[1] for some finite W-stable rigid subcategory P.
+Equivalently every object must be a summand of an extension of two
+sums of indecomposables, each individually belonging to a finite
+W-stable rigid subcategory. With finite W-orbits, existence of a
+finite list of such indecomposables sufficient for every object
+characterizes finite 2-cluster tilting, even without countability.
+For a self-injective algebra, if W permutes the nonprojective simples
+and each such orbit is internally rigid, a finite 2-cluster tilting
+object exists over any field. For stable categories of finite-
+dimensional self-injective algebras all the individual criteria
+above hold without countability. For these algebras over an
+algebraically closed field, if rigid indecomposables have finite
+W-orbits and a 2-cluster tilting subcategory exists, one can
+choose it to work simultaneously over every extension admitting
+any such subcategory. The possible transcendence degrees are
+all cardinals or precisely 0 through some finite d.
+
+Evidence: [Successive universal extensions](notes/2027-01-01-010703-individual-rigid-presentations-and-cluster-tilting.md)
+· [Separate rigidity and the finite criterion](notes/2027-01-01-013441-separately-rigid-summands-and-finite-cluster-tilting-by-socles.md)
+(constructing subagent iyama, no independent audit or owner check)
+· [All fields and simultaneous completions](notes/2027-01-01-055738-individual-rigid-presentations-over-arbitrary-fields-and-simultaneous-completions.md)
+(Codex /root, no independent audit or owner check).
+
+Dependencies: 116 for removing countability and for simultaneous
+completions, 117 only for the additional cardinality assertion.
+
+### 107. Infinite 2-cluster tilting exactly over the algebraic extensions of a prime field
+
+Status: proved/agent
+
+Statement: For each prime field F, including ℚ, there is one finite-dimensional
+symmetric F-algebra Γ₀ such that for every extension k/F the category
+of finite right (Γ₀⊗k)-modules has a 2-cluster tilting subcategory if and
+only if k/F is algebraic. Every such subcategory has infinitely many
+indecomposable isomorphism classes. This refutes Iyama's additive
+generator assertion for n=2 with both approximations. Over ℚ and 𝔽₇
+use the ordinary trivial extension Λ⋉DΛ of the fifth tensor power
+of the canonical algebra of type (2,2,2,2) at ∞,0,1,−1. Characteristic
+two uses type (3,3,3). The same assertions also hold for the
+corresponding two-fold or three-fold trivial extensions.
+
+Evidence: [Periodic complexes, elliptic divisors and rigid kernels](notes/2027-01-01-015909-an-infinite-two-cluster-tilting-subcategory-in-a-finite-module-category.md)
+(constructing subagent iyama, no independent audit or owner check).
+[All algebraic extensions of finite fields](notes/2027-01-01-020651-infinite-two-cluster-tilting-over-every-algebraic-extension-of-a-finite-field.md)
+(Codex /root, building on that proof, no independent audit or owner check).
+[All algebraic extensions of the rationals](notes/2027-01-01-021652-infinite-two-cluster-tilting-over-every-algebraic-extension-of-the-rationals.md)
+(constructing subagent iyama, no independent audit or owner check).
+[Exclusion after adjoining one parameter](notes/2027-01-01-021710-a-curve-of-positive-genus-obstructs-rigid-presentations-after-adjoining-one-parameter.md)
+(Codex /root, no independent audit or owner check).
+[The ordinary symmetric trivial extensions](notes/2027-01-01-023742-symmetric-algebras-with-infinite-two-cluster-tilting-over-precisely-the-algebraic-extensions.md)
+(constructing subagent iyama, no independent audit or owner check).
+[Iyama’s question](https://arxiv.org/abs/0803.2841v2), iyama.tex
+496–517 and 1154–1181.
+
+Dependencies: 106, the graded trivial extension equivalence and
+intrinsic formality of the Laurent algebra, Waterhouse Theorem 4.1(5)
+for p≡1 modulo four, with locators in the proofs.
+
+### 108. Rigid generation, Oppermann dimension and sizes of approximations
+
+Status: proved/agent
+
+Statement: If Odim(A)≥d and K/F has transcendence degree at least d,
+some finite A_K-module needs at least d extensions even allowing
+shifts, sums and summands of all rigid bounded complexes. The stable
+version holds for self-injective algebras. Hence n-cluster tilting
+is impossible for 2≤n≤d. Over fields of infinite transcendence degree
+n-cluster tilting implies Odim(A)≤n−1 and Odim(End G)≤n+1 for objects
+G in the subcategory. With Odim(A)≥n, n-term rigid resolutions of
+all modules require unbounded summand sizes on one input dimension
+over infinite fields, and exponentially large total dimension of
+distinct summands up to input size over finite fields. This applies
+to every 2-cluster tilting subcategory in 107.
+
+Evidence: [Rigidity and parameter thickenings](notes/2027-01-01-023236-rigid-generation-and-the-number-of-independent-parameters.md)
+(Codex /root, no independent audit or owner check).
+
+Dependencies: auslander-questions:63,98 and the constructions in 107
+for the application.
+
+### 109. Infinite 2-cluster tilting over fields of finite transcendence degree
+
+Status: proved/agent
+
+Statement: For every infinite rational function field F of finite
+transcendence degree over the prime field there is a split basic
+self-injective F-algebra with a 2-cluster tilting subcategory, and
+none of finite type, over every separable algebraic extension of F.
+There is no such subcategory over **any other extension**,
+including inseparable algebraic ones. Each finite simple field
+extension of F occurs as the residue division algebra of a rigid
+indecomposable in a suitably chosen 2-cluster tilting subcategory. Thus Iyama's additive-generator
+assertion fails over every characteristic-zero field of finite
+transcendence degree and, together with 107, over every finitely
+generated field including characteristic two.
+
+Evidence: [Marked bases, field operations and graph interpolation](notes/2027-01-01-024349-infinite-two-cluster-tilting-over-rational-function-fields.md)
+· [Exact separability condition and prescribed endomorphism fields](notes/2027-01-01-053023-the-exact-separability-condition-for-marked-examples-of-infinite-cluster-tilting.md)
+(Codex /root, no independent audit or owner check).
+
+Dependencies: 106, 116 and the periodic equivalence, graph construction
+and positive-genus obstruction in the evidence for 107.
+
+### 110. Higher rigidity in finitely many extension layers
+
+Status: proved/agent
+
+Statement: For n≥2 a summand-closed additive subcategory with internal
+Ext vanishing in degrees 1 through n−1 and either approximation property
+has only finitely many indecomposable types in ⟨T⟩_n for every bounded
+complex T. If mod A admits an n-cluster tilting subcategory, finite
+type of one, finite type of all, repdim A≤n+1, extension dimension
+at most n−1 and containment of all modules in some ⟨T⟩_n are
+equivalent. In the self-injective case with every stable object
+periodic one may equivalently bound stable dimension by n−1.
+
+Evidence: [One-sided approximations and higher rigidity](notes/2027-01-01-024515-higher-rigidity-and-finite-type-in-bounded-extension-layers.md)
+(constructing subagent iyama, no independent audit or owner check).
+
+Dependencies: none beyond standard homological constructions.
+
+### 111. Generation and representation dimension from one-sided graded coherence
+
+Status: proved/agent
+
+Statement: Let Λ be n-representation infinite, n≥2. If its higher
+preprojective algebra is graded coherent on either side, the module
+category has dimension n inside the bounded derived category, that
+derived category has dimension n, and repdim Λ≥n+2. Existence of
+n-cluster tilting forces graded coherence on both sides.
+
+Evidence: [Generation from the higher preprojectives or preinjectives](notes/2027-01-01-025245-representation-dimension-from-one-sided-graded-coherence.md)
+(constructing subagent iyama, no independent audit or owner check).
+
+Dependencies: 110 and Herschend–Iyama–Oppermann with locators in the proof.
+
+### 112. Higher representation tame algebras exclude both perpendicular equalities
+
+Status: proved/agent
+
+Statement: Let Λ be n-representation tame over any field, n≥2. No
+additive subcategory equals both perpendiculars in degrees 1,…,n−1.
+A summand-closed subcategory internally orthogonal in those degrees
+and containing the higher preprojectives and preinjectives has
+neither approximation property. On a nonempty open set the regular
+blocks are nonzero and have no nonzero first-extension rigid module.
+Odim Λ=n, with a polynomial family inducing injections on all Ext
+between finite-length parameters on a nonempty open in affine n-space.
+No indecomposable regular module has a sink or source morphism in
+the regular category or HIO's C⁰. For each fixed simple object of
+the regular category, indecomposables with that simple top already
+have dimension n in the ambient derived category, likewise for
+that simple socle.
+
+Evidence: [The generic algebra and point supports](notes/2027-01-01-025245-higher-representation-tame-algebras-exclude-the-two-perpendicular-equalities.md)
+· [Lattices on higher regular modules](notes/2027-01-01-030542-polynomial-lattices-of-dimension-n-on-the-higher-regular-modules.md)
+· [All regular supports](notes/2027-01-01-031759-every-regular-support-block-in-higher-representation-tame-type.md)
+(constructing subagent iyama, no independent audit or owner check).
+
+Dependencies: the closure under higher translates in the proof of 111,
+the geometric results of Herschend–Iyama–Oppermann cited there,
+and auslander-questions:98.
+
+### 113. Semiprime Goldie higher preprojective algebras obstruct approximation
+
+Status: proved/agent
+
+Statement: Let Λ be n-representation infinite, n≥2, with semiprime
+left and right Goldie higher preprojective algebra Π. This includes
+all two-sided noetherian Π. Such Π are products of prime rings
+and are prime when Λ is indecomposable. If the field
+is algebraically closed and Λ descends to a proper algebraically
+closed subfield, mod Λ has no n-cluster tilting subcategory. Over
+an uncountable algebraically closed field any summand-closed
+subcategory between the higher preprojectives plus preinjectives
+and their sum with the regular category, with at most countably
+many regular indecomposables, has neither approximation property.
+If Π is Auslander-regular the same failure holds over any field
+without the countability restriction. If Π is two-sided noetherian,
+**mod Λ has no n-cluster tilting subcategory over any field**.
+In this case no subcategory between the indicated bounds can
+be functorially finite, assuming rigidity of its regular objects
+in the linear growth case.
+
+Evidence: [Graded quotients and the approximation obstruction](notes/2027-01-01-032554-a-transcendental-parameter-excludes-cluster-tilting-for-semiprime-goldie-higher-preprojective-algebras.md)
+· [Noetherian higher preprojective algebras](notes/2027-01-01-033857-prime-decomposition-and-the-cluster-tilting-obstruction-for-noetherian-higher-preprojective-algebras.md)
+· [Opposite twists](notes/2027-01-01-034905-growth-of-opposite-twists-excludes-cluster-tilting-in-even-and-small-higher-dimension.md)
+· [Simple objects and small positive growth](notes/2027-01-01-040456-a-simple-object-obstruction-for-odd-higher-dimension.md)
+· [All noetherian cases](notes/2027-01-01-041906-no-cluster-tilting-in-higher-representation-infinite-type-with-noetherian-preprojective-algebra.md)
+(constructing subagent iyama, no independent audit or owner check).
+
+Dependencies: 111 and the HIO results located there. The general
+prime decomposition theorem is due to Liu, hexagon:2612.05309v1.
+The second note includes a separate agent proof and comparison
+of conventions.
+
+### 114. Polynomial growth of the higher preprojective algebra
+
+Status: proved/agent
+
+Statement: If Λ is n-representation infinite with n≥2 and the
+graded pieces of Π are polynomially bounded, mod Λ has no
+n-cluster tilting subcategory over any field. More generally
+for two-sided graded coherent Π with dim Πₘ ≍ (m+1)ᵈ and d≥2,
+a sheaf X in qgr Π without nonzero subobjects of bounded
+positive sections satisfies dim Hom(O,X(−m)) = O(m^(d−2)).
+
+Evidence: [All fields and negative sections](notes/2027-01-01-044753-polynomial-growth-excludes-cluster-tilting-over-every-field.md)
+· [Low-growth sheaves](notes/2027-01-01-044215-low-growth-sheaves-and-the-prime-goldie-obstruction.md)
+· [Polynomial growth and approximation](notes/2027-01-01-043254-polynomial-growth-and-the-cluster-tilting-obstruction.md)
+(constructing subagent iyama, no independent audit or owner check).
+
+Dependencies: 111 and the graded homological methods in 113.
+
+### 115. Polynomial growth in one factor and the dimension of tensor regular modules
+
+Status: proved/agent
+
+Statement: For r- and s-representation infinite algebras whose
+tensor product has global dimension at most n=r+s, polynomial
+growth of either higher preprojective algebra excludes n-cluster
+tilting on the tensor product. For tensor products of n
+representation-infinite connected acyclic path algebras the
+n-regular modules have dimension n inside the derived category
+over every field. This dimension assertion allows additional
+higher representation tame factors, with n the summed higher
+dimension and the global dimension at most n. For the path
+algebra products alone, transcendence degree at least the number
+of tree factors excludes d-cluster tilting for all 2≤d≤n.
+For two path algebra factors with at least one wild, the
+higher preprojective algebra is graded coherent on both sides.
+Over every field there is also no 2-cluster tilting for the
+product of the inward r-leaf star and the once-subdivided
+(r−1)-leaf star with middle vertices sinks, r=36 or r=s² with
+s≥6 and s≡2 mod 4. The square of every r-leaf star with r≥5
+has the same exclusion over every field, allowing independent
+orientations. This extends over every field to the two families
+of pairs of trees in the branched trees note.
+A higher representation infinite factor with
+one-sided noetherian preprojective algebra tensored with
+any representation-infinite connected acyclic path algebra
+gives graded coherence on that side. The classical preprojective
+algebra of the path factor remains graded coherent after tensor
+product with arbitrary noetherian coefficients on that side,
+including the Segre version with the grading hypotheses of
+the last note.
+
+Evidence: [One polynomial factor](notes/2027-01-01-050319-a-polynomial-factor-excludes-cluster-tilting-in-tensor-products.md)
+· [Derivations and regular dimension](notes/2027-01-01-050319-derivations-and-the-dimension-of-regular-modules-in-tensor-products.md)
+· [Graded coherence with a wild hereditary factor](notes/2027-01-01-051419-graded-coherence-for-tensor-products-with-a-wild-hereditary-factor.md)
+· [Periodic regular modules on wild trees](notes/2027-01-01-052329-periodic-regular-modules-exclude-cluster-tilting-for-products-of-two-wild-trees.md)
+· [A noetherian factor](notes/2027-01-01-054055-graded-coherence-after-tensoring-a-noetherian-case-with-a-hereditary-algebra.md)
+· [Squares of stars](notes/2027-01-01-054055-periodic-modules-and-their-composition-factors-for-the-square-of-a-wild-star.md)
+· [Even stars](notes/2027-01-01-054539-fourier-configurations-for-the-square-of-an-even-star.md)
+· [Two-dimensional Fourier configurations](notes/2027-01-01-054539-periodic-configurations-for-the-square-of-every-wild-star-in-characteristic-zero.md)
+· [All wild stars over all fields](notes/2027-01-01-073831-the-square-of-every-wild-star-over-every-field.md)
+· [Branched trees](notes/2027-01-01-055518-periodic-modules-for-products-of-branched-trees.md)
+· [Arbitrary noetherian coefficients](notes/2027-01-01-055808-graded-coherence-with-noetherian-coefficients-and-segre-products.md)
+(constructing subagent iyama, no independent audit or owner check).
+
+Dependencies: 108, 111, 112, 114 and 116, with HIO results as located.
+
+### 116. Cluster tilting and arbitrary scalar extensions
+
+Status: proved/agent
+
+Statement: If C is n-cluster tilting over A, n≥2, after any
+field extension K/F either approximation property of C_K is
+equivalent to the other and to either coherence condition on
+C_K. These depend only on the transcendence degree of K/F
+and hold automatically when K/F is algebraic or F has infinite
+transcendence degree over the prime field. For K/F separable
+they suffice for C_K to be n-cluster tilting. Whenever they
+hold, existence of any n-cluster tilting over A_K is equivalent
+to C_K being n-cluster tilting. Equivalently for a transcendence
+basis B and each finite intermediate field of K/F(B), all
+modules restricting into C_{F(B)} are rigid. If this test fails
+there is no n-cluster tilting over any further extension.
+
+Evidence: [Restriction of self-extensions and rigid presentations](notes/2027-01-01-052902-cluster-tilting-under-algebraic-scalar-extension-and-a-test-for-failure.md)
+· [Coherence and the higher obstruction](notes/2027-01-01-055415-cluster-tilting-coherence-and-arbitrary-field-extensions.md)
+(Codex /root, no independent audit or owner check).
+
+Dependencies: algebraic ascent of approximations and rigid descent
+in the linked note on fields of definition, and higher translation
+as located.
+
+### 117. Independent changes on infinitely many higher translation cycles
+
+Status: proved/agent
+
+Statement: In an n-cluster tilting subcategory with n≥2 and
+infinitely many cyclic τₙ-orbits, one can delete countably
+infinitely many cycles to leave an n-precluster tilting
+subcategory. All completions correspond to independent choices
+in the separate reductions for the deleted cycles. There are
+at least n alternatives each and exactly two when n=2. One can
+preserve membership and nonmembership on any finite list.
+The examples of 107 and 109 have continuum many 2-cluster
+tilting subcategories even up to k-linear equivalence and
+finite changes.
+
+Evidence: [Infinite simultaneous reduction](notes/2027-01-01-054055-independent-changes-on-infinitely-many-higher-auslander-reiten-orbits.md)
+(Codex /root, no independent audit or owner check).
+
+Dependencies: Iyama–Solberg and Iyama–Yoshino as located,
+107 and 109 only for the application.
+
+### 118. Keeping both perpendicular equalities over every extension
+
+Status: proved/agent
+
+Statement: For A self-injective over a perfect field with finite
+τ₂-orbits on rigid stable indecomposables, if 2-cluster tilting
+exists one can choose it to retain both first perpendicular
+equalities over every extension simultaneously. Any finite
+τ₂-stable rigid reservation is allowed. Without a finite object
+there are continuum many such choices even up to k-linear
+equivalence and finite changes. In particular one and the same
+subcategory from Claim 107 can retain both equalities everywhere
+while losing both approximation properties over each
+transcendental extension.
+
+Evidence: [Detection after scalar extension](notes/2027-01-01-060326-perpendicular-equalities-persisting-over-every-scalar-extension.md)
+(Codex /root, no independent audit or owner check).
+
+Dependencies: 106, 116 and 117, with 107 for the application.
+
+### 119. A composition criterion for three-cluster tilting
+
+Status: proved/agent
+
+Statement: Suppose a Hom-finite Krull–Schmidt triangulated
+category with Serre functor W[3] has countably many indecomposable
+classes at most, each with finite W-orbit. Suppose for every
+nonrigid W-invariant Z some finite W-stable rigid subcategory
+has minimal right approximation a:P→Z[1] such that composition
+with a on Ext¹(Z,P) is injective into Ext²(Z,Z), and nonzero
+on this group or Hom(Z,P). The opposite test may replace it
+separately for each Z. Then every finite W-stable rigid
+subcategory extends to a 3-cluster tilting subcategory.
+In the sixfold periodic setting of the note the test can be
+restricted to objects missing one cohomology residue modulo three.
+
+Evidence: [Composition test](notes/2027-01-01-061708-a-composition-test-for-infinite-three-cluster-tilting.md)
+(constructing subagent iyama, no independent audit or owner check).
+
+Dependencies: Serre duality and minimal approximations.
+
+### 120. Vertex restrictions of two-cluster tilting for hereditary products
+
+Status: proved/agent
+
+Statement: For connected acyclic representation-infinite
+path algebras H and K over an algebraically closed field, K
+oriented from sources to sinks, a 2-cluster tilting subcategory
+C of H⊗K induces functorially finite additive vertex images
+Fᵢ in mod H. Vertex evaluation identifies the split Grothendieck
+group of C with the direct sum of those of the Fᵢ, with inverse
+rows sign-coherent separately on sources and sinks. For each
+indecomposable H-module M, its multiplicity representations
+modulo the radical in C generate a tilting family T_M on the
+full subquiver where M belongs to Fᵢ. For nonprojective M,
+Hom_K(T_M,T_{τM})=0.
+For arbitrary finite acyclic hereditary factors over an
+algebraically closed field, let E(M,N) mean M is a summand
+of DN⊗_K R for some R∈C and F(M,N) mean N is a summand
+of DM⊗_H R. For nonprojective indecomposable M,N at least
+one of E(M,N), F(τM,N) holds and exactly one holds if
+either indecomposable is exceptional.
+
+Evidence: [Dichotomy on pairs](notes/2027-01-01-063234-a-dichotomy-for-indecomposable-pairs-in-a-hereditary-product.md) · [Vertex evaluation and tilting](notes/2027-01-01-062138-vertex-evaluation-and-tilting-on-bipartite-hereditary-factors.md)
+(constructing subagent iyama, no independent audit or owner check).
+
+Dependencies: hereditary representation theory and approximations in the note.
+
+### 121. Bounded sections in the two-representation infinite case
+
+Status: proved/agent
+
+Statement: Over any field, if a 2-representation infinite Λ
+has a 2-cluster tilting subcategory C, the sheaves in qgr Π
+with bounded dimensions of sections in high degree form a
+Serre subcategory of finite-length 2-regular objects with
+C-intersection 2-cluster tilting. For regular members of C
+the largest such subobjects and quotients are periodic and
+belong to C. Every bounded simple S is periodic, say with
+least period l. The sum of dimensions of Ext¹(S,S(j)) over
+one period is ≤dim End(S), with nonzero contribution possible
+only for odd l at j=(l−1)/2 modulo l. Each orbit generates a
+Serre subcategory of Loewy length ≤2, and the Ext¹ graph of
+simple orbits has finitely many connected components. For
+each bound d, there are only finitely many simple objects in
+this Serre subcategory of module dimension at most d.
+Over an algebraically closed field there are only finitely many
+simple objects in the subcategory in total. Between two of them
+in different orbits at least one of the two first Ext spaces
+has dimension at most two. For products of representation-infinite
+connected acyclic path algebras with one wild factor, a single
+nonzero bounded sheaf rules out 2-cluster tilting over any field.
+
+Evidence: [Finiteness without a dimension bound](notes/2027-01-01-080020-finitely-many-bounded-simple-sheaves-in-the-presence-of-two-cluster-tilting.md) ·
+[Finiteness of the bounded simples](notes/2027-01-01-075258-equal-integral-squared-radii-exclude-cluster-tilting-for-hereditary-products.md) · [The bounded subcategory](notes/2027-01-01-063235-the-bounded-part-of-a-hypothetical-two-cluster-tilting-subcategory.md)
+(constructing subagent iyama, no independent audit or owner check).
+
+Dependencies: 111 and the higher preprojective heart.
+
+### 122. Changing the projective slice in higher representation infinite type
+
+Status: proved/agent
+
+Statement: For n-representation infinite algebras Λ,Γ, n≥2,
+let E be a k-linear derived equivalence from Γ to Λ. Assume
+all sufficiently high inverse νₙ twists of EΓ and E⁻¹Λ are
+modules. Then E identifies the regular categories exactly
+and transports all n-cluster tilting subcategories by taking
+the regular part across and replacing the preprojective and
+preinjective parts. Both perpendicular equalities together
+and each approximation property on such subcategories are
+preserved and reflected. Each side of graded coherence of
+the higher preprojective algebra is preserved, as are the
+qgr_l subcategories on the coherent side. This applies to
+source and sink reflections on hereditary factors and to
+independent higher twists on tensor factors. The tree cases
+of Claim 115 thus hold in all orientations.
+
+Evidence: [Changing the slice](notes/2027-01-01-063942-transport-by-changing-the-projective-slice-in-higher-representation-infinite-type.md)
+(constructing subagent iyama, no independent audit or owner check).
+
+Dependencies: 111, higher representation infinite structure
+theory and hereditary reflections as detailed in the note.
+
+### 123. Different growth rates in higher representation infinite type
+
+Status: proved/agent
+
+Statement: For a d-representation infinite B with d-cluster
+tilting, eventual vanishing of Hom(X,Φ_B^m Y) for all regular
+pairs as m→∞ implies the same in every degree below d, with
+Φ_B=ν_d⁻¹. Suppose Λ=H⊗K with H r-representation infinite and
+K a connected wild bipartite path algebra oriented from sources
+to sinks. If ρ(Φ_K)>ρ(Φ_H) on the real Grothendieck groups,
+(r+1)-cluster tilting for Λ forces the indicated vanishing
+on both Λ and H. A nonzero periodic regular of H therefore
+excludes it. This yields all-wild hereditary examples in every
+dimension ≥3, including three stars with a,a,b leaves for
+a≥5, b>(a−2)² over every field (using the star result of 115).
+For two connected wild bipartite quivers oriented from
+sources to sinks, with integral squares of the adjacency
+spectral radii and Coxeter growth rates sharing a
+positive power, the product has no 2-cluster tilting over
+any field. This persists under changes by source and sink
+reflections, in particular for every orientation of the trees.
+
+Evidence: [Equal growth rates](notes/2027-01-01-075258-equal-integral-squared-radii-exclude-cluster-tilting-for-hereditary-products.md) ·
+[Commensurable growth rates](notes/2027-01-01-074756-commensurable-but-distinct-growth-rates-in-products-of-wild-hereditary-algebras.md) ·
+[Growth rates and vanishing](notes/2027-01-01-070200-different-rates-of-growth-and-asymptotic-ext-vanishing-in-a-hereditary-product.md)
+(constructing subagent iyama, no independent audit or owner check).
+
+Dependencies: 111, 115, 121, 122 and the source calculations
+in the note.
+
+### 124. Rigidity over a generalized Kronecker factor
+
+Status: proved/agent
+
+Statement: Let K be a generalized Kronecker path algebra on at
+least two arrows and H any finite-dimensional algebra over the
+same field. Every rigid complex in Dᵇ(H⊗K) restricts to K with
+only preprojective and preinjective summands on cohomology.
+This also holds for the tuple obtained by applying any
+k-linear covariant cohomological functor with finite values
+on Dᵇ(H) to the vertices. Consequently for every r-representation
+infinite H, r≥1, mod(H⊗K) has no (r+1)-cluster tilting
+subcategory.
+
+Evidence: [Derived restriction](notes/2027-01-01-072628-a-rigid-complex-has-transjective-restriction-to-a-generalized-kronecker-factor.md) ·
+[Rigidity on restriction](notes/2027-01-01-071918-rigidity-excludes-regular-restriction-to-a-generalized-kronecker-factor.md)
+(constructing subagent iyama, no independent audit or owner check).
+
+Dependencies: higher regularity results and the Kronecker
+reflection calculation detailed in the note.
+
+### 125. Eventual maps between regular modules are controlled by bounded sheaves
+
+Status: proved/agent
+
+Statement: Over an algebraically closed field, for Λ
+2-representation infinite and Φ=ν₂⁻¹, if regular X,Y have
+Hom(X,Φ^mY) nonzero for infinitely many m≥0 then there is
+a nonzero regular module with bounded dimensions under all
+powers of Φ. Under 2-cluster tilting the converse holds
+existentially, and all such Homs for m≫0 identify with
+Hom(qX,Φ^m tY) through the largest bounded quotient and
+subobject of Claim 121. On a tensor product of two
+representation-infinite connected acyclic path algebras
+with at least one wild, 2-cluster tilting forces these
+Homs and the first Ext groups to vanish eventually for
+every regular pair over any field.
+
+Evidence: [Images between hearts and periodic classes](notes/2027-01-01-081822-distant-maps-between-regular-modules-come-from-bounded-sheaves.md)
+(constructing subagent iyama, no independent audit or owner check).
+
+Dependencies: 111, 121, 123 and the Frobenius intersection
+and specialization arguments in the proof.
+
+### 126. Global dimension on a fixed planar quiver of degree three
+
+Status: proved/agent
+
+Statement: For n≥3 and h≥3 there is a fixed strongly connected
+loopless quiver without parallel or opposite arrows, with planar
+bipartite underlying simple graph of maximum degree three and
+girth at least h. Each split basic algebra B on n vertices and
+m arrows without loops embeds after adjoining isolated vertices
+into an admissible quotient A there. This preserves Cartan
+determinant and finiteness of global dimension, and raises global
+dimension by at most O_{n,h}(1+log log(m+3)) in the finite case.
+Monomiality is preserved. The same holds on n vertices with five
+arrows per ordered pair of distinct vertices. On both quivers
+the maximal dimension among monomial quotients of global dimension
+≤d grows at least doubly exponentially in d.
+
+Evidence: [Size reduction and planar replacements](notes/2027-01-01-083213-global-dimension-on-a-fixed-planar-quiver-of-maximum-degree-three.md)
+(Codex /root, no independent audit or owner check).
+
+Dependencies: 102, Tang's single-arrow and batch constructions
+in hexagon:2612.00452v1, Part IV.
+
+### 127. Excluding bounded sheaves and extending rigid orbits
+
+Status: proved/agent
+
+Statement: In 2-representation infinite type over an algebraically
+closed field, 2-cluster tilting forces the bounded sheaf category
+to vanish. Over perfect fields 2-cluster tilting exists iff
+each regular X has finite total first self-extensions over
+all τ₂ twists, and every indecomposable is a summand of a
+cokernel of an injection between sums of 2-preprojectives,
+2-preinjectives and individually orbit-rigid regulars. Whenever
+it exists, each finite collection of mutually compatible rigid
+regular orbits can be prescribed.
+
+Evidence: [The bounded sheaves obstruction](notes/2027-01-01-091417-bounded-sheaves-cannot-occur-in-two-representation-infinite-type-with-two-cluster-tilting.md) ·
+[Universal extensions and separate orbit rigidity](notes/2027-01-01-091417-separate-rigidity-and-two-cluster-tilting-in-two-representation-infinite-type.md)
+(constructing subagent iyama, no independent audit or owner check).
+
+Dependencies: 116, 121, 125, the sheaf and rigidity arguments
+and sources specified in the proofs.

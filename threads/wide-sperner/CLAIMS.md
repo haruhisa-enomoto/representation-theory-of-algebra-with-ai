@@ -655,3 +655,37 @@ of the incident arrow.
 Evidence: [Noncrossing recursion with interval tests](notes/2026-12-31-215833-a-boolean-decomposition-preserving-every-path-in-one-direction.md)
 
 Dependencies: Claim 54 for the interval model and attachment.
+
+### 58. Marked type D and forests of hereditary pieces
+
+Status: proved/agent
+
+Statement: In type D for each reflection t and Coxeter element c,
+the noncrossing partitions outside [1,tc] and [t,c] have an SBD
+with the original center. Over C the transfer of Claim 54 works
+for a hereditary D diagram at any source or sink. A radical-square-zero
+algebra on an oriented forest has an SBD on wide if every arrow
+group formed by common heads or common tails has type A or D.
+
+Evidence: [Signed permutation recursion and attachment](notes/2026-12-31-220633-one-marked-vertex-for-every-hereditary-algebra-of-type-d.md)
+
+Dependencies: Claim 54 and Mühle's noncrossing decomposition.
+
+### 59. All marked hereditary diagrams and pseudoforests
+
+Status: proved/agent, using verified-computationally for the 19
+exceptional reflection orbits
+
+Statement: Over C, deleting or marking a source or sink of any
+hereditary Dynkin diagram gives a symmetric chain decomposition
+on wide, with the original center in the marked case. The
+strong Sperner and symmetric chain transfers hold in the attachment
+of Claim 54. Every representation-finite algebra on a pseudoforest
+(erase loops and merge opposite arrows) with all length-two paths
+between distinct endpoints killed has symmetric chains on wide,
+in particular for radical square zero.
+
+Evidence: [Mask recursion and applications](notes/2026-12-31-221402-symmetric-chains-at-a-marked-dynkin-vertex-and-on-pseudoforests.md) and
+[exceptional certificates](../../results/wide-sperner/marked_exceptional_chains.md).
+
+Dependencies: Claims 54–56 and 58.

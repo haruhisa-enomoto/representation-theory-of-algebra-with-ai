@@ -1,9 +1,9 @@
 # Atlas resolution campaign with scheduled pivots
 
-Date: 2026-09-13T21:57:24+09:00
+Date: 2027-01-01T00:58:12+09:00
 Agent: /root
-Status: active; current target FDA23-061
-Current target turns completed: 2 of 3 before mandatory review
+Status: completed on FDA23-050, proved/agent, no independent audit or owner check
+Final target turns completed: 2 of 3
 
 ## Owner mandate and goal
 
@@ -31,7 +31,26 @@ FDA23-042 is released from active attack at the owner's direction. Its
 partial results of the released attack. Tang subsequently refuted [FDA23-042](status/FDA23-042.md). The thread remains
 active; no new thread or manuscript has been authorized.
 
-## Current exact target
+## Resolution of FDA23-050
+
+[FDA23-050](status/FDA23-050.md), frozen Atlas Problem 13.48, p. 249,
+asks for an infinite family of pairwise nonisomorphic indecomposables
+over a finite-dimensional algebra whose direct sum is rigid and whose
+additive closure on finite modules equals both first Ext-perpendiculars.
+Take an algebraically closed field as in the source. The prior union
+allocation moved on after two subclass results. This was a precise existential question, distinct from
+the question with approximations. The first turn in this exploration excludes
+cluster tilting on the tubular tensor square and its trivial extension
+in characteristic zero by [Claim 104](CLAIMS.md).
+
+The [second turn](notes/2027-01-01-005746-infinite-maximal-ext-orthogonal-families-over-every-field.md) produces both perpendicular equalities
+and a rigid infinite direct sum over every field. A simultaneous
+shift of the remaining rigid objects after each finite reduction
+detects the next missed module. The new agent proof by /root/iyama
+settles all three conditions on page 249 and completes the pivoting
+mandate. It leaves the finiteness question with approximations open.
+
+## Released FDA23-061: third-turn review
 
 FDA23-061, frozen Atlas Conjecture 14.30, page 267:
 
@@ -72,9 +91,13 @@ exponential limits equal to two in both τ-directions. This is an
 abstract numerical construction, not a module-category counterexample.
 It excludes deriving a general upper bound from these mesh properties
 alone. The next attack needs actual module-theoretic constraints or a
-realized tame orbit. Two of three turns have been used; the next turn
-must review the target and pivot unless a specific full candidate
-justifies the bounded extension already allowed above.
+realized tame orbit.
+
+At the third review [the kernel inequality](../representation-at-infinity/notes/2027-01-01-005426-kernel-bounds-and-linear-resolutions-over-tame-self-injective-algebras.md) proves linear growth
+for every tame self-injective algebra. The general estimate still allows
+exponential growth if all positive stable tests see a quadratic-dimensional
+endomorphism action. No bound ruling this out is established. The
+campaign pivoted to FDA23-050. FDA23-061 remains open in general.
 
 ## Released FDA23-068: third-turn review
 

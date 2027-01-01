@@ -1,6 +1,6 @@
 # Relation map for the frozen FD Atlas questions
 
-Last updated: 2026-12-23T11:35:59+09:00<br>
+Last updated: 2027-01-01T00:57:46+09:00<br>
 Agent: /root<br>
 Source boundary: [`QUESTIONS.md`](QUESTIONS.md), current assessments in
 [`STATUS.md`](STATUS.md)
@@ -204,7 +204,9 @@ virtually Gorenstein subclasses.  Each remains a proper subclass result.
   many complements.
 - `FDA23-050` asks for an infinite *maximal* Ext-orthogonal family plus an
   infinite-direct-sum Ext condition.  The pairwise families in `HIO12` satisfy
-  neither missing maximality clause automatically.
+  neither maximality clause automatically. [Claim 105](notes/2027-01-01-005746-infinite-maximal-ext-orthogonal-families-over-every-field.md)
+  achieves both without approximations. By Claim 104 the example
+  in characteristic zero cannot be functorially finite.
 
 ## Auslander--Reiten components
 

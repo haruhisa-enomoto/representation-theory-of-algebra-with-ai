@@ -444,14 +444,17 @@ Dependencies: 17, 33.
 
 Status: proved/agent, no independent audit or owner check
 
-Statement: Under the sublinear energy hypothesis of Claim 18, use any
-h as there with h²=0 under prefix extension. Put z=h(1⊗h) of length
-change +2. For every N≥1 the average Z of its N consecutive translates
-on V_{r+N} satisfies ||m||² ||Z||≥√2. In particular the opposite
-strict inequality for one metric, h and N implies det C=1 in the
-split real or complex case.
+Statement: Under the sublinear energy hypothesis of 18 there is a
+stationary state with scalar fixed space for signed translation V.
+On local vectors the Cesàro averages of dₙ and dₙ* converge to T,T♯
+with ⟨T♯x,Ty⟩=λ⟨x,y⟩ and 0<4|λ|<||m||². Every finite affine combination
+Z of translates of h(h′−V h′), for prefix contractions h and arbitrary
+degree-one maps with ∂h′=1, satisfies ||m||² ||Z||>2. In particular
+the opposite weak inequality in one metric gives det C=1 over ℂ or
+in the split real case.
 
-Evidence: [Fixed vectors and correlations](notes/2026-12-12-205312-fixed-vectors-and-bar-correlations.md).
+Evidence: [Scalar square and strict norm bound](notes/2027-01-01-015413-a-scalar-square-in-a-state-of-zero-bar-energy-density.md)
+· [Fixed vectors and correlations](notes/2026-12-12-205312-fixed-vectors-and-bar-correlations.md).
 
 Dependencies: 17, 18, 33.
 

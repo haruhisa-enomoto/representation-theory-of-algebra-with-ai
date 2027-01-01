@@ -1,6 +1,6 @@
 # Audited source register
 
-Last updated: 2026-12-21T09:29:18+09:00<br>
+Last updated: 2027-01-01T01:59:27+09:00<br>
 Agent: codex<br>
 Scope: sources that carry present-status conclusions for `FDA23-001`--`FDA23-070`
 
@@ -99,6 +99,7 @@ The large-indecomposable sources for `FDA23-002` (`GS99`, `SI02`, `SI03`,
 |---|---|---|---|
 | `BR23` | Benjamin Briggs and Lleonard Rubio y Degrassi, “Maximal tori in HH¹ and the fundamental group,” arXiv:2109.03704v2; IMRN 2023, no. 7, 5538–5568, DOI 10.1093/imrn/rnac026 | TeX lines 805–817 state and argue monomial finiteness in a derived class. The Cartan-trace input at line 815 is refuted by [Claim 6](CLAIMS.md#6-cartan-trace-is-not-a-derived-invariant-among-monomial-algebras). This does not refute the theorem or its separate arrow-count assertion at lines 784–801. The published abstract was checked, but its proof was inaccessible for comparison. | `arxiv:2109.03704v2`, `source/arxiv-source.tex` |
 | `KLS26-WPL` | Bochao Kong, Yeqin Liu, and Yu Shen, “A counterexample to a global-dimension bound for weighted projective lines,” arXiv:2608.23981v1 | Exact conjecture and refutation at `draft3.tex`, lines 76--91; derived equivalence at 114--213; global dimension 4 and dimension 13 at 219--243. | `arxiv:2608.23981v1`, `source/draft3.tex` |
+| `IYA08` | Osamu Iyama, [Auslander–Reiten theory revisited](https://arxiv.org/abs/0803.2841v2) | Functorial finiteness and the two perpendiculars at lines 496–517. Additive-generator question for n≥2 at lines 1154–1181, separate from FDA23-050. | `arxiv:0803.2841v2`, `source/iyama.tex` |
 | `HIO12` | Martin Herschend, Osamu Iyama, and Steffen Oppermann, “`n`-representation infinite algebras,” arXiv:1205.1272v1 | Source lines 873--920 give the standard infinite orthogonal family and its perpendicular; 982--1082 characterize regular modules and prove the trichotomy; 2852--2864 identify the Beilinson regular category with finite-support sheaves. The maximality clauses of `FDA23-050` do not follow merely from pairwise orthogonality. | `arxiv:1205.1272v1`, `source/arxiv-source.tex` |
 | `IS18` | Osamu Iyama and Øyvind Solberg, “Auslander-Gorenstein algebras and precluster tilting,” arXiv:1608.04179v2, Adv. Math. 326 (2018), 200--240 | Source lines 848--880 give higher Auslander--Reiten translations, their perpendicular domains, and both duality formulas without assuming a cluster-tilting subcategory. | `arxiv:1608.04179v2`, `source/arxiv-source.tex` |
 | `POE10` | Nicolas Poettering, “Quivers without loops admit global dimension 2,” arXiv:1010.3871v1 | Main theorem and corollary at source lines 67--87: all finite loopless quivers admit an admissible quotient of global dimension at most `2`, with exact global dimension `2` under the stated path condition. | `arxiv:1010.3871v1`, `source/arxiv-source.tex` |

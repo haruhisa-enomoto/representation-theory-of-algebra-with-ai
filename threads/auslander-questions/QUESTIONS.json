@@ -1,6 +1,6 @@
 {
-  "date": "2026-12-30T20:06:29+09:00",
-  "agent": "/root",
+  "date": "2026-12-31T22:08:11+09:00",
+  "agent": "Codex /root/magnitude (AUS-051 and AUS-057), /root (earlier records)",
   "homological_status_reconciled": "2026-12-30T20:06:29+09:00",
   "homological_status_evidence": "notes/2026-12-30-200629-field-scope-and-approximation-criteria-in-the-auslander-catalog.md",
   "records": [
@@ -510,8 +510,8 @@
       "source": "AUS-F066",
       "locator": "PDF pp. 60–61, converse question after Theorem 10.8",
       "statement": "If there is no irreducible map from a preprojective indecomposable to an indecomposable in the residual class P_∞, is every preprojective module strongly preprojective? Strongly preprojective means that M_∞=∩_{i<∞} tr_{P_i}(M) is contained in rad M.",
-      "status": "Converse refuted over ℂ (proved/agent). Classification remains open",
-      "assessment": "Claim 15 gives a 15-dimensional one-point extension over ℂ with successor-closed preprojectives but a nonstrong member of P₁. Claim 14 gives an incoming-map test. The broader classification is unresolved.",
+      "status": "Converse refuted over ℂ. Classification by irreducible paths acting on tops over all Artin algebras (proved/agent)",
+      "assessment": "Claim 15 refutes the converse over ℂ. Claim 93 answers the separate classification request by a path criterion at successors of projectives. The field tests have no asserted uniform termination bound.",
       "related": ""
     },
     {
@@ -570,8 +570,8 @@
       "source": "AUS-F094",
       "locator": "PDF pp. 36–37, questions following the definition of Z(Γ)",
       "statement": "Characterize rings Γ for which Z(Γ)={X | Hom_Γ(X,I⁰Γ⊕I¹Γ)=0} equals {X | Hom_Γ(P,X)=0} for some finitely generated projective P. Here I⁰Γ,I¹Γ begin the minimal injective resolution of Γ.",
-      "status": "Open-ended; universal existence refuted in source",
-      "assessment": "The source gives regular local rings of dimension at least two as negative examples and semiprimary and hereditary Noetherian rings as positive classes. The surviving request is the characterization, not universal existence.",
+      "status": "Canonical ideal criterion for all rings, with depth and order specializations (proved/agent)",
+      "assessment": "Claim 94 constructs the canonical ideal and characterizes existence for arbitrary rings. For commutative Noetherian rings all maximal local depths must be at most one and this suffices. Claim 95 gives a closed and generic fiber criterion in dimension one.",
       "related": ""
     },
     {
@@ -650,8 +650,8 @@
       "source": "AUS-F084",
       "locator": "PDF p. 6, remark after Corollary 2.2",
       "statement": "Over every regular local ring R, is each finite torsion-free module M Tor-rigid: for every finite N and i≥1, does Tor_i^R(M,N)=0 imply Tor_j^R(M,N)=0 for all j≥i?",
-      "status": "Historical question; current ramified status not certified",
-      "assessment": "Corollary 2.2 proves this for unramified regular local rings, including equal characteristic. The unresolved scope in the original request is ramified mixed characteristic; imposing k=C would discard it.",
+      "status": "All finite modules by Lichtenbaum (proved/literature)",
+      "assessment": "Lichtenbaum's Corollary 1 covers regular local rings including ramified mixed characteristic.",
       "related": ""
     },
     {
@@ -660,8 +660,8 @@
       "source": "AUS-F084",
       "locator": "PDF p. 6, same remark",
       "statement": "For arbitrary commutative Noetherian local rings, or at least regular local rings, characterize finite modules M whose projective resolutions are rigid after tensoring with every finite module.",
-      "status": "Open-ended; current classification not certified",
-      "assessment": "This is the broader classification request surrounding AUS-065, not an assertion that every module over every local ring is Tor-rigid.",
+      "status": "First-extension criterion (proved/agent) and all regular-local modules (proved/literature)",
+      "assessment": "Over arbitrary commutative Noetherian local rings use Claim 97. This characterization need not be a finite test. Claim 96 covers every finite module in the regular case.",
       "related": ""
     },
     {

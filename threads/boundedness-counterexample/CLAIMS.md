@@ -2312,3 +2312,21 @@ Statement: For every d≥1 some finite-dimensional complex algebra A of finite g
 Evidence: [00528, graded symmetric construction and transfer](../fd-atlas-problem-resolution/notes/2026-12-06-105454-four-hexagon-preprints.md#00528-happels-finite-projective-dimension-summand-bound). The source uses left modules. Passing to opposite algebras gives the right-module version. The [fixed-algebra refinement](../self-orthogonal-pathologies/notes/2026-12-06-110426-prescribed-excess-on-one-algebra-and-the-happel-preprint.md) follows at agent-proof level from the thread’s infinite families and the same Chang–Tang transfer.
 
 Dependencies: none within this catalog.
+
+### 114. Unbounded excess on one quasi-hereditary cellular algebra over any field
+
+Status: proved/agent
+
+Statement: Over every field there is a connected split basic
+quasi-hereditary cellular algebra A with a faithful projective P
+and infinitely many pairwise nonisomorphic indecomposable
+nonprojectives Mᵢ such that all positive Ext groups within this
+family including P vanish. Each excess d≥1 occurs with the same
+P on A and with finite projective dimension.
+
+Evidence: [The doubled interval construction](notes/2027-01-01-080843-unbounded-excess-on-a-fixed-quasi-hereditary-cellular-algebra-over-every-field.md)
+(Codex /root, no independent audit or owner check).
+
+Dependencies: auslander-reiten-counterexample Claim 106,
+the two readings calculation and the Chang–Tang comparison
+as specified in the proof.

@@ -1,13 +1,29 @@
 # Thread: relative-program
 
-Status: finite type and the finite-size AR question in arbitrary cardinality resolved (`proved/agent`); conceptual simplification directed investigation through 2026-12-31 (Claims 149–200, 230–240, `proved/agent`); mutation, orders and recognition of closed ends recorded (201–229, `proved/agent`); Dec 16 general theory program paused.
-Active mode: directed investigation ([questions on the hereditary graph](QUESTIONS.md), 2026-12-30); [Finite-size AR campaign](CAMPAIGN.md) resolved.
+Status: finite-type bijection and arbitrary cardinal counts at finite sizes with enough projectives and injectives resolved (38, 145, proved/agent). Streamlined proofs and their remaining dependencies are mapped below. Dec 16 general theory program paused.
+Active mode: directed investigation (infinite type, 2027-01-01); [Finite-size AR campaign](CAMPAIGN.md) resolved.
 Companion Lean formalization: `extriangulated-equidistribution-formalization` (four targets verified, see scope).
-Last updated: 2026-12-31T21:52:28+09:00 by Codex /root
+Last updated: 2027-01-01T10:01:21+09:00 by Codex /root
 Claim catalog: CLAIMS.md
 Active state: none
 
 ## Owner direction
+
+Owner direction, 2027-01-01, natural infinite-type proofs and positive focus, verbatim:
+
+> Good, but you may guess, I am not satisfied with infinite case. Still too complicated and I can see no reason why we should care about torsion class or bricks or stability or pencil or alg group action etc. What do you think about these?
+
+> 2 is a bit technical. So pursue 1 and 3 and repeat until you think I will comment "oh now it seems proofs or every machinery are very natural"
+
+> Actually, we are not so interested in "why this method fails: counterexample exist". Codex tends to explain and pursue "possible shortcuit is impossible" type of negative results by constructing engineered complex delicate counterexample, which I think adds very little value to actual positive direction.
+
+Interpretation (agent) — prioritize (1) a direct, natural positive proof of the one-finite-count theorem without torsion-class/brick/stability/HRS-tilt/pencil/group-action or universal-localization machinery, and (3) the intrinsic approximation-theoretic framing of infinite-type equidistribution; focus on positive theory rather than engineered counterexamples to shortcuts.
+
+Owner direction, 2027-01-01, finite-type simplification/equivalence and infinite-type conceptual proofs (via surrogate relay with GPT-6.3 Astra), verbatim:
+
+> Then I want you to try about extri-cat equidistribution. Currently for finite type we have clear induction proof, and independent codex proposed somewhat mutation theoretical combinatorial proofs. So I want codex to simplify these two, and also prove equivalence of these two bijections in good nice way. And then I obviously want infinite case. Current proof uses still heavy machinaries, so I want "Aha" for infinite case proofs. We don't have to stick to e.g. graph interpretation etc. Some typical mistakes or cons of codex is that he treat my words too literaly and stick to my direction and previous wordings, so when I said "graph looks interesting and intuitive", then he too stick to this approach and narrow scope to it hiddenly. So I want you to do these two things and pursue until you think "oh now Haruhsia Enomoto will satisfy and enjoy the results". Use GPT-6.3 Astra with high effort. Good luck!
+
+Interpretation (agent) — simplify both finite-type proofs (costable induction and mutation/combinatorial) and prove direct agreement of their bijections; explore genuinely simpler infinite-type proofs (two-sided hulls, the missing-end / finite-count alternative, and arbitrary-cardinality comparison) without treating the graph framing literally; keep `paper/` and `formalization/` read-only.
 
 [Owner direction, 2026-12-31, on simplifying the missing-end
 argument](QUESTIONS.md#original-questions-and-scope).
@@ -94,6 +110,110 @@ object. Relative OP profiles use the number of present indecomposable
 isoclasses. Memo numbers are forked; cite filenames.
 
 ## Current theory map
+
+### Infinite type through approximations
+
+For a finite deflation-closed T with a projective deflation onto
+a generator, the canonical matching is defined exactly when
+[that projective admits a left approximation](notes/2027-01-01-090321-one-approximation-decides-whether-a-closed-family-has-a-partner.md)
+by its hull. With enough of both ambient boundaries these are precisely
+the functorially finite hulls on each list (248). Weak kernels which
+are inflations and the dual condition suffice throughout. This covers
+finite windows of t-structures with enough of both boundaries. See [the exact examples](notes/2027-01-01-090321-admissible-kernels-and-a-gorenstein-example-in-dimension-two.md)
+for abelian categories without ambient hypotheses, quasi-abelian
+categories, relative structures and the change from Gorenstein
+dimension one to two (249).
+
+For a direct proof using one finite count, [the finite union](notes/2027-01-01-090321-one-approximation-decides-whether-a-closed-family-has-a-partner.md#5-the-precise-test-using-the-finite-union)
+gives a particular approximation to test. [Acyclicity after an exact
+functor](notes/2027-01-01-090321-a-finite-count-rules-out-cycles-after-an-exact-functor.md) uses the count positively and treats the relative
+parallel arrows even over the dual numbers (250). [The elementary
+parallel-arrow dichotomy](notes/2027-01-01-090321-packing-copies-of-parallel-arrows-and-lifting-a-generator.md) handles an arbitrary test module over
+any field and transfers a generator through presentations (251).
+A direct proof for general hulls under the same restrictions remains
+open. The established proof of the numerical statement is in item 3.
+
+[Generators pass both ways through the annihilator reduction](notes/2027-01-01-091753-generators-pass-both-ways-but-the-count-can-grow.md)
+(252). The finite count controls lists splitting on all mixed sums.
+The count itself can grow even starting in Dynkin D₄. In the reduced
+category minimal objects filter every object, but [infinitely many
+minima can coexist with a finite singleton count](notes/2027-01-01-091753-infinitely-many-minimal-objects-with-finite-singleton-count.md), and even
+[the unique shortest object](notes/2027-01-01-091753-the-unique-shortest-object-and-removing-projectives.md) can fail on powers (253).
+[Maximal minima under ordinary surjection](notes/2027-01-01-091753-maximal-minimal-objects-and-two-failures-of-acyclicity.md) give a direct proof
+for hereditary reduced algebras when they dominate all minima, in
+particular for bounded minimal lengths. On all minima there can be
+extension cycles even with both counts finite at every size (254).
+
+For arbitrary reduced algebras [remove all relative projectives at once](notes/2027-01-01-100121-removing-all-relative-projectives-at-once.md)
+(259). The smaller test has exactly as many simple types as the
+shortfall in projective types and becomes projective-free after
+annihilator reduction. Lifting splitting families still allows
+the old projectives as subobjects. Directly in the hull,
+[the quotient by maps becoming projectively trivial after a deflation](notes/2027-01-01-100121-what-survives-every-deflation-in-a-hull.md)
+detects the missing end and supplies an infinite chain avoiding
+any fixed finite list (260). Its dual on the module side is
+[an idempotent subfunctor detecting right approximations](notes/2027-01-01-100121-the-submodule-that-survives-all-deflations.md)
+(261). The remaining implication for this approach is that a
+finite ambient count forces a nonzero functor taking deflations
+onto to have a simple quotient.
+
+For hereditary tests [delete any nonzero projective](notes/2027-01-01-094617-deleting-a-projective-of-a-hereditary-test-category.md)
+to reduce to a smaller hereditary algebra. [Sink reflection](notes/2027-01-01-094617-sink-reflection-and-nonnegative-hereditary-forms.md)
+gives an elementary proof for all acyclic quivers with nonnegative
+quadratic form over any field (255). [Adjoining a sink](notes/2027-01-01-094617-adjoining-a-sink-and-removing-the-part-invisible-there.md)
+also gives the proof on wild quivers when each incoming map of W
+has at most one independent relation (256). With several relations,
+a star transfers generators, but a three-vertex example prevents
+unrestricted transfer of splitting lists.
+
+[Adjoining a source and deleting a vertex in the socle](notes/2027-01-01-094617-a-splitting-family-survives-adjoining-a-source.md)
+give reductions even with relations (257). [One extra arrow killing
+all longer paths through it](notes/2027-01-01-094617-adding-one-arrow-which-kills-all-radical-paths.md) gives a generator test
+and a partial converse via the old projectives (258). These methods
+leave the general projective-free wild hereditary case and coupled
+relations open for an elementary proof.
+
+### Reading order for equidistribution
+
+1. **Finite type (38).** [The diamond and the last almost split row](notes/2027-01-01-020357-a-diamond-for-mutations-and-the-last-almost-split-row.md)
+   gives costable induction in §2, mutation in §§3–5 and their direct comparison
+   in §6. Arbitrary single exchanges terminate. Biadditivity of extensions suffices.
+2. **Two-sided hulls in arbitrary type (241).** [Two lifts of a mutation path](notes/2027-01-01-023103-two-lifts-of-a-mutation-path-in-an-infinite-hull.md)
+   uses a pullback to retain enough projectives and lifts the shorter path
+   to identify maximal mutation with the costable matching. This applies to
+   module categories of representation-infinite Artin algebras too. Arbitrary
+   single exchanges can now continue forever.
+3. **Missing end and one finite count (135, 149, 246).** Over an algebraically
+   closed field read [Two simple objects](notes/2027-01-01-025906-two-simple-objects-for-the-missing-end.md)
+   §1, [shortest quotients and separation](notes/2027-01-01-031716-a-shortest-quotient-exposes-the-missing-weight.md) in place of §2, then §§3–5.
+   The proof uses the tilted heart, two smaller problems at each face and
+   general presentations. For the Artin base use [the local argument](notes/2026-12-29-093306-one-finite-count-without-ambient-ar-serre-duality.md).
+4. **Arbitrary cardinal counts (145).** [The combined test and counting argument](notes/2027-01-01-023103-arbitrary-cardinal-counts-without-ambient-ar-duality.md)
+   needs no ambient AR–Serre duality. For the marked row use §5 of Two simple
+   objects on a nonlength ray over an algebraically closed field. For covered
+   rays use [retention by image modules](notes/2027-01-01-031716-retaining-a-covered-ray-by-comparing-image-modules.md), with [restriction](notes/2026-12-29-065827-a-chain-after-restriction-at-a-covered-extreme-ray-over-a-local-base.md)
+   and [prescribed shifts](notes/2026-12-29-063227-all-finite-sizes-with-prescribed-projective-shifts.md). For general residue fields
+   the earlier splitting and descent results still enter. This compares totals.
+   If one count is finite at a size exceeding the zero closure, matching
+   preserves hulls at all finite sizes.
+
+### Related mechanisms and alternatives
+
+[Annihilator lifting and the example without bricks](notes/2027-01-01-025906-lifting-through-an-annihilator-and-a-missing-end-without-bricks.md)
+and [translation after reduction](notes/2027-01-01-031716-translation-finite-separation-and-pencils-before-rank-one.md) explain the role of injectives (244, 247).
+[Generation modulo semistables](notes/2027-01-01-025906-generation-modulo-the-semistable-category-by-one-pullback.md) gives the perturbation
+estimate by a pullback (245). [The trace variant](notes/2027-01-01-025906-a-trace-coordinate-and-an-open-set-for-all-multiplicities.md)
+gives open splitting over infinite fields (234).
+
+**[From a rank-one test to a flag](notes/2027-01-01-023103-from-the-snake-lemma-to-a-common-flag.md).**
+Over an algebraically closed field two lattices of subspaces in
+the snake sequence give the common flag and the strict-sign
+criterion without tilting (242). [Triangular elimination](notes/2027-01-01-023103-splitting-all-powers-by-triangular-elimination.md)
+uses block permutations to split mixed powers without a cyclic
+shift or a spectral operator (243). This route to the finite-count
+theorem retains the convex selection of a weight and general
+presentations. The [enlargement check](notes/2027-01-01-023103-splitting-all-powers-by-triangular-elimination.md#how-far-can-one-get-by-enlargement-alone)
+explains the limitation of chains and singleton witnesses.
 
 **[From a missing projective generator to the opposite families](notes/2026-12-31-195036-the-missing-projective-generator-and-a-category-of-maps-between-projectives.md)**
 gives a single proof for arbitrary finite-dimensional algebras
@@ -521,17 +641,19 @@ Ordinary exact simplicity can fail this test at any prescribed power
 r ≥ 2. If zero forces objects, the partial suspension matches the
 only possible singletons (116).
 
-**[Finite sizes under AR–Serre duality](notes/2026-12-29-065827-finite-size-equidistribution-under-ar-serre-duality-in-arbitrary-cardinality.md).**
-With enough projectives and injectives and AR–Serre duality, the
+**[Finite sizes without ambient AR–Serre duality](notes/2027-01-01-023103-arbitrary-cardinal-counts-without-ambient-ar-duality.md).**
+With enough projectives and injectives the
 two total cardinalities agree at every finite size in arbitrary
 representation type (145). This holds for essentially small,
 idempotent-complete, Hom-finite extriangulated categories over a
 commutative Artinian ring with bilinear extensions. There is no
-bound on the number of indecomposables or generators.
+bound on the number of indecomposables or generators. The relative
+deflation test uses 𝔼(−,b) for the old finite family, so the
+[earlier support proof](notes/2026-12-29-065827-finite-size-equidistribution-under-ar-serre-duality-in-arbitrary-cardinality.md)
+applies with these hypotheses (143–145).
 
 **[When one count is finite](notes/2026-12-29-093306-one-finite-count-without-ambient-ar-serre-duality.md).**
-With enough projectives and injectives, ambient AR–Serre duality
-can be dropped. One finite count implies equality by
+There is also a proof of equality for one finite count by
 [passing that count to the costable quotient](notes/2026-12-29-111506-passing-a-finite-count-to-the-costable-quotient.md).
 Above the common size forced by zero this gives a hull-preserving bijection
 at all finite sizes (149). A [test by the defects of deflations](notes/2026-12-29-093306-recovering-ar-serre-duality-inside-a-hull-from-deflations.md)
@@ -779,7 +901,9 @@ word (claim 39).
 ## Durable claims
 
 See [claim 38](CLAIMS.md#38-equidistribution-in-finite-extriangulated-categories)
-for the theorem. Historical notes use the numbering at the time.
+for finite type and [claim 145](CLAIMS.md#145-finite-size-equidistribution-in-arbitrary-cardinality)
+for arbitrary cardinal counts at finite sizes. Historical notes use
+the numbering at the time.
 
 ## Current opportunities
 

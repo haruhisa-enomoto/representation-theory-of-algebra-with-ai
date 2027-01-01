@@ -92,3 +92,402 @@ Evidence:
 - [Verified analytic absoluteness input](notes/2026-09-25-235043-source-checks.md#absoluteness)
 
 Dependencies: none
+
+### 8. Splitting and rigidity equivalent to the continuum hypothesis
+
+Status: proved/agent
+
+Statement: For d≥3 over an infinite field k a fixed acyclic bound quiver
+on 2d+2 vertices admits explicit exceptional k-bricks X,Y in its category
+of all representations, Y countably dimensional, and a prescribed extension
+of X by Y. Its splitting, vanishing of Ext¹(X,Y) and rigidity of X⊕Y
+are each equivalent to |k|≤ℵ_{d−2}. Otherwise the middle is indecomposable
+and dim Ext¹(X,Y)=2^|k|. An explicit indecomposable over the quiver with
+one more arrow is rigid exactly at the same threshold. For d=3 and k=ℂ
+these are equivalent to CH, hence independent over ZFC assuming consistency.
+
+Evidence: [The constant term, polynomial obstruction and exterior relations](notes/2027-01-01-100115-one-short-exact-sequence-that-splits-exactly-under-ch.md)
+
+Dependencies: Gödel–Cohen independence of CH for the relative consistency conclusion.
+
+### 9. Phantom powers for exterior algebras and finite groups
+
+Status: proved/agent
+
+Statement: Let b=n+1 if max(ℵ₀,|k|)=ℵ_n for finite n, and ∞ otherwise.
+In the stable category of all modules over the exterior algebra on r≥1
+generators over k the phantom ideal has nilpotency index 1+min(r−1,b).
+For kG with G finite in characteristic p, its dth power is nonzero
+for 1≤d≤b if G has p-rank ≥d+ceil(d/(p−1)), or ≥d+1 for p=2.
+On the exterior line algebra with d+1 vertices and d+1 arrows per step,
+the derived phantom ideal has index 1+min(d,b), with maximal length
+min(d,b) already attained by pure exact sequences in ordinary Ext.
+
+Evidence: [Cardinality bound and products from polynomial rings](notes/2027-01-01-100235-the-exact-powers-of-the-phantom-ideal-for-exterior-algebras.md)
+
+Dependencies: polynomial calculation in Claim 8's proof.
+
+### 10. One finite algebra with 100 consistent patterns
+
+Status: proved/agent
+
+Statement: For each consistent computably axiomatized T extending ZFC
+one finite free integral table has connected CM-free field fibres.
+For finitely generated modules, the ten answers to WG, GARC, ARC, SNC,
+GNC on the two sides admit exactly the 100 patterns permitted by
+WG ⇒ GARC ⇒ ARC and WG ⇒ SNC ⇒ GNC separately on each side.
+Each pattern is consistent with T simultaneously over every field,
+including 𝔽₂. A second connected symmetric table admits all three
+GARC and ARC patterns jointly with these. With different tables one
+can prescribe patterns independently at all primes, or at a
+T-dependent infinite subsequence of primes for tables fixed before T.
+
+Evidence: [The proof search, selection of rows and integral construction](notes/2027-01-01-100525-finitely-generated-modules-and-simultaneous-independence-over-zfc.md)
+
+Dependencies: representation-at-infinity:60,63 and integral selection
+and triangular joins in the linked proofs.
+
+### 11. Left approximations of modules of length three detect CH
+
+Status: proved/agent
+
+Statement: For a split finite-dimensional algebra over an infinite
+field k, fix simples S,T with dim Ext¹(S,T)≥3. For d≥3 one can
+partition the indecomposables of top S and radical T into d classes,
+each with a member B such that every module of top S and radical T²
+mapping onto B has a left approximation by the additive closure of
+the class, iff |k|≤ℵ_{d−2}. A simultaneous right version and a
+version with covariantly finite subcategories in mod A hold. Over ℂ
+the three-arrow Kronecker algebra and ℂ[x,y,z]/(x,y,z)² give CH for
+d=3 using only lengths two and three.
+
+Evidence: [Approximations, projective lines and the exact count](notes/2027-01-01-101013-approximations-of-modules-of-length-three-and-the-continuum-hypothesis.md)
+
+Dependencies: none.
+
+### 12. All positive finitistic dimensions on one finite algebra
+
+Status: proved/agent
+
+Statement: For each consistent computably axiomatized T extending ZFC
+there is a connected split basic algebra over 𝔽₂ with twelve simples,
+J⁵=0, for which every choice of positive little and big finitistic
+dimensions including ∞ on the two sides is consistent with T subject
+to little ≤ big. With J³=0 all nine possibilities in {1,2} occur on
+a single seven-simple algebra. Three simples suffice for little one
+versus two with big two and the opposite values zero. Integral tables
+give the same consistency results simultaneously over every field.
+In one polynomial family they apply independently at integer parameters
+over ℂ.
+
+Evidence: [Exact values and joint prescriptions](notes/2027-01-01-101210-consistent-values-of-all-four-finitistic-dimensions-on-one-algebra.md)
+
+Dependencies: Claim 10's proof-search lemma and
+representation-at-infinity:92,93,99,100.
+
+### 13. Global dimension and Gorenstein symmetry on finite tables
+
+Status: proved/agent
+
+Statement: For each consistent computably axiomatized T extending ZFC,
+finiteness of global dimension is independent on a single connected
+36-simple algebra over 𝔽₂ with J¹⁰=0, graded Cartan determinant one
+and vanishing positive Hochschild homology. On that table it coincides
+with finiteness of the little dimension, contravariant finiteness of
+finite-pd modules and Hom-finiteness of the singularity category.
+On another connected algebra the right regular injective dimension
+is infinite and equality of the two regular dimensions is independent.
+
+Evidence: [The finite tests and the asymmetric tensor product, §§1–2](notes/2027-01-01-101343-global-dimension-gorenstein-symmetry-and-bounds-with-no-provable-numeral.md)
+
+Dependencies: Claim 10's proof-search lemma,
+representation-at-infinity:107,109,110,132 and
+gorenstein-symmetry-counterexample:256.
+
+### 14. Finite bounds with no provable upper numeral
+
+Status: proved/agent
+
+Statement: Among n-dimensional 𝔽₂-algebras take the maximum finite
+global dimension, or the maximum of the minimum dimensions of a finite
+module of pd two when one exists, with empty maximum zero. ZFC proves
+both maxima finite for every n. For any consistent computably axiomatized
+T extending ZFC, for all sufficiently large standard n no numerical
+upper bound on either maximum at n is provable in T. This persists for
+the respective connected 37-simple and three-simple restrictions in the proof.
+
+Evidence: [Exact dimensions and the witnesses, §§3–4](notes/2027-01-01-101343-global-dimension-gorenstein-symmetry-and-bounds-with-no-provable-numeral.md)
+
+Dependencies: Claims 12 and 13.
+
+### 15. One pair of modules with infinitely many independent Ext tests
+
+Status: proved/agent
+
+Statement: Let B=k[x,y]/(x,y)² and C=B⊗B with multiplication
+module B. For each consistent computably axiomatized T extending
+ZFC there are q≥1 and an absolutely indecomposable finite linear
+module N with all positive Ext dimensions from B at most one.
+Classify the support in multiples of qm as empty, finite nonempty
+or infinite. Every assignment on standard m decreasing weakly
+under divisibility is jointly consistent with T, simultaneously
+over all fields. A variant uses the same integral matrices before
+T is chosen, on a T-dependent subsequence.
+
+Evidence: [One fixed pair, §§1–2](notes/2027-01-01-101546-one-pair-over-a-ring-of-length-nine-with-infinitely-many-independent-ext-tests.md)
+
+Dependencies: Claim 10's proof-search lemma, representation-at-infinity:137.
+
+### 16. Independent tests on short commutative local rings
+
+Status: proved/agent
+
+Statement: On the length-nine C in Claim 15 and its symmetric trivial
+extension of length eighteen there are single finite modules for
+which linearity defect zero, finite positive and infinite are each
+consistent with T. On C these cases give no positive syzygy, finitely
+many but at least one, or infinitely many with a simple summand.
+On related quadratic commutative local tables even Koszulness,
+finite generation of the Yoneda algebra, rationality of the residue
+field Betti series and algebraicity of its curvature are independent.
+
+Evidence: [Resolutions and the residue field, §3](notes/2027-01-01-101546-one-pair-over-a-ring-of-length-nine-with-infinitely-many-independent-ext-tests.md)
+
+Dependencies: Claim 10's proof-search lemma, representation-at-infinity:135–136.
+
+### 17. Self-orthogonality of one simple at radical cube zero
+
+Status: proved/agent
+
+Statement: On a single connected quadratic split basic algebra over 𝔽₂
+with two simples, J³=0 and all finitistic dimensions zero, positive
+self-Ext vanishing of a marked simple is independent of a prescribed
+consistent computably axiomatized T extending ZFC. It coincides with
+Koszulness and with the complementary ideal being stratifying. The
+simple Yoneda algebra is free, consistently on zero, two or infinitely
+many generators. The full Yoneda algebra is finitely generated exactly
+in the first two cases. This construction is integral and holds over
+all fields.
+
+Evidence: [Two vertices and the bar calculation](notes/2027-01-01-101815-self-orthogonality-of-one-simple-at-radical-cube-zero.md)
+
+Dependencies: Claim 15, representation-at-infinity:93,137.
+
+### 18. Independence with every halting answer fixed
+
+Status: proved/agent
+
+Statement: Let T⁺ be a computably axiomatized extension of ZFC
+augmented by all true Π⁰₁ arithmetic statements, and assume T⁺
+consistent. On one connected split basic algebra with twelve simples
+and J⁵=0 the two little finitistic dimensions are independently
+finite or infinite consistently with T⁺. If both finite their
+difference can be any standard integer. Both big dimensions are
+infinite. Eventual Ext vanishing, rationality of Betti series and
+finite generation tests on fixed finite data in Claims 15–17 can
+also be independent of T⁺. The construction can target any uniformly
+enumerated list of such theories simultaneously under the
+corresponding consistency hypotheses.
+
+Evidence: [Proof search with an oracle and ordinary realizations](notes/2027-01-01-102118-independence-with-all-ordinary-halting-questions-settled-correctly.md)
+
+Dependencies: Claims 10, 12, 15–17.
+
+### 19. All Auslander–Reiten cutoffs with correct halting answers
+
+Status: proved/agent
+
+Statement: Under Claim 18's hypothesis a single connected integral
+table admits every joint choice of first failures c of the generalized
+Auslander–Reiten tests on either side (including 0,1 and ∞), their
+common Gorenstein-projective version g, and failures W,S of weakly
+Gorenstein and Strong Nakayama, subject exactly to S ⇒ W, c≤g,
+and c<g ⇒ W per side. Generalized Nakayama holds here. Its failures
+can instead be fixed in advance, forcing S. The CM-free version at
+g=∞ admits 49 patterns of the four yes/no tests on both sides.
+Every g also occurs consistently on one symmetric table. The
+consistency assertions hold simultaneously over all fields.
+
+Evidence: [The small cutoffs, the larger ones and the joined algebra](notes/2027-01-01-102254-all-auslander-reiten-cutoffs-on-one-algebra-with-correct-halting-answers.md)
+
+Dependencies: Claims 10,18, representation-at-infinity:60,63,64
+and the last-extension and assembly constructions of the
+Auslander–Reiten counterexample thread.
+
+### 20. Independent regular and self-Ext tests on a one-dimensional simple
+
+Status: proved/agent
+
+Statement: With T as in Claim 10, for a marked one-dimensional simple
+of infinite pd on a connected algebra the two assertions of vanishing
+of all positive self and regular Ext have all four consistent answers.
+On a connected symmetric algebra self-orthogonality of a marked simple
+is independent. For the endomorphism algebra of its sum with the
+regular module, infinite dominant dimension, positive Ext vanishing
+from the dual regular to the regular, infinite finitistic dimensions
+and failure of Strong and Generalized Nakayama are equivalent and
+independent. These constructions are integral over all fields.
+
+Evidence: [The sink calculation, the symmetric algebra and its endomorphism algebra](notes/2027-01-01-102407-independent-vanishing-on-a-one-dimensional-simple-and-its-endomorphism-algebra.md)
+
+Dependencies: Claims 10,15,17,18 and representation-at-infinity:144–145.
+
+### 21. Uniqueness of ultrapowers of the indecomposables
+
+Status: proved/agent
+
+Statement: For a finite-dimensional algebra over a finite or
+algebraically closed field of cardinality at most the continuum,
+all ultrapowers of its category of finite indecomposables by
+nonprincipal ultrafilters on ℕ are equivalent over the diagonal
+iff CH holds or the algebra is representation-finite. Otherwise
+there are 2^𝔠 equivalence types, distinguished by submodule orders.
+For the poset of functorially finite torsion classes the analogous
+boundary is τ-tilting finiteness, also for all torsion classes over
+a countable field.
+
+Evidence: [The two orders, equivalence over the diagonal and source checks](notes/2027-01-01-102827-when-the-category-of-indecomposables-is-independent-of-the-ultrafilter.md)
+
+Dependencies: Farah–Shelah, Gabriel–Roiter filtration bounds
+and the τ-tilting poset results specified there.
+
+### 22. Retractions of products of finite module categories
+
+Status: proved/agent
+
+Statement: For connected finite-dimensional A over k, every k-linear
+additive retraction of the diagonal mod A→(mod A)^I is exact. A
+non-coordinate one exists iff some uncountable measurable μ satisfies
+|k|<μ≤|I|. Such a retraction has neither adjoint. Every k-linear
+additive functor from the product into another finite module category
+is a finite sum of functors through evaluations at ultrafilters closed
+under intersections of at most max(ℵ₀,|k|) members.
+
+Evidence: [Classification and cardinal strength](notes/2027-01-01-102921-retractions-of-the-diagonal-on-finitely-generated-module-categories.md)
+
+Dependencies: none.
+
+### 23. Rigidity and cancellation for sequences of finite modules
+
+Status: proved/agent
+
+Statement: Over finite k, consider module sequences modulo eventual
+equality. For each nonzero A, CH gives 2^𝔠 pairwise nonisomorphic
+autoequivalences fixing the bounded families. OCA_T with
+MA_{ℵ₁}(σ-linked) gives rigidity, classifying every equivalence
+for varying connected algebras by cofinite reindexing and coordinate
+Morita equivalences. For two fixed disjoint subsequences of k[t]/(tⁿ)
+even existence of an equivalence varies. For constant connected
+algebras equivalence always detects Morita equivalence in ZFC.
+
+Evidence: [The lifting and back-and-forth arguments](notes/2027-01-01-103333-equivalences-of-categories-of-sequences-of-finite-modules.md)
+
+Dependencies: De Bondt–Farah–Vignati and relative consistency
+as specified there.
+
+### 24. Common exact structures on mod A at fixed continuum
+
+Status: proved/agent
+
+Statement: Over any countable field and any representation-infinite
+finite-dimensional algebra, the least size of a family of exact
+structures with all finite intersections infinitely generated but
+no infinitely generated common substructure up to adjoining finitely
+many almost split sequences per member is 𝔭. The same holds using
+infinitely many nonprojectives, even for Frobenius structures on the
+ordinary Kronecker algebra over 𝔽₂ with semisimple stable categories.
+The ℵ₁ case is independent also with 2^ℵ₀=ℵ₂.
+
+Evidence: [Projectives, almost split sequences and forcing models](notes/2027-01-01-103500-common-frobenius-exact-structures-on-finite-modules.md)
+
+Dependencies: Enomoto’s defect classification and standard forcing
+facts as specified there.
+
+### 25. Arbitrary simultaneous partitions by Auslander–Reiten components
+
+Status: proved/agent
+
+Statement: A fixed symmetric algebra over 𝔽₂ has, for each consistent
+effective T extending ZFC, a computable list of finite indecomposables
+on which every partition of the standard indices is consistent as
+the partition by AR components, τ, Ω, stable triangle autoequivalence,
+thick generation and Betti comparison. This holds simultaneously
+for derived equivalence of symmetric or quasi-hereditary algebras,
+tilting mutation connectivity on a third list and Serre orbits over
+one directed algebra. All computable invariants with decidable
+equality agree on the corresponding designated lists.
+
+Evidence: [Partitions, witnesses and invariants](notes/2027-01-01-103756-arbitrary-partitions-by-auslander-reiten-components-and-derived-equivalence.md) ·
+[Finite certificates for the lifts](notes/2027-01-01-103708-standard-finite-certificates-for-the-counter-bimodules.md)
+
+Dependencies: Claims 10, 18 (simultaneous proof search only),
+representation-at-infinity Claims 123–124, 138, 140, 148–150.
+
+### 26. Ideals in the infinite radical of mod A
+
+Status: proved/agent
+
+Statement: On the three-arrow Kronecker algebra with S the source
+simple, or k[x,y,z]/(x,y,z)² with S the only simple, the supremal
+projective dimension of subfunctors of rad^∞(−,S) is n+2 when
+max(ℵ₀,|k|)=ℵ_n for finite n and infinite otherwise. This also
+holds for the generated square-zero ideals as bimodules. Over ℂ
+the bound three is equivalent to CH. The same tests work for
+algebras with either quotient.
+
+Evidence: [From pure extensions to a single simple in the infinite radical](notes/2027-01-01-104112-projective-dimensions-of-square-zero-ideals-in-the-infinite-radical.md)
+
+Dependencies: Claims 8–9, classical functor and purity methods
+specified there.
+
+### 27. One principal ideal in every wild module category
+
+Status: proved/agent
+
+Statement: Over an algebraically closed field of cardinality ℵ_n
+for finite n, every wild finite-dimensional algebra admits one
+map from an indecomposable to a simple in the transfinite radical
+such that the supremal projective dimension of subfunctors of the
+right ideal it generates is n+2. At cardinals ≥ℵ_ω the supremum
+is infinite. Nonzero such functors are bricks. The generated
+square-zero ideals have the same dimensions as bimodules.
+
+Evidence: [Control, simple quotient and a dense chain](notes/2027-01-01-104426-subfunctors-of-the-transfinite-radical-at-one-simple-of-every-wild-algebra.md)
+
+Dependencies: Claim 26 and ringel-combinatorial-survey Claim 24
+(Codex /root/corners, proved/agent).
+
+### 28. Submodule-closed subcategories of every wild algebra
+
+Status: proved/agent
+
+Statement: On mod A over every wild algebra over ℂ, the assertion
+that the duals of all largest-quotient functors for submodule-closed
+additive classes have projective dimension at most three is equivalent
+to CH. The same test works for maps factoring through each such class
+to one fixed indecomposable injective. At |k|=ℵ_n, n finite, k
+algebraically closed, the sharp bound is n+2. At |k|≥ℵ_ω it is infinite.
+
+Evidence: [A coordinate respected by all maps and a triangular algebra](notes/2027-01-01-104636-largest-quotients-in-submodule-closed-subcategories-detect-ch.md)
+
+Dependencies: Claim 26 and ringel-combinatorial-survey Claim 24
+(Codex /root/corners, proved/agent).
+
+### 29. Adjoining modules while preserving left approximations
+
+Status: proved/agent
+
+Statement: Take d covariantly finite classes in mod A and a
+bounded-dimensional set P of indecomposables. For each source M
+suppose that for almost every N∈P all maps M→N factor through
+each of at least d−s+1 of the classes (d≥s≥2). Partitioning P
+so that adjoining the respective parts preserves covariant
+finiteness is always possible for tame or finite type over an
+algebraically closed field. For each wild A over such k the
+universal assertion is equivalent to |k|≤ℵ_{⌈d/(s−1)⌉−2}.
+This includes d=3,s=2 detecting CH over ℂ, even for
+submodule-closed starting classes. The dual assertion holds.
+
+Evidence: [Finite covers for constructible tests and the affine plane](notes/2027-01-01-104905-adjoining-finite-modules-to-covariantly-finite-subcategories.md)
+
+Dependencies: Claims 11, 28 and their controlled-embedding input.
